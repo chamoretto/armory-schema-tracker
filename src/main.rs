@@ -518,7 +518,7 @@ impl AppView {
         let w = if wide { 300.0 } else { 118.0 };
         let h = if wide { 154.0 } else { 114.0 };
         let image_opacity = if is_default {
-            0.28
+            0.38
         } else if unlocked {
             1.0
         } else {
@@ -616,7 +616,22 @@ impl AppView {
             );
         }
 
-        let name_size = if wide { 15.0 } else { 8.8 };
+        // Keep long single words such as COUNTERATTACK on one line.
+        let longest_word = item
+            .name
+            .split_whitespace()
+            .map(|word| word.chars().count())
+            .max()
+            .unwrap_or(0);
+        let name_size = if wide {
+            15.0
+        } else if longest_word >= 12 {
+            7.7
+        } else if longest_word >= 11 {
+            8.2
+        } else {
+            8.8
+        };
         let name_line = if wide { 18.0 } else { 11.0 };
         let name_color = if is_default {
             0xa8a294
@@ -794,21 +809,30 @@ impl AppView {
             };
             scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
         } else {
-            for (label, indices) in &groups {
-                let wide = !searching && label == "WEAPONS";
-                let cards = indices.iter().map(|&index| self.card(index, wide, cx));
+            for (group_index, (label, indices)) in groups.iter().enumerate() {
+                // Weapons use the wide Armory tiles; chips in STANDARD WEAPONS
+                // stay compact, so a single group can mix both sizes.
+                let wide_group = !searching
+                    && indices
+                        .iter()
+                        .any(|&index| self.items[index].kind == "weapon");
+                let cards = indices.iter().map(|&index| {
+                    let wide = !searching && self.items[index].kind == "weapon";
+                    self.card(index, wide, cx)
+                });
                 scroll_body = scroll_body.child(
                     div()
                         .w_full()
                         .mb(px(22.))
-                        .when(!(!searching && label == &title), |this| {
-                            this.child(self.group_header(label, indices))
-                        })
+                        .when(
+                            !(!searching && group_index == 0 && label == &title),
+                            |this| this.child(self.group_header(label, indices)),
+                        )
                         .child(
                             div()
                                 .flex()
                                 .flex_wrap()
-                                .gap(px(if wide { 10. } else { 8. }))
+                                .gap(px(if wide_group { 10. } else { 8. }))
                                 .w_full()
                                 .children(cards),
                         ),
@@ -1240,7 +1264,7 @@ impl AppView {
                         .size_full()
                         .object_fit(ObjectFit::Contain)
                         .opacity(if is_default {
-                            0.28
+                            0.36
                         } else if unlocked {
                             1.0
                         } else {

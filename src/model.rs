@@ -280,15 +280,15 @@ mod tests {
     fn dataset_has_expected_shape() {
         let data = data();
         assert_eq!(data.items.len(), 511);
-        assert_eq!(data.items.iter().filter(|i| i.default).count(), 34);
+        assert_eq!(data.items.iter().filter(|i| i.default).count(), 32);
         let mut ids = BTreeSet::new();
         for item in &data.items {
             assert!(ids.insert(item.id.clone()), "duplicate id {}", item.id);
             assert!(!item.image.is_empty(), "{} has no image", item.name);
         }
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
-        assert_eq!(stats.defaults, 34);
-        assert_eq!(stats.trackable, 477);
+        assert_eq!(stats.defaults, 32);
+        assert_eq!(stats.trackable, 479);
         assert_eq!(stats.unlocked, 0);
     }
 
@@ -311,8 +311,6 @@ mod tests {
             "Patch Kit",
             "Shield Charge",
             "OS Debug",
-            "Advanced Patch Kit",
-            "Advanced OS Debug",
             "Mechanic's Kit",
             "Mercy Kit",
             "Smoke Grenade",
@@ -337,6 +335,167 @@ mod tests {
                 .find(|i| i.name == name)
                 .unwrap_or_else(|| panic!("missing {name}"));
             assert!(item.default, "{name} should be default available");
+        }
+        // Latest Armory correction: only five consumables are standard stock.
+        for name in ["Advanced Patch Kit", "Advanced OS Debug"] {
+            let item = data.items.iter().find(|i| i.name == name).unwrap();
+            assert!(!item.default, "{name} should be trackable, not default");
+            assert_eq!(item.section, "CONSUMABLES");
+        }
+    }
+
+    #[test]
+    fn armory_sections_and_sorting_follow_game_order() {
+        let data = data();
+        let sections = |cat: Category| -> Vec<&'static str> {
+            let mut out: Vec<&'static str> = Vec::new();
+            for item in data.items.iter().filter(|i| category_of(i) == cat) {
+                let interned = match item.section.as_str() {
+                    "STANDARD WEAPONS" => "STANDARD WEAPONS",
+                    "WEAPONS" => "WEAPONS",
+                    "WEAPON CHIP MODS" => "WEAPON CHIP MODS",
+                    "WEAPON OPTIC MODS" => "WEAPON OPTIC MODS",
+                    "WEAPON MAGAZINE MODS" => "WEAPON MAGAZINE MODS",
+                    "WEAPON MUZZLE MODS" => "WEAPON MUZZLE MODS",
+                    "WEAPON FOREGRIP MODS" => "WEAPON FOREGRIP MODS",
+                    "SPECIALIZED WEAPON MODS" => "SPECIALIZED WEAPON MODS",
+                    "STANDARD CONSUMABLES" => "STANDARD CONSUMABLES",
+                    "STANDARD EQUIPMENT" => "STANDARD EQUIPMENT",
+                    "CONSUMABLES" => "CONSUMABLES",
+                    "GRENADES" => "GRENADES",
+                    "GADGETS" => "GADGETS",
+                    "KEYS" => "KEYS",
+                    "STANDARD IMPLANTS" => "STANDARD IMPLANTS",
+                    "HEAD IMPLANTS" => "HEAD IMPLANTS",
+                    "TORSO IMPLANTS" => "TORSO IMPLANTS",
+                    "LEG IMPLANTS" => "LEG IMPLANTS",
+                    "STANDARD CORES" => "STANDARD CORES",
+                    "DESTROYER CORES" => "DESTROYER CORES",
+                    "RECON CORES" => "RECON CORES",
+                    "VANDAL CORES" => "VANDAL CORES",
+                    "TRIAGE CORES" => "TRIAGE CORES",
+                    "ASSASSIN CORES" => "ASSASSIN CORES",
+                    "THIEF CORES" => "THIEF CORES",
+                    "SENTINEL CORES" => "SENTINEL CORES",
+                    "BISHOP CORES" => "BISHOP CORES",
+                    "BACKPACKS" => "BACKPACKS",
+                    "SHIELDS" => "SHIELDS",
+                    other => panic!("unexpected section {other}"),
+                };
+                if out.last() != Some(&interned) {
+                    out.push(interned);
+                }
+            }
+            out
+        };
+
+        assert_eq!(
+            sections(Category::Weapons),
+            vec![
+                "STANDARD WEAPONS",
+                "WEAPONS",
+                "WEAPON CHIP MODS",
+                "WEAPON OPTIC MODS",
+                "WEAPON MAGAZINE MODS",
+                "WEAPON MUZZLE MODS",
+                "WEAPON FOREGRIP MODS",
+                "SPECIALIZED WEAPON MODS",
+            ]
+        );
+        assert_eq!(
+            sections(Category::Consumables),
+            vec![
+                "STANDARD CONSUMABLES",
+                "STANDARD EQUIPMENT",
+                "CONSUMABLES",
+                "GRENADES",
+                "GADGETS",
+                "KEYS",
+            ]
+        );
+        assert_eq!(
+            sections(Category::Implants),
+            vec![
+                "STANDARD IMPLANTS",
+                "HEAD IMPLANTS",
+                "TORSO IMPLANTS",
+                "LEG IMPLANTS",
+            ]
+        );
+        assert_eq!(
+            sections(Category::Cores),
+            vec![
+                "STANDARD CORES",
+                "DESTROYER CORES",
+                "RECON CORES",
+                "VANDAL CORES",
+                "TRIAGE CORES",
+                "ASSASSIN CORES",
+                "THIEF CORES",
+                "SENTINEL CORES",
+                "BISHOP CORES",
+            ]
+        );
+
+        let rank = |rarity: &str| match rarity {
+            "Standard" => 0,
+            "Enhanced" => 1,
+            "Deluxe" => 2,
+            "Superior" => 3,
+            "Prestige" => 4,
+            "Contraband" => 5,
+            "Priority" => 6,
+            other => panic!("unknown rarity {other}"),
+        };
+        let mut current_section = "";
+        let mut prev: Option<(usize, String)> = None;
+        for item in data.items.iter() {
+            if item.section != current_section {
+                current_section = &item.section;
+                prev = None;
+            }
+            let fixed_order = matches!(
+                item.section.as_str(),
+                "STANDARD WEAPONS"
+                    | "STANDARD CONSUMABLES"
+                    | "STANDARD EQUIPMENT"
+                    | "STANDARD IMPLANTS"
+            );
+            let sorted_desc = item.section == "CONSUMABLES";
+            if fixed_order || item.section == "STANDARD CORES" {
+                prev = None;
+                continue;
+            }
+            let value = if item.kind == "weapon" {
+                rank(
+                    item.schema_tiers
+                        .first()
+                        .map(String::as_str)
+                        .unwrap_or(&item.rarity),
+                )
+            } else {
+                rank(&item.rarity)
+            };
+            let name = fold(&item.name);
+            if sorted_desc {
+                // Rare -> common: earlier items must have rank >= later items.
+                if let Some((p, pname)) = &prev {
+                    assert!(
+                        *p > value || (*p == value && *pname <= name),
+                        "{} out of rare->common order in {}",
+                        item.name,
+                        item.section
+                    );
+                }
+            } else if let Some((p, pname)) = &prev {
+                assert!(
+                    *p < value || (*p == value && *pname <= name),
+                    "{} out of common->rare order in {}",
+                    item.name,
+                    item.section
+                );
+            }
+            prev = Some((value, name));
         }
     }
 

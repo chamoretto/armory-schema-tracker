@@ -3,6 +3,39 @@
 - `items.json` contains the 511 unique items extracted from **Bem's Schema Checklist V1.3** (sheet tab `Schemas V1.3`, dated 2026-12-16). The original spreadsheet is kept at `source/BemSchemas.ods`.
 - The sheet repeats several implant and weapon-mod rows (copied dropdown ranges); `items.json` de-duplicates them per category and section.
 - Images, rarities, descriptions and schema-tier information come from [rhea.sarl](https://rhea.sarl) (items + schemas indexes, retrieved 2026-12-17). Weapon renders were composed from rhea's layered weapon images.
-- The 34 **default available** items were confirmed from in-game Armory screenshots: 7 weapons, 3 chips, 2 shields/backpacks, 7 consumables, 3 equipment items, 3 implants and 9 cores. Default items are excluded from schema progress.
-- Names follow rhea/game spelling (for example *Demolition HMG*, *Chem Grenade*, *Guerrilla*, *Inoculation Kit*, *Piñata*, *Regen Matrix*). Sheet-only entries (*Maintenance Office*, *Stack Overflow*, *Drum Mag (Vector Rounds)*) use a closely matching image and remain trackable manually.
-- All Marathon assets and content are © Bungie, Inc. This is an unofficial fan tool.
+- Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
+  - Grenades: Flechette, Frag, Hack, Heat, Throwing Knife, Vector, Chem, EMP (and Smoke, which is standard stock).
+  - Gadgets: Ammo Crates, Medical Crates, Bubble Shield, Frost Mine, Proximity Sensor, Trap Pack (and standard Ammo Crate / Claymore Mine).
+- The **32 default-available** items follow the in-game Armory screenshots and the latest user correction:
+  - Weapons (7): Hardline PR, Overrun AR, Retaliator LMG, CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower
+  - Chips (3): Endless Runner, Background Process, Buffer Overflow
+  - Shields/Backpacks (2): 8XS Base Pack, Protector V1
+  - Consumables (5): Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
+  - Equipment (3): Smoke Grenade, Ammo Crate, Claymore Mine (Red Signal Flare is not in the sheet)
+  - Implants (3): Energy Reservoir, Petty Theft, Adrenal Converter
+  - Cores (9): Trophy Hunter, Bombing Run, Tag!, Hot Pursuit, Crime Spree, Fresh Install, Breathing Space, Safeguard, Launch Control
+- `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default stock.
+
+## Section and sort rules
+
+Items in `items.json` are stored in display order, so the app can group contiguous items by `section`.
+
+- **Default sort**: rarity common → rare (`Standard → Enhanced → Deluxe → Superior → Prestige`), ties alphabetical. Weapons sort by their schema tier (Standard → Superior).
+- **Exception**: the `CONSUMABLES` section (non-standard consumables) is sorted **rare → common**, matching the Armory.
+- **Fixed-order standard sections**:
+  - `STANDARD WEAPONS`: the 7 default weapons then the 3 default chips in Armory order
+  - `STANDARD CONSUMABLES`: Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
+  - `STANDARD EQUIPMENT`: Smoke Grenade, Ammo Crate, Claymore Mine
+  - `STANDARD IMPLANTS`: Energy Reservoir, Petty Theft, Adrenal Converter
+  - `STANDARD CORES`: the 9 default cores in Armory order, then the non-default universal Standard cores (common → rare)
+- **Weapons tab sections**: `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` (LMG/HMG shields, foldable stocks, precision barrels, generators).
+- **Consumables tab sections**: `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS`.
+- **Implants tab sections**: `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` → `LEG IMPLANTS`.
+- **Cores tab sections**: `STANDARD CORES` → `DESTROYER CORES` → `RECON CORES` → `VANDAL CORES` → `TRIAGE CORES` → `ASSASSIN CORES` → `THIEF CORES` → `SENTINEL CORES` → `BISHOP CORES`.
+- **Shields/Backpacks tab sections**: `BACKPACKS` → `SHIELDS`, both common → rare.
+
+## Naming
+
+Names follow rhea/game spelling (for example *Demolition HMG*, *Chem Grenade*, *Guerrilla*, *Inoculation Kit*, *Piñata*, *Regen Matrix*). Sheet-only entries (*Maintenance Office*, *Stack Overflow*, *Drum Mag (Vector Rounds)*) use a closely matching image and remain trackable manually.
+
+All Marathon assets and content are © Bungie, Inc. This is an unofficial fan tool.
