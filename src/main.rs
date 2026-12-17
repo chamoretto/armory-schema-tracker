@@ -7,14 +7,15 @@ mod model;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::theme::{Theme, ThemeMode};
+use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{Icon, IconName};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
     Category, DATA_JSON, Item, Price, Spawn, SpawnMap, TrackerState, any_tier_unlocked, asset_root,
     category_of, filter_items, format_credits, is_compact_weapon, load_data, load_state,
-    parse_spawns, save_state, state_path, stats_for, tier_price, tier_unlocked, toggle_tracked,
-    toggle_unlock,
+    parse_spawns, salvage_name, save_state, state_path, stats_for, tier_price, tier_unlocked,
+    toggle_tracked, toggle_unlock,
 };
 use smallvec::SmallVec;
 use std::collections::BTreeSet;
@@ -2267,10 +2268,17 @@ impl AppView {
                                         .child(format_credits(amount)),
                                 )
                                 .child(
-                                    Icon::default()
-                                        .data(CREDIT_ICON)
-                                        .size(px(16.))
-                                        .text_color(rgb(C_TEXT_SOFT)),
+                                    div()
+                                        .id(format!("credit-price-{}-{tier}", item.id))
+                                        .tooltip(|window, cx| {
+                                            Tooltip::new("Credits").build(window, cx)
+                                        })
+                                        .child(
+                                            Icon::default()
+                                                .data(CREDIT_ICON)
+                                                .size(px(16.))
+                                                .text_color(rgb(C_TEXT_SOFT)),
+                                        ),
                                 ),
                             Some(Price::Salvage { qty, icon }) => price_row
                                 .child(
@@ -2282,6 +2290,10 @@ impl AppView {
                                 )
                                 .child(
                                     div()
+                                        .id(format!("salvage-price-{}-{tier}", item.id))
+                                        .tooltip(move |window, cx| {
+                                            Tooltip::new(salvage_name(icon)).build(window, cx)
+                                        })
                                         .w(px(40.))
                                         .h(px(40.))
                                         .p(px(4.))

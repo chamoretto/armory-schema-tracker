@@ -270,6 +270,31 @@ pub fn format_credits(amount: u32) -> String {
     }
 }
 
+pub fn salvage_name(icon: &str) -> &'static str {
+    match icon {
+        "deimosite-rods" => "Deimosite Rods",
+        "cetinite-rods" => "Cetinite Rods",
+        "biolens-seed" => "Biolens Seed",
+        "alien-alloy" => "Alien Alloy",
+        "dermachem-pack" => "Dermachem Pack",
+        "neurochem-pack" => "Neurochem Pack",
+        "predictive-framework" => "Predictive Framework",
+        "hazard-capsule" => "Hazard Capsule",
+        "altered-wire" => "Altered Wire",
+        "anomalous-wire" => "Anomalous Wire",
+        "reflex-coil" => "Reflex Coil",
+        "synapse-cube" => "Synapse Cube",
+        "ballistic-turbine" => "Ballistic Turbine",
+        "tarax-seed" => "Tarax Seed",
+        "sparkleaf" => "Sparkleaf",
+        "dynamic-compounds" => "Dynamic Compounds",
+        "volatile-compounds" => "Volatile Compounds",
+        "uesc-obedience-matrix" => "UESC Obedience Matrix",
+        "shell-id" => "Shell ID",
+        _ => "Salvage",
+    }
+}
+
 /// Schema-tier price rules from the in-game Armory economy.
 pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
     // Consumables are priced per item rather than purely by tier.
@@ -1241,6 +1266,12 @@ mod tests {
         assert_eq!(format_credits(1200), "1.2k");
         assert_eq!(format_credits(4000), "4k");
         assert_eq!(format_credits(8200), "8.2k");
+        assert_eq!(salvage_name("dynamic-compounds"), "Dynamic Compounds");
+        assert_eq!(
+            salvage_name("uesc-obedience-matrix"),
+            "UESC Obedience Matrix"
+        );
+        assert_eq!(salvage_name("shell-id"), "Shell ID");
     }
 
     #[test]
