@@ -12,7 +12,7 @@
   - Shields/Backpacks (2): 8XS Base Pack, Protector V1
   - Consumables (5): Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
   - Equipment (3): Smoke Grenade, Ammo Crate, Claymore Mine (Red Signal Flare is not in the sheet)
-  - Implants: none are locked defaults - common implants rotate in the Armory; all stay markable, and the current rotation (Volt Resistance, Savior Complex, Explosive and Melee Resistance) sits under `STANDARD IMPLANTS`
+  - Implants: none are locked defaults - the common pool rotates in the Armory, so `STANDARD IMPLANTS` is UI-only placeholder slots; every common (Standard-rarity) implant lives in its `HEAD IMPLANTS` / `TORSO IMPLANTS` / `LEG IMPLANTS` section and stays markable
   - Cores (9): Trophy Hunter, Bombing Run, Tag!, Hot Pursuit, Crime Spree, Fresh Install, Breathing Space, Safeguard, Launch Control
 - `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default stock.
 
@@ -26,7 +26,7 @@ Items in `items.json` are stored in display order, so the app can group contiguo
   - `STANDARD WEAPONS`: the 7 default weapons then the 3 default chips in Armory order
   - `STANDARD CONSUMABLES`: Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
   - `STANDARD EQUIPMENT`: Smoke Grenade, Ammo Crate, Claymore Mine
-  - `STANDARD IMPLANTS`: Volt Resistance, Savior Complex, Explosive and Melee Resistance (current Armory rotation; all common implants stay markable)
+  - `STANDARD IMPLANTS`: no item rows in `items.json` - the UI renders three `ROTATION ITEM` placeholders; all common (Standard-rarity) implants are stored in their Head/Torso/Leg sections with a greyed `DEFAULT (IN ARMOURY ROTATION)` notice in details
   - `STANDARD CORES`: the 9 default cores in Armory order, then the non-default universal Standard cores (common → rare)
 - **Weapons tab sections**: `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` (LMG/HMG shields, foldable stocks, precision barrels, generators).
 - **Consumables tab sections**: `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS`.

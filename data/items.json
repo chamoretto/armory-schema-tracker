@@ -6540,77 +6540,6 @@
    "price": 3000
   },
   {
-   "id": "implant-head-volt-resistance",
-   "name": "Volt Resistance",
-   "category": "implants",
-   "section": "STANDARD IMPLANTS",
-   "kind": "implant",
-   "slot": "Head",
-   "rarity": "Standard",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior",
-    "Prestige"
-   ],
-   "schema_slugs": [
-    "enhanced-volt-resistance-schema",
-    "deluxe-volt-resistance-schema",
-    "superior-volt-resistance-schema",
-    "prestige-volt-resistance-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/F11E2D38.DU9BrWBT.webp",
-   "description": "Reduces incoming UESC damage from volt weapons.",
-   "type_text": "Head Implant",
-   "price": 25
-  },
-  {
-   "id": "implant-torso-savior-complex",
-   "name": "Savior Complex",
-   "category": "implants",
-   "section": "STANDARD IMPLANTS",
-   "kind": "implant",
-   "slot": "Torso",
-   "rarity": "Standard",
-   "schema_tiers": [],
-   "schema_slugs": [],
-   "schema_indexed": false,
-   "default": false,
-   "image": "assets/items/90C450D8.7yuVEkoe.webp",
-   "description": "When you are the only remaining crew member alive, your Revive Speed is increased.",
-   "type_text": "Torso Implant",
-   "price": 25
-  },
-  {
-   "id": "implant-leg-explosive-and-melee-resistance",
-   "name": "Explosive and Melee Resistance",
-   "category": "implants",
-   "section": "STANDARD IMPLANTS",
-   "kind": "implant",
-   "slot": "Leg",
-   "rarity": "Standard",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior",
-    "Prestige"
-   ],
-   "schema_slugs": [
-    "enhanced-explosive-and-melee-resistance-schema",
-    "deluxe-explosive-and-melee-resistance-schema",
-    "superior-explosive-and-melee-resistance-schema",
-    "prestige-explosive-and-melee-resistance-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/58EC49A2.3GM612ab.webp",
-   "description": "Reduces incoming UESC damage from explosives and melee attacks.",
-   "type_text": "Leg Implant",
-   "price": 25
-  },
-  {
    "id": "implant-head-blindside",
    "name": "Blindside",
    "category": "implants",
@@ -6825,6 +6754,33 @@
    "default": false,
    "image": "assets/items/7ED391CA.BXcyprbo.webp",
    "description": "Your melee weapon heavy attacks briefly apply  Toxin to the target.",
+   "type_text": "Head Implant",
+   "price": 25
+  },
+  {
+   "id": "implant-head-volt-resistance",
+   "name": "Volt Resistance",
+   "category": "implants",
+   "section": "HEAD IMPLANTS",
+   "kind": "implant",
+   "slot": "Head",
+   "rarity": "Standard",
+   "schema_tiers": [
+    "Enhanced",
+    "Deluxe",
+    "Superior",
+    "Prestige"
+   ],
+   "schema_slugs": [
+    "enhanced-volt-resistance-schema",
+    "deluxe-volt-resistance-schema",
+    "superior-volt-resistance-schema",
+    "prestige-volt-resistance-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/F11E2D38.DU9BrWBT.webp",
+   "description": "Reduces incoming UESC damage from volt weapons.",
    "type_text": "Head Implant",
    "price": 25
   },
@@ -7378,6 +7334,23 @@
    "default": false,
    "image": "assets/items/7BFDE8B0.DYZrdvYq.webp",
    "description": "Eliminating UESC with a melee or melee weapon attack grants you credits.",
+   "type_text": "Torso Implant",
+   "price": 25
+  },
+  {
+   "id": "implant-torso-savior-complex",
+   "name": "Savior Complex",
+   "category": "implants",
+   "section": "TORSO IMPLANTS",
+   "kind": "implant",
+   "slot": "Torso",
+   "rarity": "Standard",
+   "schema_tiers": [],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/90C450D8.7yuVEkoe.webp",
+   "description": "When you are the only remaining crew member alive, your Revive Speed is increased.",
    "type_text": "Torso Implant",
    "price": 25
   },
@@ -7994,6 +7967,33 @@
    "default": false,
    "image": "assets/items/4F1E04E8.H6PIJi6l.webp",
    "description": "After reviving a crew member, you and nearby allies sprint faster and generate less heat for a short time.",
+   "type_text": "Leg Implant",
+   "price": 25
+  },
+  {
+   "id": "implant-leg-explosive-and-melee-resistance",
+   "name": "Explosive and Melee Resistance",
+   "category": "implants",
+   "section": "LEG IMPLANTS",
+   "kind": "implant",
+   "slot": "Leg",
+   "rarity": "Standard",
+   "schema_tiers": [
+    "Enhanced",
+    "Deluxe",
+    "Superior",
+    "Prestige"
+   ],
+   "schema_slugs": [
+    "enhanced-explosive-and-melee-resistance-schema",
+    "deluxe-explosive-and-melee-resistance-schema",
+    "superior-explosive-and-melee-resistance-schema",
+    "prestige-explosive-and-melee-resistance-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/58EC49A2.3GM612ab.webp",
+   "description": "Reduces incoming UESC damage from explosives and melee attacks.",
    "type_text": "Leg Implant",
    "price": 25
   },

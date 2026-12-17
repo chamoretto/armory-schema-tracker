@@ -1038,7 +1038,9 @@ impl AppView {
 
     fn group_header(&self, label: &str, indices: &[usize]) -> AnyElement {
         let stats = stats_for(indices.iter().map(|&i| &self.items[i]), &self.unlocked);
-        let count_text = if stats.trackable == 0 {
+        let count_text = if label == "STANDARD IMPLANTS" && indices.is_empty() {
+            "IN ARMOURY ROTATION".to_string()
+        } else if stats.trackable == 0 {
             format!("{} ITEMS · ALL DEFAULT", stats.total)
         } else {
             format!(
@@ -1099,6 +1101,12 @@ impl AppView {
                 Some((last_label, indices)) if *last_label == label => indices.push(*index),
                 _ => groups.push((label, vec![*index])),
             }
+        }
+
+        if !searching && active_category == Category::Implants {
+            // The Armory rotates a common-quality implant pool; the section
+            // itself is three placeholder slots, not fixed items.
+            groups.insert(0, ("STANDARD IMPLANTS".to_string(), Vec::new()));
         }
 
         let (title, meta_text) = if searching {
@@ -1171,7 +1179,52 @@ impl AppView {
                     && indices
                         .iter()
                         .any(|&index| self.items[index].kind.as_str() == "weapon");
-                let card_grid = if weapon_group {
+                let card_grid = if label == "STANDARD IMPLANTS" && indices.is_empty() {
+                    let placeholders = (0..3).map(|_| {
+                        div()
+                            .relative()
+                            .w(px(118.))
+                            .h(px(114.))
+                            .flex_shrink_0()
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x23262b))
+                            .bg(rgb(0x0e0f11))
+                            .overflow_hidden()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(
+                                div().absolute().inset_0().child(
+                                    img(self.pattern("hatch_small.png"))
+                                        .size_full()
+                                        .object_fit(ObjectFit::Fill),
+                                ),
+                            )
+                            .child(
+                                div()
+                                    .px(px(6.))
+                                    .py(px(3.))
+                                    .rounded(px(1.))
+                                    .bg(rgba(0x08090bf2))
+                                    .border_1()
+                                    .border_color(rgba(0xffffff12))
+                                    .font_family(FONT_LABEL)
+                                    .text_size(px(8.))
+                                    .line_height(px(10.))
+                                    .text_color(rgb(C_MUTED))
+                                    .child("ROTATION ITEM"),
+                            )
+                            .into_any_element()
+                    });
+                    div()
+                        .flex()
+                        .flex_wrap()
+                        .gap(px(8.))
+                        .w_full()
+                        .children(placeholders)
+                        .into_any_element()
+                } else if weapon_group {
                     // Armory weapon grid: big tiles first, then compact weapons
                     // (and standard chips) start on a fresh row below.
                     let mut big = Vec::new();
@@ -1946,8 +1999,8 @@ impl AppView {
                     ),
             );
 
-        if item.section.as_str() == "STANDARD IMPLANTS" {
-            // Standard implants rotate through the Armory's common pool, so
+        if item.kind.as_str() == "implant" && item.rarity.as_str() == "Standard" {
+            // Standard (common) implants rotate through the Armory pool, so
             // they stay markable while showing a disabled rotation notice.
             view = view.child(
                 div()

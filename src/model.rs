@@ -632,21 +632,24 @@ mod tests {
             assert!(!item.default, "{name} should be trackable, not default");
             assert_eq!(item.section.as_str(), "CONSUMABLES");
         }
-        // Standard implants rotate in Armory; every common variant is markable.
-        let standard_implants: Vec<&str> = data
-            .items
-            .iter()
-            .filter(|i| i.section.as_str() == "STANDARD IMPLANTS")
-            .map(|i| i.name.as_str())
-            .collect();
-        assert_eq!(
-            standard_implants,
-            [
-                "Volt Resistance",
-                "Savior Complex",
-                "Explosive and Melee Resistance"
-            ]
+        // Standard implants rotate in Armory (3 UI placeholders, no fixed items).
+        assert!(
+            data.items
+                .iter()
+                .all(|i| i.section.as_str() != "STANDARD IMPLANTS")
         );
+        for (name, section) in [
+            ("Energy Reservoir", "HEAD IMPLANTS"),
+            ("Volt Resistance", "HEAD IMPLANTS"),
+            ("Petty Theft", "TORSO IMPLANTS"),
+            ("Savior Complex", "TORSO IMPLANTS"),
+            ("Adrenal Converter", "LEG IMPLANTS"),
+            ("Explosive and Melee Resistance", "LEG IMPLANTS"),
+        ] {
+            let item = data.items.iter().find(|i| i.name.as_str() == name).unwrap();
+            assert_eq!(item.section.as_str(), section, "{name} section");
+            assert!(!item.default, "{name} should be markable");
+        }
         for item in data.items.iter().filter(|i| i.kind.as_str() == "implant") {
             assert!(!item.default, "{} should be markable", item.name);
         }
@@ -723,12 +726,7 @@ mod tests {
         );
         assert_eq!(
             sections(Category::Implants),
-            vec![
-                "STANDARD IMPLANTS",
-                "HEAD IMPLANTS",
-                "TORSO IMPLANTS",
-                "LEG IMPLANTS",
-            ]
+            vec!["HEAD IMPLANTS", "TORSO IMPLANTS", "LEG IMPLANTS"]
         );
         assert_eq!(
             sections(Category::Cores),
@@ -789,11 +787,7 @@ mod tests {
             }
             let fixed_order = matches!(
                 section,
-                "STANDARD WEAPONS"
-                    | "STANDARD CONSUMABLES"
-                    | "STANDARD EQUIPMENT"
-                    | "CONSUMABLES"
-                    | "STANDARD IMPLANTS"
+                "STANDARD WEAPONS" | "STANDARD CONSUMABLES" | "STANDARD EQUIPMENT" | "CONSUMABLES"
             );
             if fixed_order || section == "STANDARD CORES" {
                 prev = None;
