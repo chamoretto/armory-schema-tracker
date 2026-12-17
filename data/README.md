@@ -34,6 +34,21 @@ Items in `items.json` are stored in display order, so the app can group contiguo
 - **Cores tab sections**: `STANDARD CORES` → `DESTROYER CORES` → `RECON CORES` → `VANDAL CORES` → `TRIAGE CORES` → `ASSASSIN CORES` → `THIEF CORES` → `SENTINEL CORES` → `BISHOP CORES`.
 - **Shields/Backpacks tab sections**: `BACKPACKS` → `SHIELDS`, both common → rare.
 
+## Weapon mod rarity rules
+
+Attachment mods (`kind: "mod"`) use the in-game rarity sets, stored in `rarity` (lowest tier, used for sorting and tinting) and `schema_tiers`:
+
+- **Normal non-gold mods** (89): `Enhanced`, `Deluxe`, `Superior`.
+- **Gold mods** (31): `Prestige` only — unique mods.
+- **Darksight Lens**: `Deluxe`, `Superior`.
+- **Thermal sights** — `Duelist Lens`, `Shortwave Scout Optic`, `Thermal Optic`: `Superior` only.
+- **Roman-numeral mods** (20): suffix is the tier — `I` = Enhanced, `II` = Deluxe, `III` = Superior.
+- **Chips** keep their individual chip rarities and are not expanded.
+
+Weapon mod sections are sorted by lowest rarity then name. Weapons use schema tier for colour/sort; `WEAPONS` stores big weapon tiles first, then compact weapons (which render on a fresh row). Compact weapons: CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower, Magnum MC, Copperhead RF, WSTR Combat Shotgun, Bully SMG, D54 Battle Pistol, Maverick, KKV-9SD, BRRT SMG.
+
+Implant art files in `assets/items/` are cropped to their content bounding box (with a small transparent margin) and scaled up, so the 320×160 source frames no longer waste most of the card. Rarity colours on cards use the Rhea palette: Standard `#c5c5cb`, Enhanced `#01df83`, Deluxe `#479ce8`, Superior `#ae2aea`, Prestige `#efd806`.
+
 ## Spawn reports (`spawns.json`)
 
 Possible map/event locations are keyed by item id:

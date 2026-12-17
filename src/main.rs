@@ -8,7 +8,8 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
     Category, DATA_JSON, DataFile, Item, Spawn, TrackerState, asset_root, category_of,
-    filter_items, load_state, parse_spawns, save_state, state_path, stats_for, toggle_tracked,
+    filter_items, is_compact_weapon, load_state, parse_spawns, save_state, state_path, stats_for,
+    toggle_tracked,
 };
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -17,8 +18,6 @@ use std::path::PathBuf;
 const C_BG: u32 = 0x0b0c0e;
 const C_TOPBAR: u32 = 0x070809;
 const C_PANEL: u32 = 0x0e0f12;
-const C_CARD: u32 = 0x17191d;
-const C_CARD_SELECTED: u32 = 0x1b1e22;
 const C_BORDER_SOFT: u32 = 0x1e2126;
 const C_TEXT: u32 = 0xe9e7e1;
 const C_TEXT_SOFT: u32 = 0xb9bcc3;
@@ -82,6 +81,26 @@ fn rarity_color(rarity: &str) -> Rgba {
         "priority" => rgb(0xd0ff0b),
         _ => rgb(0xc5c5cb),
     }
+}
+
+/// Rarity tiers shown by a card: schema weapons and attachment mods use their
+/// schema tiers; chips and every other item use their single base rarity.
+fn display_tiers(item: &Item) -> Vec<String> {
+    if matches!(item.kind.as_str(), "weapon" | "mod") && !item.schema_tiers.is_empty() {
+        item.schema_tiers.clone()
+    } else {
+        vec![item.rarity.clone()]
+    }
+}
+
+/// Lowest/representative rarity used for gradients, badges and sorting.
+fn primary_rarity(item: &Item) -> &str {
+    if matches!(item.kind.as_str(), "weapon" | "mod") {
+        if let Some(first) = item.schema_tiers.first() {
+            return first.as_str();
+        }
+    }
+    item.rarity.as_str()
 }
 
 fn status_badge(unlocked: bool, size: f32) -> AnyElement {
@@ -518,7 +537,7 @@ impl AppView {
                                 .truncate()
                                 .child(format!(
                                     "{} / {}",
-                                    item.rarity.to_uppercase(),
+                                    primary_rarity(item).to_uppercase(),
                                     item.section
                                 )),
                         ),
@@ -712,13 +731,26 @@ impl AppView {
             .into_any_element()
     }
 
-    fn card(&self, index: usize, wide: bool, cx: &mut Context<Self>) -> AnyElement {
+    fn card(
+        &self,
+        index: usize,
+        full_weapon: bool,
+        compact_weapon: bool,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let item = &self.items[index];
         let is_default = item.default;
         let unlocked = !is_default && self.unlocked.contains(&item.id);
         let selected = self.selected == Some(index);
-        let w = if wide { 300.0 } else { 118.0 };
-        let h = if wide { 154.0 } else { 114.0 };
+        let weapon_card = full_weapon || compact_weapon;
+        let w = if full_weapon {
+            300.0
+        } else if compact_weapon {
+            145.0
+        } else {
+            118.0
+        };
+        let h = if weapon_card { 154.0 } else { 114.0 };
         let image_opacity = if is_default {
             0.38
         } else if unlocked {
@@ -726,15 +758,8 @@ impl AppView {
         } else {
             0.56
         };
-        let bg = if selected {
-            C_CARD_SELECTED
-        } else if is_default {
-            0x0e0f11
-        } else if unlocked {
-            C_CARD
-        } else {
-            0x131519
-        };
+        let tiers = display_tiers(item);
+        let rcolor = rarity_color(primary_rarity(item));
         let border = if selected {
             if is_default { C_BEIGE } else { C_LIME }
         } else if is_default {
@@ -745,9 +770,24 @@ impl AppView {
             0x21242a
         };
 
-        let image_w = if wide { 264.0 } else { 98.0 };
-        let image_h = if wide { 94.0 } else { 64.0 };
-        let bottom_pad = if wide { 12.0 } else { 14.0 };
+        let (image_w, image_h) = if full_weapon {
+            (264.0, 94.0)
+        } else if compact_weapon {
+            (127.0, 80.0)
+        } else if item.kind == "implant" {
+            // Cropped implant art: slightly larger than normal items, centred
+            // in the tile like the in-game icon.
+            (94.0, 68.0)
+        } else {
+            (98.0, 64.0)
+        };
+        let bottom_pad = if weapon_card {
+            12.0
+        } else if item.kind == "implant" {
+            0.0
+        } else {
+            14.0
+        };
 
         let mut card = div()
             .id(format!("item-card-{}", item.id))
@@ -758,45 +798,54 @@ impl AppView {
             .rounded(px(2.))
             .border_1()
             .border_color(rgb(border))
-            .bg(rgb(bg))
             .overflow_hidden()
             .cursor_pointer()
-            .hover(|style| {
-                style.border_color(rgb(if selected {
-                    border
+            .hover(move |style| {
+                style.border_color(if selected {
+                    rgb(border)
                 } else if is_default {
-                    0x8f8876
-                } else if unlocked {
-                    C_LIME
+                    rgb(0x8f8876)
                 } else {
-                    0x8c919c
-                }))
-            })
-            .child(
-                div()
-                    .absolute()
-                    .inset_0()
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .pb(px(bottom_pad))
-                    .child(
-                        div().w(px(image_w)).h(px(image_h)).child(
-                            img(self.asset(&item.image))
-                                .size_full()
-                                .object_fit(ObjectFit::Contain)
-                                .opacity(image_opacity),
-                        ),
+                    rcolor
+                })
+            });
+        card = if is_default {
+            card.bg(rgb(0x0e0f11))
+        } else {
+            // Rhea-style rarity wash, made strong enough to read on the card.
+            card.bg(linear_gradient(
+                150.,
+                linear_color_stop(rcolor.opacity(if unlocked { 0.50 } else { 0.40 }), 0.0),
+                linear_color_stop(rgb(0x111318).opacity(0.97), 0.86),
+            ))
+        };
+        card = card.child(
+            div()
+                .absolute()
+                .inset_0()
+                .flex()
+                .items_center()
+                .justify_center()
+                .pb(px(bottom_pad))
+                .child(
+                    div().w(px(image_w)).h(px(image_h)).child(
+                        img(self.asset(&item.image))
+                            .size_full()
+                            .object_fit(ObjectFit::Contain)
+                            .opacity(image_opacity),
                     ),
-            );
+                ),
+        );
 
         if is_default {
             card = card
                 .child(div().absolute().inset_0().bg(rgba(0x06070847)))
                 .child(
                     div().absolute().inset_0().child(
-                        img(self.pattern(if wide {
+                        img(self.pattern(if full_weapon {
                             "hatch_wide.png"
+                        } else if compact_weapon {
+                            "hatch_compact.png"
                         } else {
                             "hatch_small.png"
                         }))
@@ -805,7 +854,27 @@ impl AppView {
                     ),
                 );
         } else if !unlocked {
-            card = card.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
+            card = card.child(div().absolute().inset_0().bg(rgba(0x06070914)));
+        }
+
+        if !is_default && tiers.len() > 1 {
+            // Multi-tier mods get a segmented strip so their rarity range is visible.
+            card = card.child(
+                div()
+                    .absolute()
+                    .top_0()
+                    .left_0()
+                    .right_0()
+                    .h(px(3.))
+                    .flex()
+                    .children(tiers.iter().map(|tier| {
+                        div()
+                            .h_full()
+                            .flex_1()
+                            .bg(rarity_color(tier))
+                            .into_any_element()
+                    })),
+            );
         }
 
         if !is_default {
@@ -826,7 +895,7 @@ impl AppView {
                         cx.stop_propagation();
                         this.toggle_item_by_id(&badge_id, cx);
                     }))
-                    .child(status_badge(unlocked, if wide { 24. } else { 22. })),
+                    .child(status_badge(unlocked, if weapon_card { 24. } else { 22. })),
             );
         }
 
@@ -837,8 +906,10 @@ impl AppView {
             .map(|word| word.chars().count())
             .max()
             .unwrap_or(0);
-        let name_size = if wide {
+        let name_size = if full_weapon {
             15.0
+        } else if compact_weapon {
+            11.0
         } else if longest_word >= 12 {
             7.7
         } else if longest_word >= 11 {
@@ -846,7 +917,22 @@ impl AppView {
         } else {
             8.8
         };
-        let name_line = if wide { 18.0 } else { 11.0 };
+        let name_line = if full_weapon {
+            18.0
+        } else if compact_weapon {
+            14.0
+        } else {
+            11.0
+        };
+        let (label_left, label_bottom, label_inset, label_px, label_py) = if full_weapon {
+            (8.0, 8.0, 16.0, 9.0, 5.0)
+        } else if compact_weapon {
+            // Wide enough for FLAMETHROWER on one line at 11px, so names only
+            // soft-wrap at spaces.
+            (4.0, 6.0, 8.0, 4.0, 5.0)
+        } else {
+            (4.0, 5.0, 8.0, 5.0, 4.0)
+        };
         let name_color = if is_default {
             0xa8a294
         } else if unlocked {
@@ -856,11 +942,11 @@ impl AppView {
         };
         let mut label = div()
             .absolute()
-            .left(px(if wide { 8. } else { 4. }))
-            .bottom(px(if wide { 8. } else { 5. }))
-            .max_w(px(w - if wide { 16. } else { 8. }))
-            .px(px(if wide { 9. } else { 5. }))
-            .py(px(if wide { 5. } else { 4. }))
+            .left(px(label_left))
+            .bottom(px(label_bottom))
+            .max_w(px(w - label_inset))
+            .px(px(label_px))
+            .py(px(label_py))
             .rounded(px(1.))
             .bg(rgba(0x08090bf2))
             .border_1()
@@ -877,8 +963,20 @@ impl AppView {
                     .mt(px(2.))
                     .font_family(FONT_LABEL)
                     .font_weight(FontWeight::BOLD)
-                    .text_size(px(if wide { 8.5 } else { 6.6 }))
-                    .line_height(px(if wide { 10. } else { 8.5 }))
+                    .text_size(px(if full_weapon {
+                        8.5
+                    } else if compact_weapon {
+                        7.0
+                    } else {
+                        6.6
+                    }))
+                    .line_height(px(if full_weapon {
+                        10.0
+                    } else if compact_weapon {
+                        9.0
+                    } else {
+                        8.5
+                    }))
                     .text_color(rgb(C_BEIGE))
                     .child("DEFAULT AVAILABLE"),
             );
@@ -1024,16 +1122,52 @@ impl AppView {
             scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
         } else {
             for (group_index, (label, indices)) in groups.iter().enumerate() {
-                // Weapons use the wide Armory tiles; chips in STANDARD WEAPONS
-                // stay compact, so a single group can mix both sizes.
-                let wide_group = !searching
+                let weapon_group = !searching
                     && indices
                         .iter()
                         .any(|&index| self.items[index].kind == "weapon");
-                let cards = indices.iter().map(|&index| {
-                    let wide = !searching && self.items[index].kind == "weapon";
-                    self.card(index, wide, cx)
-                });
+                let card_grid = if weapon_group {
+                    // Armory weapon grid: big tiles first, then compact weapons
+                    // (and standard chips) start on a fresh row below.
+                    let mut big = Vec::new();
+                    let mut small = Vec::new();
+                    for &index in indices {
+                        let is_weapon = self.items[index].kind == "weapon";
+                        let compact = is_weapon && is_compact_weapon(&self.items[index].name);
+                        if is_weapon && !compact {
+                            big.push(self.card(index, true, false, cx));
+                        } else {
+                            small.push(self.card(index, false, compact, cx));
+                        }
+                    }
+                    let mut column = div().w_full().flex().flex_col().gap(px(10.));
+                    if !big.is_empty() {
+                        column = column
+                            .child(div().flex().flex_wrap().gap(px(10.)).w_full().children(big));
+                    }
+                    if !small.is_empty() {
+                        column = column.child(
+                            div()
+                                .flex()
+                                .flex_wrap()
+                                .gap(px(10.))
+                                .w_full()
+                                .children(small),
+                        );
+                    }
+                    column.into_any_element()
+                } else {
+                    let cards = indices
+                        .iter()
+                        .map(|&index| self.card(index, false, false, cx));
+                    div()
+                        .flex()
+                        .flex_wrap()
+                        .gap(px(8.))
+                        .w_full()
+                        .children(cards)
+                        .into_any_element()
+                };
                 scroll_body = scroll_body.child(
                     div()
                         .w_full()
@@ -1042,14 +1176,7 @@ impl AppView {
                             !(!searching && group_index == 0 && label == &title),
                             |this| this.child(self.group_header(label, indices)),
                         )
-                        .child(
-                            div()
-                                .flex()
-                                .flex_wrap()
-                                .gap(px(if wide_group { 10. } else { 8. }))
-                                .w_full()
-                                .children(cards),
-                        ),
+                        .child(card_grid),
                 );
             }
         }
@@ -1507,8 +1634,10 @@ impl AppView {
     fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let is_default = item.default;
         let unlocked = !is_default && self.unlocked.contains(&item.id);
-        let rcolor = rarity_color(&item.rarity);
         let tiers = item.schema_tiers.clone();
+        let tier_colors_wanted = display_tiers(item);
+        let primary = primary_rarity(item).to_string();
+        let rcolor = rarity_color(&primary);
         let description = item.description.trim().to_string();
         let fallback_description = if item.schema_indexed {
             "No field description is indexed for this item yet."
@@ -1549,26 +1678,37 @@ impl AppView {
         } else {
             preview.bg(linear_gradient(
                 135.,
-                linear_color_stop(rcolor.opacity(0.34), 0.0),
-                linear_color_stop(rgb(0x0c0d10).opacity(0.96), 0.78),
+                linear_color_stop(rcolor.opacity(0.46), 0.0),
+                linear_color_stop(rgb(0x0c0d10).opacity(0.95), 0.84),
             ))
         };
+        let preview_w = if item.kind == "weapon" {
+            220.0
+        } else if item.kind == "implant" {
+            154.0
+        } else {
+            132.0
+        };
+        let preview_h = if item.kind == "weapon" {
+            92.0
+        } else if item.kind == "implant" {
+            118.0
+        } else {
+            108.0
+        };
         preview = preview.child(
-            div()
-                .w(px(if item.kind == "weapon" { 220. } else { 132. }))
-                .h(px(if item.kind == "weapon" { 92. } else { 108. }))
-                .child(
-                    img(self.asset(&item.image))
-                        .size_full()
-                        .object_fit(ObjectFit::Contain)
-                        .opacity(if is_default {
-                            0.36
-                        } else if unlocked {
-                            1.0
-                        } else {
-                            0.56
-                        }),
-                ),
+            div().w(px(preview_w)).h(px(preview_h)).child(
+                img(self.asset(&item.image))
+                    .size_full()
+                    .object_fit(ObjectFit::Contain)
+                    .opacity(if is_default {
+                        0.36
+                    } else if unlocked {
+                        1.0
+                    } else {
+                        0.56
+                    }),
+            ),
         );
         if is_default {
             preview = preview
@@ -1582,6 +1722,24 @@ impl AppView {
                 );
         } else if !unlocked {
             preview = preview.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
+        }
+        if !is_default && tier_colors_wanted.len() > 1 {
+            preview = preview.child(
+                div()
+                    .absolute()
+                    .top_0()
+                    .left_0()
+                    .right_0()
+                    .h(px(3.))
+                    .flex()
+                    .children(tier_colors_wanted.iter().map(|tier| {
+                        div()
+                            .h_full()
+                            .flex_1()
+                            .bg(rarity_color(tier))
+                            .into_any_element()
+                    })),
+            );
         }
         preview = preview.child(
             div()
@@ -1605,7 +1763,7 @@ impl AppView {
                         .text_size(px(9.))
                         .line_height(px(11.))
                         .text_color(rcolor)
-                        .child(item.rarity.to_uppercase()),
+                        .child(primary.to_uppercase()),
                 ),
         );
         if !is_default {

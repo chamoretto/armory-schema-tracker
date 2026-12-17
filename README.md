@@ -18,7 +18,7 @@ Every section is sorted **worst → best (common → rare)** unless noted otherw
 
 | Tab | Sections, in order | Notes |
 | --- | --- | --- |
-| **Weapons** | `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` | `STANDARD WEAPONS` holds the 7 default weapons plus the 3 default chips in Armory order. Schema weapons sort by schema tier (Standard → Enhanced → Deluxe → Superior); mods sort by rarity. `SPECIALIZED WEAPON MODS` collects LMG/HMG shields, foldable stocks, precision barrels and generators. |
+| **Weapons** | `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` | `STANDARD WEAPONS` holds the 7 default weapons plus the 3 default chips in Armory order. In `WEAPONS`, big weapon tiles come first and compact weapons start on a fresh row below; rarity sorts common → rare inside each size group. Mods sort by rarity. `SPECIALIZED WEAPON MODS` collects LMG/HMG shields, foldable stocks, precision barrels and generators. |
 | **Shields/Backpacks** | `BACKPACKS` → `SHIELDS` | Common → rare. |
 | **Consumables** | `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS` | `CONSUMABLES` sorts **rare → common** as in the Armory; everything else sorts common → rare. |
 | **Implants** | `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` → `LEG IMPLANTS` | Standard implants are Energy Reservoir, Petty Theft and Adrenal Converter; slot lists sort common → rare. |
@@ -34,6 +34,27 @@ Sheet mod groups are merged into the in-game slot sections:
 - **MUZZLE**: CQC barrel, Shotgun underbarrel, Volt Dampener, Ion Dampener
 - **FOREGRIP**: AR and Shotgun grips
 - **SPECIALIZED**: Precision barrels, CQC stocks, LMG shields, Generators
+
+### Weapon mod rarities
+
+Attachment mods (everything under the five general mod sections and `SPECIALIZED WEAPON MODS`) follow the in-game rarity rules:
+
+- Normal (non-gold) mods roll **`Enhanced` + `Deluxe` + `Superior`** — 89 mods.
+- **`Prestige`** mods are the unique gold ones and stay Prestige-only — 31 mods.
+- **Darksight Lens** — `Deluxe` + `Superior` only.
+- **Thermal sights** — `Duelist Lens`, `Shortwave Scout Optic`, `Thermal Optic` — `Superior` only.
+- **Roman-numeral variants** — the suffix is the tier: `I` = Enhanced, `II` = Deluxe, `III` = Superior. This covers `Optic 1.4x I/II/III`, `Rangefinder Optic 1.3x I/II/III`, `Long Scope II/III`, and `Compartmental / Extra / Fastload / Slick Mag I/II/III`.
+- Weapon chips keep their individual chip rarities.
+
+Cards sort and tint by the lowest tier of the mod; multi-tier mods show all tiers in the detail panel and a segmented rarity strip along the top of the card.
+
+### Rarity colours and card sizes
+
+- Card backgrounds use the game/Rhea rarity palette as a visible diagonal gradient: **Standard** grey, **Enhanced** green, **Deluxe** blue, **Superior** purple, **Prestige** gold. Unlocked cards are brightest; missing-schema cards keep the tint but dim the art; default items stay neutral dark with the diagonal hatch.
+- Weapons take their colour from their schema tier (for example ARES RG is green Enhanced, BR33 is blue Deluxe, Impact H-AR is purple Superior).
+- **Full weapon tiles** are 300×154 (Hardline PR, Overrun AR, Retaliator LMG, V75 SCAR, ARES RG, Conquest LMG, Demolition HMG, M77 Assault Rifle, Outland, Repeater HPR, Stryder M1T, Twin Tap HBR, V66 Lookout, V85 Circuit Breaker, BR33 Volley Rifle, Longshot, V00 ZEUS RG, Impact H-AR, Misriah 2442, V99 Channel Rifle).
+- **Compact weapon tiles** are half-width, 145×154, matching the Armory: **CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower, Magnum MC, Copperhead RF, WSTR Combat Shotgun, Bully SMG, D54 Battle Pistol, Maverick, KKV-9SD, BRRT SMG**. They sort after the big weapons and begin on a new row. Names soft-wrap at spaces only (font and padding are tuned so even `FLAMETHROWER` stays whole).
+- Normal items and chips use 118×114 tiles. Implant art is cropped to its content, shown ~10% larger than normal item icons and centred (94×68 in cards, 154×118 in Featured) so icons match the Armory scale.
 
 ### Card states
 
@@ -54,7 +75,7 @@ The search box sits in the Armory header and searches **every category at once**
 
 - `explosive` → 2 matches across Implants and Cores
 - `barrel` → 22 matches across Weapons
-- `enhanced` → 176 matches across all 5 categories
+- `enhanced` → 182 matches across all 5 categories
 
 Press `F`, `/` or `Ctrl+F` to focus search, `Esc` to clear it, or use the inline clear button. Results are grouped as `CATEGORY / SECTION` so cross-category hits are obvious.
 
@@ -98,7 +119,7 @@ Clicking any card opens its detail view on the right:
 | --- | --- | --- |
 | ![Unlocked](docs/screenshots/featured-unlocked.webp) | ![Default](docs/screenshots/featured-default.webp) | ![Tiers](docs/screenshots/featured-schema-tiers.webp) |
 
-More captures: [Weapons top](docs/screenshots/armory-weapons.webp) · [Cores](docs/screenshots/cores.webp) · [Implants](docs/screenshots/implants.webp) · [Shields/Backpacks](docs/screenshots/shields-backpacks.webp) · [Salvage empty state](docs/screenshots/salvage-empty.webp).
+More captures: [Weapons top](docs/screenshots/armory-weapons.webp) · [Cores](docs/screenshots/cores.webp) · [Implants](docs/screenshots/implants.webp) · [Shields/Backpacks](docs/screenshots/shields-backpacks.webp) · [Darksight Lens / mod rarity detail](docs/screenshots/featured-mod-rarities.webp) · [Salvage empty state](docs/screenshots/salvage-empty.webp).
 
 ## Run
 
@@ -135,12 +156,14 @@ cargo run -- --search "explosive"
 cargo test
 ```
 
-Eight model tests cover:
+Ten model tests cover:
 
 - dataset shape: 511 items, 32 defaults, 479 trackable, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
 - Armory section names and order for Weapons, Consumables, Implants and Cores
-- common → rare ordering in every sorted section, plus rare → common for `CONSUMABLES`
+- common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus rare → common for `CONSUMABLES`
+- weapon-mod rarity rules (triple-tier, gold, Darksight Lens, thermal sights, Roman-numeral tiers)
+- the 12 compact weapon tiles and the 20 full-width weapon tiles
 - cross-category, multi-word and accent-insensitive search
 - progress stats ignore defaults while still toggling tracked schemas
 - tracked-for-search add / remove order, legacy state files without `tracked`, and corrupt-state recovery
@@ -166,7 +189,7 @@ data/items.json      item catalogue in Armory section/sort order (511 entries)
 data/spawns.json     map/event spawn reports keyed by item id (empty, ready for data)
 data/source/         original BemSchemas.ods spreadsheet
 data/README.md       data provenance + naming/default/sorting rules
-assets/items/        item art from rhea.sarl (310 files)
+assets/items/        item art from rhea.sarl (310 files; implant icons cropped to content)
 assets/weapons/      weapon renders composed from rhea.sarl layers
 assets/fonts/        Belgiano Serif, Bounded, Iosevka Extended (Latin subset), UAV OSD Sans Mono
 assets/icons/        Armory line icons + emblem
@@ -186,3 +209,4 @@ GPUI Kit supplies the app/window bootstrap, theme, `Input`, `Icon` and scrollbar
 - Tracking is **per base item**, matching the spreadsheet — not per rarity tier. Higher-tier schemas are listed in the detail panel for context.
 - Data is a static snapshot; there is no live game sync. Items not yet indexed by rhea.sarl stay manually trackable.
 - `data/spawns.json` currently contains no reports; the schema and UI are implemented and waiting for map/event data.
+

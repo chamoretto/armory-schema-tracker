@@ -123,6 +123,26 @@ pub fn category_of(item: &Item) -> Category {
     Category::from_slug(&item.category).unwrap_or(Category::Weapons)
 }
 
+/// Weapon cards that use the half-width Armory tile (sidearms, SMGs and
+/// similar compact weapons). Everything else keeps the full-width weapon tile.
+pub fn is_compact_weapon(name: &str) -> bool {
+    matches!(
+        name,
+        "CE Tactical Sidearm"
+            | "V11 Punch"
+            | "V22 Volt Thrower"
+            | "V17 Flamethrower"
+            | "Magnum MC"
+            | "Copperhead RF"
+            | "WSTR Combat Shotgun"
+            | "Bully SMG"
+            | "D54 Battle Pistol"
+            | "Maverick"
+            | "KKV-9SD"
+            | "BRRT SMG"
+    )
+}
+
 /// Case- and accent-insensitive search text.
 pub fn fold(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
@@ -491,7 +511,9 @@ mod tests {
             other => panic!("unknown rarity {other}"),
         };
         let mut current_section = "";
-        let mut prev: Option<(usize, String)> = None;
+        // (size group, rarity rank, name): big weapons come before compact
+        // weapons in WEAPONS; every other section uses size group 0.
+        let mut prev: Option<(usize, usize, String)> = None;
         for item in data.items.iter() {
             if item.section != current_section {
                 current_section = &item.section;
@@ -509,6 +531,11 @@ mod tests {
                 prev = None;
                 continue;
             }
+            let size_group = if item.section == "WEAPONS" && is_compact_weapon(&item.name) {
+                1
+            } else {
+                0
+            };
             let value = if item.kind == "weapon" {
                 rank(
                     item.schema_tiers
@@ -522,24 +549,102 @@ mod tests {
             let name = fold(&item.name);
             if sorted_desc {
                 // Rare -> common: earlier items must have rank >= later items.
-                if let Some((p, pname)) = &prev {
+                if let Some((pg, p, pname)) = &prev {
                     assert!(
-                        *p > value || (*p == value && *pname <= name),
+                        *pg == size_group && (*p > value || (*p == value && *pname <= name)),
                         "{} out of rare->common order in {}",
                         item.name,
                         item.section
                     );
                 }
-            } else if let Some((p, pname)) = &prev {
+            } else if let Some((pg, p, pname)) = &prev {
                 assert!(
-                    *p < value || (*p == value && *pname <= name),
+                    *pg < size_group
+                        || (*pg == size_group && (*p < value || (*p == value && *pname <= name))),
                     "{} out of common->rare order in {}",
                     item.name,
                     item.section
                 );
             }
-            prev = Some((value, name));
+            prev = Some((size_group, value, name));
         }
+    }
+
+    #[test]
+    fn compact_weapon_tiles_match_armory() {
+        let data = data();
+        let expected = [
+            "CE Tactical Sidearm",
+            "V11 Punch",
+            "V22 Volt Thrower",
+            "V17 Flamethrower",
+            "Magnum MC",
+            "Copperhead RF",
+            "WSTR Combat Shotgun",
+            "Bully SMG",
+            "D54 Battle Pistol",
+            "Maverick",
+            "KKV-9SD",
+            "BRRT SMG",
+        ];
+        let weapons: Vec<&Item> = data.items.iter().filter(|i| i.kind == "weapon").collect();
+        assert_eq!(weapons.len(), 32);
+        assert_eq!(expected.len(), 12);
+        for weapon in &weapons {
+            assert_eq!(
+                is_compact_weapon(&weapon.name),
+                expected.contains(&weapon.name.as_str()),
+                "{} has the wrong card width",
+                weapon.name
+            );
+        }
+    }
+
+    #[test]
+    fn weapon_mod_rarities_follow_armory_rules() {
+        let data = data();
+        let mods: Vec<&Item> = data.items.iter().filter(|i| i.kind == "mod").collect();
+        assert_eq!(mods.len(), 144);
+        let mut triple = 0;
+        let mut single = 0;
+        let mut gold = 0;
+        for item in &mods {
+            let tiers: Vec<&str> = item.schema_tiers.iter().map(String::as_str).collect();
+            let roman = item
+                .name
+                .rsplit_once(' ')
+                .and_then(|(_, suffix)| match suffix {
+                    "I" => Some("Enhanced"),
+                    "II" => Some("Deluxe"),
+                    "III" => Some("Superior"),
+                    _ => None,
+                });
+            if item.name == "Darksight Lens" {
+                assert_eq!(tiers, ["Deluxe", "Superior"]);
+                assert_eq!(item.rarity, "Deluxe");
+            } else if matches!(
+                item.name.as_str(),
+                "Duelist Lens" | "Shortwave Scout Optic" | "Thermal Optic"
+            ) {
+                assert_eq!(tiers, ["Superior"], "{}", item.name);
+                assert_eq!(item.rarity, "Superior");
+                single += 1;
+            } else if let Some(expected) = roman {
+                assert_eq!(tiers, [expected], "{}", item.name);
+                assert_eq!(item.rarity, expected, "{}", item.name);
+                single += 1;
+            } else if item.rarity == "Prestige" {
+                assert_eq!(tiers, ["Prestige"], "{}", item.name);
+                gold += 1;
+            } else {
+                assert_eq!(tiers, ["Enhanced", "Deluxe", "Superior"], "{}", item.name);
+                assert_eq!(item.rarity, "Enhanced", "{}", item.name);
+                triple += 1;
+            }
+        }
+        assert_eq!(triple, 89);
+        assert_eq!(single, 23);
+        assert_eq!(gold, 31);
     }
 
     #[test]
