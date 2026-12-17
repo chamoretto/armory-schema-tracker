@@ -7,7 +7,7 @@ An Armory-styled desktop tracker for **Marathon** schemas, built with Rust, [GPU
 ## What it tracks
 
 - **506 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
-- **474 trackable items (728 schema tiers)** and **32 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
+- **477 trackable items (740 schema tiers)** and **29 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
 - **Tracked for Search** — a persistent target list on every page, with a `TRACK FOR SEARCH` toggle in the Featured panel. Saved alongside progress.
 - **Possible spawns** — map / event / tier / note reports shown on each item detail; the system is wired to `data/spawns.json` and ready for spawn data.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory empty states — neither is unlocked through schemas.
@@ -21,7 +21,7 @@ Every section is sorted **worst → best (common → rare)** unless noted otherw
 | **Weapons** | `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` | `STANDARD WEAPONS` holds the 7 default weapons plus the 3 default chips in Armory order. In `WEAPONS`, big weapon tiles come first and compact weapons start on a fresh row below; rarity sorts common → rare inside each size group. Mods sort by rarity. `SPECIALIZED WEAPON MODS` collects LMG/HMG shields, foldable stocks, precision barrels and generators. |
 | **Shields/Backpacks** | `BACKPACKS` → `SHIELDS` | Common → rare. |
 | **Consumables** | `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS` | `CONSUMABLES` follows fixed Armory order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp, Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug, Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack |
-| **Implants** | `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` → `LEG IMPLANTS` | Standard implants are Energy Reservoir, Petty Theft and Adrenal Converter; slot lists sort common → rare. |
+| **Implants** | `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` → `LEG IMPLANTS` | `STANDARD IMPLANTS` lists the current Armory rotation (Volt Resistance, Savior Complex, Explosive and Melee Resistance); all common implants stay markable, with a greyed `DEFAULT (IN ARMOURY ROTATION)` notice in details |
 | **Cores** | `STANDARD CORES` → `DESTROYER CORES` → `RECON CORES` → `VANDAL CORES` → `TRIAGE CORES` → `ASSASSIN CORES` → `THIEF CORES` → `SENTINEL CORES` → `BISHOP CORES` | `STANDARD CORES` holds the 9 default cores followed by the non-default universal Standard cores. Each shell section sorts common → rare. |
 | **Salvage / C.A.R.R.I.** | Empty states | No schemas. |
 
@@ -67,7 +67,7 @@ Cards sort and tint by the lowest tier of the mod; multi-tier mods show all tier
 
 Badge backgrounds always follow the tier's rarity (Standard grey, Enhanced green, Deluxe blue, Superior purple, Prestige gold, Priority lime); unlocked badges use the bright rarity colour with a dark check, while missing badges dim that colour and show a light X. Multi-tier items get one badge per tier on the card and one `TIER — MARK AS ...` button per tier in the Featured panel. Clicking a card body only selects the item; schema state changes exclusively through those badges and buttons.
 
-The 32 defaults are 7 weapons, 3 chips, 8XS Base Pack, Protector V1, 5 standard consumables (Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit), 3 standard equipment items (Smoke Grenade, Ammo Crate, Claymore Mine), 3 standard implants and 9 standard cores. `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default. The list is asserted by `model::tests::screenshots_defaults_are_marked`.
+The 29 defaults are 7 weapons, 3 chips, 8XS Base Pack, Protector V1, 5 standard consumables (Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit), 3 standard equipment items (Smoke Grenade, Ammo Crate, Claymore Mine) and 9 standard cores. Standard implants rotate through the common pool (currently Volt Resistance, Savior Complex and Explosive and Melee Resistance), so all common implants are markable and their detail panel shows a greyed `DEFAULT (IN ARMOURY ROTATION)` notice. `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default. The list is asserted by `model::tests::screenshots_defaults_are_marked`.
 
 ### Search
 
@@ -161,7 +161,7 @@ cargo run
 
 Dependencies are compiled with `opt-level = 2` even in the dev profile, so the app is smooth while staying quick to rebuild. For a standalone executable, use `cargo build --release`.
 
-A fresh launch starts at `0 / 728` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
+A fresh launch starts at `0 / 740` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
 
 - Windows: `%APPDATA%\marathon-schema-tracker\state.json`
 - macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
@@ -188,7 +188,7 @@ cargo test
 
 Eleven model tests cover:
 
-- dataset shape: 506 items, 32 defaults, 474 trackable items / 728 schema tiers, unique IDs, every item has an image
+- dataset shape: 506 items, 29 defaults, 477 trackable items / 740 schema tiers, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
 - Armory section names and order for Weapons, Consumables, Implants and Cores
 - common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus fixed Armory order for `CONSUMABLES`

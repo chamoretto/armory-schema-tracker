@@ -1946,6 +1946,28 @@ impl AppView {
                     ),
             );
 
+        if item.section.as_str() == "STANDARD IMPLANTS" {
+            // Standard implants rotate through the Armory's common pool, so
+            // they stay markable while showing a disabled rotation notice.
+            view = view.child(
+                div()
+                    .mt(px(10.))
+                    .w_full()
+                    .h(px(34.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x2c3037))
+                    .bg(rgb(0x14161a))
+                    .font_family(FONT_LABEL)
+                    .text_size(px(9.5))
+                    .text_color(rgb(C_DIM))
+                    .child("DEFAULT (IN ARMOURY ROTATION)"),
+            );
+        }
+
         if !is_default {
             if checkbox_tiers.len() > 1 {
                 let mut buttons = div().mt(px(10.)).w_full().flex().flex_col().gap(px(6.));

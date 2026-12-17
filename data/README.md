@@ -6,13 +6,13 @@
 - Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
   - Grenades: Flechette, Frag, Hack, Heat, Throwing Knife, Vector, Chem, EMP (and Smoke, which is standard stock).
   - Gadgets: Ammo Crates, Medical Crates, Bubble Shield, Frost Mine, Proximity Sensor, Trap Pack (and standard Ammo Crate / Claymore Mine).
-- The **32 default-available** items follow the in-game Armory screenshots and the latest user correction:
+- The **29 default-available** items follow the in-game Armory screenshots and the latest user correction:
   - Weapons (7): Hardline PR, Overrun AR, Retaliator LMG, CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower
   - Chips (3): Endless Runner, Background Process, Buffer Overflow
   - Shields/Backpacks (2): 8XS Base Pack, Protector V1
   - Consumables (5): Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
   - Equipment (3): Smoke Grenade, Ammo Crate, Claymore Mine (Red Signal Flare is not in the sheet)
-  - Implants (3): Energy Reservoir, Petty Theft, Adrenal Converter
+  - Implants: none are locked defaults - common implants rotate in the Armory; all stay markable, and the current rotation (Volt Resistance, Savior Complex, Explosive and Melee Resistance) sits under `STANDARD IMPLANTS`
   - Cores (9): Trophy Hunter, Bombing Run, Tag!, Hot Pursuit, Crime Spree, Fresh Install, Breathing Space, Safeguard, Launch Control
 - `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default stock.
 
@@ -26,7 +26,7 @@ Items in `items.json` are stored in display order, so the app can group contiguo
   - `STANDARD WEAPONS`: the 7 default weapons then the 3 default chips in Armory order
   - `STANDARD CONSUMABLES`: Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
   - `STANDARD EQUIPMENT`: Smoke Grenade, Ammo Crate, Claymore Mine
-  - `STANDARD IMPLANTS`: Energy Reservoir, Petty Theft, Adrenal Converter
+  - `STANDARD IMPLANTS`: Volt Resistance, Savior Complex, Explosive and Melee Resistance (current Armory rotation; all common implants stay markable)
   - `STANDARD CORES`: the 9 default cores in Armory order, then the non-default universal Standard cores (common → rare)
 - **Weapons tab sections**: `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` (LMG/HMG shields, foldable stocks, precision barrels, generators).
 - **Consumables tab sections**: `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS`.

@@ -6540,8 +6540,8 @@
    "price": 3000
   },
   {
-   "id": "implant-head-energy-reservoir",
-   "name": "Energy Reservoir",
+   "id": "implant-head-volt-resistance",
+   "name": "Volt Resistance",
    "category": "implants",
    "section": "STANDARD IMPLANTS",
    "kind": "implant",
@@ -6554,48 +6554,38 @@
     "Prestige"
    ],
    "schema_slugs": [
-    "enhanced-energy-reservoir-schema",
-    "deluxe-energy-reservoir-schema",
-    "superior-energy-reservoir-schema",
-    "prestige-energy-reservoir-schema"
+    "enhanced-volt-resistance-schema",
+    "deluxe-volt-resistance-schema",
+    "superior-volt-resistance-schema",
+    "prestige-volt-resistance-schema"
    ],
    "schema_indexed": true,
-   "default": true,
-   "image": "assets/items/263F683A.CYuU9Zgu.webp",
-   "description": "Using an Energy Amp grants tactical and prime ability energy to nearby crew members.",
+   "default": false,
+   "image": "assets/items/F11E2D38.DU9BrWBT.webp",
+   "description": "Reduces incoming UESC damage from volt weapons.",
    "type_text": "Head Implant",
    "price": 25
   },
   {
-   "id": "implant-torso-petty-theft",
-   "name": "Petty Theft",
+   "id": "implant-torso-savior-complex",
+   "name": "Savior Complex",
    "category": "implants",
    "section": "STANDARD IMPLANTS",
    "kind": "implant",
    "slot": "Torso",
    "rarity": "Standard",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior",
-    "Prestige"
-   ],
-   "schema_slugs": [
-    "enhanced-petty-theft-schema",
-    "deluxe-petty-theft-schema",
-    "superior-petty-theft-schema",
-    "prestige-petty-theft-schema"
-   ],
-   "schema_indexed": true,
-   "default": true,
-   "image": "assets/items/7BFDE8B0.DYZrdvYq.webp",
-   "description": "Eliminating UESC with a melee or melee weapon attack grants you credits.",
+   "schema_tiers": [],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/90C450D8.7yuVEkoe.webp",
+   "description": "When you are the only remaining crew member alive, your Revive Speed is increased.",
    "type_text": "Torso Implant",
    "price": 25
   },
   {
-   "id": "implant-leg-adrenal-converter",
-   "name": "Adrenal Converter",
+   "id": "implant-leg-explosive-and-melee-resistance",
+   "name": "Explosive and Melee Resistance",
    "category": "implants",
    "section": "STANDARD IMPLANTS",
    "kind": "implant",
@@ -6608,15 +6598,15 @@
     "Prestige"
    ],
    "schema_slugs": [
-    "enhanced-adrenal-converter-schema",
-    "deluxe-adrenal-converter-schema",
-    "superior-adrenal-converter-schema",
-    "prestige-adrenal-converter-schema"
+    "enhanced-explosive-and-melee-resistance-schema",
+    "deluxe-explosive-and-melee-resistance-schema",
+    "superior-explosive-and-melee-resistance-schema",
+    "prestige-explosive-and-melee-resistance-schema"
    ],
    "schema_indexed": true,
-   "default": true,
-   "image": "assets/items/530DBFE2.CpF-AcVE.webp",
-   "description": "Using a Cardio Kick grants you a small portion of tactical ability energy.",
+   "default": false,
+   "image": "assets/items/58EC49A2.3GM612ab.webp",
+   "description": "Reduces incoming UESC damage from explosives and melee attacks.",
    "type_text": "Leg Implant",
    "price": 25
   },
@@ -6651,6 +6641,33 @@
    "default": false,
    "image": "assets/items/8ACD0508.CqCpE3VR.webp",
    "description": "After reviving a crew member, nearby crew members are cleansed of MCH and OS status effects.",
+   "type_text": "Head Implant",
+   "price": 25
+  },
+  {
+   "id": "implant-head-energy-reservoir",
+   "name": "Energy Reservoir",
+   "category": "implants",
+   "section": "HEAD IMPLANTS",
+   "kind": "implant",
+   "slot": "Head",
+   "rarity": "Standard",
+   "schema_tiers": [
+    "Enhanced",
+    "Deluxe",
+    "Superior",
+    "Prestige"
+   ],
+   "schema_slugs": [
+    "enhanced-energy-reservoir-schema",
+    "deluxe-energy-reservoir-schema",
+    "superior-energy-reservoir-schema",
+    "prestige-energy-reservoir-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/263F683A.CYuU9Zgu.webp",
+   "description": "Using an Energy Amp grants tactical and prime ability energy to nearby crew members.",
    "type_text": "Head Implant",
    "price": 25
   },
@@ -6808,33 +6825,6 @@
    "default": false,
    "image": "assets/items/7ED391CA.BXcyprbo.webp",
    "description": "Your melee weapon heavy attacks briefly apply  Toxin to the target.",
-   "type_text": "Head Implant",
-   "price": 25
-  },
-  {
-   "id": "implant-head-volt-resistance",
-   "name": "Volt Resistance",
-   "category": "implants",
-   "section": "HEAD IMPLANTS",
-   "kind": "implant",
-   "slot": "Head",
-   "rarity": "Standard",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior",
-    "Prestige"
-   ],
-   "schema_slugs": [
-    "enhanced-volt-resistance-schema",
-    "deluxe-volt-resistance-schema",
-    "superior-volt-resistance-schema",
-    "prestige-volt-resistance-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/F11E2D38.DU9BrWBT.webp",
-   "description": "Reduces incoming UESC damage from volt weapons.",
    "type_text": "Head Implant",
    "price": 25
   },
@@ -7365,19 +7355,29 @@
    "price": 25
   },
   {
-   "id": "implant-torso-savior-complex",
-   "name": "Savior Complex",
+   "id": "implant-torso-petty-theft",
+   "name": "Petty Theft",
    "category": "implants",
    "section": "TORSO IMPLANTS",
    "kind": "implant",
    "slot": "Torso",
    "rarity": "Standard",
-   "schema_tiers": [],
-   "schema_slugs": [],
-   "schema_indexed": false,
+   "schema_tiers": [
+    "Enhanced",
+    "Deluxe",
+    "Superior",
+    "Prestige"
+   ],
+   "schema_slugs": [
+    "enhanced-petty-theft-schema",
+    "deluxe-petty-theft-schema",
+    "superior-petty-theft-schema",
+    "prestige-petty-theft-schema"
+   ],
+   "schema_indexed": true,
    "default": false,
-   "image": "assets/items/90C450D8.7yuVEkoe.webp",
-   "description": "When you are the only remaining crew member alive, your Revive Speed is increased.",
+   "image": "assets/items/7BFDE8B0.DYZrdvYq.webp",
+   "description": "Eliminating UESC with a melee or melee weapon attack grants you credits.",
    "type_text": "Torso Implant",
    "price": 25
   },
@@ -7885,6 +7885,33 @@
    "price": 2400
   },
   {
+   "id": "implant-leg-adrenal-converter",
+   "name": "Adrenal Converter",
+   "category": "implants",
+   "section": "LEG IMPLANTS",
+   "kind": "implant",
+   "slot": "Leg",
+   "rarity": "Standard",
+   "schema_tiers": [
+    "Enhanced",
+    "Deluxe",
+    "Superior",
+    "Prestige"
+   ],
+   "schema_slugs": [
+    "enhanced-adrenal-converter-schema",
+    "deluxe-adrenal-converter-schema",
+    "superior-adrenal-converter-schema",
+    "prestige-adrenal-converter-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/530DBFE2.CpF-AcVE.webp",
+   "description": "Using a Cardio Kick grants you a small portion of tactical ability energy.",
+   "type_text": "Leg Implant",
+   "price": 25
+  },
+  {
    "id": "implant-leg-balancing-act",
    "name": "Balancing Act",
    "category": "implants",
@@ -7967,33 +7994,6 @@
    "default": false,
    "image": "assets/items/4F1E04E8.H6PIJi6l.webp",
    "description": "After reviving a crew member, you and nearby allies sprint faster and generate less heat for a short time.",
-   "type_text": "Leg Implant",
-   "price": 25
-  },
-  {
-   "id": "implant-leg-explosive-and-melee-resistance",
-   "name": "Explosive and Melee Resistance",
-   "category": "implants",
-   "section": "LEG IMPLANTS",
-   "kind": "implant",
-   "slot": "Leg",
-   "rarity": "Standard",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior",
-    "Prestige"
-   ],
-   "schema_slugs": [
-    "enhanced-explosive-and-melee-resistance-schema",
-    "deluxe-explosive-and-melee-resistance-schema",
-    "superior-explosive-and-melee-resistance-schema",
-    "prestige-explosive-and-melee-resistance-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/58EC49A2.3GM612ab.webp",
-   "description": "Reduces incoming UESC damage from explosives and melee attacks.",
    "type_text": "Leg Implant",
    "price": 25
   },

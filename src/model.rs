@@ -568,7 +568,7 @@ mod tests {
     fn dataset_has_expected_shape() {
         let data = data();
         assert_eq!(data.items.len(), 506);
-        assert_eq!(data.items.iter().filter(|i| i.default).count(), 32);
+        assert_eq!(data.items.iter().filter(|i| i.default).count(), 29);
         let mut ids = BTreeSet::new();
         for item in &data.items {
             assert!(
@@ -579,9 +579,9 @@ mod tests {
             assert!(!item.image.is_empty(), "{} has no image", item.name);
         }
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
-        assert_eq!(data.items.iter().filter(|item| !item.default).count(), 474);
-        assert_eq!(stats.defaults, 32);
-        assert_eq!(stats.trackable, 728);
+        assert_eq!(data.items.iter().filter(|item| !item.default).count(), 477);
+        assert_eq!(stats.defaults, 29);
+        assert_eq!(stats.trackable, 740);
         assert_eq!(stats.unlocked, 0);
     }
 
@@ -609,9 +609,6 @@ mod tests {
             "Smoke Grenade",
             "Ammo Crate",
             "Claymore Mine",
-            "Energy Reservoir",
-            "Petty Theft",
-            "Adrenal Converter",
             "Trophy Hunter",
             "Bombing Run",
             "Tag!",
@@ -634,6 +631,24 @@ mod tests {
             let item = data.items.iter().find(|i| i.name.as_str() == name).unwrap();
             assert!(!item.default, "{name} should be trackable, not default");
             assert_eq!(item.section.as_str(), "CONSUMABLES");
+        }
+        // Standard implants rotate in Armory; every common variant is markable.
+        let standard_implants: Vec<&str> = data
+            .items
+            .iter()
+            .filter(|i| i.section.as_str() == "STANDARD IMPLANTS")
+            .map(|i| i.name.as_str())
+            .collect();
+        assert_eq!(
+            standard_implants,
+            [
+                "Volt Resistance",
+                "Savior Complex",
+                "Explosive and Melee Resistance"
+            ]
+        );
+        for item in data.items.iter().filter(|i| i.kind.as_str() == "implant") {
+            assert!(!item.default, "{} should be markable", item.name);
         }
     }
 
