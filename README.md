@@ -79,7 +79,7 @@ The search box sits in the Armory header and searches **every category at once**
 - `barrel` → 22 matches across Weapons
 - `enhanced` → 182 matches across all 5 categories
 
-Press `F`, `/` or `Ctrl+F` to focus search, `Esc` to clear it, or use the inline clear button. Results are grouped as `CATEGORY / SECTION` so cross-category hits are obvious.
+Press `Ctrl+F` or `/` to focus search, `Esc` to clear it, or use the inline clear button. Results are grouped as `CATEGORY / SECTION` so cross-category hits are obvious.
 
 ### Tracked for search
 
@@ -216,7 +216,7 @@ The built app was exercised through a Win32 harness and inspected via `PrintWind
 - clicking default cards selects them without changing progress
 - `TRACK FOR SEARCH` adds/removes the selected item, the tracked list persists across tab changes, clicking a row opens its tab/item, and the row × removes it without switching pages
 - category buttons switch tabs and clear search/selection
-- `F` focuses search without typing `f` into the field; `Esc` clears the query
+- `Ctrl+F` (or `/`) focuses search without typing the shortcut into the field; plain `F` no longer hijacks typing; `Esc` clears the query
 - wheel scrolling works; scrolling is keyed per category/search generation
 - details, tier chips, cross-category search, empty states and the idle legend fit at the default 1440×900 window (1180×700 minimum)
 - screenshots in `docs/screenshots/` were taken from the running app with a seeded progress file (`250 / 479`, 2 tracked items) so all card states and the tracked list are visible; a fresh state file starts at zero

@@ -2732,7 +2732,7 @@ impl AppView {
                             .text_color(rgb(C_DIM))
                             .cursor_pointer()
                             .hover(|style| style.bg(rgba(0xffffff1a)))
-                            .child("F"),
+                            .child("CTRL+F"),
                     ),
             )
             .into_any_element()
@@ -2762,7 +2762,7 @@ impl AppView {
                     .child(kbd("CHECK / X"))
                     .child("toggle schema")
                     .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                    .child(kbd("F"))
+                    .child(kbd("CTRL+F"))
                     .child("search all categories")
                     .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
                     .child(kbd("ESC"))
@@ -2786,11 +2786,13 @@ impl Render for AppView {
             .track_focus(&self.focus_handle)
             .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
                 let key = event.keystroke.key.to_ascii_lowercase();
-                if key == "f" || key == "/" {
-                    let with_command =
-                        event.keystroke.modifiers.control || event.keystroke.modifiers.platform;
-                    if !with_command && !event.keystroke.modifiers.alt {
-                        this.strip_shortcut_char = key.chars().next();
+                let with_command =
+                    event.keystroke.modifiers.control || event.keystroke.modifiers.platform;
+                let search_shortcut = (key == "f" && with_command)
+                    || (key == "/" && !with_command && !event.keystroke.modifiers.alt);
+                if search_shortcut {
+                    if key == "/" {
+                        this.strip_shortcut_char = Some('/');
                     }
                     this.focus_search(window, cx);
                     cx.stop_propagation();
