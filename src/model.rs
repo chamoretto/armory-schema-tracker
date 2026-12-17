@@ -316,7 +316,7 @@ pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
     }
     let salvage = |qty: u32, icon: &'static str| Some(Price::Salvage { qty, icon });
     match item.kind.as_str() {
-        "mod" => match tier {
+        "mod" | "chip" => match tier {
             "Enhanced" => salvage(1, "deimosite-rods"),
             "Deluxe" => salvage(1, "cetinite-rods"),
             "Superior" => salvage(1, "biolens-seed"),
@@ -1215,6 +1215,12 @@ mod tests {
         assert_eq!(price("Accu-Sight Lens", "Deluxe"), s(1, "cetinite-rods"));
         assert_eq!(price("Accu-Sight Lens", "Superior"), s(1, "biolens-seed"));
         assert_eq!(price("Pistol Scope", "Prestige"), s(1, "alien-alloy"));
+        assert_eq!(price("Alarmist", "Enhanced"), s(1, "deimosite-rods"));
+        assert_eq!(price("Afterburner", "Deluxe"), s(1, "cetinite-rods"));
+        assert_eq!(
+            price("Alternating Current", "Superior"),
+            s(1, "biolens-seed")
+        );
         assert_eq!(price("Piñata", "Enhanced"), s(1, "dermachem-pack"));
         assert_eq!(price("Piñata", "Deluxe"), s(1, "neurochem-pack"));
         assert_eq!(price("Piñata", "Superior"), s(1, "predictive-framework"));
