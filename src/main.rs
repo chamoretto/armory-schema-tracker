@@ -776,9 +776,15 @@ impl AppView {
         } else if compact_weapon {
             (127.0, 80.0)
         } else {
-            // All item art is cropped to its content, so one box works for
-            // implants, consumables, mods, keys, cores, shields and gear.
-            (98.0, 68.0)
+            // GPUI sizes an `img` from its natural aspect ratio unless one is
+            // set explicitly, which lets tall art overflow its box. Mods and
+            // shields read a little heavy in the 118x114 tile, so shrink them.
+            let scale = match item.kind.as_str() {
+                "mod" => 0.8,
+                "shield" => 0.75,
+                _ => 1.0,
+            };
+            (98.0 * scale, 68.0 * scale)
         };
         // Reserve the bottom strip for the label: the image box is centred in
         // the space above it, so icons never sit low or slide under the label.
@@ -826,6 +832,7 @@ impl AppView {
                     div().w(px(image_w)).h(px(image_h)).child(
                         img(self.asset(&item.image))
                             .size_full()
+                            .aspect_ratio(image_w / image_h)
                             .object_fit(ObjectFit::Contain)
                             .opacity(image_opacity),
                     ),
@@ -1675,6 +1682,7 @@ impl AppView {
             div().w(px(preview_w)).h(px(preview_h)).child(
                 img(self.asset(&item.image))
                     .size_full()
+                    .aspect_ratio(preview_w / preview_h)
                     .object_fit(ObjectFit::Contain)
                     .opacity(if is_default {
                         0.36
