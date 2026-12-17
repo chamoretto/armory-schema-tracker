@@ -840,12 +840,12 @@ impl AppView {
         card = if is_default {
             card.bg(rgb(0x0e0f11))
         } else {
-            // Subtle Armory-style rarity wash: low-saturation tint fading into
-            // a slightly lifted neutral base so disabled cells stay readable.
+            // Armory-style corner wash: brightest at the top-left corner,
+            // falling into a dark neutral toward the bottom-right.
             card.bg(linear_gradient(
-                150.,
-                linear_color_stop(rcolor.opacity(if unlocked { 0.22 } else { 0.14 }), 0.0),
-                linear_color_stop(rgb(0x1a1d21).opacity(0.98), 0.9),
+                135.,
+                linear_color_stop(rcolor.opacity(if unlocked { 0.36 } else { 0.24 }), 0.0),
+                linear_color_stop(rgb(0x14171b).opacity(0.98), 0.65),
             ))
         };
         card = card.child(
@@ -1764,13 +1764,21 @@ impl AppView {
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let checkbox_tiers = unlock_tiers(item);
         let has_indexed_tiers = !item.schema_tiers.is_empty();
-        let tier_labels: SmallVec<[&str; 4]> = if has_indexed_tiers {
-            item.schema_tiers.iter().map(|tier| tier.as_str()).collect()
-        } else {
-            let mut one = SmallVec::new();
-            one.push(item.rarity.as_str());
-            one
-        };
+        let mut tier_labels: SmallVec<[&str; 4]> = SmallVec::new();
+        if item.kind.as_str() == "implant"
+            && item.rarity.as_str() == "Standard"
+            && !item
+                .schema_tiers
+                .iter()
+                .any(|tier| tier.as_str() == "Standard")
+        {
+            tier_labels.push(item.rarity.as_str());
+        }
+        if has_indexed_tiers {
+            tier_labels.extend(item.schema_tiers.iter().map(|tier| tier.as_str()));
+        } else if tier_labels.is_empty() {
+            tier_labels.push(item.rarity.as_str());
+        }
         let primary = primary_rarity(item).to_string();
         let rcolor = rarity_color(&primary);
         let description = item.description.trim().to_string();
@@ -1813,8 +1821,8 @@ impl AppView {
         } else {
             preview.bg(linear_gradient(
                 135.,
-                linear_color_stop(rcolor.opacity(0.20), 0.0),
-                linear_color_stop(rgb(0x181b1f).opacity(0.97), 0.88),
+                linear_color_stop(rcolor.opacity(0.32), 0.0),
+                linear_color_stop(rgb(0x121418).opacity(0.98), 0.68),
             ))
         };
         let (preview_w, preview_h) = if item.kind.as_str() == "weapon" {

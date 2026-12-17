@@ -291,6 +291,12 @@ pub fn salvage_name(icon: &str) -> &'static str {
         "volatile-compounds" => "Volatile Compounds",
         "uesc-obedience-matrix" => "UESC Obedience Matrix",
         "shell-id" => "Shell ID",
+        "unstable-gel" => "Unstable Gel",
+        "biomata-node" => "Biomata Node",
+        "drone-resin" => "Drone Resin",
+        "biomata-resin" => "Biomata Resin",
+        "fractal-circuit" => "Fractal Circuit",
+        "paradox-circuit" => "Paradox Circuit",
         _ => "Salvage",
     }
 }
@@ -324,8 +330,17 @@ pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
             _ => None,
         },
         "implant" => match tier {
-            "Enhanced" => salvage(1, "dermachem-pack"),
-            "Deluxe" => salvage(1, "neurochem-pack"),
+            "Standard" => salvage(2, "unstable-gel"),
+            "Enhanced" => match item.section.as_str() {
+                "HEAD IMPLANTS" => salvage(1, "fractal-circuit"),
+                "TORSO IMPLANTS" => salvage(1, "drone-resin"),
+                _ => salvage(1, "dermachem-pack"),
+            },
+            "Deluxe" => match item.section.as_str() {
+                "HEAD IMPLANTS" => salvage(1, "paradox-circuit"),
+                "TORSO IMPLANTS" => salvage(1, "biomata-resin"),
+                _ => salvage(1, "neurochem-pack"),
+            },
             "Superior" => salvage(1, "predictive-framework"),
             "Prestige" => salvage(1, "hazard-capsule"),
             _ => None,
@@ -1221,10 +1236,19 @@ mod tests {
             price("Alternating Current", "Superior"),
             s(1, "biolens-seed")
         );
-        assert_eq!(price("Piñata", "Enhanced"), s(1, "dermachem-pack"));
-        assert_eq!(price("Piñata", "Deluxe"), s(1, "neurochem-pack"));
+        assert_eq!(price("Piñata", "Standard"), s(2, "unstable-gel"));
+        assert_eq!(price("Piñata", "Enhanced"), s(1, "fractal-circuit"));
+        assert_eq!(price("Piñata", "Deluxe"), s(1, "paradox-circuit"));
         assert_eq!(price("Piñata", "Superior"), s(1, "predictive-framework"));
         assert_eq!(price("Piñata", "Prestige"), s(1, "hazard-capsule"));
+        assert_eq!(price("Bedside Manner", "Enhanced"), s(1, "fractal-circuit"));
+        assert_eq!(price("Back in Action", "Enhanced"), s(1, "drone-resin"));
+        assert_eq!(price("Back in Action", "Deluxe"), s(1, "biomata-resin"));
+        assert_eq!(
+            price("Adrenal Converter", "Enhanced"),
+            s(1, "dermachem-pack")
+        );
+        assert_eq!(price("Adrenal Converter", "Deluxe"), s(1, "neurochem-pack"));
         assert_eq!(price("Guerrilla", "Enhanced"), s(1, "altered-wire"));
         assert_eq!(price("Guerrilla", "Deluxe"), s(1, "anomalous-wire"));
         assert_eq!(price("Guerrilla", "Superior"), s(1, "reflex-coil"));
@@ -1278,6 +1302,8 @@ mod tests {
             "UESC Obedience Matrix"
         );
         assert_eq!(salvage_name("shell-id"), "Shell ID");
+        assert_eq!(salvage_name("unstable-gel"), "Unstable Gel");
+        assert_eq!(salvage_name("fractal-circuit"), "Fractal Circuit");
     }
 
     #[test]
