@@ -50,7 +50,7 @@ Cards sort and tint by the lowest tier of the mod; multi-tier mods show all tier
 
 ### Rarity colours and card sizes
 
-- Card backgrounds use the game/Rhea rarity palette as a visible diagonal gradient: **Standard** grey, **Enhanced** green, **Deluxe** blue, **Superior** purple, **Prestige** gold. Unlocked cards are brightest; missing-schema cards keep the tint but dim the art; default items stay neutral dark with the diagonal hatch.
+- Card backgrounds use the game/Rhea rarity palette as a subtle diagonal wash: **Standard** grey, **Enhanced** green, **Deluxe** blue, **Superior** purple, **Prestige** gold. Unlocked cards use a ~22% rarity tint fading into `#1a1d21`; missing cards use ~14% over the same slightly lifted base (art at 70% opacity) so disabled cells stay readable without neon saturation. Default items stay neutral dark with the diagonal hatch.
 - Weapons take their colour from their schema tier (for example ARES RG is green Enhanced, BR33 is blue Deluxe, Impact H-AR is purple Superior).
 - **Full weapon tiles** are 300×154 (Hardline PR, Overrun AR, Retaliator LMG, V75 SCAR, ARES RG, Conquest LMG, Demolition HMG, M77 Assault Rifle, Outland, Repeater HPR, Stryder M1T, Twin Tap HBR, V66 Lookout, V85 Circuit Breaker, BR33 Volley Rifle, Longshot, V00 ZEUS RG, Impact H-AR, Misriah 2442, V99 Channel Rifle).
 - **Compact weapon tiles** are half-width, 145×154, matching the Armory: **CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower, Magnum MC, Copperhead RF, WSTR Combat Shotgun, Bully SMG, D54 Battle Pistol, Maverick, KKV-9SD, BRRT SMG**. They sort after the big weapons and begin on a new row. Names soft-wrap at spaces only (font and padding are tuned so even `FLAMETHROWER` stays whole).

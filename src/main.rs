@@ -780,7 +780,7 @@ impl AppView {
         } else if unlocked {
             1.0
         } else {
-            0.56
+            0.70
         };
         let checkbox_tiers = unlock_tiers(item);
         let rcolor = rarity_color(primary_rarity(item));
@@ -836,11 +836,12 @@ impl AppView {
         card = if is_default {
             card.bg(rgb(0x0e0f11))
         } else {
-            // Rhea-style rarity wash, made strong enough to read on the card.
+            // Subtle Armory-style rarity wash: low-saturation tint fading into
+            // a slightly lifted neutral base so disabled cells stay readable.
             card.bg(linear_gradient(
                 150.,
-                linear_color_stop(rcolor.opacity(if unlocked { 0.50 } else { 0.40 }), 0.0),
-                linear_color_stop(rgb(0x111318).opacity(0.97), 0.86),
+                linear_color_stop(rcolor.opacity(if unlocked { 0.22 } else { 0.14 }), 0.0),
+                linear_color_stop(rgb(0x1a1d21).opacity(0.98), 0.9),
             ))
         };
         card = card.child(
@@ -878,8 +879,6 @@ impl AppView {
                         .object_fit(ObjectFit::Fill),
                     ),
                 );
-        } else if !unlocked {
-            card = card.child(div().absolute().inset_0().bg(rgba(0x06070914)));
         }
 
         if !is_default && checkbox_tiers.len() > 1 {
@@ -1767,8 +1766,8 @@ impl AppView {
         } else {
             preview.bg(linear_gradient(
                 135.,
-                linear_color_stop(rcolor.opacity(0.46), 0.0),
-                linear_color_stop(rgb(0x0c0d10).opacity(0.95), 0.84),
+                linear_color_stop(rcolor.opacity(0.20), 0.0),
+                linear_color_stop(rgb(0x181b1f).opacity(0.97), 0.88),
             ))
         };
         let (preview_w, preview_h) = if item.kind.as_str() == "weapon" {
@@ -1787,7 +1786,7 @@ impl AppView {
                     } else if unlocked {
                         1.0
                     } else {
-                        0.56
+                        0.70
                     }),
             ),
         );
@@ -1801,8 +1800,6 @@ impl AppView {
                             .object_fit(ObjectFit::Fill),
                     ),
                 );
-        } else if !unlocked {
-            preview = preview.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
         }
         if !is_default && checkbox_tiers.len() > 1 {
             preview = preview.child(
