@@ -11,9 +11,9 @@ use gpui_kit::component::{Icon, IconName};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
-    Category, DATA_JSON, Item, Spawn, SpawnMap, TrackerState, asset_root, category_of,
-    filter_items, is_compact_weapon, load_data, load_state, parse_spawns, save_state, state_path,
-    stats_for, toggle_tracked,
+    Category, DATA_JSON, Item, Spawn, SpawnMap, TrackerState, any_tier_unlocked, asset_root,
+    category_of, filter_items, is_compact_weapon, load_data, load_state, parse_spawns, save_state,
+    state_path, stats_for, tier_unlocked, toggle_tracked, toggle_unlock,
 };
 use smallvec::SmallVec;
 use std::collections::BTreeSet;
@@ -100,6 +100,16 @@ fn display_tiers(item: &Item) -> SmallVec<[&str; 4]> {
     }
 }
 
+/// Rarity labels that get their own checkbox/button: one per schema tier for
+/// multi-tier items, otherwise the single display rarity.
+fn unlock_tiers(item: &Item) -> SmallVec<[&str; 4]> {
+    if item.schema_tiers.len() > 1 {
+        item.schema_tiers.iter().map(|tier| tier.as_str()).collect()
+    } else {
+        display_tiers(item)
+    }
+}
+
 /// Lowest/representative rarity used for gradients, badges and sorting.
 fn primary_rarity(item: &Item) -> &str {
     if matches!(item.kind.as_str(), "weapon" | "mod") {
@@ -110,11 +120,13 @@ fn primary_rarity(item: &Item) -> &str {
     item.rarity.as_str()
 }
 
-fn status_badge(unlocked: bool, size: f32) -> AnyElement {
-    let (bg, fg, icon) = if unlocked {
-        (C_LIME, 0x0b0d07, IconName::Check)
+fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {
+    // The badge background always follows the tier's rarity; the icon alone
+    // tells unlocked (check) from missing (X).
+    let icon = if unlocked {
+        IconName::Check
     } else {
-        (C_RED, 0x1a0708, IconName::Close)
+        IconName::Close
     };
     div()
         .flex()
@@ -122,8 +134,12 @@ fn status_badge(unlocked: bool, size: f32) -> AnyElement {
         .justify_center()
         .size(px(size))
         .rounded(px(2.))
-        .bg(rgb(bg))
-        .child(Icon::new(icon).size(px(size * 0.70)).text_color(rgb(fg)))
+        .bg(rarity_color(rarity))
+        .child(
+            Icon::new(icon)
+                .size(px(size * 0.70))
+                .text_color(rgb(0x0b0d07)),
+        )
         .into_any_element()
 }
 
@@ -289,26 +305,20 @@ impl AppView {
         }
     }
 
-    fn toggle_item_by_id(&mut self, id: &str, cx: &mut Context<Self>) {
+    fn toggle_item_tier(&mut self, id: &str, tier: Option<&str>, cx: &mut Context<Self>) {
         let Some(index) = self.item_index(id) else {
             return;
         };
-        if self.items[index].default {
-            return;
-        }
-        if !self.unlocked.remove(self.items[index].id.as_str()) {
-            self.unlocked
-                .insert(self.items[index].id.as_str().to_owned());
-        }
+        toggle_unlock(&mut self.unlocked, &self.items[index], tier);
         self.persist();
         cx.notify();
     }
 
-    fn toggle_selected(&mut self, id: &str, cx: &mut Context<Self>) {
+    fn toggle_selected(&mut self, id: &str, tier: Option<&str>, cx: &mut Context<Self>) {
         if let Some(index) = self.item_index(id) {
             self.selected = Some(index);
         }
-        self.toggle_item_by_id(id, cx);
+        self.toggle_item_tier(id, tier, cx);
     }
 
     fn toggle_tracked(&mut self, id: &str, cx: &mut Context<Self>) {
@@ -454,7 +464,7 @@ impl AppView {
         let index = self.item_index(id)?;
         let item = &self.items[index];
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
+        let unlocked = any_tier_unlocked(item, &self.unlocked);
         let selected = self.selected == Some(index);
         let row_id = item.id.clone();
         let remove_id = item.id.clone();
@@ -473,7 +483,7 @@ impl AppView {
                 )
                 .into_any_element()
         } else {
-            status_badge(unlocked, 16.)
+            status_badge(unlocked, primary_rarity(item), 16.)
         };
         Some(
             div()
@@ -741,7 +751,7 @@ impl AppView {
     ) -> AnyElement {
         let item = &self.items[index];
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
+        let unlocked = any_tier_unlocked(item, &self.unlocked);
         let selected = self.selected == Some(index);
         let weapon_card = full_weapon || compact_weapon;
         let w = if full_weapon {
@@ -880,25 +890,43 @@ impl AppView {
         }
 
         if !is_default {
-            // The check / X badge is its own hit target: clicking it toggles the
-            // schema without selecting the card; clicking the card body only selects.
-            let badge_id = item.id.clone();
-            card = card.child(
-                div()
-                    .id(format!("status-toggle-{}", item.id))
-                    .absolute()
-                    .top(px(2.))
-                    .right(px(2.))
-                    .p(px(4.))
-                    .rounded(px(3.))
-                    .cursor_pointer()
-                    .hover(|style| style.bg(rgba(0xffffff24)))
-                    .on_click(cx.listener(move |this, _, _window, cx| {
-                        cx.stop_propagation();
-                        this.toggle_item_by_id(&badge_id, cx);
-                    }))
-                    .child(status_badge(unlocked, if weapon_card { 24. } else { 22. })),
-            );
+            // Each check / X badge is its own hit target: clicking a tier badge
+            // toggles that schema without selecting the card.
+            let checkbox_tiers = unlock_tiers(item);
+            let multi = checkbox_tiers.len() > 1;
+            let mut badges = div()
+                .absolute()
+                .top(px(2.))
+                .right(px(2.))
+                .flex()
+                .gap(px(1.));
+            for tier in checkbox_tiers.iter() {
+                let badge_id = item.id.clone();
+                let tier_owned = tier.to_string();
+                let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
+                let badge_size = if multi {
+                    if weapon_card { 20. } else { 18. }
+                } else if weapon_card {
+                    24.
+                } else {
+                    22.
+                };
+                badges = badges.child(
+                    div()
+                        .id(format!("status-toggle-{}-{}", item.id, tier))
+                        .p(px(if multi { 2. } else { 4. }))
+                        .rounded(px(3.))
+                        .cursor_pointer()
+                        .hover(|style| style.bg(rgba(0xffffff24)))
+                        .on_click(cx.listener(move |this, _, _window, cx| {
+                            cx.stop_propagation();
+                            let tier = multi.then_some(tier_owned.as_str());
+                            this.toggle_item_tier(&badge_id, tier, cx);
+                        }))
+                        .child(status_badge(tier_is_unlocked, tier, badge_size)),
+                );
+            }
+            card = card.child(badges);
         }
 
         // Keep long single words such as COUNTERATTACK on one line.
@@ -1574,14 +1602,14 @@ impl AppView {
                     .flex_col()
                     .gap(px(12.))
                     .child(legend_row(
-                        status_badge(true, 22.),
+                        status_badge(true, "Enhanced", 22.),
                         "SCHEMA UNLOCKED",
-                        "Full-colour item with a green check. Click its check to mark it missing again.",
+                        "Full-colour item with a rarity-coloured check. Multi-tier items get one badge per tier.",
                     ))
                     .child(legend_row(
-                        status_badge(false, 22.),
+                        status_badge(false, "Superior", 22.),
                         "SCHEMA MISSING",
-                        "Dimmed item with a red X. Click its X to mark the schema as extracted.",
+                        "Dimmed item with a rarity-coloured X. Click its X to mark that schema tier as extracted.",
                     ))
                     .child(legend_row(
                         div()
@@ -1624,7 +1652,8 @@ impl AppView {
 
     fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
+        let unlocked = any_tier_unlocked(item, &self.unlocked);
+        let checkbox_tiers = unlock_tiers(item);
         let tiers = item.schema_tiers.clone();
         let tier_colors_wanted = display_tiers(item);
         let primary = primary_rarity(item).to_string();
@@ -1749,36 +1778,83 @@ impl AppView {
                 ),
         );
         if !is_default {
-            preview = preview.child(
-                div()
-                    .absolute()
-                    .top(px(10.))
-                    .right(px(10.))
-                    .child(status_badge(unlocked, 24.)),
-            );
+            let multi = checkbox_tiers.len() > 1;
+            let mut preview_badges = div()
+                .absolute()
+                .top(px(10.))
+                .right(px(10.))
+                .flex()
+                .gap(px(4.));
+            for tier in checkbox_tiers.iter() {
+                let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
+                preview_badges = preview_badges.child(status_badge(
+                    tier_is_unlocked,
+                    tier,
+                    if multi { 20. } else { 24. },
+                ));
+            }
+            preview = preview.child(preview_badges);
         }
 
         // Status callout.
-        let (status_title, status_copy, status_bg, status_border, status_fg) = if is_default {
+        let unlocked_tiers = checkbox_tiers
+            .iter()
+            .filter(|tier| tier_unlocked(item, tier, &self.unlocked))
+            .count();
+        let tier_count = checkbox_tiers.len();
+        let (status_title, status_copy, status_bg, status_border, status_fg): (
+            String,
+            String,
+            u32,
+            u32,
+            u32,
+        ) = if is_default {
             (
-                "DEFAULT AVAILABLE",
-                "Always in stock — no schema is required to buy this item.",
+                "DEFAULT AVAILABLE".to_string(),
+                "Always in stock — no schema is required to buy this item.".to_string(),
                 0x191710,
                 0x514a3a,
                 C_BEIGE,
             )
+        } else if tier_count > 1 && unlocked_tiers == tier_count {
+            (
+                "ALL SCHEMAS UNLOCKED".to_string(),
+                format!("All {tier_count} tiers are recorded in your tracker."),
+                0x121a0c,
+                0x3d5a16,
+                C_LIME,
+            )
+        } else if tier_count > 1 && unlocked_tiers == 0 {
+            (
+                "SCHEMA MISSING".to_string(),
+                "You haven't extracted any tier yet. Use the tier buttons below to mark one unlocked."
+                    .to_string(),
+                0x1b1112,
+                0x5c2529,
+                0xff7a7c,
+            )
+        } else if tier_count > 1 {
+            (
+                format!("{unlocked_tiers} / {tier_count} TIERS UNLOCKED"),
+                "Toggle each tier below as you extract its schema.".to_string(),
+                0x141712,
+                0x3d4a1c,
+                C_LIME,
+            )
         } else if unlocked {
             (
-                "SCHEMA UNLOCKED",
-                "Recorded in your tracker. This item is marked as available in your Armory.",
+                "SCHEMA UNLOCKED".to_string(),
+                "Recorded in your tracker. This item is marked as available in your Armory."
+                    .to_string(),
                 0x121a0c,
                 0x3d5a16,
                 C_LIME,
             )
         } else {
             (
-                "SCHEMA MISSING",
-                "You haven't extracted this schema yet. Click the card or the button below to mark it unlocked.",
+                "SCHEMA MISSING".to_string(),
+                "You haven't extracted this schema yet. Click the X badge on the card or the button below to mark it unlocked."
+                    .to_string(),
                 0x1b1112,
                 0x5c2529,
                 0xff7a7c,
@@ -1791,7 +1867,7 @@ impl AppView {
                 .text_color(rgb(C_BEIGE))
                 .into_any_element()
         } else {
-            status_badge(unlocked, 22.)
+            status_badge(unlocked, primary_rarity(item), 22.)
         };
 
         let mut view = div()
@@ -1855,57 +1931,120 @@ impl AppView {
             );
 
         if !is_default {
-            let id = item.id.clone();
-            let label = if unlocked {
-                "MARK AS MISSING"
-            } else {
-                "MARK AS UNLOCKED"
-            };
-            let icon = if unlocked {
-                IconName::Close
-            } else {
-                IconName::Check
-            };
-            let mut button = div()
-                .id("featured-toggle")
-                .mt(px(10.))
-                .w_full()
-                .h(px(40.))
-                .flex()
-                .items_center()
-                .justify_center()
-                .gap(px(8.))
-                .rounded(px(2.))
-                .border_1()
-                .cursor_pointer();
-            button = if unlocked {
-                button
-                    .bg(rgb(0x17191d))
-                    .border_color(rgb(0x383c44))
-                    .text_color(rgb(C_TEXT))
-                    .hover(|style| style.bg(rgb(0x202329)).border_color(rgb(0x555a64)))
-            } else {
-                button
-                    .bg(rgb(C_LIME))
-                    .border_color(rgb(C_LIME))
-                    .text_color(rgb(0x0b0d07))
-                    .hover(|style| style.bg(rgb(0xd5ff3f)).border_color(rgb(0xd5ff3f)))
-            };
-            view = view.child(
-                button
-                    .font_family(FONT_LABEL)
-                    .text_size(px(10.5))
-                    .child(Icon::new(icon).size(px(15.)).text_color(if unlocked {
-                        rgb(C_TEXT)
+            if checkbox_tiers.len() > 1 {
+                let mut buttons = div().mt(px(10.)).w_full().flex().flex_col().gap(px(6.));
+                for tier in checkbox_tiers.iter() {
+                    let id = item.id.clone();
+                    let tier_owned = tier.to_string();
+                    let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
+                    let rcolor = rarity_color(tier);
+                    let label = if tier_is_unlocked {
+                        format!("{} — MARK AS MISSING", tier.to_uppercase())
                     } else {
-                        rgb(0x0b0d07)
-                    }))
-                    .child(label)
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        window.focus(&this.focus_handle, cx);
-                        this.toggle_selected(&id, cx);
-                    })),
-            );
+                        format!("{} — MARK AS UNLOCKED", tier.to_uppercase())
+                    };
+                    let icon = if tier_is_unlocked {
+                        IconName::Close
+                    } else {
+                        IconName::Check
+                    };
+                    let mut button = div()
+                        .id(format!("featured-toggle-{}-{tier}", item.id))
+                        .w_full()
+                        .h(px(36.))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .gap(px(8.))
+                        .rounded(px(2.))
+                        .border_1()
+                        .cursor_pointer();
+                    button = if tier_is_unlocked {
+                        button
+                            .bg(rgb(0x17191d))
+                            .border_color(rcolor)
+                            .text_color(rgb(C_TEXT))
+                            .hover(|style| style.bg(rgb(0x202329)).border_color(rgb(0x555a64)))
+                    } else {
+                        button
+                            .bg(rcolor)
+                            .border_color(rcolor)
+                            .text_color(rgb(0x0b0d07))
+                            .hover(|style| style.border_color(rgb(0xf1eee7)))
+                    };
+                    buttons =
+                        buttons.child(
+                            button
+                                .font_family(FONT_LABEL)
+                                .text_size(px(10.))
+                                .child(Icon::new(icon).size(px(14.)).text_color(
+                                    if tier_is_unlocked {
+                                        rgb(C_TEXT)
+                                    } else {
+                                        rgb(0x0b0d07)
+                                    },
+                                ))
+                                .child(label)
+                                .on_click(cx.listener(move |this, _, window, cx| {
+                                    window.focus(&this.focus_handle, cx);
+                                    this.toggle_selected(&id, Some(&tier_owned), cx);
+                                })),
+                        );
+                }
+                view = view.child(buttons);
+            } else {
+                let id = item.id.clone();
+                let label = if unlocked {
+                    "MARK AS MISSING"
+                } else {
+                    "MARK AS UNLOCKED"
+                };
+                let icon = if unlocked {
+                    IconName::Close
+                } else {
+                    IconName::Check
+                };
+                let mut button = div()
+                    .id("featured-toggle")
+                    .mt(px(10.))
+                    .w_full()
+                    .h(px(40.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(8.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .cursor_pointer();
+                button = if unlocked {
+                    button
+                        .bg(rgb(0x17191d))
+                        .border_color(rgb(0x383c44))
+                        .text_color(rgb(C_TEXT))
+                        .hover(|style| style.bg(rgb(0x202329)).border_color(rgb(0x555a64)))
+                } else {
+                    button
+                        .bg(rgb(C_LIME))
+                        .border_color(rgb(C_LIME))
+                        .text_color(rgb(0x0b0d07))
+                        .hover(|style| style.bg(rgb(0xd5ff3f)).border_color(rgb(0xd5ff3f)))
+                };
+                view = view.child(
+                    button
+                        .font_family(FONT_LABEL)
+                        .text_size(px(10.5))
+                        .child(Icon::new(icon).size(px(15.)).text_color(if unlocked {
+                            rgb(C_TEXT)
+                        } else {
+                            rgb(0x0b0d07)
+                        }))
+                        .child(label)
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            window.focus(&this.focus_handle, cx);
+                            this.toggle_selected(&id, None, cx);
+                        })),
+                );
+            }
         } else {
             view = view.child(
                 div()

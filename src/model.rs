@@ -257,12 +257,81 @@ pub struct Stats {
     pub defaults: usize,
 }
 
+/// Items with more than one schema tier get one checkbox per tier; put the
+/// tier in the unlock key so each rarity is tracked independently.
+pub fn is_multi_tier(item: &Item) -> bool {
+    item.schema_tiers.len() > 1
+}
+
+pub fn unlock_key(id: &str, tier: &str) -> String {
+    format!("{id}::{tier}")
+}
+
+pub fn tier_unlocked(item: &Item, tier: &str, unlocked: &BTreeSet<String>) -> bool {
+    if item.default {
+        return false;
+    }
+    if is_multi_tier(item) {
+        unlocked.contains(&unlock_key(item.id.as_str(), tier))
+            // Old state files stored the plain item id; treat it as all tiers.
+            || unlocked.contains(item.id.as_str())
+    } else {
+        unlocked.contains(item.id.as_str())
+    }
+}
+
+pub fn any_tier_unlocked(item: &Item, unlocked: &BTreeSet<String>) -> bool {
+    if item.default {
+        return false;
+    }
+    if is_multi_tier(item) {
+        unlocked.contains(item.id.as_str())
+            || item
+                .schema_tiers
+                .iter()
+                .any(|tier| unlocked.contains(&unlock_key(item.id.as_str(), tier.as_str())))
+    } else {
+        unlocked.contains(item.id.as_str())
+    }
+}
+
+pub fn toggle_unlock(unlocked: &mut BTreeSet<String>, item: &Item, tier: Option<&str>) {
+    if item.default {
+        return;
+    }
+    if is_multi_tier(item) {
+        let legacy = item.id.as_str().to_owned();
+        if unlocked.remove(&legacy) {
+            for existing in &item.schema_tiers {
+                unlocked.insert(unlock_key(item.id.as_str(), existing.as_str()));
+            }
+        }
+        let tier = tier.unwrap_or(item.rarity.as_str());
+        let key = unlock_key(item.id.as_str(), tier);
+        if !unlocked.remove(&key) {
+            unlocked.insert(key);
+        }
+    } else {
+        let key = item.id.as_str().to_owned();
+        if !unlocked.remove(&key) {
+            unlocked.insert(key);
+        }
+    }
+}
+
 pub fn stats_for<'a>(items: impl Iterator<Item = &'a Item>, unlocked: &BTreeSet<String>) -> Stats {
     let mut stats = Stats::default();
     for item in items {
         stats.total += 1;
         if item.default {
             stats.defaults += 1;
+        } else if is_multi_tier(item) {
+            stats.trackable += item.schema_tiers.len();
+            stats.unlocked += item
+                .schema_tiers
+                .iter()
+                .filter(|tier| tier_unlocked(item, tier.as_str(), unlocked))
+                .count();
         } else {
             stats.trackable += 1;
             if unlocked.contains(item.id.as_str()) {
@@ -510,8 +579,9 @@ mod tests {
             assert!(!item.image.is_empty(), "{} has no image", item.name);
         }
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
+        assert_eq!(data.items.iter().filter(|item| !item.default).count(), 479);
         assert_eq!(stats.defaults, 32);
-        assert_eq!(stats.trackable, 479);
+        assert_eq!(stats.trackable, 737);
         assert_eq!(stats.unlocked, 0);
     }
 
@@ -878,9 +948,46 @@ mod tests {
             &unlocked,
         );
         assert_eq!(stats.unlocked, 1);
-        assert_eq!(stats.trackable, 227);
+        assert_eq!(stats.trackable, 406);
         assert_eq!(stats.defaults, 10);
         assert_eq!(stats.total, 237);
+    }
+
+    #[test]
+    fn multi_tier_unlocks_are_tracked_per_tier() {
+        let data = data();
+        let item = data
+            .items
+            .iter()
+            .find(|i| i.name.as_str() == "Accu-Sight Lens")
+            .unwrap();
+        assert_eq!(item.schema_tiers.len(), 3);
+        let mut unlocked = BTreeSet::new();
+
+        // First tier: only that tier is unlocked and counted.
+        toggle_unlock(&mut unlocked, item, Some("Enhanced"));
+        assert!(tier_unlocked(item, "Enhanced", &unlocked));
+        assert!(!tier_unlocked(item, "Deluxe", &unlocked));
+        assert!(any_tier_unlocked(item, &unlocked));
+        let stats = stats_for(std::iter::once(item), &unlocked);
+        assert_eq!((stats.trackable, stats.unlocked), (3, 1));
+
+        toggle_unlock(&mut unlocked, item, Some("Deluxe"));
+        assert_eq!(stats_for(std::iter::once(item), &unlocked).unlocked, 2);
+
+        // Legacy plain item id means every tier is unlocked; toggling one tier
+        // off keeps the others unlocked.
+        let mut legacy = BTreeSet::new();
+        legacy.insert(item.id.as_str().to_owned());
+        for tier in &item.schema_tiers {
+            assert!(tier_unlocked(item, tier.as_str(), &legacy));
+        }
+        assert_eq!(stats_for(std::iter::once(item), &legacy).unlocked, 3);
+        toggle_unlock(&mut legacy, item, Some("Deluxe"));
+        assert!(tier_unlocked(item, "Enhanced", &legacy));
+        assert!(!tier_unlocked(item, "Deluxe", &legacy));
+        assert!(tier_unlocked(item, "Superior", &legacy));
+        assert!(!legacy.contains(item.id.as_str()));
     }
 
     #[test]
