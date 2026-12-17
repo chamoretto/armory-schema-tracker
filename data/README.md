@@ -34,6 +34,26 @@ Items in `items.json` are stored in display order, so the app can group contiguo
 - **Cores tab sections**: `STANDARD CORES` → `DESTROYER CORES` → `RECON CORES` → `VANDAL CORES` → `TRIAGE CORES` → `ASSASSIN CORES` → `THIEF CORES` → `SENTINEL CORES` → `BISHOP CORES`.
 - **Shields/Backpacks tab sections**: `BACKPACKS` → `SHIELDS`, both common → rare.
 
+## Spawn reports (`spawns.json`)
+
+Possible map/event locations are keyed by item id:
+
+```json
+{
+  "version": 1,
+  "spawns": {
+    "consumable-panacea-kit": [
+      { "map": "Outpost", "event": "Tick Queen", "tier": "Superior", "note": "optional" }
+    ]
+  }
+}
+```
+
+- `map` is required; `event`, `tier` and `note` are optional.
+- Multiple reports per item are allowed; each renders as its own row under `POSSIBLE SPAWNS`.
+- `tier` uses rarity names (`Standard`, `Enhanced`, `Deluxe`, `Superior`, `Prestige`) and is coloured accordingly.
+- `spawns.json` ships empty (`"spawns": {}`); `cargo test` validates that every key is a known item id and every report has a non-empty map.
+
 ## Naming
 
 Names follow rhea/game spelling (for example *Demolition HMG*, *Chem Grenade*, *Guerrilla*, *Inoculation Kit*, *Piñata*, *Regen Matrix*). Sheet-only entries (*Maintenance Office*, *Stack Overflow*, *Drum Mag (Vector Rounds)*) use a closely matching image and remain trackable manually.

@@ -1,10 +1,11 @@
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
 pub const DATA_JSON: &str = include_str!("../data/items.json");
+pub const SPAWNS_JSON: &str = include_str!("../data/spawns.json");
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Item {
@@ -203,6 +204,48 @@ pub fn stats_for<'a>(items: impl Iterator<Item = &'a Item>, unlocked: &BTreeSet<
 pub struct TrackerState {
     #[serde(default)]
     pub unlocked: BTreeSet<String>,
+    /// Items the player is currently hunting ("tracked for search"), in the
+    /// order they were added.
+    #[serde(default)]
+    pub tracked: Vec<String>,
+}
+
+/// A reported spawn location. `event` covers named events/activities; `tier`
+/// and `note` are optional refinements (e.g. a Prestige-only drop).
+#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+pub struct Spawn {
+    pub map: String,
+    #[serde(default)]
+    pub event: Option<String>,
+    #[serde(default)]
+    pub tier: Option<String>,
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct SpawnData {
+    #[serde(default)]
+    #[allow(dead_code)]
+    pub version: u32,
+    #[serde(default)]
+    pub spawns: BTreeMap<String, Vec<Spawn>>,
+}
+
+pub fn parse_spawns() -> SpawnData {
+    serde_json::from_str(SPAWNS_JSON).unwrap_or_default()
+}
+
+/// Adds an item to the tracked-for-search list, or removes it if already there.
+/// Returns true when the item is tracked after the call.
+pub fn toggle_tracked(tracked: &mut Vec<String>, id: &str) -> bool {
+    if let Some(position) = tracked.iter().position(|tracked_id| tracked_id == id) {
+        tracked.remove(position);
+        false
+    } else {
+        tracked.push(id.to_string());
+        true
+    }
 }
 
 pub fn load_state(path: &Path) -> TrackerState {
@@ -560,12 +603,65 @@ mod tests {
         let _ = fs::remove_file(&path);
         let mut state = TrackerState::default();
         state.unlocked.insert("weapon-ares-rg".to_string());
+        state.tracked.push("weapon-ares-rg".to_string());
+        state
+            .tracked
+            .push("implant-leg-explosive-and-melee-resistance".to_string());
         save_state(&path, &state).unwrap();
         let loaded = load_state(&path);
         assert_eq!(loaded.unlocked, state.unlocked);
+        assert_eq!(loaded.tracked, state.tracked);
+        // Old state files without the tracked field still load.
+        fs::write(&path, br#"{"unlocked":["weapon-ares-rg"]}"#).unwrap();
+        let legacy = load_state(&path);
+        assert_eq!(legacy.unlocked.len(), 1);
+        assert!(legacy.tracked.is_empty());
         // Corrupt state never crashes startup.
         fs::write(&path, b"not json").unwrap();
-        assert!(load_state(&path).unlocked.is_empty());
+        let corrupt = load_state(&path);
+        assert!(corrupt.unlocked.is_empty());
+        assert!(corrupt.tracked.is_empty());
         let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn tracked_for_search_keeps_insertion_order() {
+        let mut tracked = Vec::new();
+        assert!(toggle_tracked(&mut tracked, "weapon-ares-rg"));
+        assert!(toggle_tracked(&mut tracked, "key-outpost-command-facility"));
+        assert!(toggle_tracked(&mut tracked, "implant-head-blindside"));
+        assert_eq!(
+            tracked,
+            vec![
+                "weapon-ares-rg",
+                "key-outpost-command-facility",
+                "implant-head-blindside"
+            ]
+        );
+        // Toggling an existing item removes it and keeps the rest in order.
+        assert!(!toggle_tracked(
+            &mut tracked,
+            "key-outpost-command-facility"
+        ));
+        assert_eq!(tracked, vec!["weapon-ares-rg", "implant-head-blindside"]);
+    }
+
+    #[test]
+    fn spawn_data_is_valid_and_uses_known_items() {
+        let data = data();
+        let spawns = parse_spawns();
+        for (id, locations) in &spawns.spawns {
+            assert!(
+                data.items.iter().any(|item| &item.id == id),
+                "spawn data references unknown item id {id}"
+            );
+            assert!(!locations.is_empty(), "empty spawn list for {id}");
+            for location in locations {
+                assert!(!location.map.trim().is_empty(), "empty map for {id}");
+                if let Some(event) = &location.event {
+                    assert!(!event.trim().is_empty(), "blank event for {id}");
+                }
+            }
+        }
     }
 }

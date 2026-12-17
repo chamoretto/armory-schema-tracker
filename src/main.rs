@@ -7,8 +7,8 @@ use gpui_kit::component::{Icon, IconName};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
-    Category, DATA_JSON, DataFile, Item, TrackerState, asset_root, category_of, filter_items,
-    load_state, save_state, state_path, stats_for,
+    Category, DATA_JSON, DataFile, Item, Spawn, TrackerState, asset_root, category_of,
+    filter_items, load_state, parse_spawns, save_state, state_path, stats_for, toggle_tracked,
 };
 use std::collections::BTreeSet;
 use std::path::PathBuf;
@@ -153,6 +153,8 @@ struct AppView {
     save_failed: bool,
     active_category: Category,
     selected: Option<usize>,
+    tracked: Vec<String>,
+    spawns: std::collections::BTreeMap<String, Vec<Spawn>>,
     search: Entity<InputState>,
     query: String,
     focus_handle: FocusHandle,
@@ -165,7 +167,13 @@ impl AppView {
     fn new(window: &mut Window, cx: &mut Context<Self>, cli: Cli) -> Self {
         let data: DataFile = serde_json::from_str(DATA_JSON).expect("embedded item data is valid");
         let state_file = state_path();
-        let unlocked = load_state(&state_file).unlocked;
+        let saved = load_state(&state_file);
+        let unlocked = saved.unlocked;
+        let tracked = saved
+            .tracked
+            .into_iter()
+            .filter(|id| data.items.iter().any(|item| &item.id == id))
+            .collect();
         let selected = cli
             .select
             .and_then(|id| data.items.iter().position(|item| item.id == id));
@@ -216,6 +224,8 @@ impl AppView {
             save_failed: false,
             active_category,
             selected,
+            tracked,
+            spawns: parse_spawns().spawns,
             search,
             query,
             focus_handle: cx.focus_handle(),
@@ -236,36 +246,74 @@ impl AppView {
     fn persist(&mut self) {
         let state = TrackerState {
             unlocked: self.unlocked.clone(),
+            tracked: self.tracked.clone(),
         };
         self.save_failed = save_state(&self.state_file, &state).is_err();
     }
 
-    fn handle_item_click(&mut self, id: &str, cx: &mut Context<Self>) {
-        let Some(index) = self.items.iter().position(|item| item.id == id) else {
-            return;
-        };
-        self.selected = Some(index);
-        if !self.items[index].default {
-            if !self.unlocked.remove(&self.items[index].id) {
-                self.unlocked.insert(self.items[index].id.clone());
-            }
-            self.persist();
-        }
-        cx.notify();
+    fn item_index(&self, id: &str) -> Option<usize> {
+        self.items.iter().position(|item| item.id == id)
     }
 
-    fn toggle_selected(&mut self, id: &str, cx: &mut Context<Self>) {
-        let Some(index) = self.items.iter().position(|item| item.id == id) else {
+    /// Clicking the card body only selects the item. Schema state is toggled
+    /// by the check / X badge on the card or the button in the Featured panel.
+    fn select_item(&mut self, id: &str, cx: &mut Context<Self>) {
+        if let Some(index) = self.item_index(id) {
+            self.selected = Some(index);
+            cx.notify();
+        }
+    }
+
+    fn toggle_item_by_id(&mut self, id: &str, cx: &mut Context<Self>) {
+        let Some(index) = self.item_index(id) else {
             return;
         };
         if self.items[index].default {
             return;
         }
-        self.selected = Some(index);
         if !self.unlocked.remove(&self.items[index].id) {
             self.unlocked.insert(self.items[index].id.clone());
         }
         self.persist();
+        cx.notify();
+    }
+
+    fn toggle_selected(&mut self, id: &str, cx: &mut Context<Self>) {
+        if let Some(index) = self.item_index(id) {
+            self.selected = Some(index);
+        }
+        self.toggle_item_by_id(id, cx);
+    }
+
+    fn toggle_tracked(&mut self, id: &str, cx: &mut Context<Self>) {
+        if self.item_index(id).is_none() {
+            return;
+        }
+        toggle_tracked(&mut self.tracked, id);
+        self.persist();
+        cx.notify();
+    }
+
+    fn remove_tracked(&mut self, id: &str, cx: &mut Context<Self>) {
+        if let Some(position) = self.tracked.iter().position(|tracked| tracked == id) {
+            self.tracked.remove(position);
+            self.persist();
+            cx.notify();
+        }
+    }
+
+    /// Jumping from the tracked list opens the item's Armory tab and selects it.
+    fn open_tracked(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(index) = self.item_index(id) else {
+            return;
+        };
+        self.active_category = category_of(&self.items[index]);
+        self.selected = Some(index);
+        self.query.clear();
+        self.search
+            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.scroll_generation += 1;
+        window.focus(&self.focus_handle, cx);
         cx.notify();
     }
 
@@ -377,6 +425,130 @@ impl AppView {
             .into_any_element()
     }
 
+    fn tracked_row(&self, id: &str, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let index = self.item_index(id)?;
+        let item = &self.items[index];
+        let is_default = item.default;
+        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let selected = self.selected == Some(index);
+        let row_id = item.id.clone();
+        let remove_id = item.id.clone();
+        let indicator = if is_default {
+            div()
+                .w(px(16.))
+                .h(px(16.))
+                .rounded(px(2.))
+                .border_1()
+                .border_color(rgb(0x3a372f))
+                .overflow_hidden()
+                .child(
+                    img(self.pattern("hatch_small.png"))
+                        .size_full()
+                        .object_fit(ObjectFit::Fill),
+                )
+                .into_any_element()
+        } else {
+            status_badge(unlocked, 16.)
+        };
+        Some(
+            div()
+                .id(format!("tracked-row-{}", item.id))
+                .h(px(42.))
+                .w_full()
+                .px(px(6.))
+                .flex()
+                .items_center()
+                .gap(px(7.))
+                .rounded(px(2.))
+                .border_1()
+                .border_color(if selected { rgb(C_LIME) } else { rgb(0x22252a) })
+                .bg(if selected {
+                    rgb(0x1a1d21)
+                } else {
+                    rgb(0x111317)
+                })
+                .cursor_pointer()
+                .hover(|style| style.bg(rgb(0x1b1e23)).border_color(rgb(0x3a3f47)))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.open_tracked(&row_id, window, cx);
+                }))
+                .child(
+                    div()
+                        .size(px(28.))
+                        .flex_shrink_0()
+                        .rounded(px(2.))
+                        .bg(rgb(0x0b0c0f))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .child(
+                            img(self.asset(&item.image))
+                                .size(px(24.))
+                                .object_fit(ObjectFit::Contain)
+                                .opacity(if is_default { 0.5 } else { 1.0 }),
+                        ),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .gap(px(1.))
+                        .child(
+                            div()
+                                .font_family(FONT_LABEL)
+                                .font_weight(FontWeight::BOLD)
+                                .text_size(px(8.2))
+                                .line_height(px(11.))
+                                .text_color(if selected {
+                                    rgb(C_TEXT)
+                                } else {
+                                    rgb(C_TEXT_SOFT)
+                                })
+                                .truncate()
+                                .child(item.name.to_uppercase()),
+                        )
+                        .child(
+                            div()
+                                .font_family(FONT_BODY)
+                                .text_size(px(9.5))
+                                .line_height(px(12.))
+                                .text_color(rgb(C_DIM))
+                                .truncate()
+                                .child(format!(
+                                    "{} / {}",
+                                    item.rarity.to_uppercase(),
+                                    item.section
+                                )),
+                        ),
+                )
+                .child(indicator)
+                .child(
+                    div()
+                        .id(format!("tracked-remove-{}", item.id))
+                        .size(px(20.))
+                        .flex_shrink_0()
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .rounded(px(2.))
+                        .cursor_pointer()
+                        .hover(|style| style.bg(rgba(0xffffff24)))
+                        .on_click(cx.listener(move |this, _, _window, cx| {
+                            cx.stop_propagation();
+                            this.remove_tracked(&remove_id, cx);
+                        }))
+                        .child(
+                            Icon::new(IconName::Close)
+                                .size(px(11.))
+                                .text_color(rgb(C_MUTED)),
+                        ),
+                )
+                .into_any_element(),
+        )
+    }
+
     fn render_sidebar(&self, cx: &mut Context<Self>) -> AnyElement {
         let total = self.total_stats();
         let percent = if total.trackable == 0 {
@@ -384,10 +556,20 @@ impl AppView {
         } else {
             total.unlocked as f32 / total.trackable as f32
         };
+        let tracked_rows: Vec<AnyElement> = self
+            .tracked
+            .iter()
+            .filter_map(|id| self.tracked_row(id, cx))
+            .collect();
+        let tracked_empty = tracked_rows.is_empty();
+        let tracked_count = tracked_rows.len();
         div()
-            .w(px(246.))
+            .w(px(252.))
             .h_full()
             .flex_shrink_0()
+            .overflow_y_scrollbar()
+            .id("sidebar-scroll")
+            .pr(px(4.))
             .flex()
             .flex_col()
             .child(
@@ -425,47 +607,67 @@ impl AppView {
             )
             .child(self.nav_button(Category::Carri, cx))
             .child(
-                // Decorative event-compiler card echoes the game's Armory sidebar.
                 div()
-                    .mt(px(16.))
-                    .p(px(12.))
+                    .mt(px(18.))
                     .w_full()
-                    .rounded(px(2.))
-                    .border_1()
-                    .border_color(rgb(0x1d2025))
-                    .bg(rgb(0x0d0e11))
-                    .font_family(FONT_BODY)
-                    .text_size(px(9.5))
-                    .line_height(px(14.))
-                    .text_color(rgb(0x4f545e))
-                    .child("EVENT COMPILER // 5822177.03A")
+                    .flex()
+                    .flex_col()
                     .child(
                         div()
-                            .mt(px(6.))
-                            .text_color(rgb(0x666b76))
-                            .child("[SCHEMAS]"),
-                    )
-                    .child(div().child("WAITING FOR EXFIL —"))
-                    .child(div().child("ARMORY UNLOCKS SYNCED LOCALLY"))
-                    .child(div().mt(px(8.)).h(px(1.)).w_full().bg(rgb(0x1d2025)))
-                    .child(
-                        div()
-                            .mt(px(8.))
                             .flex()
                             .items_center()
                             .justify_between()
-                            .child(div().text_color(rgb(0x6f7480)).child("RUNNERS TRACKED"))
+                            .mb(px(8.))
+                            .child(
+                                div()
+                                    .font_family(FONT_LABEL)
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_size(px(10.5))
+                                    .line_height(px(14.))
+                                    .text_color(rgb(C_TEXT))
+                                    .child("TRACKED FOR SEARCH"),
+                            )
                             .child(
                                 div()
                                     .font_family(FONT_NUM)
-                                    .text_color(rgb(0x9da1a9))
-                                    .child("01"),
+                                    .text_size(px(11.))
+                                    .line_height(px(14.))
+                                    .text_color(rgb(if tracked_empty { C_DIM } else { C_LIME }))
+                                    .child(format!("{tracked_count:02}")),
                             ),
-                    ),
+                    )
+                    .when(tracked_empty, |this| {
+                        this.child(
+                            div()
+                                .p(px(10.))
+                                .w_full()
+                                .rounded(px(2.))
+                                .border_1()
+                                .border_color(rgb(0x1f2227))
+                                .bg(rgb(0x0e0f12))
+                                .font_family(FONT_BODY)
+                                .text_size(px(10.))
+                                .line_height(px(15.))
+                                .text_color(rgb(C_DIM))
+                                .child(
+                                    "No active targets. Select an item, then press TRACK FOR SEARCH in the Featured panel.",
+                                ),
+                        )
+                    })
+                    .when(!tracked_empty, |this| {
+                        this.child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .gap(px(5.))
+                                .w_full()
+                                .children(tracked_rows),
+                        )
+                    }),
             )
-            .child(div().flex_1())
             .child(
                 div()
+                    .mt(px(16.))
                     .p(px(12.))
                     .w_full()
                     .rounded(px(2.))
@@ -607,11 +809,23 @@ impl AppView {
         }
 
         if !is_default {
+            // The check / X badge is its own hit target: clicking it toggles the
+            // schema without selecting the card; clicking the card body only selects.
+            let badge_id = item.id.clone();
             card = card.child(
                 div()
+                    .id(format!("status-toggle-{}", item.id))
                     .absolute()
-                    .top(px(6.))
-                    .right(px(6.))
+                    .top(px(2.))
+                    .right(px(2.))
+                    .p(px(4.))
+                    .rounded(px(3.))
+                    .cursor_pointer()
+                    .hover(|style| style.bg(rgba(0xffffff24)))
+                    .on_click(cx.listener(move |this, _, _window, cx| {
+                        cx.stop_propagation();
+                        this.toggle_item_by_id(&badge_id, cx);
+                    }))
                     .child(status_badge(unlocked, if wide { 24. } else { 22. })),
             );
         }
@@ -674,7 +888,7 @@ impl AppView {
         let id = item.id.clone();
         card.on_click(cx.listener(move |this, _, window, cx| {
             window.focus(&this.focus_handle, cx);
-            this.handle_item_click(&id, cx);
+            this.select_item(&id, cx);
         }))
         .into_any_element()
     }
@@ -951,6 +1165,82 @@ impl AppView {
         panel.into_any_element()
     }
 
+    fn track_button(&self, cx: &mut Context<Self>) -> AnyElement {
+        let Some(index) = self.selected else {
+            return div()
+                .mt(px(10.))
+                .w_full()
+                .h(px(32.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .rounded(px(2.))
+                .border_1()
+                .border_color(rgb(0x1f2227))
+                .bg(rgb(0x111317))
+                .font_family(FONT_LABEL)
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(8.6))
+                .line_height(px(12.))
+                .text_color(rgb(C_DIM))
+                .child("SELECT AN ITEM TO TRACK FOR SEARCH")
+                .into_any_element();
+        };
+        let item = &self.items[index];
+        let tracked = self.tracked.iter().any(|id| id == &item.id);
+        let id = item.id.clone();
+        let (label, icon, bg, border, fg, hover_bg) = if tracked {
+            (
+                "TRACKED FOR SEARCH · CLICK TO REMOVE",
+                IconName::Check,
+                0x121a0c,
+                0x3d5a16,
+                C_LIME,
+                0x1a270e,
+            )
+        } else {
+            (
+                "TRACK FOR SEARCH",
+                IconName::Plus,
+                0x17191d,
+                0x343842,
+                C_TEXT,
+                0x202329,
+            )
+        };
+        div()
+            .id("tracked-toggle")
+            .mt(px(10.))
+            .w_full()
+            .h(px(32.))
+            .flex()
+            .items_center()
+            .justify_center()
+            .gap(px(7.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(border))
+            .bg(rgb(bg))
+            .cursor_pointer()
+            .hover(move |style| {
+                style
+                    .bg(rgb(hover_bg))
+                    .border_color(rgb(if tracked { 0x5c8121 } else { 0x555b66 }))
+            })
+            .font_family(FONT_LABEL)
+            .font_weight(FontWeight::BOLD)
+            .text_size(px(9.2))
+            .line_height(px(12.))
+            .text_color(rgb(fg))
+            .on_click(cx.listener(move |this, _, window, cx| {
+                window.focus(&this.focus_handle, cx);
+                this.toggle_tracked(&id, cx);
+            }))
+            .child(Icon::new(icon).size(px(13.)).text_color(rgb(fg)))
+            .child(label)
+            .into_any_element()
+    }
+
     fn render_featured(&self, cx: &mut Context<Self>) -> AnyElement {
         let total = self.total_stats();
         let overall = if total.trackable == 0 {
@@ -1013,7 +1303,7 @@ impl AppView {
             .child(
                 div()
                     .mt(px(8.))
-                    .mb(px(14.))
+                    .mb(px(0.))
                     .flex()
                     .items_center()
                     .justify_between()
@@ -1026,7 +1316,15 @@ impl AppView {
                     ))
                     .child(format!("{} DEFAULT", total.defaults)),
             )
-            .child(div().h(px(1.)).w_full().bg(rgb(0x1e2126)).mb(px(14.)))
+            .child(self.track_button(cx))
+            .child(
+                div()
+                    .mt(px(12.))
+                    .h(px(1.))
+                    .w_full()
+                    .bg(rgb(0x1e2126))
+                    .mb(px(12.)),
+            )
             .child(body)
             .when_some(self.selected, |this, index| {
                 let item = &self.items[index];
@@ -1132,7 +1430,7 @@ impl AppView {
                             .text_size(px(11.5))
                             .line_height(px(17.))
                             .text_color(rgb(C_MUTED))
-                            .child("Click an Armory item to inspect its schema tiers, or toggle it when you extract the schema."),
+                            .child("Click an item to inspect it. Use its check / X badge to toggle a schema, and TRACK FOR SEARCH to add it to your active targets."),
                     ),
             )
             .child(
@@ -1160,12 +1458,12 @@ impl AppView {
                     .child(legend_row(
                         status_badge(true, 22.),
                         "SCHEMA UNLOCKED",
-                        "Full-colour item with a green check. Click to mark it missing again.",
+                        "Full-colour item with a green check. Click its check to mark it missing again.",
                     ))
                     .child(legend_row(
                         status_badge(false, 22.),
                         "SCHEMA MISSING",
-                        "Dimmed item with a red X. Click to mark the schema as extracted.",
+                        "Dimmed item with a red X. Click its X to mark the schema as extracted.",
                     ))
                     .child(legend_row(
                         div()
@@ -1603,6 +1901,148 @@ impl AppView {
                 ),
         );
 
+        // Possible spawns (maps + events), populated from data/spawns.json.
+        let spawns: &[Spawn] = self.spawns.get(&item.id).map(Vec::as_slice).unwrap_or(&[]);
+        let spawns_heading = if spawns.is_empty() {
+            "POSSIBLE SPAWNS".to_string()
+        } else {
+            format!(
+                "POSSIBLE SPAWNS  ·  {} {}",
+                spawns.len(),
+                if spawns.len() == 1 {
+                    "LOCATION"
+                } else {
+                    "LOCATIONS"
+                }
+            )
+        };
+        let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
+            div()
+                .font_family(FONT_LABEL)
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(10.))
+                .line_height(px(14.))
+                .text_color(rgb(C_DIM))
+                .child(spawns_heading),
+        );
+        if spawns.is_empty() {
+            spawns_block = spawns_block.child(
+                div()
+                    .mt(px(8.))
+                    .w_full()
+                    .px(px(10.))
+                    .py(px(8.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x24272d))
+                    .bg(rgb(0x111317))
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(8.6))
+                            .line_height(px(12.))
+                            .text_color(rgb(C_MUTED))
+                            .child("NO SPAWN DATA YET"),
+                    )
+                    .child(
+                        div()
+                            .mt(px(4.))
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.))
+                            .line_height(px(16.5))
+                            .text_color(rgb(C_DIM))
+                            .child("Map and event reports will appear here once they are added."),
+                    ),
+            );
+        } else {
+            let rows = spawns.iter().map(|spawn| {
+                let mut chips = div().flex().items_center().flex_wrap().gap(px(5.)).child(
+                    div()
+                        .px(px(6.))
+                        .py(px(3.))
+                        .rounded(px(2.))
+                        .border_1()
+                        .border_color(rgb(0x3d5a16))
+                        .bg(rgb(0x18220d))
+                        .font_family(FONT_LABEL)
+                        .font_weight(FontWeight::BOLD)
+                        .text_size(px(8.))
+                        .line_height(px(11.))
+                        .text_color(rgb(C_LIME))
+                        .child(spawn.map.to_uppercase()),
+                );
+                if let Some(event) = &spawn.event {
+                    chips = chips.child(
+                        div()
+                            .px(px(6.))
+                            .py(px(3.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x5a3222))
+                            .bg(rgb(0x241611))
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(8.))
+                            .line_height(px(11.))
+                            .text_color(rgb(C_ORANGE))
+                            .child(event.to_uppercase()),
+                    );
+                }
+                if let Some(tier) = &spawn.tier {
+                    let color = rarity_color(tier);
+                    chips = chips.child(
+                        div()
+                            .px(px(6.))
+                            .py(px(3.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(color.opacity(0.5))
+                            .bg(color.opacity(0.13))
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(8.))
+                            .line_height(px(11.))
+                            .text_color(color)
+                            .child(tier.to_uppercase()),
+                    );
+                }
+                let mut row = div()
+                    .w_full()
+                    .px(px(8.))
+                    .py(px(7.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x24272d))
+                    .bg(rgb(0x111317))
+                    .flex()
+                    .flex_col()
+                    .gap(px(5.))
+                    .child(chips);
+                if let Some(note) = spawn.note.as_ref().filter(|note| !note.trim().is_empty()) {
+                    row = row.child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.5))
+                            .line_height(px(15.5))
+                            .text_color(rgb(C_MUTED))
+                            .child(note.clone()),
+                    );
+                }
+                row.into_any_element()
+            });
+            spawns_block = spawns_block.child(
+                div()
+                    .mt(px(8.))
+                    .w_full()
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.))
+                    .children(rows),
+            );
+        }
+        view = view.child(spawns_block);
+
         view.into_any_element()
     }
 
@@ -1857,11 +2297,14 @@ impl AppView {
                     .text_size(px(10.5))
                     .text_color(rgb(C_MUTED))
                     .child(kbd("CLICK"))
+                    .child("select item")
+                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
+                    .child(kbd("CHECK / X"))
                     .child("toggle schema")
-                    .child(div().mx(px(5.)).text_color(rgb(0x3a3e46)).child("/"))
+                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
                     .child(kbd("F"))
-                    .child("search every category")
-                    .child(div().mx(px(5.)).text_color(rgb(0x3a3e46)).child("/"))
+                    .child("search all categories")
+                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
                     .child(kbd("ESC"))
                     .child("clear search"),
             )

@@ -8,6 +8,8 @@ An Armory-styled desktop tracker for **Marathon** schemas, built with Rust, [GPU
 
 - **511 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
 - **479 trackable schemas** and **32 default-available items**, confirmed against in-game Armory screenshots.
+- **Tracked for Search** — a persistent target list on every page, with a `TRACK FOR SEARCH` toggle in the Featured panel. Saved alongside progress.
+- **Possible spawns** — map / event / tier / note reports shown on each item detail; the system is wired to `data/spawns.json` and ready for spawn data.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory empty states — neither is unlocked through schemas.
 
 ### In-game section order and sorting
@@ -37,10 +39,12 @@ Sheet mod groups are merged into the in-game slot sections:
 
 | State | Look | Click |
 | --- | --- | --- |
-| **Default available** | Darkest card, dimmed art, diagonal hatch, `DEFAULT AVAILABLE` prompt | Selects and opens details; never toggles |
-| **Schema missing** | Grayed-out art (brighter than default, no hatch), red **X** badge | Marks the schema unlocked |
-| **Schema unlocked** | Full-colour art, lime **✓** badge, just the item and the check | Marks the schema missing again |
-| **Selected** | Lime outline (beige for defaults) | Opens the **Featured** panel |
+| **Default available** | Darkest card, dimmed art, diagonal hatch, `DEFAULT AVAILABLE` prompt | Card click selects and opens details; never toggles |
+| **Schema missing** | Grayed-out art (brighter than default, no hatch), red **X** badge | Card click selects; clicking the **X** badge (or the Featured button) marks the schema unlocked |
+| **Schema unlocked** | Full-colour art, lime **✓** badge, just the item and the check | Card click selects; clicking the **✓** badge (or the Featured button) marks the schema missing again |
+| **Selected** | Lime outline (beige for defaults) | Opens the **Featured** panel; the check / X badge is a separate hit target |
+
+Clicking a card body only selects the item. Schema state changes exclusively through the check / X badge on the card or the `MARK AS UNLOCKED` / `MARK AS MISSING` button in the Featured panel.
 
 The 32 defaults are 7 weapons, 3 chips, 8XS Base Pack, Protector V1, 5 standard consumables (Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit), 3 standard equipment items (Smoke Grenade, Ammo Crate, Claymore Mine), 3 standard implants and 9 standard cores. `Advanced Patch Kit` and `Advanced OS Debug` are trackable, not default. The list is asserted by `model::tests::screenshots_defaults_are_marked`.
 
@@ -53,6 +57,27 @@ The search box sits in the Armory header and searches **every category at once**
 - `enhanced` → 176 matches across all 5 categories
 
 Press `F`, `/` or `Ctrl+F` to focus search, `Esc` to clear it, or use the inline clear button. Results are grouped as `CATEGORY / SECTION` so cross-category hits are obvious.
+
+### Tracked for search
+
+`TRACKED FOR SEARCH` is a top-level list in the left sidebar and stays visible on every tab and in search results. Select any item and press `TRACK FOR SEARCH` under the Featured progress summary to add it; press again (or the small × on a row) to remove it. Clicking a tracked row opens that item's Armory tab and selects it. The list keeps insertion order and is saved in the same local state file as unlocks.
+
+### Possible spawns
+
+Each item detail has a `POSSIBLE SPAWNS` block under the schema tiers. Reports live in `data/spawns.json` keyed by item id:
+
+```json
+{
+  "version": 1,
+  "spawns": {
+    "consumable-panacea-kit": [
+      { "map": "Outpost", "event": "Tick Queen", "tier": "Superior", "note": "optional" }
+    ]
+  }
+}
+```
+
+`map` is required; `event`, `tier` and `note` are optional. Rows render the map as a lime chip, the event as an orange chip, the tier in its rarity colour and any note underneath. Until data is added, every item shows `NO SPAWN DATA YET`. The spawn map is validated by unit tests (known item ids, non-empty map names).
 
 ### Featured panel
 
@@ -110,7 +135,7 @@ cargo run -- --search "explosive"
 cargo test
 ```
 
-Six model tests cover:
+Eight model tests cover:
 
 - dataset shape: 511 items, 32 defaults, 479 trackable, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
@@ -118,17 +143,19 @@ Six model tests cover:
 - common → rare ordering in every sorted section, plus rare → common for `CONSUMABLES`
 - cross-category, multi-word and accent-insensitive search
 - progress stats ignore defaults while still toggling tracked schemas
-- state save/load round-trip and corrupt-state recovery
+- tracked-for-search add / remove order, legacy state files without `tracked`, and corrupt-state recovery
+- spawn data keys resolve to known item ids and contain non-empty maps/events
 
 The built app was exercised through a Win32 harness and inspected via `PrintWindow` captures:
 
-- clicking non-default cards toggles state, updates progress, highlights selection and writes `state.json`
+- clicking a card body only selects it (no schema change); clicking the card's check / X badge toggles state without changing the selection and writes `state.json`
 - clicking default cards selects them without changing progress
+- `TRACK FOR SEARCH` adds/removes the selected item, the tracked list persists across tab changes, clicking a row opens its tab/item, and the row × removes it without switching pages
 - category buttons switch tabs and clear search/selection
 - `F` focuses search without typing `f` into the field; `Esc` clears the query
 - wheel scrolling works; scrolling is keyed per category/search generation
 - details, tier chips, cross-category search, empty states and the idle legend fit at the default 1440×900 window (1180×700 minimum)
-- screenshots in `docs/screenshots/` were taken from the running app with a seeded progress file (`250 / 479`) so all three card states are visible; a fresh state file starts at zero
+- screenshots in `docs/screenshots/` were taken from the running app with a seeded progress file (`250 / 479`, 2 tracked items) so all card states and the tracked list are visible; a fresh state file starts at zero
 
 ## Project layout
 
@@ -136,6 +163,7 @@ The built app was exercised through a Win32 harness and inspected via `PrintWind
 src/main.rs          GPUI/GPUI Kit views, styling, input, persistence wiring
 src/model.rs         data model, search, stats, state I/O, unit tests
 data/items.json      item catalogue in Armory section/sort order (511 entries)
+data/spawns.json     map/event spawn reports keyed by item id (empty, ready for data)
 data/source/         original BemSchemas.ods spreadsheet
 data/README.md       data provenance + naming/default/sorting rules
 assets/items/        item art from rhea.sarl (310 files)
@@ -157,3 +185,4 @@ GPUI Kit supplies the app/window bootstrap, theme, `Input`, `Icon` and scrollbar
 - All Marathon assets and content are © Bungie, Inc. This is an unofficial fan tool, not affiliated with Bungie. Fonts are included for visual parity with the game/Rhea; check their licences before redistributing the repo publicly.
 - Tracking is **per base item**, matching the spreadsheet — not per rarity tier. Higher-tier schemas are listed in the detail panel for context.
 - Data is a static snapshot; there is no live game sync. Items not yet indexed by rhea.sarl stay manually trackable.
+- `data/spawns.json` currently contains no reports; the schema and UI are implemented and waiting for map/event data.
