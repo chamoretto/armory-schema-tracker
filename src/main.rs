@@ -267,6 +267,8 @@ impl AppView {
             }
         })];
 
+        let focus_handle = cx.focus_handle();
+        window.focus(&focus_handle, cx);
         Self {
             items: data.items,
             assets: asset_root(),
@@ -279,7 +281,7 @@ impl AppView {
             spawns: parse_spawns().spawns,
             search,
             query,
-            focus_handle: cx.focus_handle(),
+            focus_handle,
             scroll_generation: 0,
             strip_shortcut_char: None,
             _subscriptions: subscriptions,
@@ -579,9 +581,10 @@ impl AppView {
                         .rounded(px(2.))
                         .cursor_pointer()
                         .hover(|style| style.bg(rgba(0xffffff24)))
-                        .on_click(cx.listener(move |this, _, _window, cx| {
+                        .on_click(cx.listener(move |this, _, window, cx| {
                             cx.stop_propagation();
                             this.remove_tracked(&remove_id, cx);
+                            window.focus(&this.focus_handle, cx);
                         }))
                         .child(
                             Icon::new(IconName::Close)
@@ -927,10 +930,11 @@ impl AppView {
                     .rounded(px(3.))
                     .cursor_pointer()
                     .hover(|style| style.bg(rgba(0xffffff24)))
-                    .on_click(cx.listener(move |this, _, _window, cx| {
+                    .on_click(cx.listener(move |this, _, window, cx| {
                         cx.stop_propagation();
                         let tier = multi.then_some(tier_owned.as_str());
                         this.toggle_item_tier(&badge_id, tier, cx);
+                        window.focus(&this.focus_handle, cx);
                     }))
                     .child(status_badge(tier_is_unlocked, tier, badge_size));
                 if multi {
@@ -2512,6 +2516,10 @@ impl AppView {
                     .border_color(search_border)
                     .bg(rgb(0x14161a))
                     .overflow_hidden()
+                    .id("search-box")
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        this.focus_search(window, cx);
+                    }))
                     .child(
                         div()
                             .pl(px(10.))
@@ -2550,6 +2558,8 @@ impl AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(10.))
                             .text_color(rgb(C_DIM))
+                            .cursor_pointer()
+                            .hover(|style| style.bg(rgba(0xffffff1a)))
                             .child("F"),
                     ),
             )

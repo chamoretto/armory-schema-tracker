@@ -567,7 +567,7 @@ mod tests {
     #[test]
     fn dataset_has_expected_shape() {
         let data = data();
-        assert_eq!(data.items.len(), 511);
+        assert_eq!(data.items.len(), 506);
         assert_eq!(data.items.iter().filter(|i| i.default).count(), 32);
         let mut ids = BTreeSet::new();
         for item in &data.items {
@@ -579,9 +579,9 @@ mod tests {
             assert!(!item.image.is_empty(), "{} has no image", item.name);
         }
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
-        assert_eq!(data.items.iter().filter(|item| !item.default).count(), 479);
+        assert_eq!(data.items.iter().filter(|item| !item.default).count(), 474);
         assert_eq!(stats.defaults, 32);
-        assert_eq!(stats.trackable, 733);
+        assert_eq!(stats.trackable, 728);
         assert_eq!(stats.unlocked, 0);
     }
 

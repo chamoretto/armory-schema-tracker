@@ -6,8 +6,8 @@ An Armory-styled desktop tracker for **Marathon** schemas, built with Rust, [GPU
 
 ## What it tracks
 
-- **511 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
-- **479 trackable items (733 schema tiers)** and **32 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
+- **506 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
+- **474 trackable items (728 schema tiers)** and **32 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
 - **Tracked for Search** — a persistent target list on every page, with a `TRACK FOR SEARCH` toggle in the Featured panel. Saved alongside progress.
 - **Possible spawns** — map / event / tier / note reports shown on each item detail; the system is wired to `data/spawns.json` and ready for spawn data.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory empty states — neither is unlocked through schemas.
@@ -131,7 +131,7 @@ The catalogue is built from an `ijson::IValue` DOM and stored in compact field t
 - Unused resident fields (`schema_slugs`, `price`) were dropped from the runtime `Item`; `spawns.json` uses the same ijson → `IString`/`SmallVec` path.
 - `items.json` is parsed once at startup through `ijson`, then the DOM is dropped; the interned handles kept by `Item` stay shared.
 
-Measured with the test-only counting allocator on Windows (511 items):
+Measured with the test-only counting allocator on Windows (original 511-item catalogue):
 
 | representation | live bytes | live blocks |
 | --- | ---: | ---: |
@@ -161,7 +161,7 @@ cargo run
 
 Dependencies are compiled with `opt-level = 2` even in the dev profile, so the app is smooth while staying quick to rebuild. For a standalone executable, use `cargo build --release`.
 
-A fresh launch starts at `0 / 733` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
+A fresh launch starts at `0 / 728` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
 
 - Windows: `%APPDATA%\marathon-schema-tracker\state.json`
 - macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
@@ -188,7 +188,7 @@ cargo test
 
 Eleven model tests cover:
 
-- dataset shape: 511 items, 32 defaults, 479 trackable items / 733 schema tiers, unique IDs, every item has an image
+- dataset shape: 506 items, 32 defaults, 474 trackable items / 728 schema tiers, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
 - Armory section names and order for Weapons, Consumables, Implants and Cores
 - common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus rare → common for `CONSUMABLES`
@@ -217,7 +217,7 @@ The built app was exercised through a Win32 harness and inspected via `PrintWind
 ```
 src/main.rs          GPUI/GPUI Kit views, styling, input, persistence wiring
 src/model.rs         data model, search, stats, state I/O, unit tests
-data/items.json      item catalogue in Armory section/sort order (511 entries)
+data/items.json      item catalogue in Armory section/sort order (506 entries)
 data/spawns.json     map/event spawn reports keyed by item id (empty, ready for data)
 data/source/         original BemSchemas.ods spreadsheet
 data/README.md       data provenance + naming/default/sorting rules

@@ -1,6 +1,6 @@
 # Data provenance
 
-- `items.json` contains the 511 unique items extracted from **Bem's Schema Checklist V1.3** (sheet tab `Schemas V1.3`, dated 2026-12-16). The original spreadsheet is kept at `source/BemSchemas.ods`.
+- `items.json` contains 506 unique items extracted from **Bem's Schema Checklist V1.3** (sheet tab `Schemas V1.3`, dated 2026-12-16); the 5 "Inferior" variants were removed because their schemas are inaccessible in game. The original spreadsheet is kept at `source/BemSchemas.ods`.
 - The sheet repeats several implant and weapon-mod rows (copied dropdown ranges); `items.json` de-duplicates them per category and section.
 - Images, rarities, descriptions and schema-tier information come from [rhea.sarl](https://rhea.sarl) (items + schemas indexes, retrieved 2026-12-17). Weapon renders were composed from rhea's layered weapon images.
 - Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
