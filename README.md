@@ -121,6 +121,30 @@ Clicking any card opens its detail view on the right:
 
 More captures: [Weapons top](docs/screenshots/armory-weapons.webp) · [Cores](docs/screenshots/cores.webp) · [Implants](docs/screenshots/implants.webp) · [Shields/Backpacks](docs/screenshots/shields-backpacks.webp) · [Darksight Lens / mod rarity detail](docs/screenshots/featured-mod-rarities.webp) · [Salvage empty state](docs/screenshots/salvage-empty.webp).
 
+## Memory layout
+
+The catalogue is built from an `ijson::IValue` DOM and stored in compact field types, following the measurements in silv's `docs/memory-benchmarks.md` (there ijson cut a log-record layer from ~4.8 KB to ~1.25 KB per record):
+
+- **`ijson::IString`** (8-byte interned handle) for low-cardinality text — category, section, kind, slot, rarity, image, type text and schema tiers — so repeated values are stored once.
+- **`CompactString`** for unique per-item text (id, name, description): short values stay inline (≤24 B) and long descriptions avoid intern-table overhead.
+- **`SmallVec<[IString; 4]>`** for schema tiers, replacing one heap `Vec` allocation per item with an inline 40-byte array. `display_tiers` also returns a stack `SmallVec<[&str; 4]>` instead of cloning `Vec<String>` for every card rendered.
+- Unused resident fields (`schema_slugs`, `price`) were dropped from the runtime `Item`; `spawns.json` uses the same ijson → `IString`/`SmallVec` path.
+- `items.json` is parsed once at startup through `ijson`, then the DOM is dropped; the interned handles kept by `Item` stay shared.
+
+Measured with the test-only counting allocator on Windows (511 items):
+
+| representation | live bytes | live blocks |
+| --- | ---: | ---: |
+| old `serde_json` typed structs (`String`/`Vec`) | 345,156 B | 6,575 |
+| ijson + `CompactString` + `SmallVec` | ≈181 KB (181–182k B) | ≈1,350 |
+| reduction | **≈-47%** | **≈-79.5%** |
+
+Cumulative startup allocations are roughly flat (≈6,589 → ≈6,120, ≈-7%) because the ijson parse and interning still allocate transiently; the win is in resident memory and fragmentation. Exact bytes vary by a few hundred between runs because of intern-table ordering. Reproduce the report with:
+
+```sh
+cargo test memory_report -- --ignored --test-threads=1 --nocapture
+```
+
 ## Run
 
 Requires a recent stable Rust toolchain (tested with Rust 1.100 on Windows 11).
@@ -166,6 +190,7 @@ Ten model tests cover:
 - the 12 compact weapon tiles and the 20 full-width weapon tiles
 - cross-category, multi-word and accent-insensitive search
 - progress stats ignore defaults while still toggling tracked schemas
+- ignored `memory_report` test with a counting allocator: asserts the optimized catalogue stays under 70% of legacy live bytes and under one third of legacy live blocks
 - tracked-for-search add / remove order, legacy state files without `tracked`, and corrupt-state recovery
 - spawn data keys resolve to known item ids and contain non-empty maps/events
 
@@ -197,7 +222,7 @@ assets/patterns/     diagonal hatch tiles for default items
 docs/screenshots/    captures of the running app
 ```
 
-GPUI Kit supplies the app/window bootstrap, theme, `Input`, `Icon` and scrollbars; the custom Armory surfaces are built from GPUI primitives. Fonts and item art are bundled locally so the app runs without network access.
+GPUI Kit supplies the app/window bootstrap, theme, `Input`, `Icon` and scrollbars; the custom Armory surfaces are built from GPUI primitives. `ijson`, `compact_str` and `smallvec` back the compact catalogue described under [Memory layout](#memory-layout). Fonts and item art are bundled locally so the app runs without network access.
 
 ## Data, credits and caveats
 

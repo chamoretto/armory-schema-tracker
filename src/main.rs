@@ -1,3 +1,7 @@
+#[cfg(test)]
+#[global_allocator]
+static ALLOC: model::alloc_counter::Counting = model::alloc_counter::Counting;
+
 mod model;
 
 use gpui_kit::component::input::{Input, InputEvent, InputState};
@@ -7,10 +11,11 @@ use gpui_kit::component::{Icon, IconName};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
-    Category, DATA_JSON, DataFile, Item, Spawn, TrackerState, asset_root, category_of,
-    filter_items, is_compact_weapon, load_state, parse_spawns, save_state, state_path, stats_for,
-    toggle_tracked,
+    Category, DATA_JSON, Item, Spawn, SpawnMap, TrackerState, asset_root, category_of,
+    filter_items, is_compact_weapon, load_data, load_state, parse_spawns, save_state, state_path,
+    stats_for, toggle_tracked,
 };
+use smallvec::SmallVec;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
@@ -85,11 +90,13 @@ fn rarity_color(rarity: &str) -> Rgba {
 
 /// Rarity tiers shown by a card: schema weapons and attachment mods use their
 /// schema tiers; chips and every other item use their single base rarity.
-fn display_tiers(item: &Item) -> Vec<String> {
+fn display_tiers(item: &Item) -> SmallVec<[&str; 4]> {
     if matches!(item.kind.as_str(), "weapon" | "mod") && !item.schema_tiers.is_empty() {
-        item.schema_tiers.clone()
+        item.schema_tiers.iter().map(|tier| tier.as_str()).collect()
     } else {
-        vec![item.rarity.clone()]
+        let mut tiers = SmallVec::new();
+        tiers.push(item.rarity.as_str());
+        tiers
     }
 }
 
@@ -173,7 +180,7 @@ struct AppView {
     active_category: Category,
     selected: Option<usize>,
     tracked: Vec<String>,
-    spawns: std::collections::BTreeMap<String, Vec<Spawn>>,
+    spawns: SpawnMap,
     search: Entity<InputState>,
     query: String,
     focus_handle: FocusHandle,
@@ -184,14 +191,14 @@ struct AppView {
 
 impl AppView {
     fn new(window: &mut Window, cx: &mut Context<Self>, cli: Cli) -> Self {
-        let data: DataFile = serde_json::from_str(DATA_JSON).expect("embedded item data is valid");
+        let data = load_data(DATA_JSON);
         let state_file = state_path();
         let saved = load_state(&state_file);
         let unlocked = saved.unlocked;
         let tracked = saved
             .tracked
             .into_iter()
-            .filter(|id| data.items.iter().any(|item| &item.id == id))
+            .filter(|id| data.items.iter().any(|item| item.id.as_str() == id))
             .collect();
         let selected = cli
             .select
@@ -271,7 +278,7 @@ impl AppView {
     }
 
     fn item_index(&self, id: &str) -> Option<usize> {
-        self.items.iter().position(|item| item.id == id)
+        self.items.iter().position(|item| item.id.as_str() == id)
     }
 
     /// Clicking the card body only selects the item. Schema state is toggled
@@ -290,8 +297,9 @@ impl AppView {
         if self.items[index].default {
             return;
         }
-        if !self.unlocked.remove(&self.items[index].id) {
-            self.unlocked.insert(self.items[index].id.clone());
+        if !self.unlocked.remove(self.items[index].id.as_str()) {
+            self.unlocked
+                .insert(self.items[index].id.as_str().to_owned());
         }
         self.persist();
         cx.notify();
@@ -448,7 +456,7 @@ impl AppView {
         let index = self.item_index(id)?;
         let item = &self.items[index];
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
         let selected = self.selected == Some(index);
         let row_id = item.id.clone();
         let remove_id = item.id.clone();
@@ -526,7 +534,7 @@ impl AppView {
                                     rgb(C_TEXT_SOFT)
                                 })
                                 .truncate()
-                                .child(item.name.to_uppercase()),
+                                .child(item.name.as_str().to_uppercase()),
                         )
                         .child(
                             div()
@@ -740,7 +748,7 @@ impl AppView {
     ) -> AnyElement {
         let item = &self.items[index];
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
         let selected = self.selected == Some(index);
         let weapon_card = full_weapon || compact_weapon;
         let w = if full_weapon {
@@ -774,7 +782,7 @@ impl AppView {
             (264.0, 94.0)
         } else if compact_weapon {
             (127.0, 80.0)
-        } else if item.kind == "implant" {
+        } else if item.kind.as_str() == "implant" {
             // Cropped implant art: slightly larger than normal items, centred
             // in the tile like the in-game icon.
             (94.0, 68.0)
@@ -783,7 +791,7 @@ impl AppView {
         };
         let bottom_pad = if weapon_card {
             12.0
-        } else if item.kind == "implant" {
+        } else if item.kind.as_str() == "implant" {
             0.0
         } else {
             14.0
@@ -956,7 +964,7 @@ impl AppView {
             .text_size(px(name_size))
             .line_height(px(name_line))
             .text_color(rgb(name_color))
-            .child(item.name.to_uppercase());
+            .child(item.name.as_str().to_uppercase());
         if is_default {
             label = label.child(
                 div()
@@ -1048,7 +1056,7 @@ impl AppView {
             let label = if searching {
                 format!("{}  /  {}", category_of(item).label(), item.section)
             } else {
-                item.section.clone()
+                item.section.to_string()
             };
             match groups.last_mut() {
                 Some((last_label, indices)) if *last_label == label => indices.push(*index),
@@ -1125,14 +1133,14 @@ impl AppView {
                 let weapon_group = !searching
                     && indices
                         .iter()
-                        .any(|&index| self.items[index].kind == "weapon");
+                        .any(|&index| self.items[index].kind.as_str() == "weapon");
                 let card_grid = if weapon_group {
                     // Armory weapon grid: big tiles first, then compact weapons
                     // (and standard chips) start on a fresh row below.
                     let mut big = Vec::new();
                     let mut small = Vec::new();
                     for &index in indices {
-                        let is_weapon = self.items[index].kind == "weapon";
+                        let is_weapon = self.items[index].kind.as_str() == "weapon";
                         let compact = is_weapon && is_compact_weapon(&self.items[index].name);
                         if is_weapon && !compact {
                             big.push(self.card(index, true, false, cx));
@@ -1633,7 +1641,7 @@ impl AppView {
 
     fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let is_default = item.default;
-        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let unlocked = !is_default && self.unlocked.contains(item.id.as_str());
         let tiers = item.schema_tiers.clone();
         let tier_colors_wanted = display_tiers(item);
         let primary = primary_rarity(item).to_string();
@@ -1682,16 +1690,16 @@ impl AppView {
                 linear_color_stop(rgb(0x0c0d10).opacity(0.95), 0.84),
             ))
         };
-        let preview_w = if item.kind == "weapon" {
+        let preview_w = if item.kind.as_str() == "weapon" {
             220.0
-        } else if item.kind == "implant" {
+        } else if item.kind.as_str() == "implant" {
             154.0
         } else {
             132.0
         };
-        let preview_h = if item.kind == "weapon" {
+        let preview_h = if item.kind.as_str() == "weapon" {
             92.0
-        } else if item.kind == "implant" {
+        } else if item.kind.as_str() == "implant" {
             118.0
         } else {
             108.0
@@ -1825,7 +1833,7 @@ impl AppView {
                     .text_size(px(18.))
                     .line_height(px(23.))
                     .text_color(rgb(C_TEXT))
-                    .child(item.name.to_uppercase()),
+                    .child(item.name.as_str().to_uppercase()),
             )
             .child(
                 div()
@@ -1987,11 +1995,8 @@ impl AppView {
             "The base item is always available. Higher-tier versions can still appear as schemas, but they don't gate the default stock."
         } else if tiers.is_empty() {
             "This item isn't in the rhea.sarl schema index yet. It stays trackable manually."
-        } else if let Some(slug) = item.schema_slugs.first() {
-            let _ = slug;
-            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per item, not per tier."
         } else {
-            "Extract any listed tier to unlock this item in the Armory."
+            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per item, not per tier."
         };
         view = view.child(
             div()
@@ -2060,7 +2065,11 @@ impl AppView {
         );
 
         // Possible spawns (maps + events), populated from data/spawns.json.
-        let spawns: &[Spawn] = self.spawns.get(&item.id).map(Vec::as_slice).unwrap_or(&[]);
+        let spawns: &[Spawn] = self
+            .spawns
+            .get(item.id.as_str())
+            .map(SmallVec::as_slice)
+            .unwrap_or(&[]);
         let spawns_heading = if spawns.is_empty() {
             "POSSIBLE SPAWNS".to_string()
         } else {
@@ -2184,7 +2193,7 @@ impl AppView {
                             .text_size(px(10.5))
                             .line_height(px(15.5))
                             .text_color(rgb(C_MUTED))
-                            .child(note.clone()),
+                            .child(note.to_string()),
                     );
                 }
                 row.into_any_element()

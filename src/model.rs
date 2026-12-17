@@ -1,4 +1,7 @@
+use compact_str::CompactString;
+use ijson::{IObject, IString, IValue};
 use serde::{Deserialize, Serialize};
+use smallvec::SmallVec;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io;
@@ -7,49 +10,99 @@ use std::path::{Path, PathBuf};
 pub const DATA_JSON: &str = include_str!("../data/items.json");
 pub const SPAWNS_JSON: &str = include_str!("../data/spawns.json");
 
-#[derive(Debug, Clone, Deserialize)]
+/// Item strings are `ijson::IString` handles (8 bytes, short strings inline,
+/// longer ones interned process-wide). Lists are inline `SmallVec`s because an
+/// item never has more than four schema tiers or slugs.
+pub type StringList = SmallVec<[IString; 4]>;
+
+#[derive(Debug, Clone)]
 pub struct Item {
-    pub id: String,
-    pub name: String,
-    pub category: String,
-    pub section: String,
-    pub kind: String,
-    #[serde(default)]
-    pub slot: String,
-    pub rarity: String,
-    #[serde(default)]
-    pub schema_tiers: Vec<String>,
-    #[serde(default)]
-    pub schema_slugs: Vec<String>,
-    #[serde(default)]
+    // Unique per-item text stays inline in CompactString (<= 24 B) instead of
+    // paying intern-table overhead.
+    pub id: CompactString,
+    pub name: CompactString,
+    pub description: CompactString,
+    // Low-cardinality text is interned by ijson and shared across all items.
+    pub category: IString,
+    pub section: IString,
+    pub kind: IString,
+    pub slot: IString,
+    pub rarity: IString,
+    pub image: IString,
+    pub type_text: IString,
+    pub schema_tiers: StringList,
     pub schema_indexed: bool,
-    #[serde(default)]
     pub default: bool,
-    pub image: String,
-    #[serde(default)]
-    pub description: String,
-    #[serde(default)]
-    pub type_text: String,
-    #[serde(default)]
-    #[allow(dead_code)]
-    pub price: Option<f64>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
-pub struct Meta {
-    #[allow(dead_code)]
-    pub sheet: String,
-    #[allow(dead_code)]
-    pub source: String,
-    #[allow(dead_code)]
-    pub generated: String,
-}
-
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone)]
 pub struct DataFile {
-    #[allow(dead_code)]
-    pub meta: Meta,
     pub items: Vec<Item>,
+}
+
+fn field_string(object: &IObject, key: &str) -> IString {
+    object
+        .get(key)
+        .and_then(|value| value.as_string())
+        .cloned()
+        .unwrap_or_default()
+}
+
+fn field_compact(object: &IObject, key: &str) -> CompactString {
+    object
+        .get(key)
+        .and_then(|value| value.as_string())
+        .map(|value| CompactString::from(value.as_str()))
+        .unwrap_or_default()
+}
+
+fn optional_string(object: &IObject, key: &str) -> Option<IString> {
+    object.get(key).and_then(|value| value.as_string()).cloned()
+}
+
+fn field_bool(object: &IObject, key: &str) -> bool {
+    object
+        .get(key)
+        .and_then(|value| value.to_bool())
+        .unwrap_or(false)
+}
+
+fn field_strings(object: &IObject, key: &str) -> StringList {
+    let mut out = StringList::new();
+    if let Some(values) = object.get(key).and_then(|value| value.as_array()) {
+        out.extend(values.iter().filter_map(|value| value.as_string().cloned()));
+    }
+    out
+}
+
+/// Parses the embedded catalogue through an `ijson::IValue` DOM. The DOM is
+/// dropped right away; the compact `Item` values keep the interned strings.
+pub fn load_data(json: &str) -> DataFile {
+    let root: IValue = serde_json::from_str(json).expect("embedded item data is valid JSON");
+    let values = root
+        .get("items")
+        .and_then(|value| value.as_array())
+        .expect("item data has an items array");
+    let mut items = Vec::with_capacity(values.len());
+    for value in values.iter() {
+        let object = value.as_object().expect("item entry is an object");
+        items.push(Item {
+            id: field_compact(object, "id"),
+            name: field_compact(object, "name"),
+            description: field_compact(object, "description"),
+            category: field_string(object, "category"),
+            section: field_string(object, "section"),
+            kind: field_string(object, "kind"),
+            slot: field_string(object, "slot"),
+            rarity: field_string(object, "rarity"),
+            image: field_string(object, "image"),
+            type_text: field_string(object, "type_text"),
+            schema_tiers: field_strings(object, "schema_tiers"),
+            schema_indexed: field_bool(object, "schema_indexed"),
+            default: field_bool(object, "default"),
+        });
+    }
+    DataFile { items }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -120,7 +173,7 @@ impl Category {
 }
 
 pub fn category_of(item: &Item) -> Category {
-    Category::from_slug(&item.category).unwrap_or(Category::Weapons)
+    Category::from_slug(item.category.as_str()).unwrap_or(Category::Weapons)
 }
 
 /// Weapon cards that use the half-width Armory tile (sidearms, SMGs and
@@ -212,7 +265,7 @@ pub fn stats_for<'a>(items: impl Iterator<Item = &'a Item>, unlocked: &BTreeSet<
             stats.defaults += 1;
         } else {
             stats.trackable += 1;
-            if unlocked.contains(&item.id) {
+            if unlocked.contains(item.id.as_str()) {
                 stats.unlocked += 1;
             }
         }
@@ -232,28 +285,59 @@ pub struct TrackerState {
 
 /// A reported spawn location. `event` covers named events/activities; `tier`
 /// and `note` are optional refinements (e.g. a Prestige-only drop).
-#[derive(Debug, Clone, Deserialize, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Spawn {
-    pub map: String,
-    #[serde(default)]
-    pub event: Option<String>,
-    #[serde(default)]
-    pub tier: Option<String>,
-    #[serde(default)]
-    pub note: Option<String>,
+    pub map: IString,
+    pub event: Option<IString>,
+    pub tier: Option<IString>,
+    pub note: Option<IString>,
 }
 
-#[derive(Debug, Clone, Default, Deserialize)]
+pub type SpawnList = SmallVec<[Spawn; 2]>;
+pub type SpawnMap = BTreeMap<String, SpawnList>;
+
+#[derive(Debug, Clone, Default)]
 pub struct SpawnData {
-    #[serde(default)]
     #[allow(dead_code)]
     pub version: u32,
-    #[serde(default)]
-    pub spawns: BTreeMap<String, Vec<Spawn>>,
+    pub spawns: SpawnMap,
 }
 
+/// Parses `spawns.json` through the same compact ijson DOM as the catalogue.
 pub fn parse_spawns() -> SpawnData {
-    serde_json::from_str(SPAWNS_JSON).unwrap_or_default()
+    let Ok(root) = serde_json::from_str::<IValue>(SPAWNS_JSON) else {
+        return SpawnData::default();
+    };
+    let mut spawns = SpawnMap::new();
+    if let Some(entries) = root.get("spawns").and_then(|value| value.as_object()) {
+        for (item_id, value) in entries.iter() {
+            let mut locations = SpawnList::new();
+            if let Some(values) = value.as_array() {
+                for value in values.iter() {
+                    let Some(object) = value.as_object() else {
+                        continue;
+                    };
+                    let Some(map) = object.get("map").and_then(|value| value.as_string()) else {
+                        continue;
+                    };
+                    locations.push(Spawn {
+                        map: map.clone(),
+                        event: optional_string(object, "event"),
+                        tier: optional_string(object, "tier"),
+                        note: optional_string(object, "note"),
+                    });
+                }
+            }
+            spawns.insert(item_id.as_str().to_owned(), locations);
+        }
+    }
+    SpawnData {
+        version: root
+            .get("version")
+            .and_then(|value| value.to_u32())
+            .unwrap_or(1),
+        spawns,
+    }
 }
 
 /// Adds an item to the tracked-for-search list, or removes it if already there.
@@ -332,11 +416,83 @@ pub fn asset_root() -> PathBuf {
 }
 
 #[cfg(test)]
+pub mod alloc_counter {
+    use std::alloc::{GlobalAlloc, Layout, System};
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    pub struct Counting;
+
+    static LIVE: AtomicUsize = AtomicUsize::new(0);
+    static BLOCKS: AtomicUsize = AtomicUsize::new(0);
+    static ALLOCS: AtomicUsize = AtomicUsize::new(0);
+
+    #[derive(Clone, Copy)]
+    pub struct Snapshot {
+        pub live: usize,
+        pub blocks: usize,
+        pub allocs: usize,
+    }
+
+    #[inline]
+    fn record_alloc(size: usize) {
+        LIVE.fetch_add(size, Ordering::Relaxed);
+        BLOCKS.fetch_add(1, Ordering::Relaxed);
+        ALLOCS.fetch_add(1, Ordering::Relaxed);
+    }
+
+    unsafe impl GlobalAlloc for Counting {
+        unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+            let ptr = unsafe { System.alloc(layout) };
+            if !ptr.is_null() {
+                record_alloc(layout.size());
+            }
+            ptr
+        }
+
+        unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
+            let ptr = unsafe { System.alloc_zeroed(layout) };
+            if !ptr.is_null() {
+                record_alloc(layout.size());
+            }
+            ptr
+        }
+
+        unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+            LIVE.fetch_sub(layout.size(), Ordering::Relaxed);
+            BLOCKS.fetch_sub(1, Ordering::Relaxed);
+            unsafe { System.dealloc(ptr, layout) }
+        }
+
+        unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
+            let new_ptr = unsafe { System.realloc(ptr, layout, new_size) };
+            if !new_ptr.is_null() {
+                if new_size >= layout.size() {
+                    LIVE.fetch_add(new_size - layout.size(), Ordering::Relaxed);
+                } else {
+                    LIVE.fetch_sub(layout.size() - new_size, Ordering::Relaxed);
+                }
+                ALLOCS.fetch_add(1, Ordering::Relaxed);
+            }
+            new_ptr
+        }
+    }
+
+    /// Live bytes, live allocation blocks and cumulative allocations.
+    pub fn snapshot() -> Snapshot {
+        Snapshot {
+            live: LIVE.load(Ordering::Relaxed),
+            blocks: BLOCKS.load(Ordering::Relaxed),
+            allocs: ALLOCS.load(Ordering::Relaxed),
+        }
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
     fn data() -> DataFile {
-        serde_json::from_str(DATA_JSON).expect("items.json parses")
+        load_data(DATA_JSON)
     }
 
     #[test]
@@ -346,7 +502,11 @@ mod tests {
         assert_eq!(data.items.iter().filter(|i| i.default).count(), 32);
         let mut ids = BTreeSet::new();
         for item in &data.items {
-            assert!(ids.insert(item.id.clone()), "duplicate id {}", item.id);
+            assert!(
+                ids.insert(item.id.as_str().to_owned()),
+                "duplicate id {}",
+                item.id
+            );
             assert!(!item.image.is_empty(), "{} has no image", item.name);
         }
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
@@ -395,15 +555,15 @@ mod tests {
             let item = data
                 .items
                 .iter()
-                .find(|i| i.name == name)
+                .find(|i| i.name.as_str() == name)
                 .unwrap_or_else(|| panic!("missing {name}"));
             assert!(item.default, "{name} should be default available");
         }
         // Latest Armory correction: only five consumables are standard stock.
         for name in ["Advanced Patch Kit", "Advanced OS Debug"] {
-            let item = data.items.iter().find(|i| i.name == name).unwrap();
+            let item = data.items.iter().find(|i| i.name.as_str() == name).unwrap();
             assert!(!item.default, "{name} should be trackable, not default");
-            assert_eq!(item.section, "CONSUMABLES");
+            assert_eq!(item.section.as_str(), "CONSUMABLES");
         }
     }
 
@@ -515,36 +675,37 @@ mod tests {
         // weapons in WEAPONS; every other section uses size group 0.
         let mut prev: Option<(usize, usize, String)> = None;
         for item in data.items.iter() {
-            if item.section != current_section {
-                current_section = &item.section;
+            let section = item.section.as_str();
+            if section != current_section {
+                current_section = section;
                 prev = None;
             }
             let fixed_order = matches!(
-                item.section.as_str(),
+                section,
                 "STANDARD WEAPONS"
                     | "STANDARD CONSUMABLES"
                     | "STANDARD EQUIPMENT"
                     | "STANDARD IMPLANTS"
             );
-            let sorted_desc = item.section == "CONSUMABLES";
-            if fixed_order || item.section == "STANDARD CORES" {
+            let sorted_desc = section == "CONSUMABLES";
+            if fixed_order || section == "STANDARD CORES" {
                 prev = None;
                 continue;
             }
-            let size_group = if item.section == "WEAPONS" && is_compact_weapon(&item.name) {
+            let size_group = if section == "WEAPONS" && is_compact_weapon(&item.name) {
                 1
             } else {
                 0
             };
-            let value = if item.kind == "weapon" {
+            let value = if item.kind.as_str() == "weapon" {
                 rank(
                     item.schema_tiers
                         .first()
-                        .map(String::as_str)
-                        .unwrap_or(&item.rarity),
+                        .map(|tier| tier.as_str())
+                        .unwrap_or(item.rarity.as_str()),
                 )
             } else {
-                rank(&item.rarity)
+                rank(item.rarity.as_str())
             };
             let name = fold(&item.name);
             if sorted_desc {
@@ -587,7 +748,11 @@ mod tests {
             "KKV-9SD",
             "BRRT SMG",
         ];
-        let weapons: Vec<&Item> = data.items.iter().filter(|i| i.kind == "weapon").collect();
+        let weapons: Vec<&Item> = data
+            .items
+            .iter()
+            .filter(|i| i.kind.as_str() == "weapon")
+            .collect();
         assert_eq!(weapons.len(), 32);
         assert_eq!(expected.len(), 12);
         for weapon in &weapons {
@@ -603,13 +768,17 @@ mod tests {
     #[test]
     fn weapon_mod_rarities_follow_armory_rules() {
         let data = data();
-        let mods: Vec<&Item> = data.items.iter().filter(|i| i.kind == "mod").collect();
+        let mods: Vec<&Item> = data
+            .items
+            .iter()
+            .filter(|i| i.kind.as_str() == "mod")
+            .collect();
         assert_eq!(mods.len(), 144);
         let mut triple = 0;
         let mut single = 0;
         let mut gold = 0;
         for item in &mods {
-            let tiers: Vec<&str> = item.schema_tiers.iter().map(String::as_str).collect();
+            let tiers: Vec<&str> = item.schema_tiers.iter().map(|tier| tier.as_str()).collect();
             let roman = item
                 .name
                 .rsplit_once(' ')
@@ -619,26 +788,26 @@ mod tests {
                     "III" => Some("Superior"),
                     _ => None,
                 });
-            if item.name == "Darksight Lens" {
+            if item.name.as_str() == "Darksight Lens" {
                 assert_eq!(tiers, ["Deluxe", "Superior"]);
-                assert_eq!(item.rarity, "Deluxe");
+                assert_eq!(item.rarity.as_str(), "Deluxe");
             } else if matches!(
                 item.name.as_str(),
                 "Duelist Lens" | "Shortwave Scout Optic" | "Thermal Optic"
             ) {
                 assert_eq!(tiers, ["Superior"], "{}", item.name);
-                assert_eq!(item.rarity, "Superior");
+                assert_eq!(item.rarity.as_str(), "Superior");
                 single += 1;
             } else if let Some(expected) = roman {
                 assert_eq!(tiers, [expected], "{}", item.name);
-                assert_eq!(item.rarity, expected, "{}", item.name);
+                assert_eq!(item.rarity.as_str(), expected, "{}", item.name);
                 single += 1;
-            } else if item.rarity == "Prestige" {
+            } else if item.rarity.as_str() == "Prestige" {
                 assert_eq!(tiers, ["Prestige"], "{}", item.name);
                 gold += 1;
             } else {
                 assert_eq!(tiers, ["Enhanced", "Deluxe", "Superior"], "{}", item.name);
-                assert_eq!(item.rarity, "Enhanced", "{}", item.name);
+                assert_eq!(item.rarity.as_str(), "Enhanced", "{}", item.name);
                 triple += 1;
             }
         }
@@ -652,7 +821,10 @@ mod tests {
         let data = data();
         // Same query hits items in different Armory tabs.
         let hits = filter_items(&data.items, "pinata");
-        assert!(hits.iter().any(|&i| data.items[i].name == "Piñata"));
+        assert!(
+            hits.iter()
+                .any(|&i| data.items[i].name.as_str() == "Piñata")
+        );
         let hits = filter_items(&data.items, "kinetic");
         assert!(
             hits.is_empty()
@@ -661,7 +833,10 @@ mod tests {
                     .all(|&i| matches_query(&data.items[i], "kinetic"))
         );
         let hits = filter_items(&data.items, "overrun");
-        assert!(hits.iter().any(|&i| data.items[i].name == "Overrun AR"));
+        assert!(
+            hits.iter()
+                .any(|&i| data.items[i].name.as_str() == "Overrun AR")
+        );
         let hits = filter_items(&data.items, "key perimeter");
         assert!(!hits.is_empty());
         assert!(
@@ -671,7 +846,7 @@ mod tests {
         let hits = filter_items(&data.items, "enhanced head");
         assert!(
             hits.iter()
-                .any(|&i| data.items[i].section == "HEAD IMPLANTS")
+                .any(|&i| data.items[i].section.as_str() == "HEAD IMPLANTS")
         );
         // Multi-word search spans categories.
         let hits = filter_items(&data.items, "breathing");
@@ -684,10 +859,18 @@ mod tests {
     fn stats_ignore_default_items_for_tracking() {
         let data = data();
         let mut unlocked = BTreeSet::new();
-        let overrun = data.items.iter().find(|i| i.name == "Overrun AR").unwrap();
-        let ares = data.items.iter().find(|i| i.name == "ARES RG").unwrap();
-        unlocked.insert(overrun.id.clone());
-        unlocked.insert(ares.id.clone());
+        let overrun = data
+            .items
+            .iter()
+            .find(|i| i.name.as_str() == "Overrun AR")
+            .unwrap();
+        let ares = data
+            .items
+            .iter()
+            .find(|i| i.name.as_str() == "ARES RG")
+            .unwrap();
+        unlocked.insert(overrun.id.as_str().to_owned());
+        unlocked.insert(ares.id.as_str().to_owned());
         let stats = stats_for(
             data.items
                 .iter()
@@ -757,7 +940,7 @@ mod tests {
         let spawns = parse_spawns();
         for (id, locations) in &spawns.spawns {
             assert!(
-                data.items.iter().any(|item| &item.id == id),
+                data.items.iter().any(|item| item.id.as_str() == id),
                 "spawn data references unknown item id {id}"
             );
             assert!(!locations.is_empty(), "empty spawn list for {id}");
@@ -768,5 +951,88 @@ mod tests {
                 }
             }
         }
+    }
+    #[derive(Deserialize)]
+    #[allow(dead_code)]
+    struct LegacyItem {
+        id: String,
+        name: String,
+        category: String,
+        section: String,
+        kind: String,
+        #[serde(default)]
+        slot: String,
+        rarity: String,
+        #[serde(default)]
+        schema_tiers: Vec<String>,
+        #[serde(default)]
+        schema_slugs: Vec<String>,
+        #[serde(default)]
+        schema_indexed: bool,
+        #[serde(default)]
+        default: bool,
+        image: String,
+        #[serde(default)]
+        description: String,
+        #[serde(default)]
+        type_text: String,
+        #[serde(default)]
+        price: Option<f64>,
+    }
+
+    #[derive(Deserialize)]
+    #[allow(dead_code)]
+    struct LegacyData {
+        items: Vec<LegacyItem>,
+    }
+
+    /// Memory evidence for the ijson + SmallVec pass (mirrors the old
+    /// serde_json typed representation). Ignored by default because it reads
+    /// the process-wide counting allocator, so run it single-threaded:
+    /// `cargo test memory_report -- --ignored --test-threads=1 --nocapture`
+    #[test]
+    #[ignore = "allocator measurement; run single-threaded with --ignored --nocapture"]
+    fn memory_report() {
+        assert_eq!(std::mem::size_of::<IString>(), 8);
+        assert_eq!(std::mem::size_of::<IValue>(), 8);
+        assert_eq!(std::mem::size_of::<SmallVec<[IString; 4]>>(), 40);
+
+        let before = alloc_counter::snapshot();
+        let legacy: LegacyData = serde_json::from_str(DATA_JSON).expect("legacy parse");
+        let legacy_snap = alloc_counter::snapshot();
+        let legacy_live = legacy_snap.live.saturating_sub(before.live);
+        let legacy_blocks = legacy_snap.blocks.saturating_sub(before.blocks);
+        let legacy_allocs = legacy_snap.allocs.saturating_sub(before.allocs);
+        drop(legacy);
+
+        let after_legacy = alloc_counter::snapshot();
+        let catalog = load_data(DATA_JSON);
+        let new_snap = alloc_counter::snapshot();
+        let new_live = new_snap.live.saturating_sub(after_legacy.live);
+        let new_blocks = new_snap.blocks.saturating_sub(after_legacy.blocks);
+        let new_allocs = new_snap.allocs.saturating_sub(after_legacy.allocs);
+
+        println!(
+            "legacy serde_json typed: {legacy_live:>7} B live, {legacy_blocks:>5} live blocks, {legacy_allocs:>5} allocs"
+        );
+        println!(
+            "ijson + SmallVec + CompactString: {new_live:>7} B live, {new_blocks:>5} live blocks, {new_allocs:>5} allocs ({} items, {} B/item)",
+            catalog.items.len(),
+            new_live / catalog.items.len().max(1)
+        );
+        println!(
+            "reduction: {:.1}% live bytes, {:.1}% live blocks, {:.1}% cumulative allocations",
+            100.0 * (1.0 - new_live as f64 / legacy_live as f64),
+            100.0 * (1.0 - new_blocks as f64 / legacy_blocks as f64),
+            100.0 * (1.0 - new_allocs as f64 / legacy_allocs as f64)
+        );
+        assert!(
+            new_live * 100 < legacy_live * 70,
+            "resident catalog should shrink by at least 30%"
+        );
+        assert!(
+            new_blocks * 3 < legacy_blocks,
+            "live allocation blocks should drop by at least two thirds"
+        );
     }
 }
