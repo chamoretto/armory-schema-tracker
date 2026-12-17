@@ -20,7 +20,7 @@ Every section is sorted **worst → best (common → rare)** unless noted otherw
 | --- | --- | --- |
 | **Weapons** | `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` → `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` → `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS` | `STANDARD WEAPONS` holds the 7 default weapons plus the 3 default chips in Armory order. In `WEAPONS`, big weapon tiles come first and compact weapons start on a fresh row below; rarity sorts common → rare inside each size group. Mods sort by rarity. `SPECIALIZED WEAPON MODS` collects LMG/HMG shields, foldable stocks, precision barrels and generators. |
 | **Shields/Backpacks** | `BACKPACKS` → `SHIELDS` | Common → rare. |
-| **Consumables** | `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS` | `CONSUMABLES` sorts **rare → common** as in the Armory; everything else sorts common → rare. |
+| **Consumables** | `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` → `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS` | `CONSUMABLES` follows fixed Armory order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp, Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug, Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack |
 | **Implants** | `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` → `LEG IMPLANTS` | Standard implants are Energy Reservoir, Petty Theft and Adrenal Converter; slot lists sort common → rare. |
 | **Cores** | `STANDARD CORES` → `DESTROYER CORES` → `RECON CORES` → `VANDAL CORES` → `TRIAGE CORES` → `ASSASSIN CORES` → `THIEF CORES` → `SENTINEL CORES` → `BISHOP CORES` | `STANDARD CORES` holds the 9 default cores followed by the non-default universal Standard cores. Each shell section sorts common → rare. |
 | **Salvage / C.A.R.R.I.** | Empty states | No schemas. |
@@ -191,7 +191,7 @@ Eleven model tests cover:
 - dataset shape: 506 items, 32 defaults, 474 trackable items / 728 schema tiers, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
 - Armory section names and order for Weapons, Consumables, Implants and Cores
-- common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus rare → common for `CONSUMABLES`
+- common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus fixed Armory order for `CONSUMABLES`
 - weapon-mod rarity rules (triple-tier, gold, Darksight mods never Enhanced, thermal sights, Roman-numeral tiers)
 - the 12 compact weapon tiles and the 20 full-width weapon tiles
 - cross-category, multi-word and accent-insensitive search

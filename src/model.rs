@@ -730,6 +730,28 @@ mod tests {
             ]
         );
 
+        let consumables: Vec<&str> = data
+            .items
+            .iter()
+            .filter(|item| item.section.as_str() == "CONSUMABLES")
+            .map(|item| item.name.as_str())
+            .collect();
+        assert_eq!(
+            consumables,
+            [
+                "Panacea Kit",
+                "Self-Revive",
+                "Cardio Kick",
+                "Energy Amp",
+                "Advanced Patch Kit",
+                "Advanced Shield Charge",
+                "Advanced OS Debug",
+                "Advanced Mechanic's Kit",
+                "Signal Jammer",
+                "Anti-Virus Pack",
+            ]
+        );
+
         let rank = |rarity: &str| match rarity {
             "Standard" => 0,
             "Enhanced" => 1,
@@ -755,9 +777,9 @@ mod tests {
                 "STANDARD WEAPONS"
                     | "STANDARD CONSUMABLES"
                     | "STANDARD EQUIPMENT"
+                    | "CONSUMABLES"
                     | "STANDARD IMPLANTS"
             );
-            let sorted_desc = section == "CONSUMABLES";
             if fixed_order || section == "STANDARD CORES" {
                 prev = None;
                 continue;
@@ -778,17 +800,7 @@ mod tests {
                 rank(item.rarity.as_str())
             };
             let name = fold(&item.name);
-            if sorted_desc {
-                // Rare -> common: earlier items must have rank >= later items.
-                if let Some((pg, p, pname)) = &prev {
-                    assert!(
-                        *pg == size_group && (*p > value || (*p == value && *pname <= name)),
-                        "{} out of rare->common order in {}",
-                        item.name,
-                        item.section
-                    );
-                }
-            } else if let Some((pg, p, pname)) = &prev {
+            if let Some((pg, p, pname)) = &prev {
                 assert!(
                     *pg < size_group
                         || (*pg == size_group && (*p < value || (*p == value && *pname <= name))),

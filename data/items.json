@@ -5044,48 +5044,6 @@
    "price": 400
   },
   {
-   "id": "consumable-advanced-patch-kit",
-   "name": "Advanced Patch Kit",
-   "category": "consumables",
-   "section": "CONSUMABLES",
-   "kind": "consumable",
-   "slot": "",
-   "rarity": "Deluxe",
-   "schema_tiers": [
-    "Deluxe"
-   ],
-   "schema_slugs": [
-    "advanced-patch-kit-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/5F0F4D15.D_lPgoE3.webp",
-   "description": "Restores a large amount of health.",
-   "type_text": "Consumable",
-   "price": 90
-  },
-  {
-   "id": "consumable-advanced-shield-charge",
-   "name": "Advanced Shield Charge",
-   "category": "consumables",
-   "section": "CONSUMABLES",
-   "kind": "consumable",
-   "slot": "",
-   "rarity": "Deluxe",
-   "schema_tiers": [
-    "Deluxe"
-   ],
-   "schema_slugs": [
-    "advanced-shield-charge-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/39B1B87A.B84m3TFf.webp",
-   "description": "Quickly recharges shield to full.",
-   "type_text": "Consumable",
-   "price": 80
-  },
-  {
    "id": "consumable-cardio-kick",
    "name": "Cardio Kick",
    "category": "consumables",
@@ -5128,25 +5086,46 @@
    "price": 80
   },
   {
-   "id": "consumable-advanced-mechanics-kit",
-   "name": "Advanced Mechanic's Kit",
+   "id": "consumable-advanced-patch-kit",
+   "name": "Advanced Patch Kit",
    "category": "consumables",
    "section": "CONSUMABLES",
    "kind": "consumable",
    "slot": "",
-   "rarity": "Enhanced",
+   "rarity": "Deluxe",
    "schema_tiers": [
-    "Enhanced"
+    "Deluxe"
    ],
    "schema_slugs": [
-    "advanced-mechanic-s-kit-schema"
+    "advanced-patch-kit-schema"
    ],
    "schema_indexed": true,
    "default": false,
-   "image": "assets/items/A1EF470C.DUtqxvsR.webp",
-   "description": "Removes hazardous mechanical (MCH) status effects ( Frost,  Immobilize,  Overheat,  Toxin).\n\nMaximizes Hardware for extended duration.",
+   "image": "assets/items/5F0F4D15.D_lPgoE3.webp",
+   "description": "Restores a large amount of health.",
    "type_text": "Consumable",
-   "price": 60
+   "price": 90
+  },
+  {
+   "id": "consumable-advanced-shield-charge",
+   "name": "Advanced Shield Charge",
+   "category": "consumables",
+   "section": "CONSUMABLES",
+   "kind": "consumable",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe"
+   ],
+   "schema_slugs": [
+    "advanced-shield-charge-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/39B1B87A.B84m3TFf.webp",
+   "description": "Quickly recharges shield to full.",
+   "type_text": "Consumable",
+   "price": 80
   },
   {
    "id": "consumable-advanced-os-debug",
@@ -5170,8 +5149,8 @@
    "price": 60
   },
   {
-   "id": "consumable-anti-virus-pack",
-   "name": "Anti-Virus Pack",
+   "id": "consumable-advanced-mechanics-kit",
+   "name": "Advanced Mechanic's Kit",
    "category": "consumables",
    "section": "CONSUMABLES",
    "kind": "consumable",
@@ -5181,12 +5160,12 @@
     "Enhanced"
    ],
    "schema_slugs": [
-    "anti-virus-pack-schema"
+    "advanced-mechanic-s-kit-schema"
    ],
    "schema_indexed": true,
    "default": false,
-   "image": "assets/items/A0434CFA.D_9ApU31.webp",
-   "description": "Adds buffer against hostile data corruption.",
+   "image": "assets/items/A1EF470C.DUtqxvsR.webp",
+   "description": "Removes hazardous mechanical (MCH) status effects ( Frost,  Immobilize,  Overheat,  Toxin).\n\nMaximizes Hardware for extended duration.",
    "type_text": "Consumable",
    "price": 60
   },
@@ -5210,6 +5189,27 @@
    "description": "Temporarily scrambles your visual profile, obscuring your appearance to hostile Runners, UESC, and various sensors.",
    "type_text": "Consumable",
    "price": 45
+  },
+  {
+   "id": "consumable-anti-virus-pack",
+   "name": "Anti-Virus Pack",
+   "category": "consumables",
+   "section": "CONSUMABLES",
+   "kind": "consumable",
+   "slot": "",
+   "rarity": "Enhanced",
+   "schema_tiers": [
+    "Enhanced"
+   ],
+   "schema_slugs": [
+    "anti-virus-pack-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/A0434CFA.D_9ApU31.webp",
+   "description": "Adds buffer against hostile data corruption.",
+   "type_text": "Consumable",
+   "price": 60
   },
   {
    "id": "equipment-flechette-grenade",

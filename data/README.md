@@ -21,7 +21,7 @@
 Items in `items.json` are stored in display order, so the app can group contiguous items by `section`.
 
 - **Default sort**: rarity common → rare (`Standard → Enhanced → Deluxe → Superior → Prestige`), ties alphabetical. Weapons sort by their schema tier (Standard → Superior).
-- **Exception**: the `CONSUMABLES` section (non-standard consumables) is sorted **rare → common**, matching the Armory.
+- **Fixed order**: the `CONSUMABLES` section (non-standard consumables) follows Armory order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp, Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug, Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack.
 - **Fixed-order standard sections**:
   - `STANDARD WEAPONS`: the 7 default weapons then the 3 default chips in Armory order
   - `STANDARD CONSUMABLES`: Patch Kit, Shield Charge, OS Debug, Mechanic's Kit, Mercy Kit
