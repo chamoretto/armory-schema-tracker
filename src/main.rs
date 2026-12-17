@@ -1,0 +1,1965 @@
+mod model;
+
+use gpui_kit::component::input::{Input, InputEvent, InputState};
+use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::component::theme::{Theme, ThemeMode};
+use gpui_kit::component::{Icon, IconName};
+use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::*;
+use model::{
+    Category, DATA_JSON, DataFile, Item, TrackerState, asset_root, category_of, filter_items,
+    load_state, save_state, state_path, stats_for,
+};
+use std::collections::BTreeSet;
+use std::path::PathBuf;
+
+// Armory palette (colours lifted from the in-game captures + rhea.sarl tokens).
+const C_BG: u32 = 0x0b0c0e;
+const C_TOPBAR: u32 = 0x070809;
+const C_PANEL: u32 = 0x0e0f12;
+const C_CARD: u32 = 0x17191d;
+const C_CARD_SELECTED: u32 = 0x1b1e22;
+const C_BORDER_SOFT: u32 = 0x1e2126;
+const C_TEXT: u32 = 0xe9e7e1;
+const C_TEXT_SOFT: u32 = 0xb9bcc3;
+const C_MUTED: u32 = 0x8d919b;
+const C_DIM: u32 = 0x646872;
+const C_LIME: u32 = 0xc0fe04;
+const C_ORANGE: u32 = 0xff5a36;
+const C_RED: u32 = 0xff4a4d;
+const C_BEIGE: u32 = 0xd8cfb8;
+
+const FONT_DISPLAY: &str = "Belgiano Serif";
+const FONT_LABEL: &str = "Bounded";
+const FONT_BODY: &str = "Iosevka Extended";
+const FONT_NUM: &str = "UAV OSD Sans Mono";
+
+const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
+
+struct Cli {
+    category: Option<Category>,
+    select: Option<String>,
+    query: String,
+}
+
+fn parse_cli() -> Cli {
+    let mut cli = Cli {
+        category: None,
+        select: None,
+        query: String::new(),
+    };
+    let mut args = std::env::args().skip(1);
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--category" => {
+                if let Some(value) = args.next() {
+                    cli.category = Category::from_slug(&value);
+                }
+            }
+            "--select" => cli.select = args.next(),
+            "--search" => cli.query = args.next().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    cli
+}
+
+fn archive_code(id: &str) -> String {
+    use std::hash::{Hash, Hasher};
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    id.hash(&mut hasher);
+    format!("{:016X}", hasher.finish())
+}
+
+fn rarity_color(rarity: &str) -> Rgba {
+    match rarity.to_ascii_lowercase().as_str() {
+        "standard" | "common" => rgb(0xc5c5cb),
+        "enhanced" => rgb(0x01df83),
+        "deluxe" => rgb(0x479ce8),
+        "superior" => rgb(0xae2aea),
+        "prestige" => rgb(0xefd806),
+        "contraband" => rgb(0xfc2d2a),
+        "priority" => rgb(0xd0ff0b),
+        _ => rgb(0xc5c5cb),
+    }
+}
+
+fn status_badge(unlocked: bool, size: f32) -> AnyElement {
+    let (bg, fg, icon) = if unlocked {
+        (C_LIME, 0x0b0d07, IconName::Check)
+    } else {
+        (C_RED, 0x1a0708, IconName::Close)
+    };
+    div()
+        .flex()
+        .items_center()
+        .justify_center()
+        .size(px(size))
+        .rounded(px(2.))
+        .bg(rgb(bg))
+        .child(Icon::new(icon).size(px(size * 0.70)).text_color(rgb(fg)))
+        .into_any_element()
+}
+
+fn progress_bar(fraction: f32) -> AnyElement {
+    let clamped = fraction.clamp(0.0, 1.0);
+    div()
+        .h(px(4.))
+        .w_full()
+        .rounded_full()
+        .bg(rgb(0x24272d))
+        .overflow_hidden()
+        .child(
+            div()
+                .h_full()
+                .w(relative(clamped))
+                .bg(rgb(C_LIME))
+                .rounded_full(),
+        )
+        .into_any_element()
+}
+
+fn kbd(text: &str) -> AnyElement {
+    div()
+        .px(px(5.))
+        .py(px(2.))
+        .rounded(px(2.))
+        .border_1()
+        .border_color(rgb(0x2b2f36))
+        .bg(rgb(0x111317))
+        .font_family(FONT_BODY)
+        .text_size(px(10.))
+        .text_color(rgb(0xaeb2ba))
+        .child(text.to_string())
+        .into_any_element()
+}
+
+fn section_title(text: &str, size: f32) -> AnyElement {
+    div()
+        .font_family(FONT_LABEL)
+        .font_weight(FontWeight::BOLD)
+        .text_size(px(size))
+        .line_height(px(size * 1.35))
+        .text_color(rgb(C_TEXT_SOFT))
+        .child(text.to_string())
+        .into_any_element()
+}
+
+struct AppView {
+    items: Vec<Item>,
+    assets: PathBuf,
+    unlocked: BTreeSet<String>,
+    state_file: PathBuf,
+    save_failed: bool,
+    active_category: Category,
+    selected: Option<usize>,
+    search: Entity<InputState>,
+    query: String,
+    focus_handle: FocusHandle,
+    scroll_generation: usize,
+    strip_shortcut_char: Option<char>,
+    _subscriptions: Vec<Subscription>,
+}
+
+impl AppView {
+    fn new(window: &mut Window, cx: &mut Context<Self>, cli: Cli) -> Self {
+        let data: DataFile = serde_json::from_str(DATA_JSON).expect("embedded item data is valid");
+        let state_file = state_path();
+        let unlocked = load_state(&state_file).unlocked;
+        let selected = cli
+            .select
+            .and_then(|id| data.items.iter().position(|item| item.id == id));
+        let active_category = cli
+            .category
+            .or_else(|| selected.map(|index| category_of(&data.items[index])))
+            .unwrap_or(Category::Weapons);
+        let query = cli.query;
+        let initial_query = query.clone();
+        let search = cx.new(|cx| {
+            let input = InputState::new(window, cx)
+                .placeholder("Search all items, mods, implants, keys...")
+                .clean_on_escape();
+            if initial_query.is_empty() {
+                input
+            } else {
+                input.default_value(initial_query)
+            }
+        });
+        let subscriptions = vec![cx.subscribe_in(&search, window, {
+            move |this: &mut AppView, state, event: &InputEvent, window, cx| {
+                if matches!(event, InputEvent::Change) {
+                    let mut value = state.read(cx).value().to_string();
+                    // The shortcut that focused search must not become the first
+                    // character of the query (F -> "f...", / -> "/...").
+                    if let Some(shortcut) = this.strip_shortcut_char.take() {
+                        if value.starts_with(shortcut) {
+                            value = value[shortcut.len_utf8()..].to_string();
+                            state.update(cx, |input, cx| {
+                                input.set_value(value.clone(), window, cx);
+                            });
+                        }
+                    }
+                    if this.query != value {
+                        this.query = value;
+                        this.scroll_generation += 1;
+                        cx.notify();
+                    }
+                }
+            }
+        })];
+
+        Self {
+            items: data.items,
+            assets: asset_root(),
+            unlocked,
+            state_file,
+            save_failed: false,
+            active_category,
+            selected,
+            search,
+            query,
+            focus_handle: cx.focus_handle(),
+            scroll_generation: 0,
+            strip_shortcut_char: None,
+            _subscriptions: subscriptions,
+        }
+    }
+
+    fn asset(&self, relative: &str) -> PathBuf {
+        self.assets.join(relative.trim_start_matches("assets/"))
+    }
+
+    fn pattern(&self, name: &str) -> PathBuf {
+        self.assets.join("patterns").join(name)
+    }
+
+    fn persist(&mut self) {
+        let state = TrackerState {
+            unlocked: self.unlocked.clone(),
+        };
+        self.save_failed = save_state(&self.state_file, &state).is_err();
+    }
+
+    fn handle_item_click(&mut self, id: &str, cx: &mut Context<Self>) {
+        let Some(index) = self.items.iter().position(|item| item.id == id) else {
+            return;
+        };
+        self.selected = Some(index);
+        if !self.items[index].default {
+            if !self.unlocked.remove(&self.items[index].id) {
+                self.unlocked.insert(self.items[index].id.clone());
+            }
+            self.persist();
+        }
+        cx.notify();
+    }
+
+    fn toggle_selected(&mut self, id: &str, cx: &mut Context<Self>) {
+        let Some(index) = self.items.iter().position(|item| item.id == id) else {
+            return;
+        };
+        if self.items[index].default {
+            return;
+        }
+        self.selected = Some(index);
+        if !self.unlocked.remove(&self.items[index].id) {
+            self.unlocked.insert(self.items[index].id.clone());
+        }
+        self.persist();
+        cx.notify();
+    }
+
+    fn select_category(&mut self, category: Category, window: &mut Window, cx: &mut Context<Self>) {
+        self.active_category = category;
+        self.selected = None;
+        self.query.clear();
+        self.search
+            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.scroll_generation += 1;
+        window.focus(&self.focus_handle, cx);
+        cx.notify();
+    }
+
+    fn clear_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.query.clear();
+        self.search
+            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.scroll_generation += 1;
+        window.focus(&self.focus_handle, cx);
+        cx.notify();
+    }
+
+    fn focus_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.search.update(cx, |state, cx| state.focus(window, cx));
+        cx.notify();
+    }
+
+    fn searching(&self) -> bool {
+        !self.query.trim().is_empty()
+    }
+
+    fn category_stats(&self, category: Category) -> model::Stats {
+        stats_for(
+            self.items
+                .iter()
+                .filter(|item| category_of(item) == category),
+            &self.unlocked,
+        )
+    }
+
+    fn total_stats(&self) -> model::Stats {
+        stats_for(self.items.iter(), &self.unlocked)
+    }
+
+    fn nav_button(&self, category: Category, cx: &mut Context<Self>) -> AnyElement {
+        let active = !self.searching() && self.active_category == category;
+        let stats = self.category_stats(category);
+        let count = if category.is_empty_category() {
+            "—".to_string()
+        } else {
+            format!("{}/{}", stats.unlocked, stats.trackable)
+        };
+        let fg = if active {
+            rgb(0x0c0d0f)
+        } else {
+            rgb(C_TEXT_SOFT)
+        };
+        let count_fg = if active { rgb(0x4b4c4a) } else { rgb(C_DIM) };
+        let mut button = div()
+            .id(format!("category-nav-{}", category.slug()))
+            .h(px(46.))
+            .w_full()
+            .px(px(12.))
+            .flex()
+            .items_center()
+            .justify_between()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(if active { rgb(0xf1eee7) } else { rgb(0x24272c) })
+            .bg(if active { rgb(0xe9e6df) } else { rgb(0x17191d) })
+            .cursor_pointer();
+        if !active {
+            button = button.hover(|style| style.bg(rgb(0x202329)).border_color(rgb(0x3a3e46)));
+        }
+        button
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.select_category(category, window, cx);
+            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.))
+                    .child(
+                        Icon::default()
+                            .data(category.icon())
+                            .size(px(19.))
+                            .text_color(fg),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(10.))
+                            .line_height(px(13.))
+                            .text_color(fg)
+                            .child(category.label()),
+                    ),
+            )
+            .child(
+                div()
+                    .font_family(FONT_NUM)
+                    .text_size(px(10.))
+                    .line_height(px(13.))
+                    .text_color(count_fg)
+                    .child(count),
+            )
+            .into_any_element()
+    }
+
+    fn render_sidebar(&self, cx: &mut Context<Self>) -> AnyElement {
+        let total = self.total_stats();
+        let percent = if total.trackable == 0 {
+            0.0
+        } else {
+            total.unlocked as f32 / total.trackable as f32
+        };
+        div()
+            .w(px(246.))
+            .h_full()
+            .flex_shrink_0()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(12.5))
+                    .text_color(rgb(C_TEXT))
+                    .mb(px(10.))
+                    .child("ITEMS"),
+            )
+            .child(
+                div().flex().flex_col().gap(px(6.)).children(
+                    [
+                        Category::Weapons,
+                        Category::ShieldsBackpacks,
+                        Category::Consumables,
+                        Category::Implants,
+                        Category::Cores,
+                        Category::Salvage,
+                    ]
+                    .into_iter()
+                    .map(|category| self.nav_button(category, cx)),
+                ),
+            )
+            .child(
+                div()
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(12.5))
+                    .text_color(rgb(C_TEXT))
+                    .mt(px(20.))
+                    .mb(px(10.))
+                    .child("EVENTS"),
+            )
+            .child(self.nav_button(Category::Carri, cx))
+            .child(
+                // Decorative event-compiler card echoes the game's Armory sidebar.
+                div()
+                    .mt(px(16.))
+                    .p(px(12.))
+                    .w_full()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x1d2025))
+                    .bg(rgb(0x0d0e11))
+                    .font_family(FONT_BODY)
+                    .text_size(px(9.5))
+                    .line_height(px(14.))
+                    .text_color(rgb(0x4f545e))
+                    .child("EVENT COMPILER // 5822177.03A")
+                    .child(
+                        div()
+                            .mt(px(6.))
+                            .text_color(rgb(0x666b76))
+                            .child("[SCHEMAS]"),
+                    )
+                    .child(div().child("WAITING FOR EXFIL —"))
+                    .child(div().child("ARMORY UNLOCKS SYNCED LOCALLY"))
+                    .child(div().mt(px(8.)).h(px(1.)).w_full().bg(rgb(0x1d2025)))
+                    .child(
+                        div()
+                            .mt(px(8.))
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .child(div().text_color(rgb(0x6f7480)).child("RUNNERS TRACKED"))
+                            .child(
+                                div()
+                                    .font_family(FONT_NUM)
+                                    .text_color(rgb(0x9da1a9))
+                                    .child("01"),
+                            ),
+                    ),
+            )
+            .child(div().flex_1())
+            .child(
+                div()
+                    .p(px(12.))
+                    .w_full()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x22252a))
+                    .bg(rgb(0x111317))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .mb(px(7.))
+                            .child(
+                                div()
+                                    .font_family(FONT_LABEL)
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_size(px(9.5))
+                                    .text_color(rgb(C_TEXT_SOFT))
+                                    .child("TRACKER PROGRESS"),
+                            )
+                            .child(
+                                div()
+                                    .font_family(FONT_NUM)
+                                    .text_size(px(12.))
+                                    .text_color(rgb(C_LIME))
+                                    .child(format!("{:.0}%", percent * 100.)),
+                            ),
+                    )
+                    .child(progress_bar(percent))
+                    .child(
+                        div()
+                            .mt(px(7.))
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.))
+                            .text_color(rgb(C_DIM))
+                            .child(format!(
+                                "{} / {} schemas unlocked",
+                                total.unlocked, total.trackable
+                            )),
+                    ),
+            )
+            .into_any_element()
+    }
+
+    fn card(&self, index: usize, wide: bool, cx: &mut Context<Self>) -> AnyElement {
+        let item = &self.items[index];
+        let is_default = item.default;
+        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let selected = self.selected == Some(index);
+        let w = if wide { 300.0 } else { 118.0 };
+        let h = if wide { 154.0 } else { 114.0 };
+        let image_opacity = if is_default {
+            0.28
+        } else if unlocked {
+            1.0
+        } else {
+            0.56
+        };
+        let bg = if selected {
+            C_CARD_SELECTED
+        } else if is_default {
+            0x0e0f11
+        } else if unlocked {
+            C_CARD
+        } else {
+            0x131519
+        };
+        let border = if selected {
+            if is_default { C_BEIGE } else { C_LIME }
+        } else if is_default {
+            0x23262b
+        } else if unlocked {
+            0x2c3037
+        } else {
+            0x21242a
+        };
+
+        let image_w = if wide { 264.0 } else { 98.0 };
+        let image_h = if wide { 94.0 } else { 64.0 };
+        let bottom_pad = if wide { 12.0 } else { 14.0 };
+
+        let mut card = div()
+            .id(format!("item-card-{}", item.id))
+            .relative()
+            .w(px(w))
+            .h(px(h))
+            .flex_shrink_0()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(border))
+            .bg(rgb(bg))
+            .overflow_hidden()
+            .cursor_pointer()
+            .hover(|style| {
+                style.border_color(rgb(if selected {
+                    border
+                } else if is_default {
+                    0x8f8876
+                } else if unlocked {
+                    C_LIME
+                } else {
+                    0x8c919c
+                }))
+            })
+            .child(
+                div()
+                    .absolute()
+                    .inset_0()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .pb(px(bottom_pad))
+                    .child(
+                        div().w(px(image_w)).h(px(image_h)).child(
+                            img(self.asset(&item.image))
+                                .size_full()
+                                .object_fit(ObjectFit::Contain)
+                                .opacity(image_opacity),
+                        ),
+                    ),
+            );
+
+        if is_default {
+            card = card
+                .child(div().absolute().inset_0().bg(rgba(0x06070847)))
+                .child(
+                    div().absolute().inset_0().child(
+                        img(self.pattern(if wide {
+                            "hatch_wide.png"
+                        } else {
+                            "hatch_small.png"
+                        }))
+                        .size_full()
+                        .object_fit(ObjectFit::Fill),
+                    ),
+                );
+        } else if !unlocked {
+            card = card.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
+        }
+
+        if !is_default {
+            card = card.child(
+                div()
+                    .absolute()
+                    .top(px(6.))
+                    .right(px(6.))
+                    .child(status_badge(unlocked, if wide { 24. } else { 22. })),
+            );
+        }
+
+        let name_size = if wide { 15.0 } else { 8.8 };
+        let name_line = if wide { 18.0 } else { 11.0 };
+        let name_color = if is_default {
+            0xa8a294
+        } else if unlocked {
+            0xefeee9
+        } else {
+            0xa9adb6
+        };
+        let mut label = div()
+            .absolute()
+            .left(px(if wide { 8. } else { 4. }))
+            .bottom(px(if wide { 8. } else { 5. }))
+            .max_w(px(w - if wide { 16. } else { 8. }))
+            .px(px(if wide { 9. } else { 5. }))
+            .py(px(if wide { 5. } else { 4. }))
+            .rounded(px(1.))
+            .bg(rgba(0x08090bf2))
+            .border_1()
+            .border_color(rgba(0xffffff12))
+            .font_family(FONT_LABEL)
+            .font_weight(FontWeight::BOLD)
+            .text_size(px(name_size))
+            .line_height(px(name_line))
+            .text_color(rgb(name_color))
+            .child(item.name.to_uppercase());
+        if is_default {
+            label = label.child(
+                div()
+                    .mt(px(2.))
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(if wide { 8.5 } else { 6.6 }))
+                    .line_height(px(if wide { 10. } else { 8.5 }))
+                    .text_color(rgb(C_BEIGE))
+                    .child("DEFAULT AVAILABLE"),
+            );
+        }
+        card = card.child(label);
+
+        let id = item.id.clone();
+        card.on_click(cx.listener(move |this, _, window, cx| {
+            window.focus(&this.focus_handle, cx);
+            this.handle_item_click(&id, cx);
+        }))
+        .into_any_element()
+    }
+
+    fn group_header(&self, label: &str, indices: &[usize]) -> AnyElement {
+        let stats = stats_for(indices.iter().map(|&i| &self.items[i]), &self.unlocked);
+        let count_text = if stats.trackable == 0 {
+            format!("{} ITEMS · ALL DEFAULT", stats.total)
+        } else {
+            format!(
+                "{} / {} UNLOCKED · {} {}",
+                stats.unlocked,
+                stats.trackable,
+                stats.total,
+                if stats.total == 1 { "ITEM" } else { "ITEMS" }
+            )
+        };
+        div()
+            .flex()
+            .items_end()
+            .justify_between()
+            .w_full()
+            .mb(px(10.))
+            .child(section_title(label, 13.))
+            .child(
+                div()
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.5))
+                    .line_height(px(14.))
+                    .text_color(rgb(C_DIM))
+                    .child(count_text),
+            )
+            .into_any_element()
+    }
+
+    fn render_content(&self, cx: &mut Context<Self>) -> AnyElement {
+        let searching = self.searching();
+        let results = if searching {
+            filter_items(&self.items, &self.query)
+        } else {
+            Vec::new()
+        };
+        let active_category = self.active_category;
+
+        // Group visible items by section while preserving dataset order.
+        let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
+        let visible: Vec<usize> = if searching {
+            results.clone()
+        } else {
+            self.items
+                .iter()
+                .enumerate()
+                .filter(|(_, item)| category_of(item) == active_category)
+                .map(|(index, _)| index)
+                .collect()
+        };
+        for index in &visible {
+            let item = &self.items[*index];
+            let label = if searching {
+                format!("{}  /  {}", category_of(item).label(), item.section)
+            } else {
+                item.section.clone()
+            };
+            match groups.last_mut() {
+                Some((last_label, indices)) if *last_label == label => indices.push(*index),
+                _ => groups.push((label, vec![*index])),
+            }
+        }
+
+        let (title, meta_text) = if searching {
+            let categories: BTreeSet<&str> = results
+                .iter()
+                .map(|&i| category_of(&self.items[i]).slug())
+                .collect();
+            (
+                "SEARCH RESULTS".to_string(),
+                format!(
+                    "{} {} ACROSS {} {}",
+                    results.len(),
+                    if results.len() == 1 {
+                        "MATCH"
+                    } else {
+                        "MATCHES"
+                    },
+                    categories.len(),
+                    if categories.len() == 1 {
+                        "CATEGORY"
+                    } else {
+                        "CATEGORIES"
+                    }
+                ),
+            )
+        } else {
+            let stats = self.category_stats(active_category);
+            let meta = if active_category.is_empty_category() {
+                "NO SCHEMAS TRACKED".to_string()
+            } else {
+                format!("{} / {} UNLOCKED", stats.unlocked, stats.trackable)
+            };
+            (active_category.label().to_string(), meta)
+        };
+
+        let mut scroll_body = div()
+            .flex_1()
+            .min_h_0()
+            .w_full()
+            .overflow_y_scrollbar()
+            .id(format!("armory-scroll-{}", self.scroll_generation))
+            .pr(px(10.))
+            .pb(px(18.));
+
+        if searching && results.is_empty() {
+            scroll_body = scroll_body.child(self.empty_state(
+                "NO ITEMS FOUND",
+                &format!(
+                    "Nothing in the Armory matches “{}”. Try an item name, slot, rarity, category or key region.",
+                    self.query.trim()
+                ),
+                Some("CLEAR SEARCH"),
+                cx,
+            ));
+        } else if !searching && active_category.is_empty_category() {
+            let (heading, copy) = match active_category {
+                Category::Salvage => (
+                    "NO SCHEMAS IN SALVAGE",
+                    "Salvage is not unlocked through schemas, so there is nothing to check off here. The Armory keeps Salvage under its own tab for upgrades and bartering.",
+                ),
+                _ => (
+                    "NO SCHEMAS IN C.A.R.R.I.",
+                    "C.A.R.R.I. event rewards are not tracked by schemas. This tab mirrors the Armory navigation and stays empty until event unlocks exist.",
+                ),
+            };
+            scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
+        } else {
+            for (label, indices) in &groups {
+                let wide = !searching && label == "WEAPONS";
+                let cards = indices.iter().map(|&index| self.card(index, wide, cx));
+                scroll_body = scroll_body.child(
+                    div()
+                        .w_full()
+                        .mb(px(22.))
+                        .when(!(!searching && label == &title), |this| {
+                            this.child(self.group_header(label, indices))
+                        })
+                        .child(
+                            div()
+                                .flex()
+                                .flex_wrap()
+                                .gap(px(if wide { 10. } else { 8. }))
+                                .w_full()
+                                .children(cards),
+                        ),
+                );
+            }
+        }
+
+        div()
+            .flex_1()
+            .min_w_0()
+            .min_h_0()
+            .h_full()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .flex()
+                    .items_end()
+                    .justify_between()
+                    .w_full()
+                    .mb(px(16.))
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(16.))
+                            .line_height(px(20.))
+                            .text_color(rgb(C_TEXT))
+                            .child(title),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_NUM)
+                            .text_size(px(11.5))
+                            .line_height(px(16.))
+                            .text_color(rgb(C_DIM))
+                            .child(meta_text),
+                    ),
+            )
+            .child(scroll_body)
+            .into_any_element()
+    }
+
+    fn empty_state(
+        &self,
+        heading: &str,
+        copy: &str,
+        action: Option<&str>,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let mut panel = div()
+            .mt(px(22.))
+            .w_full()
+            .min_h(px(300.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(C_BORDER_SOFT))
+            .bg(rgb(0x0f1013))
+            .flex()
+            .flex_col()
+            .items_center()
+            .justify_center()
+            .px(px(34.))
+            .py(px(40.))
+            .child(
+                Icon::default()
+                    .data(ICON_MARK)
+                    .size(px(84.))
+                    .text_color(rgb(0x2d3138)),
+            )
+            .child(
+                div()
+                    .mt(px(16.))
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(15.))
+                    .line_height(px(20.))
+                    .text_color(rgb(C_TEXT))
+                    .child(heading.to_string()),
+            )
+            .child(
+                div()
+                    .mt(px(10.))
+                    .max_w(px(470.))
+                    .text_center()
+                    .font_family(FONT_BODY)
+                    .text_size(px(12.5))
+                    .line_height(px(19.))
+                    .text_color(rgb(C_MUTED))
+                    .child(copy.to_string()),
+            );
+        if let Some(label) = action {
+            panel = panel.child(
+                div()
+                    .id("empty-action")
+                    .mt(px(18.))
+                    .px(px(16.))
+                    .h(px(36.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(2.))
+                    .bg(rgb(C_LIME))
+                    .cursor_pointer()
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(10.5))
+                    .text_color(rgb(0x0b0d07))
+                    .hover(|style| style.bg(rgb(0xd4ff3f)))
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        this.clear_search(window, cx);
+                    }))
+                    .child(label.to_string()),
+            );
+        }
+        panel.into_any_element()
+    }
+
+    fn render_featured(&self, cx: &mut Context<Self>) -> AnyElement {
+        let total = self.total_stats();
+        let overall = if total.trackable == 0 {
+            0.0
+        } else {
+            total.unlocked as f32 / total.trackable as f32
+        };
+
+        let mut body = div()
+            .flex_1()
+            .min_h_0()
+            .w_full()
+            .overflow_y_scrollbar()
+            .id(self
+                .selected
+                .map(|i| format!("featured-scroll-{}", self.items[i].id))
+                .unwrap_or_else(|| "featured-scroll-none".to_string()))
+            .pr(px(6.));
+
+        body = if let Some(index) = self.selected {
+            body.child(self.detail_view(&self.items[index], cx))
+        } else {
+            body.child(self.idle_view(total, cx))
+        };
+
+        div()
+            .w(px(316.))
+            .h_full()
+            .flex_shrink_0()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(0x1f2227))
+            .bg(rgb(C_PANEL))
+            .p(px(18.))
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(13.))
+                            .line_height(px(18.))
+                            .text_color(rgb(C_TEXT))
+                            .child("FEATURED"),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_NUM)
+                            .text_size(px(11.))
+                            .text_color(rgb(C_DIM))
+                            .child(format!("{:.0}%", overall * 100.)),
+                    ),
+            )
+            .child(div().mt(px(10.)).child(progress_bar(overall)))
+            .child(
+                div()
+                    .mt(px(8.))
+                    .mb(px(14.))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.5))
+                    .text_color(rgb(C_DIM))
+                    .child(format!(
+                        "{} / {} SCHEMAS UNLOCKED",
+                        total.unlocked, total.trackable
+                    ))
+                    .child(format!("{} DEFAULT", total.defaults)),
+            )
+            .child(div().h(px(1.)).w_full().bg(rgb(0x1e2126)).mb(px(14.)))
+            .child(body)
+            .when_some(self.selected, |this, index| {
+                let item = &self.items[index];
+                this.child(
+                    div()
+                        .mt(px(8.))
+                        .pt(px(9.))
+                        .w_full()
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .font_family(FONT_BODY)
+                        .text_size(px(9.5))
+                        .text_color(rgb(0x535862))
+                        .child(format!("ARCHIVE // {}", archive_code(&item.id)))
+                        .child("SOURCE: RHEA.SARL"),
+                )
+            })
+            .into_any_element()
+    }
+
+    fn idle_view(&self, total: model::Stats, _cx: &mut Context<Self>) -> AnyElement {
+        let legend_row = |badge: AnyElement, title: &str, copy: &str| -> AnyElement {
+            div()
+                .flex()
+                .items_start()
+                .gap(px(10.))
+                .child(
+                    div()
+                        .mt(px(1.))
+                        .w(px(22.))
+                        .flex()
+                        .justify_center()
+                        .child(badge),
+                )
+                .child(
+                    div()
+                        .w(px(214.))
+                        .flex_shrink_0()
+                        .child(
+                            div()
+                                .font_family(FONT_LABEL)
+                                .font_weight(FontWeight::BOLD)
+                                .text_size(px(9.5))
+                                .line_height(px(13.))
+                                .text_color(rgb(C_TEXT_SOFT))
+                                .child(title.to_string()),
+                        )
+                        .child(
+                            div()
+                                .mt(px(3.))
+                                .font_family(FONT_BODY)
+                                .text_size(px(11.))
+                                .line_height(px(16.))
+                                .text_color(rgb(C_MUTED))
+                                .child(copy.to_string()),
+                        ),
+                )
+                .into_any_element()
+        };
+
+        div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .mt(px(8.))
+                    .w_full()
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .py(px(10.))
+                    .child(
+                        Icon::default()
+                            .data(ICON_MARK)
+                            .size(px(104.))
+                            .text_color(rgb(0x2b2f36)),
+                    )
+                    .child(
+                        div()
+                            .mt(px(12.))
+                            .font_family(FONT_NUM)
+                            .text_size(px(10.))
+                            .text_color(rgb(0x555a64))
+                            .child("08252CD40C301E0B"),
+                    )
+                    .child(
+                        div()
+                            .mt(px(16.))
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(11.5))
+                            .line_height(px(16.))
+                            .text_color(rgb(C_TEXT_SOFT))
+                            .child("SELECT AN ITEM"),
+                    )
+                    .child(
+                        div()
+                            .mt(px(6.))
+                            .text_center()
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.5))
+                            .line_height(px(17.))
+                            .text_color(rgb(C_MUTED))
+                            .child("Click an Armory item to inspect its schema tiers, or toggle it when you extract the schema."),
+                    ),
+            )
+            .child(
+                div()
+                    .mt(px(18.))
+                    .h(px(1.))
+                    .w_full()
+                    .bg(rgb(0x1e2126)),
+            )
+            .child(
+                div()
+                    .mt(px(16.))
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(10.))
+                    .text_color(rgb(C_DIM))
+                    .mb(px(12.))
+                    .child("CARD STATES"),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(12.))
+                    .child(legend_row(
+                        status_badge(true, 22.),
+                        "SCHEMA UNLOCKED",
+                        "Full-colour item with a green check. Click to mark it missing again.",
+                    ))
+                    .child(legend_row(
+                        status_badge(false, 22.),
+                        "SCHEMA MISSING",
+                        "Dimmed item with a red X. Click to mark the schema as extracted.",
+                    ))
+                    .child(legend_row(
+                        div()
+                            .w(px(22.))
+                            .h(px(22.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x2a2d33))
+                            .overflow_hidden()
+                            .child(
+                                img(self.pattern("hatch_small.png"))
+                                    .size_full()
+                                    .object_fit(ObjectFit::Fill),
+                            )
+                            .into_any_element(),
+                        "DEFAULT AVAILABLE",
+                        "Dark card with diagonal lines. Always in stock — no schema needed.",
+                    )),
+            )
+            .child(
+                div()
+                    .mt(px(18.))
+                    .p(px(11.))
+                    .w_full()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x1f2227))
+                    .bg(rgb(0x111317))
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.5))
+                    .line_height(px(16.))
+                    .text_color(rgb(C_DIM))
+                    .child(format!(
+                        "{} trackable schemas · {} default items · progress saved on this device",
+                        total.trackable, total.defaults
+                    )),
+            )
+            .into_any_element()
+    }
+
+    fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
+        let is_default = item.default;
+        let unlocked = !is_default && self.unlocked.contains(&item.id);
+        let rcolor = rarity_color(&item.rarity);
+        let tiers = item.schema_tiers.clone();
+        let description = item.description.trim().to_string();
+        let fallback_description = if item.schema_indexed {
+            "No field description is indexed for this item yet."
+        } else {
+            "Not listed in the rhea.sarl schema index yet. You can still track this item manually — click the card whenever you confirm the unlock in-game."
+        };
+        let desc_text = if description.is_empty() {
+            fallback_description.to_string()
+        } else {
+            description
+        };
+        let type_line = if item.type_text.trim().is_empty() {
+            format!("{}  ·  {}", item.section, item.kind.to_uppercase())
+        } else if item.section == item.type_text.to_uppercase() {
+            item.type_text.to_uppercase()
+        } else {
+            format!("{}  ·  {}", item.type_text.to_uppercase(), item.section)
+        };
+
+        // Preview card.
+        let mut preview = div()
+            .relative()
+            .w_full()
+            .h(px(152.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(if is_default {
+                rgb(0x4a463b)
+            } else {
+                rcolor.opacity(0.45)
+            })
+            .overflow_hidden()
+            .flex()
+            .items_center()
+            .justify_center();
+        preview = if is_default {
+            preview.bg(rgb(0x15140f))
+        } else {
+            preview.bg(linear_gradient(
+                135.,
+                linear_color_stop(rcolor.opacity(0.34), 0.0),
+                linear_color_stop(rgb(0x0c0d10).opacity(0.96), 0.78),
+            ))
+        };
+        preview = preview.child(
+            div()
+                .w(px(if item.kind == "weapon" { 220. } else { 132. }))
+                .h(px(if item.kind == "weapon" { 92. } else { 108. }))
+                .child(
+                    img(self.asset(&item.image))
+                        .size_full()
+                        .object_fit(ObjectFit::Contain)
+                        .opacity(if is_default {
+                            0.28
+                        } else if unlocked {
+                            1.0
+                        } else {
+                            0.56
+                        }),
+                ),
+        );
+        if is_default {
+            preview = preview
+                .child(div().absolute().inset_0().bg(rgba(0x06070855)))
+                .child(
+                    div().absolute().inset_0().child(
+                        img(self.pattern("hatch_detail.png"))
+                            .size_full()
+                            .object_fit(ObjectFit::Fill),
+                    ),
+                );
+        } else if !unlocked {
+            preview = preview.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
+        }
+        preview = preview.child(
+            div()
+                .absolute()
+                .top(px(10.))
+                .left(px(10.))
+                .flex()
+                .items_center()
+                .gap(px(6.))
+                .px(px(7.))
+                .py(px(4.))
+                .rounded(px(2.))
+                .bg(rgba(0x0b0c0ee6))
+                .border_1()
+                .border_color(rcolor.opacity(0.45))
+                .child(div().size(px(7.)).rounded_full().bg(rcolor))
+                .child(
+                    div()
+                        .font_family(FONT_LABEL)
+                        .font_weight(FontWeight::BOLD)
+                        .text_size(px(9.))
+                        .line_height(px(11.))
+                        .text_color(rcolor)
+                        .child(item.rarity.to_uppercase()),
+                ),
+        );
+        if !is_default {
+            preview = preview.child(
+                div()
+                    .absolute()
+                    .top(px(10.))
+                    .right(px(10.))
+                    .child(status_badge(unlocked, 24.)),
+            );
+        }
+
+        // Status callout.
+        let (status_title, status_copy, status_bg, status_border, status_fg) = if is_default {
+            (
+                "DEFAULT AVAILABLE",
+                "Always in stock — no schema is required to buy this item.",
+                0x191710,
+                0x514a3a,
+                C_BEIGE,
+            )
+        } else if unlocked {
+            (
+                "SCHEMA UNLOCKED",
+                "Recorded in your tracker. This item is marked as available in your Armory.",
+                0x121a0c,
+                0x3d5a16,
+                C_LIME,
+            )
+        } else {
+            (
+                "SCHEMA MISSING",
+                "You haven't extracted this schema yet. Click the card or the button below to mark it unlocked.",
+                0x1b1112,
+                0x5c2529,
+                0xff7a7c,
+            )
+        };
+        let status_icon = if is_default {
+            Icon::default()
+                .data(ICON_MARK)
+                .size(px(22.))
+                .text_color(rgb(C_BEIGE))
+                .into_any_element()
+        } else {
+            status_badge(unlocked, 22.)
+        };
+
+        let mut view = div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .child(preview)
+            .child(
+                div()
+                    .mt(px(12.))
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(18.))
+                    .line_height(px(23.))
+                    .text_color(rgb(C_TEXT))
+                    .child(item.name.to_uppercase()),
+            )
+            .child(
+                div()
+                    .mt(px(6.))
+                    .font_family(FONT_BODY)
+                    .text_size(px(11.5))
+                    .line_height(px(17.))
+                    .text_color(rgb(C_MUTED))
+                    .child(type_line),
+            )
+            .child(
+                div()
+                    .mt(px(12.))
+                    .p(px(12.))
+                    .w_full()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(status_border))
+                    .bg(rgb(status_bg))
+                    .flex()
+                    .items_start()
+                    .gap(px(10.))
+                    .child(status_icon)
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .child(
+                                div()
+                                    .font_family(FONT_LABEL)
+                                    .font_weight(FontWeight::BOLD)
+                                    .text_size(px(10.5))
+                                    .line_height(px(14.))
+                                    .text_color(rgb(status_fg))
+                                    .child(status_title),
+                            )
+                            .child(
+                                div()
+                                    .mt(px(4.))
+                                    .font_family(FONT_BODY)
+                                    .text_size(px(11.5))
+                                    .line_height(px(17.))
+                                    .text_color(rgb(C_MUTED))
+                                    .child(status_copy),
+                            ),
+                    ),
+            );
+
+        if !is_default {
+            let id = item.id.clone();
+            let label = if unlocked {
+                "MARK AS MISSING"
+            } else {
+                "MARK AS UNLOCKED"
+            };
+            let icon = if unlocked {
+                IconName::Close
+            } else {
+                IconName::Check
+            };
+            let mut button = div()
+                .id("featured-toggle")
+                .mt(px(10.))
+                .w_full()
+                .h(px(40.))
+                .flex()
+                .items_center()
+                .justify_center()
+                .gap(px(8.))
+                .rounded(px(2.))
+                .border_1()
+                .cursor_pointer();
+            button = if unlocked {
+                button
+                    .bg(rgb(0x17191d))
+                    .border_color(rgb(0x383c44))
+                    .text_color(rgb(C_TEXT))
+                    .hover(|style| style.bg(rgb(0x202329)).border_color(rgb(0x555a64)))
+            } else {
+                button
+                    .bg(rgb(C_LIME))
+                    .border_color(rgb(C_LIME))
+                    .text_color(rgb(0x0b0d07))
+                    .hover(|style| style.bg(rgb(0xd5ff3f)).border_color(rgb(0xd5ff3f)))
+            };
+            view = view.child(
+                button
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(10.5))
+                    .child(Icon::new(icon).size(px(15.)).text_color(if unlocked {
+                        rgb(C_TEXT)
+                    } else {
+                        rgb(0x0b0d07)
+                    }))
+                    .child(label)
+                    .on_click(cx.listener(move |this, _, window, cx| {
+                        window.focus(&this.focus_handle, cx);
+                        this.toggle_selected(&id, cx);
+                    })),
+            );
+        } else {
+            view = view.child(
+                div()
+                    .mt(px(10.))
+                    .w_full()
+                    .h(px(40.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .gap(px(8.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x3b372d))
+                    .bg(rgb(0x151410))
+                    .font_family(FONT_LABEL)
+                    .font_weight(FontWeight::BOLD)
+                    .text_size(px(9.5))
+                    .text_color(rgb(C_BEIGE))
+                    .child("NO SCHEMA REQUIRED"),
+            );
+        }
+
+        // Description.
+        view = view.child(
+            div()
+                .mt(px(15.))
+                .font_family(FONT_LABEL)
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(10.))
+                .line_height(px(14.))
+                .text_color(rgb(C_DIM))
+                .child("DESCRIPTION"),
+        );
+        view = view.child(
+            div()
+                .mt(px(7.))
+                .w_full()
+                .font_family(FONT_BODY)
+                .text_size(px(12.5))
+                .line_height(px(18.5))
+                .text_color(rgb(0xc4c7cd))
+                .child(desc_text),
+        );
+
+        // Schema tiers.
+        let tiers_heading = if is_default && tiers.is_empty() {
+            "NO SCHEMA VARIANTS INDEXED"
+        } else if is_default {
+            "SCHEMA VARIANTS INDEXED"
+        } else if tiers.is_empty() {
+            "SCHEMA NOT INDEXED"
+        } else {
+            "SCHEMA TIERS"
+        };
+        let tiers_copy = if is_default && tiers.is_empty() {
+            "No higher-tier versions are indexed for this item. The default stock is always available without a schema."
+        } else if is_default {
+            "The base item is always available. Higher-tier versions can still appear as schemas, but they don't gate the default stock."
+        } else if tiers.is_empty() {
+            "This item isn't in the rhea.sarl schema index yet. It stays trackable manually."
+        } else if let Some(slug) = item.schema_slugs.first() {
+            let _ = slug;
+            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per item, not per tier."
+        } else {
+            "Extract any listed tier to unlock this item in the Armory."
+        };
+        view = view.child(
+            div()
+                .mt(px(15.))
+                .pt(px(12.))
+                .w_full()
+                .child(
+                    div()
+                        .font_family(FONT_LABEL)
+                        .font_weight(FontWeight::BOLD)
+                        .text_size(px(10.))
+                        .line_height(px(14.))
+                        .text_color(rgb(C_DIM))
+                        .child(tiers_heading),
+                )
+                .child(if tiers.is_empty() {
+                    div()
+                        .mt(px(8.))
+                        .w_full()
+                        .px(px(10.))
+                        .py(px(7.))
+                        .rounded(px(2.))
+                        .border_1()
+                        .border_color(rgb(0x2a2d33))
+                        .bg(rgb(0x121418))
+                        .font_family(FONT_BODY)
+                        .text_size(px(11.))
+                        .line_height(px(16.))
+                        .text_color(rgb(C_MUTED))
+                        .child("NO TIER DATA")
+                        .into_any_element()
+                } else {
+                    div()
+                        .mt(px(8.))
+                        .flex()
+                        .flex_wrap()
+                        .gap(px(4.))
+                        .children(tiers.iter().map(|tier| {
+                            let c = rarity_color(tier);
+                            div()
+                                .px(px(4.))
+                                .py(px(4.))
+                                .rounded(px(2.))
+                                .border_1()
+                                .border_color(c.opacity(0.5))
+                                .bg(c.opacity(0.13))
+                                .font_family(FONT_LABEL)
+                                .font_weight(FontWeight::BOLD)
+                                .text_size(px(8.4))
+                                .line_height(px(12.))
+                                .text_color(c)
+                                .child(tier.to_uppercase())
+                                .into_any_element()
+                        }))
+                        .into_any_element()
+                })
+                .child(
+                    div()
+                        .mt(px(9.))
+                        .font_family(FONT_BODY)
+                        .text_size(px(11.))
+                        .line_height(px(16.5))
+                        .text_color(rgb(C_DIM))
+                        .child(tiers_copy),
+                ),
+        );
+
+        view.into_any_element()
+    }
+
+    fn render_topbar(&self) -> AnyElement {
+        let tab = |label: &str, active: bool| -> AnyElement {
+            div()
+                .h(px(22.))
+                .px(px(10.))
+                .flex()
+                .items_center()
+                .rounded(px(2.))
+                .bg(if active {
+                    rgb(0xe9e6df)
+                } else {
+                    rgba(0x00000000)
+                })
+                .font_family(FONT_LABEL)
+                .font_weight(FontWeight::BOLD)
+                .text_size(px(9.5))
+                .text_color(if active { rgb(0x0c0d0f) } else { rgb(0x636873) })
+                .child(label.to_string())
+                .into_any_element()
+        };
+        div()
+            .h(px(40.))
+            .w_full()
+            .flex_shrink_0()
+            .bg(rgb(C_TOPBAR))
+            .px(px(20.))
+            .flex()
+            .items_center()
+            .justify_between()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(10.))
+                    .child(div().size(px(9.)).rounded(px(1.)).bg(rgb(C_LIME)))
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .font_weight(FontWeight::BOLD)
+                            .text_size(px(11.5))
+                            .text_color(rgb(C_TEXT))
+                            .child("MARATHON"),
+                    )
+                    .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
+                    .child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.5))
+                            .text_color(rgb(C_MUTED))
+                            .child("SCHEMA TRACKER"),
+                    ),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(3.))
+                    .child(tab("SHELLS", false))
+                    .child(tab("VAULT", false))
+                    .child(tab("ARMORY", true))
+                    .child(tab("CRADLE", false))
+                    .child(tab("UPGRADES", false))
+                    .child(tab("CONTRACTS", false)),
+            )
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(9.))
+                    .child(
+                        div()
+                            .size(px(6.))
+                            .rounded_full()
+                            .bg(rgb(if self.save_failed { C_RED } else { C_LIME })),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.))
+                            .text_color(rgb(if self.save_failed { C_RED } else { C_MUTED }))
+                            .child(if self.save_failed {
+                                "SAVE ERROR"
+                            } else {
+                                "LOCAL SAVE"
+                            }),
+                    )
+                    .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
+                    .child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.))
+                            .text_color(rgb(C_DIM))
+                            .child("SEASON 2 // SYMBIOSIS"),
+                    ),
+            )
+            .into_any_element()
+    }
+
+    fn render_header(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
+        let search_focused = self.search.read(cx).focus_handle(cx).is_focused(window);
+        let search_border = if search_focused || self.searching() {
+            rgb(C_LIME)
+        } else {
+            rgb(0x2b2e35)
+        };
+        let total = self.total_stats();
+        div()
+            .w_full()
+            .flex_shrink_0()
+            .px(px(28.))
+            .pt(px(18.))
+            .pb(px(14.))
+            .flex()
+            .items_end()
+            .justify_between()
+            .gap(px(24.))
+            .child(
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(14.))
+                            .child(
+                                div()
+                                    .font_family(FONT_DISPLAY)
+                                    .text_size(px(44.))
+                                    .line_height(px(48.))
+                                    .text_color(rgb(C_TEXT))
+                                    .child("THE ARMORY"),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .items_center()
+                                    .gap(px(7.))
+                                    .px(px(10.))
+                                    .h(px(26.))
+                                    .rounded(px(13.))
+                                    .border_1()
+                                    .border_color(rgb(0x2a2d33))
+                                    .bg(rgb(0x131519))
+                                    .child(div().size(px(6.)).rounded_full().bg(rgb(C_LIME)))
+                                    .child(
+                                        div()
+                                            .font_family(FONT_BODY)
+                                            .text_size(px(10.5))
+                                            .text_color(rgb(C_MUTED))
+                                            .child(format!(
+                                                "SCHEMA TRACKER  //  SHEET V1.3  //  {} ITEMS",
+                                                total.total
+                                            )),
+                                    ),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .mt(px(4.))
+                            .flex()
+                            .items_center()
+                            .font_family(FONT_BODY)
+                            .text_size(px(13.))
+                            .line_height(px(18.))
+                            .text_color(rgb(0x989ca5))
+                            .child("Track extracted schemas and default stock for your custom loadout, only for use in ")
+                            .child(
+                                div()
+                                    .text_color(rgb(C_ORANGE))
+                                    .child("Extraction mode."),
+                            ),
+                    ),
+            )
+            .child(
+                div()
+                    .w(px(360.))
+                    .h(px(38.))
+                    .flex_shrink_0()
+                    .flex()
+                    .items_center()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(search_border)
+                    .bg(rgb(0x14161a))
+                    .overflow_hidden()
+                    .child(
+                        div()
+                            .pl(px(10.))
+                            .pr(px(5.))
+                            .flex()
+                            .items_center()
+                            .child(
+                                Icon::new(IconName::Search)
+                                    .size(px(15.))
+                                    .text_color(rgb(if search_focused {
+                                        C_LIME
+                                    } else {
+                                        C_MUTED
+                                    })),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .h_full()
+                            .child(
+                                Input::new(&self.search)
+                                    .appearance(false)
+                                    .cleanable(true),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .mr(px(8.))
+                            .px(px(6.))
+                            .py(px(2.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x30343b))
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.))
+                            .text_color(rgb(C_DIM))
+                            .child("F"),
+                    ),
+            )
+            .into_any_element()
+    }
+
+    fn render_footer(&self) -> AnyElement {
+        div()
+            .h(px(34.))
+            .w_full()
+            .flex_shrink_0()
+            .bg(rgb(C_TOPBAR))
+            .px(px(20.))
+            .flex()
+            .items_center()
+            .justify_between()
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.))
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.5))
+                    .text_color(rgb(C_MUTED))
+                    .child(kbd("CLICK"))
+                    .child("toggle schema")
+                    .child(div().mx(px(5.)).text_color(rgb(0x3a3e46)).child("/"))
+                    .child(kbd("F"))
+                    .child("search every category")
+                    .child(div().mx(px(5.)).text_color(rgb(0x3a3e46)).child("/"))
+                    .child(kbd("ESC"))
+                    .child("clear search"),
+            )
+            .child(
+                div()
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.5))
+                    .text_color(rgb(0x555a64))
+                    .child("DATA: BEM'S SCHEMA CHECKLIST V1.3 + RHEA.SARL  ·  UNOFFICIAL FAN TOOL"),
+            )
+            .into_any_element()
+    }
+}
+
+impl Render for AppView {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        div()
+            .id("armory-root")
+            .track_focus(&self.focus_handle)
+            .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
+                let key = event.keystroke.key.to_ascii_lowercase();
+                if key == "f" || key == "/" {
+                    let with_command =
+                        event.keystroke.modifiers.control || event.keystroke.modifiers.platform;
+                    if !with_command && !event.keystroke.modifiers.alt {
+                        this.strip_shortcut_char = key.chars().next();
+                    }
+                    this.focus_search(window, cx);
+                    cx.stop_propagation();
+                } else if key == "escape" {
+                    if this.searching() {
+                        this.clear_search(window, cx);
+                    } else if this.selected.is_some() {
+                        this.selected = None;
+                        cx.notify();
+                    }
+                    cx.stop_propagation();
+                }
+            }))
+            .size_full()
+            .flex()
+            .flex_col()
+            .bg(rgb(C_BG))
+            .font_family(FONT_BODY)
+            .text_color(rgb(C_TEXT))
+            .child(self.render_topbar())
+            .child(self.render_header(window, cx))
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .w_full()
+                    .px(px(28.))
+                    .pb(px(16.))
+                    .flex()
+                    .gap(px(24.))
+                    .child(self.render_sidebar(cx))
+                    .child(self.render_content(cx))
+                    .child(self.render_featured(cx)),
+            )
+            .child(self.render_footer())
+    }
+}
+
+fn configure_theme(cx: &mut App) {
+    Theme::change(ThemeMode::Dark, None, cx);
+    Theme::update(cx, |theme| {
+        theme.colors.background = rgb(0x14161a).into();
+        theme.colors.foreground = rgb(C_TEXT).into();
+        theme.colors.input = rgb(0x2b2e35).into();
+        theme.colors.border = rgb(0x2b2e35).into();
+        theme.colors.ring = rgb(C_LIME).into();
+        theme.colors.caret = rgb(C_LIME).into();
+        theme.colors.muted_foreground = rgb(0x7d828c).into();
+        theme.colors.secondary = rgb(0x17191d).into();
+        theme.colors.secondary_foreground = rgb(C_TEXT).into();
+        theme.colors.danger = rgb(C_RED).into();
+        theme.radius = px(2.);
+        theme.radius_lg = px(2.);
+        theme.font_family = FONT_BODY.into();
+    });
+}
+
+fn load_fonts(cx: &mut App) {
+    let fonts: Vec<std::borrow::Cow<'static, [u8]>> = vec![
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/BelgianoSerif.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/Bounded.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/IosevkaExtended.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/UavOsdMono.ttf")),
+    ];
+    if let Err(error) = cx.text_system().add_fonts(fonts) {
+        eprintln!("Could not load bundled fonts: {error:#}");
+    }
+}
+
+fn main() {
+    let cli = parse_cli();
+    gpui_kit::application()
+        .with_assets(gpui_kit::assets::Assets)
+        .run(move |cx| {
+            gpui_kit::init(cx);
+            load_fonts(cx);
+            configure_theme(cx);
+
+            let window_size = size(px(1440.), px(900.));
+            let options = WindowOptions {
+                window_bounds: Some(WindowBounds::centered(None, window_size, cx)),
+                window_min_size: Some(size(px(1180.), px(700.))),
+                titlebar: Some(TitlebarOptions {
+                    title: Some("The Armory — Marathon Schema Tracker".into()),
+                    ..Default::default()
+                }),
+                app_id: Some("marathon-schema-tracker".into()),
+                ..Default::default()
+            };
+
+            gpui_kit::open_window(options, cx, |window, cx| {
+                let view = cx.new(|cx| AppView::new(window, cx, cli));
+                let focus = view.read(cx).focus_handle.clone();
+                window.focus(&focus, cx);
+                view
+            })
+            .detach_and_log_err(cx);
+        });
+}
