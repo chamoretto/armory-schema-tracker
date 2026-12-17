@@ -2262,31 +2262,39 @@ impl AppView {
                                 .child(
                                     div()
                                         .font_family(FONT_NUM)
-                                        .text_size(px(11.))
+                                        .text_size(px(13.))
                                         .text_color(rgb(C_TEXT))
                                         .child(format_credits(amount)),
                                 )
                                 .child(
                                     Icon::default()
                                         .data(CREDIT_ICON)
-                                        .size(px(13.))
+                                        .size(px(16.))
                                         .text_color(rgb(C_TEXT_SOFT)),
                                 ),
                             Some(Price::Salvage { qty, icon }) => price_row
                                 .child(
                                     div()
                                         .font_family(FONT_NUM)
-                                        .text_size(px(11.))
+                                        .text_size(px(13.))
                                         .text_color(rgb(C_TEXT))
                                         .child(qty.to_string()),
                                 )
                                 .child(
-                                    div().w(px(20.)).h(px(14.)).child(
-                                        img(self.asset(&format!("assets/salvage/{icon}.webp")))
-                                            .size_full()
-                                            .aspect_ratio(20. / 14.)
-                                            .object_fit(ObjectFit::Contain),
-                                    ),
+                                    div()
+                                        .w(px(40.))
+                                        .h(px(40.))
+                                        .p(px(4.))
+                                        .rounded(px(2.))
+                                        .border_1()
+                                        .border_color(rgb(0x2f3431))
+                                        .bg(rgb(0x111412))
+                                        .child(
+                                            img(self.asset(&format!("assets/salvage/{icon}.webp")))
+                                                .size_full()
+                                                .aspect_ratio(1.)
+                                                .object_fit(ObjectFit::Contain),
+                                        ),
                                 ),
                             None => price_row.child(
                                 div()
@@ -2302,7 +2310,7 @@ impl AppView {
                             .items_center()
                             .justify_between()
                             .px(px(8.))
-                            .py(px(5.))
+                            .py(px(4.))
                             .rounded(px(2.))
                             .border_1()
                             .border_color(c.opacity(0.38))
