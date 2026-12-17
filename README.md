@@ -100,7 +100,14 @@ Each item detail has a `POSSIBLE SPAWNS` block under the schema tiers. Reports l
 }
 ```
 
-`map` is required; `event`, `tier` and `note` are optional. Rows render the map as a lime chip, the event as an orange chip, the tier in its rarity colour and any note underneath. Until data is added, every item shows `NO SPAWN DATA YET`. The spawn map is validated by unit tests (known item ids, non-empty map names).
+`map` is required; `event`, `tier` and `note` are optional. Rows render the map as a lime chip, the event as an orange chip, the tier in its rarity colour and any note underneath. Current reports cover:
+
+- **Weapons, weapon mods and chips** - Enhanced: `Any Map`, various containers (higher chance at weapon lockers/tool cabinets); Deluxe: `Outpost` / `Pinwheel` red-room and high-end strongboxes; Superior: `Outpost` / `Pinwheel` strongboxes only.
+- **Backpacks and consumables** - Enhanced: `Perimeter` various containers; Deluxe/Superior: `Perimeter` / `Tick Queen` room only.
+- **Implants and cores** - Enhanced: `Any Map` various containers; Deluxe/Superior: `Night Dire March` / `Upper Complex Challenge`.
+- **Deluxe shield** - `Protector V2`: almost guaranteed from one of the strongboxes at `Upper Complex Challenge` end.
+
+Items without a report (Prestige weapon mods/backpacks, Standard tiers, gadgets, grenades, keys, weapons without listed tiers, etc.) show `NO SPAWN DATA YET`. The spawn map is validated by unit tests (known item ids, non-empty map names, and key rule assertions).
 
 ### Featured panel
 
@@ -220,7 +227,7 @@ The built app was exercised through a Win32 harness and inspected via `PrintWind
 src/main.rs          GPUI/GPUI Kit views, styling, input, persistence wiring
 src/model.rs         data model, search, stats, state I/O, unit tests
 data/items.json      item catalogue in Armory section/sort order (506 entries)
-data/spawns.json     map/event spawn reports keyed by item id (empty, ready for data)
+data/spawns.json     map/event/tier/note spawn reports keyed by item id
 data/source/         original BemSchemas.ods spreadsheet
 data/README.md       data provenance + naming/default/sorting rules
 assets/items/        item art from rhea.sarl (310 files; implant icons cropped to content)
@@ -242,5 +249,5 @@ GPUI Kit supplies the app/window bootstrap, theme, `Input`, `Icon` and scrollbar
 - All Marathon assets and content are © Bungie, Inc. This is an unofficial fan tool, not affiliated with Bungie. Fonts are included for visual parity with the game/Rhea; check their licences before redistributing the repo publicly.
 - Tracking is **per base item**, matching the spreadsheet — not per rarity tier. Higher-tier schemas are listed in the detail panel for context.
 - Data is a static snapshot; there is no live game sync. Items not yet indexed by rhea.sarl stay manually trackable.
-- `data/spawns.json` currently contains no reports; the schema and UI are implemented and waiting for map/event data.
+- `data/spawns.json` contains the current weapon/mod/chip, backpack/consumable, implant/core, and Deluxe shield spawn reports; columns without reports stay empty.
 

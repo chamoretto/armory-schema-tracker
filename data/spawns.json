@@ -1,4 +1,3787 @@
 {
-  "version": 1,
-  "spawns": {}
+ "version": 1,
+ "spawns": {
+  "weapon-ares-rg": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-conquest-lmg": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-demolition-hmg": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-m77-assault-rifle": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-outland": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-repeater-hpr": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-stryder-m1t": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-twin-tap-hbr": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-v66-lookout": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-v85-circuit-breaker": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-br33-volley-rifle": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "weapon-longshot": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "weapon-v00-zeus-rg": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "weapon-impact-h-ar": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "weapon-misriah-2442": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "weapon-v99-channel-rifle": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "weapon-brrt-smg": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-bully-smg": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-d54-battle-pistol": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-kkv-9sd": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "weapon-copperhead-rf": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "weapon-wstr-combat-shotgun": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-alarmist": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-battle-runner": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-bounty-hunter": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-chaos-theory": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-cloudborn": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-cycling-strike": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-entomologist": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-exterminator": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-eyes-on-fire": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-ghillie-suit": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-insurrection": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-keyboard-warrior": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-ornithologist": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-secret-compartment": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-swarm-directive": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-trick-reload": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-urgent-care": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "chip-afterburner": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-bits-per-second": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-bushwhack": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-clarity": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-common-enemy": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-exit-buddy": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-hacker-surge": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-last-resort": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-opportunist": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-refocuser": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-rocket-start": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-scrapyard": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-self-sharpening": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-slip-protocol": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-stack-overflow": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-sucker-punch": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-torch-bug": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-trigger-discipline": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "chip-alternating-current": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-blue-blood": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-brain-freeze": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-circuit-tracers": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-ego-challenge": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-hurricane": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-mini-jammer": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-nervous-energy": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-pocket-change": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-punishment": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-reckless-behavior": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-reverse-card": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-see-ya": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-tactical-scrape": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-testament": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-the-hourglass": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "chip-toxic-replicator": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-accu-sight-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-sniper-optic-mods-accu-sight-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-clear-eyed-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-optic-mods-cold-vigilance-scope": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-optic-mods-far-reach-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-optic-mods-hi-zoom-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-optic-mods-midsight-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-sniper-optic-mods-neuro-optic-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-cqc-optic-mods-oracle-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-optic-mods-rangefinder-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-optic-mods-rangefinder-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-ar-optic-mods-twinscope-optic": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-optic-mods-vigilant-lens": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-darksight-holo": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-optic-mods-darksight-lens": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-optic-mods-darksight-optic": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-optic-mods-darksight-scope": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-sniper-optic-mods-darksight-surveyor": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-sniper-optic-mods-long-scope-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-cqc-optic-mods-duelist-lens": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-sniper-optic-mods-long-scope-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-optic-mods-shortwave-scout-optic": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-optic-mods-thermal-optic": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-cell-mods-air-cooled-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-balanced-belt": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-balanced-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mag-mods-balanced-payload": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-bfm": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-cloudfeather-belt": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-array-mods-cloudfeather-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-mag-mods-combat-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-volt-cell-mods-compression-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-mag-mods-drum-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-mag-mods-drum-mag-vector-rounds": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-precision-mag-mods-feather-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-array-mods-hi-cap-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-hi-cap-cylinder": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-cell-mods-hi-cap-heat-sink": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-mag-mods-hi-cap-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-hi-speed-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mag-mods-hi-velocity-payload": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-mag-mods-hollow-case-rounds": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-mega-belt": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mag-mods-mega-drive": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-array-mods-null-grav-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-range-cylinder": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-mag-mods-reloader-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-i": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   }
+  ],
+  "mod-cqc-mag-mods-speed-cylinder": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-stability-cylinder": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-mag-mods-stabilizing-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-mag-mods-steady-mag": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-mag-mods-steady-rounds": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-cell-mods-tapered-heat-sink": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-turbo-belt": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-array-mods-turbo-chamber": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mag-mods-turbo-drive": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-ii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-iii": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ion-dampener-mods-accu-point-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-dampener-mods-accu-point-dampener": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-dampener-mods-hi-focus-dampener": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-dampener-mods-hipshot-dampener": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-barrel-mods-ironhold-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-ironhold-choke": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-long-range-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-barrel-mods-nano-suppressor": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-pinpoint-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-barrel-mods-precision-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-precision-choke": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ion-dampener-mods-quickfire-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ion-dampener-mods-rocksteady-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ion-dampener-mods-stabilizing-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-volt-dampener-mods-suppression-dampener": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-barrel-mods-weighted-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-grip-mods-combat-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-grip-mods-guarded-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-grip-mods-hipshot-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-grip-mods-quickdraw-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-shotgun-grip-mods-snapshot-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-grip-mods-speed-scout-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-grip-mods-sturdy-brace-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-ar-grip-mods-vigilant-grip": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-shield-mods-balanced-shield": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-stock-mods-cantilever-stock": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-shield-mods-control-shield": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-shield-mods-duelist-shield": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-barrel-mods-farshot-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-lmg-shield-mods-foundation-shield": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-barrel-mods-impulse-brake": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mods-null-grav-generator": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-stock-mods-rigidbody-stock": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mods-stabilizing-generator": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-barrel-mods-steady-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-precision-barrel-mods-tru-shot-barrel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mods-tuned-generator": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-generator-mods-turbo-generator": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "mod-cqc-stock-mods-versatile-stock": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Deluxe",
+    "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   }
+  ],
+  "consumable-panacea-kit": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-self-revive": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-cardio-kick": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-energy-amp": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-advanced-patch-kit": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-advanced-shield-charge": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "consumable-advanced-os-debug": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "consumable-advanced-mechanics-kit": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "consumable-signal-jammer": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "consumable-anti-virus-pack": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "backpack-8xs-ammo-pack": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "backpack-8xs-med-pack": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "backpack-8xs-sneak-pack": [
+   {
+    "map": "Perimeter",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "backpack-16xs-ammo-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-16xs-base-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-16xs-med-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-16xs-sneak-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Deluxe",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-24xs-ammo-pack-2": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-24xs-base-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-24xs-med-pack-2": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "backpack-24xs-sneak-pack-2": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Superior",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "shield-protector-v2": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe",
+    "note": "Almost guaranteed from one of the strongboxes at challenge end."
+   }
+  ],
+  "implant-head-energy-reservoir": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-neural-stabilizer": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-ordnance-report": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-pinata": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-tox-injectors": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-volt-resistance": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-bedside-manner": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-head-checkmate": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-covert-recovery": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-emergency-intel": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-head-group-therapy": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-head-immune-response": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-counter-intel": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-efficient-curatives": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-hack-n-slash": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-in-plain-sight": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-head-no-stone-unturned": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-head-targeting-brace": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-head-walk-it-off": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-head-backdraft": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-dynamo": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-logic-bomb": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-sprint-kit": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-head-thick-skull": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-back-in-action": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-ballistic-resistance": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-herd-immunity": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-petty-theft": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-splash-guard": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-cold-cuts": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-torso-crowd-control": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-torso-dr-killjoy": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-torso-edge-runner": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-enzyme-suppressants": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-escape-artist": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-fight-club": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-freeloader": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-torso-sympathetic-reflex": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-torso-amped-up": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-torso-impact-ping": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-snapshot-rifling": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-torso-autonomous-emergency-kit": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-chain-reaction": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-going-dark": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-helping-hands": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-inoculation-kit": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-nimble-fingers": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-spectre-protocol": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-torso-triage-cloak": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-adrenal-converter": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-balancing-act": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-duck-and-cover": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-explosive-and-melee-resistance": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-divebomb": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-evasive-maneuvers": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-finish-the-job": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-leg-parting-gift": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-risk-reward": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "implant-leg-second-wind": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-frenzy-matrix": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-heat-siphon": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-leg-lucky-looter": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-overdrive": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-stealth-servos": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "implant-leg-the-first-law": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-thermal-sinks": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-bionic-legs": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-carnage-cartridge": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-reactive-holster": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-solid-stance": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "implant-leg-trailblazer-kit": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-destroyer-bombardier": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-destroyer-heavy-ordnance": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-destroyer-ankle-breaker": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-destroyer-lock-n-load": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-destroyer-myrmidon": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-destroyer-bullrush": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-destroyer-intake-vents": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-recon-bad-cop": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-recon-eye-in-the-sky": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-recon-hunter-killer": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-recon-on-the-trail": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-recon-predator": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-recon-cluster-payload": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-recon-echo-chamber": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-vandal-low-profile": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-vandal-out-of-dodge": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-vandal-blast-off": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-vandal-cut-to-the-chase": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-vandal-mechanized-holsters": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-vandal-adrenal-core": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-vandal-high-octane-propellant": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-triage-high-voltage": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-triage-ounce-of-prevention": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-triage-electron-recapture-sinks": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-triage-friendly-face": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-triage-hypocritic-oath": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-triage-med-drone-overcharge": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-triage-no-good-deed": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-assassin-ghost-protocol": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-assassin-prowl-kit": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-assassin-flexweave-casing": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-assassin-patience": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-assassin-safe-landings": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-assassin-ambush": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-assassin-guerrilla": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-thief-boutique": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-thief-greed-is-good": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-thief-hit-and-run": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-thief-keen-eye": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-thief-premium-package": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-thief-case-the-joint": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-thief-hideout": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-sentinel-hurt-locker": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-sentinel-reversal": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-sentinel-active-recon": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-sentinel-safe-space": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-sentinel-wellness-beacon": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-sentinel-bandolier": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-sentinel-explosives-expert": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-bishop-exhaust-control": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-bishop-security-exploit": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-bishop-airborne-assault": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-bishop-data-miner": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Deluxe"
+   }
+  ],
+  "core-bishop-vanishing-act": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Various containers."
+   }
+  ],
+  "core-bishop-complex-geometry": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ],
+  "core-bishop-downforce": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
+   }
+  ]
+ }
 }

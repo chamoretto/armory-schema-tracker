@@ -1297,6 +1297,91 @@ mod tests {
                 }
             }
         }
+        let loc = |id: &str| -> Vec<(&str, Option<&str>, Option<&str>, Option<&str>)> {
+            spawns
+                .spawns
+                .get(id)
+                .unwrap_or_else(|| panic!("missing spawns for {id}"))
+                .iter()
+                .map(|spawn| {
+                    (
+                        spawn.map.as_str(),
+                        spawn.event.as_deref(),
+                        spawn.tier.as_deref(),
+                        spawn.note.as_deref(),
+                    )
+                })
+                .collect()
+        };
+        // Weapons and mods: Enhanced anywhere, Deluxe at Pinwheel, Superior strongboxes only.
+        assert_eq!(
+            loc("weapon-ares-rg"),
+            [(
+                "Any Map",
+                None,
+                Some("Enhanced"),
+                Some("Various containers; higher chance at weapon lockers and tool cabinets.")
+            )]
+        );
+        assert_eq!(
+            loc("weapon-br33-volley-rifle"),
+            [(
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Deluxe"),
+                Some("Red Room strongboxes and high-end strongboxes at Pinwheel.")
+            )]
+        );
+        assert_eq!(
+            loc("weapon-impact-h-ar"),
+            [(
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Superior"),
+                Some("Strongboxes only (Red Room / high-end strongboxes at Pinwheel).")
+            )]
+        );
+        assert_eq!(loc("mod-lmg-optic-mods-accu-sight-lens")[0].0, "Any Map");
+        assert_eq!(loc("mod-lmg-optic-mods-accu-sight-lens").len(), 3);
+        // Backpacks and consumables: Enhanced containers, Deluxe/Superior Tick Queen room.
+        assert_eq!(
+            loc("consumable-panacea-kit"),
+            [(
+                "Perimeter",
+                Some("Tick Queen"),
+                Some("Superior"),
+                Some("Tick Queen room only.")
+            )]
+        );
+        // Implants and cores: Enhanced containers, Deluxe/Superior Night Dire March challenge.
+        let pinata = loc("implant-head-pinata");
+        assert_eq!(pinata.len(), 3);
+        assert_eq!(pinata[0].0, "Any Map");
+        assert_eq!(
+            (pinata[1].0, pinata[1].1, pinata[1].2),
+            (
+                "Night Dire March",
+                Some("Upper Complex Challenge"),
+                Some("Deluxe")
+            )
+        );
+        assert_eq!(
+            (pinata[2].0, pinata[2].1, pinata[2].2),
+            (
+                "Night Dire March",
+                Some("Upper Complex Challenge"),
+                Some("Superior")
+            )
+        );
+        // Deluxe shield almost guaranteed at the challenge-end strongbox.
+        assert_eq!(loc("shield-protector-v2").len(), 1);
+        assert_eq!(loc("shield-protector-v2")[0].2, Some("Deluxe"));
+        assert!(
+            loc("shield-protector-v2")[0]
+                .3
+                .unwrap()
+                .contains("Almost guaranteed")
+        );
     }
     #[derive(Deserialize)]
     #[allow(dead_code)]

@@ -67,7 +67,12 @@ Possible map/event locations are keyed by item id:
 - `map` is required; `event`, `tier` and `note` are optional.
 - Multiple reports per item are allowed; each renders as its own row under `POSSIBLE SPAWNS`.
 - `tier` uses rarity names (`Standard`, `Enhanced`, `Deluxe`, `Superior`, `Prestige`) and is coloured accordingly.
-- `spawns.json` ships empty (`"spawns": {}`); `cargo test` validates that every key is a known item id and every report has a non-empty map.
+- `spawns.json` is populated from the current reports:
+  - weapons, weapon mods and chips: Enhanced `Any Map` (various containers; higher chance at weapon lockers/tool cabinets), Deluxe `Outpost / Pinwheel` (red-room + high-end strongboxes), Superior `Outpost / Pinwheel` strongboxes only
+  - backpacks and consumables: Enhanced `Perimeter` various containers; Deluxe/Superior `Perimeter / Tick Queen` room only
+  - implants and cores: Enhanced `Any Map` various containers; Deluxe/Superior `Night Dire March / Upper Complex Challenge`
+  - `Protector V2` (Deluxe shield): almost guaranteed from one of the strongboxes at `Upper Complex Challenge` end
+- `cargo test` validates that every key is a known item id, every report has a non-empty map, and the main rules above are present.
 
 ## Naming
 
