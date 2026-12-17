@@ -9,6 +9,8 @@ An Armory-styled desktop tracker for **Marathon** schemas, built with Rust, [GPU
 - **506 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
 - **477 trackable items (740 schema tiers)** and **29 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
 - **Tracked for Search** — a persistent target list on every page, with a `TRACK FOR SEARCH` toggle in the Featured panel. Saved alongside progress.
+- **Tier prices** - every `SCHEMA TIERS` row lists the tier on the left and its Armory price on the right (credits with the coin icon, or quantity + salvage icon): mods, implants, cores, backpacks, shields, consumables, gadgets, grenades and keys; unknown values (e.g. Superior shields) show `-`.
+- **Tracked cards** - items in the Tracked for Search list show a lime eye badge at the bottom-left of their card, with the name label shifted to the bottom-right.
 - **Possible spawns** — map / event / tier / note reports shown on each item detail; the system is wired to `data/spawns.json` and ready for spawn data.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory empty states — neither is unlocked through schemas.
 

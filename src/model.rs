@@ -249,6 +249,111 @@ pub fn filter_items(items: &[Item], query: &str) -> Vec<usize> {
         .collect()
 }
 
+/// Armory price for one schema tier: either credits or a quantity of salvage.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Price {
+    Credits(u32),
+    Salvage { qty: u32, icon: &'static str },
+}
+
+pub fn format_credits(amount: u32) -> String {
+    if amount >= 1000 {
+        let whole = amount / 1000;
+        let frac = (amount % 1000) / 100;
+        if frac == 0 {
+            format!("{whole}k")
+        } else {
+            format!("{whole}.{frac}k")
+        }
+    } else {
+        amount.to_string()
+    }
+}
+
+/// Schema-tier price rules from the in-game Armory economy.
+pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
+    // Consumables are priced per item rather than purely by tier.
+    match item.name.as_str() {
+        "Panacea Kit" => return Some(Price::Credits(500)),
+        "Self-Revive" => {
+            return Some(Price::Salvage {
+                qty: 1,
+                icon: "ballistic-turbine",
+            });
+        }
+        "Cardio Kick" | "Energy Amp" => {
+            return Some(Price::Salvage {
+                qty: 1,
+                icon: "tarax-seed",
+            });
+        }
+        _ => {}
+    }
+    let salvage = |qty: u32, icon: &'static str| Some(Price::Salvage { qty, icon });
+    match item.kind.as_str() {
+        "mod" => match tier {
+            "Enhanced" => salvage(1, "deimosite-rods"),
+            "Deluxe" => salvage(1, "cetinite-rods"),
+            "Superior" => salvage(1, "biolens-seed"),
+            "Prestige" => salvage(1, "alien-alloy"),
+            _ => None,
+        },
+        "implant" => match tier {
+            "Enhanced" => salvage(1, "dermachem-pack"),
+            "Deluxe" => salvage(1, "neurochem-pack"),
+            "Superior" => salvage(1, "predictive-framework"),
+            "Prestige" => salvage(1, "hazard-capsule"),
+            _ => None,
+        },
+        "core" => match tier {
+            "Enhanced" => salvage(1, "altered-wire"),
+            "Deluxe" => salvage(1, "anomalous-wire"),
+            "Superior" => salvage(1, "reflex-coil"),
+            "Prestige" => salvage(1, "synapse-cube"),
+            _ => None,
+        },
+        "backpack" => match tier {
+            "Enhanced" => Some(Price::Credits(500)),
+            "Deluxe" => Some(Price::Credits(2800)),
+            "Superior" => Some(Price::Credits(8200)),
+            _ => None,
+        },
+        "shield" => match tier {
+            "Enhanced" => Some(Price::Credits(1200)),
+            "Deluxe" => Some(Price::Credits(4000)),
+            _ => None, // Superior price is not known in game yet.
+        },
+        "consumable" => match tier {
+            "Enhanced" => salvage(1, "sparkleaf"),
+            _ => None,
+        },
+        "equipment" => {
+            if item.section.as_str() == "GRENADES" {
+                match tier {
+                    "Enhanced" => salvage(2, "dynamic-compounds"),
+                    "Deluxe" => salvage(2, "volatile-compounds"),
+                    _ => None,
+                }
+            } else if item.section.as_str() == "GADGETS" {
+                match tier {
+                    "Enhanced" => salvage(1, "dynamic-compounds"),
+                    "Deluxe" => salvage(1, "volatile-compounds"),
+                    _ => None,
+                }
+            } else {
+                None
+            }
+        }
+        "key" => match tier {
+            "Deluxe" => salvage(5, "uesc-obedience-matrix"),
+            "Superior" => salvage(4, "shell-id"),
+            "Prestige" => salvage(10, "shell-id"),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Stats {
     pub unlocked: usize,
@@ -1071,6 +1176,71 @@ mod tests {
             "key-outpost-command-facility"
         ));
         assert_eq!(tracked, vec!["weapon-ares-rg", "implant-head-blindside"]);
+    }
+
+    #[test]
+    fn tier_prices_match_armory_economy() {
+        let data = data();
+        let price = |name: &str, tier: &str| {
+            let item = data.items.iter().find(|i| i.name.as_str() == name).unwrap();
+            tier_price(item, tier)
+        };
+        let s = |qty: u32, icon: &'static str| Some(Price::Salvage { qty, icon });
+        assert_eq!(price("Accu-Sight Lens", "Enhanced"), s(1, "deimosite-rods"));
+        assert_eq!(price("Accu-Sight Lens", "Deluxe"), s(1, "cetinite-rods"));
+        assert_eq!(price("Accu-Sight Lens", "Superior"), s(1, "biolens-seed"));
+        assert_eq!(price("Pistol Scope", "Prestige"), s(1, "alien-alloy"));
+        assert_eq!(price("Piñata", "Enhanced"), s(1, "dermachem-pack"));
+        assert_eq!(price("Piñata", "Deluxe"), s(1, "neurochem-pack"));
+        assert_eq!(price("Piñata", "Superior"), s(1, "predictive-framework"));
+        assert_eq!(price("Piñata", "Prestige"), s(1, "hazard-capsule"));
+        assert_eq!(price("Guerrilla", "Enhanced"), s(1, "altered-wire"));
+        assert_eq!(price("Guerrilla", "Deluxe"), s(1, "anomalous-wire"));
+        assert_eq!(price("Guerrilla", "Superior"), s(1, "reflex-coil"));
+        assert_eq!(price("Shadow Strike", "Prestige"), s(1, "synapse-cube"));
+        assert_eq!(
+            price("16XS Ammo Pack", "Deluxe"),
+            Some(Price::Credits(2800))
+        );
+        assert_eq!(
+            price("24XS Ammo Pack", "Superior"),
+            Some(Price::Credits(8200))
+        );
+        assert_eq!(
+            price("8XS Ammo Pack", "Enhanced"),
+            Some(Price::Credits(500))
+        );
+        assert_eq!(
+            price("Reinforced Shields V1", "Enhanced"),
+            Some(Price::Credits(1200))
+        );
+        assert_eq!(price("Protector V2", "Deluxe"), Some(Price::Credits(4000)));
+        assert_eq!(price("Protector V3", "Superior"), None);
+        assert_eq!(price("Panacea Kit", "Superior"), Some(Price::Credits(500)));
+        assert_eq!(price("Self-Revive", "Superior"), s(1, "ballistic-turbine"));
+        assert_eq!(price("Cardio Kick", "Deluxe"), s(1, "tarax-seed"));
+        assert_eq!(price("Energy Amp", "Deluxe"), s(1, "tarax-seed"));
+        assert_eq!(price("Signal Jammer", "Enhanced"), s(1, "sparkleaf"));
+        assert_eq!(
+            price("Advanced Ammo Crate", "Deluxe"),
+            s(1, "volatile-compounds")
+        );
+        assert_eq!(
+            price("Enhanced Ammo Crate", "Enhanced"),
+            s(1, "dynamic-compounds")
+        );
+        assert_eq!(price("Frag Grenade", "Enhanced"), s(2, "dynamic-compounds"));
+        assert_eq!(price("Chem Grenade", "Deluxe"), s(2, "volatile-compounds"));
+        assert_eq!(
+            price("Dormitories", "Deluxe"),
+            s(5, "uesc-obedience-matrix")
+        );
+        assert_eq!(price("Data Wall Upper Level", "Superior"), s(4, "shell-id"));
+        assert_eq!(price("AI Uplink Servers", "Prestige"), s(10, "shell-id"));
+        assert_eq!(format_credits(500), "500");
+        assert_eq!(format_credits(1200), "1.2k");
+        assert_eq!(format_credits(4000), "4k");
+        assert_eq!(format_credits(8200), "8.2k");
     }
 
     #[test]

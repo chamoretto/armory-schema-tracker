@@ -11,9 +11,10 @@ use gpui_kit::component::{Icon, IconName};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use model::{
-    Category, DATA_JSON, Item, Spawn, SpawnMap, TrackerState, any_tier_unlocked, asset_root,
-    category_of, filter_items, is_compact_weapon, load_data, load_state, parse_spawns, save_state,
-    state_path, stats_for, tier_unlocked, toggle_tracked, toggle_unlock,
+    Category, DATA_JSON, Item, Price, Spawn, SpawnMap, TrackerState, any_tier_unlocked, asset_root,
+    category_of, filter_items, format_credits, is_compact_weapon, load_data, load_state,
+    parse_spawns, save_state, state_path, stats_for, tier_price, tier_unlocked, toggle_tracked,
+    toggle_unlock,
 };
 use smallvec::SmallVec;
 use std::collections::BTreeSet;
@@ -39,6 +40,7 @@ const FONT_BODY: &str = "Iosevka Extended";
 const FONT_NUM: &str = "UAV OSD Sans Mono";
 
 const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
+const CREDIT_ICON: &[u8] = include_bytes!("../assets/icons/credits.svg");
 
 struct Cli {
     category: Option<Category>,
@@ -765,6 +767,7 @@ impl AppView {
         let item = &self.items[index];
         let is_default = item.default;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
+        let is_tracked = self.tracked.iter().any(|id| id == item.id.as_str());
         let selected = self.selected == Some(index);
         let weapon_card = full_weapon || compact_weapon;
         let w = if full_weapon {
@@ -986,11 +989,28 @@ impl AppView {
         } else {
             0xa9adb6
         };
+        let eye_size = if full_weapon {
+            22.0
+        } else if compact_weapon {
+            16.0
+        } else {
+            18.0
+        };
+        let label_max_w = if is_tracked {
+            (w - label_inset - eye_size - 5.0).max(40.0)
+        } else {
+            w - label_inset
+        };
         let mut label = div()
             .absolute()
-            .left(px(label_left))
             .bottom(px(label_bottom))
-            .max_w(px(w - label_inset))
+            .max_w(px(label_max_w));
+        label = if is_tracked {
+            label.right(px(label_left))
+        } else {
+            label.left(px(label_left))
+        };
+        let mut label = label
             .px(px(label_px))
             .py(px(label_py))
             .rounded(px(1.))
@@ -1026,6 +1046,25 @@ impl AppView {
             );
         }
         card = card.child(label);
+        if is_tracked {
+            card = card.child(
+                div()
+                    .absolute()
+                    .left(px(label_left))
+                    .bottom(px(label_bottom))
+                    .size(px(eye_size))
+                    .rounded(px(1.))
+                    .bg(rgb(C_LIME))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .child(
+                        Icon::new(IconName::Eye)
+                            .size(px(eye_size * 0.72))
+                            .text_color(rgb(0x0b0d07)),
+                    ),
+            );
+        }
 
         let id = item.id.clone();
         card.on_click(cx.listener(move |this, _, window, cx| {
@@ -1723,7 +1762,14 @@ impl AppView {
         let is_default = item.default;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let checkbox_tiers = unlock_tiers(item);
-        let tiers = item.schema_tiers.clone();
+        let has_indexed_tiers = !item.schema_tiers.is_empty();
+        let tier_labels: SmallVec<[&str; 4]> = if has_indexed_tiers {
+            item.schema_tiers.iter().map(|tier| tier.as_str()).collect()
+        } else {
+            let mut one = SmallVec::new();
+            one.push(item.rarity.as_str());
+            one
+        };
         let primary = primary_rarity(item).to_string();
         let rcolor = rarity_color(&primary);
         let description = item.description.trim().to_string();
@@ -2175,24 +2221,24 @@ impl AppView {
                 .child(desc_text),
         );
 
-        // Schema tiers.
-        let tiers_heading = if is_default && tiers.is_empty() {
+        // Schema tiers with Armory prices.
+        let tiers_heading = if is_default && !has_indexed_tiers {
             "NO SCHEMA VARIANTS INDEXED"
         } else if is_default {
             "SCHEMA VARIANTS INDEXED"
-        } else if tiers.is_empty() {
+        } else if !has_indexed_tiers {
             "SCHEMA NOT INDEXED"
         } else {
             "SCHEMA TIERS"
         };
-        let tiers_copy = if is_default && tiers.is_empty() {
+        let tiers_copy = if is_default && !has_indexed_tiers {
             "No higher-tier versions are indexed for this item. The default stock is always available without a schema."
         } else if is_default {
             "The base item is always available. Higher-tier versions can still appear as schemas, but they don't gate the default stock."
-        } else if tiers.is_empty() {
+        } else if !has_indexed_tiers {
             "This item isn't in the rhea.sarl schema index yet. It stays trackable manually."
         } else {
-            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per item, not per tier."
+            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per tier."
         };
         view = view.child(
             div()
@@ -2207,46 +2253,72 @@ impl AppView {
                         .text_color(rgb(C_DIM))
                         .child(tiers_heading),
                 )
-                .child(if tiers.is_empty() {
-                    div()
-                        .mt(px(8.))
-                        .w_full()
-                        .px(px(10.))
-                        .py(px(7.))
-                        .rounded(px(2.))
-                        .border_1()
-                        .border_color(rgb(0x2a2d33))
-                        .bg(rgb(0x121418))
-                        .font_family(FONT_BODY)
-                        .text_size(px(11.))
-                        .line_height(px(16.))
-                        .text_color(rgb(C_MUTED))
-                        .child("NO TIER DATA")
-                        .into_any_element()
-                } else {
-                    div()
-                        .mt(px(8.))
-                        .flex()
-                        .flex_wrap()
-                        .gap(px(4.))
-                        .children(tiers.iter().map(|tier| {
-                            let c = rarity_color(tier);
-                            div()
-                                .px(px(4.))
-                                .py(px(4.))
-                                .rounded(px(2.))
-                                .border_1()
-                                .border_color(c.opacity(0.5))
-                                .bg(c.opacity(0.13))
-                                .font_family(FONT_LABEL)
-                                .text_size(px(8.4))
-                                .line_height(px(12.))
-                                .text_color(c)
-                                .child(tier.to_uppercase())
-                                .into_any_element()
-                        }))
-                        .into_any_element()
-                })
+                .child(div().mt(px(8.)).flex().flex_col().gap(px(4.)).children(
+                    tier_labels.iter().map(|tier| {
+                        let c = rarity_color(tier);
+                        let mut price_row = div().flex().items_center().gap(px(5.));
+                        price_row = match tier_price(item, tier) {
+                            Some(Price::Credits(amount)) => price_row
+                                .child(
+                                    div()
+                                        .font_family(FONT_NUM)
+                                        .text_size(px(11.))
+                                        .text_color(rgb(C_TEXT))
+                                        .child(format_credits(amount)),
+                                )
+                                .child(
+                                    Icon::default()
+                                        .data(CREDIT_ICON)
+                                        .size(px(13.))
+                                        .text_color(rgb(C_TEXT_SOFT)),
+                                ),
+                            Some(Price::Salvage { qty, icon }) => price_row
+                                .child(
+                                    div()
+                                        .font_family(FONT_NUM)
+                                        .text_size(px(11.))
+                                        .text_color(rgb(C_TEXT))
+                                        .child(qty.to_string()),
+                                )
+                                .child(
+                                    div().w(px(20.)).h(px(14.)).child(
+                                        img(self.asset(&format!("assets/salvage/{icon}.webp")))
+                                            .size_full()
+                                            .aspect_ratio(20. / 14.)
+                                            .object_fit(ObjectFit::Contain),
+                                    ),
+                                ),
+                            None => price_row.child(
+                                div()
+                                    .font_family(FONT_NUM)
+                                    .text_size(px(11.))
+                                    .text_color(rgb(C_DIM))
+                                    .child("-"),
+                            ),
+                        };
+                        div()
+                            .w_full()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .px(px(8.))
+                            .py(px(5.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(c.opacity(0.38))
+                            .bg(c.opacity(0.10))
+                            .child(
+                                div()
+                                    .font_family(FONT_LABEL)
+                                    .text_size(px(9.2))
+                                    .line_height(px(12.))
+                                    .text_color(c)
+                                    .child(tier.to_uppercase()),
+                            )
+                            .child(price_row)
+                            .into_any_element()
+                    }),
+                ))
                 .child(
                     div()
                         .mt(px(9.))
