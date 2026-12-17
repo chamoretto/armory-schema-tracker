@@ -121,26 +121,29 @@ fn primary_rarity(item: &Item) -> &str {
 }
 
 fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {
-    // The badge background always follows the tier's rarity; the icon alone
-    // tells unlocked (check) from missing (X).
-    let icon = if unlocked {
-        IconName::Check
+    // Unlocked checks sit on the tier's bright rarity colour; missing X badges
+    // dim the same rarity down so they read as inactive.
+    let base = rarity_color(rarity);
+    let (icon, bg, fg) = if unlocked {
+        (IconName::Check, base, rgb(0x0b0d07))
     } else {
-        IconName::Close
+        let dark = Rgba {
+            r: base.r * 0.45,
+            g: base.g * 0.45,
+            b: base.b * 0.45,
+            a: base.a,
+        };
+        (IconName::Close, dark, rgb(0xf1eee7))
     };
-    div()
+    let badge = div()
         .flex()
         .items_center()
         .justify_center()
         .size(px(size))
         .rounded(px(2.))
-        .bg(rarity_color(rarity))
-        .child(
-            Icon::new(icon)
-                .size(px(size * 0.70))
-                .text_color(rgb(0x0b0d07)),
-        )
-        .into_any_element()
+        .bg(bg)
+        .child(Icon::new(icon).size(px(size * 0.70)).text_color(fg));
+    badge.into_any_element()
 }
 
 fn progress_bar(fraction: f32) -> AnyElement {
@@ -1609,7 +1612,7 @@ impl AppView {
                     .child(legend_row(
                         status_badge(false, "Superior", 22.),
                         "SCHEMA MISSING",
-                        "Dimmed item with a rarity-coloured X. Click its X to mark that schema tier as extracted.",
+                        "Dimmed item with a darker rarity tile and light X. Click its X to mark that schema tier as extracted.",
                     ))
                     .child(legend_row(
                         div()
