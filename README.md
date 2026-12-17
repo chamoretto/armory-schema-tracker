@@ -145,6 +145,12 @@ Cumulative startup allocations are roughly flat (≈6,589 → ≈6,120, ≈-7%) 
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
 ```
 
+### Images and fonts
+
+GPUI decodes each image to full-resolution BGRA and keeps it in its asset cache for the whole session, and the grid renders every card at once — so decoded pixel count, not file size, drove ~0.5 GB RSS. Item art is alpha-cropped, never upscaled, and stored as WebP (the only alpha-capable compressed format GPUI's bundled `image` features can decode): longest side ≤192 px for items, width ≤512 px for weapons. That cuts decoded RGBA from 230.6 MiB to 44.8 MiB (5.2×) and file size from 3.0 MiB to 1.7 MiB; measured process working set after startup is ~176 MB. AVIF would shrink files further but needs `image`'s `avif-native` (dav1d) decoder, which GPUI does not enable.
+
+The bundled fonts are single-weight static faces, so labels no longer request `FontWeight::BOLD`: DirectWrite would emulate bold against Bounded's weight 500 face and produce uneven strokes.
+
 ## Run
 
 Requires a recent stable Rust toolchain (tested with Rust 1.100 on Windows 11).

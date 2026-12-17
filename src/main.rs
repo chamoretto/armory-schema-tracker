@@ -163,7 +163,6 @@ fn kbd(text: &str) -> AnyElement {
 fn section_title(text: &str, size: f32) -> AnyElement {
     div()
         .font_family(FONT_LABEL)
-        .font_weight(FontWeight::BOLD)
         .text_size(px(size))
         .line_height(px(size * 1.35))
         .text_color(rgb(C_TEXT_SOFT))
@@ -434,7 +433,6 @@ impl AppView {
                     .child(
                         div()
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(10.))
                             .line_height(px(13.))
                             .text_color(fg)
@@ -525,7 +523,6 @@ impl AppView {
                         .child(
                             div()
                                 .font_family(FONT_LABEL)
-                                .font_weight(FontWeight::BOLD)
                                 .text_size(px(8.2))
                                 .line_height(px(11.))
                                 .text_color(if selected {
@@ -602,7 +599,6 @@ impl AppView {
             .child(
                 div()
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(12.5))
                     .text_color(rgb(C_TEXT))
                     .mb(px(10.))
@@ -625,7 +621,6 @@ impl AppView {
             .child(
                 div()
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(12.5))
                     .text_color(rgb(C_TEXT))
                     .mt(px(20.))
@@ -648,7 +643,6 @@ impl AppView {
                             .child(
                                 div()
                                     .font_family(FONT_LABEL)
-                                    .font_weight(FontWeight::BOLD)
                                     .text_size(px(10.5))
                                     .line_height(px(14.))
                                     .text_color(rgb(C_TEXT))
@@ -710,7 +704,6 @@ impl AppView {
                             .child(
                                 div()
                                     .font_family(FONT_LABEL)
-                                    .font_weight(FontWeight::BOLD)
                                     .text_size(px(9.5))
                                     .text_color(rgb(C_TEXT_SOFT))
                                     .child("TRACKER PROGRESS"),
@@ -782,20 +775,14 @@ impl AppView {
             (264.0, 94.0)
         } else if compact_weapon {
             (127.0, 80.0)
-        } else if item.kind.as_str() == "implant" {
-            // Cropped implant art: slightly larger than normal items, centred
-            // in the tile like the in-game icon.
-            (94.0, 68.0)
         } else {
-            (98.0, 64.0)
+            // All item art is cropped to its content, so one box works for
+            // implants, consumables, mods, keys, cores, shields and gear.
+            (98.0, 68.0)
         };
-        let bottom_pad = if weapon_card {
-            12.0
-        } else if item.kind.as_str() == "implant" {
-            0.0
-        } else {
-            14.0
-        };
+        // Reserve the bottom strip for the label: the image box is centred in
+        // the space above it, so icons never sit low or slide under the label.
+        let bottom_pad = if weapon_card { 12.0 } else { 28.0 };
 
         let mut card = div()
             .id(format!("item-card-{}", item.id))
@@ -960,7 +947,6 @@ impl AppView {
             .border_1()
             .border_color(rgba(0xffffff12))
             .font_family(FONT_LABEL)
-            .font_weight(FontWeight::BOLD)
             .text_size(px(name_size))
             .line_height(px(name_line))
             .text_color(rgb(name_color))
@@ -970,7 +956,6 @@ impl AppView {
                 div()
                     .mt(px(2.))
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(if full_weapon {
                         8.5
                     } else if compact_weapon {
@@ -1206,7 +1191,6 @@ impl AppView {
                     .child(
                         div()
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(16.))
                             .line_height(px(20.))
                             .text_color(rgb(C_TEXT))
@@ -1256,7 +1240,6 @@ impl AppView {
                 div()
                     .mt(px(16.))
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(15.))
                     .line_height(px(20.))
                     .text_color(rgb(C_TEXT))
@@ -1287,7 +1270,6 @@ impl AppView {
                     .bg(rgb(C_LIME))
                     .cursor_pointer()
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(10.5))
                     .text_color(rgb(0x0b0d07))
                     .hover(|style| style.bg(rgb(0xd4ff3f)))
@@ -1314,7 +1296,6 @@ impl AppView {
                 .border_color(rgb(0x1f2227))
                 .bg(rgb(0x111317))
                 .font_family(FONT_LABEL)
-                .font_weight(FontWeight::BOLD)
                 .text_size(px(8.6))
                 .line_height(px(12.))
                 .text_color(rgb(C_DIM))
@@ -1363,7 +1344,6 @@ impl AppView {
                     .border_color(rgb(if tracked { 0x5c8121 } else { 0x555b66 }))
             })
             .font_family(FONT_LABEL)
-            .font_weight(FontWeight::BOLD)
             .text_size(px(9.2))
             .line_height(px(12.))
             .text_color(rgb(fg))
@@ -1420,7 +1400,6 @@ impl AppView {
                     .child(
                         div()
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(13.))
                             .line_height(px(18.))
                             .text_color(rgb(C_TEXT))
@@ -1502,7 +1481,6 @@ impl AppView {
                         .child(
                             div()
                                 .font_family(FONT_LABEL)
-                                .font_weight(FontWeight::BOLD)
                                 .text_size(px(9.5))
                                 .line_height(px(13.))
                                 .text_color(rgb(C_TEXT_SOFT))
@@ -1551,7 +1529,6 @@ impl AppView {
                         div()
                             .mt(px(16.))
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(11.5))
                             .line_height(px(16.))
                             .text_color(rgb(C_TEXT_SOFT))
@@ -1579,7 +1556,6 @@ impl AppView {
                 div()
                     .mt(px(16.))
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(10.))
                     .text_color(rgb(C_DIM))
                     .mb(px(12.))
@@ -1690,19 +1666,10 @@ impl AppView {
                 linear_color_stop(rgb(0x0c0d10).opacity(0.95), 0.84),
             ))
         };
-        let preview_w = if item.kind.as_str() == "weapon" {
-            220.0
-        } else if item.kind.as_str() == "implant" {
-            154.0
+        let (preview_w, preview_h) = if item.kind.as_str() == "weapon" {
+            (220.0, 92.0)
         } else {
-            132.0
-        };
-        let preview_h = if item.kind.as_str() == "weapon" {
-            92.0
-        } else if item.kind.as_str() == "implant" {
-            118.0
-        } else {
-            108.0
+            (150.0, 116.0)
         };
         preview = preview.child(
             div().w(px(preview_w)).h(px(preview_h)).child(
@@ -1767,7 +1734,6 @@ impl AppView {
                 .child(
                     div()
                         .font_family(FONT_LABEL)
-                        .font_weight(FontWeight::BOLD)
                         .text_size(px(9.))
                         .line_height(px(11.))
                         .text_color(rcolor)
@@ -1829,7 +1795,6 @@ impl AppView {
                 div()
                     .mt(px(12.))
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(18.))
                     .line_height(px(23.))
                     .text_color(rgb(C_TEXT))
@@ -1864,7 +1829,6 @@ impl AppView {
                             .child(
                                 div()
                                     .font_family(FONT_LABEL)
-                                    .font_weight(FontWeight::BOLD)
                                     .text_size(px(10.5))
                                     .line_height(px(14.))
                                     .text_color(rgb(status_fg))
@@ -1922,7 +1886,6 @@ impl AppView {
             view = view.child(
                 button
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(10.5))
                     .child(Icon::new(icon).size(px(15.)).text_color(if unlocked {
                         rgb(C_TEXT)
@@ -1950,7 +1913,6 @@ impl AppView {
                     .border_color(rgb(0x3b372d))
                     .bg(rgb(0x151410))
                     .font_family(FONT_LABEL)
-                    .font_weight(FontWeight::BOLD)
                     .text_size(px(9.5))
                     .text_color(rgb(C_BEIGE))
                     .child("NO SCHEMA REQUIRED"),
@@ -1962,7 +1924,6 @@ impl AppView {
             div()
                 .mt(px(15.))
                 .font_family(FONT_LABEL)
-                .font_weight(FontWeight::BOLD)
                 .text_size(px(10.))
                 .line_height(px(14.))
                 .text_color(rgb(C_DIM))
@@ -2006,7 +1967,6 @@ impl AppView {
                 .child(
                     div()
                         .font_family(FONT_LABEL)
-                        .font_weight(FontWeight::BOLD)
                         .text_size(px(10.))
                         .line_height(px(14.))
                         .text_color(rgb(C_DIM))
@@ -2044,7 +2004,6 @@ impl AppView {
                                 .border_color(c.opacity(0.5))
                                 .bg(c.opacity(0.13))
                                 .font_family(FONT_LABEL)
-                                .font_weight(FontWeight::BOLD)
                                 .text_size(px(8.4))
                                 .line_height(px(12.))
                                 .text_color(c)
@@ -2086,7 +2045,6 @@ impl AppView {
         let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
             div()
                 .font_family(FONT_LABEL)
-                .font_weight(FontWeight::BOLD)
                 .text_size(px(10.))
                 .line_height(px(14.))
                 .text_color(rgb(C_DIM))
@@ -2106,7 +2064,6 @@ impl AppView {
                     .child(
                         div()
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(8.6))
                             .line_height(px(12.))
                             .text_color(rgb(C_MUTED))
@@ -2133,7 +2090,6 @@ impl AppView {
                         .border_color(rgb(0x3d5a16))
                         .bg(rgb(0x18220d))
                         .font_family(FONT_LABEL)
-                        .font_weight(FontWeight::BOLD)
                         .text_size(px(8.))
                         .line_height(px(11.))
                         .text_color(rgb(C_LIME))
@@ -2149,7 +2105,6 @@ impl AppView {
                             .border_color(rgb(0x5a3222))
                             .bg(rgb(0x241611))
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(8.))
                             .line_height(px(11.))
                             .text_color(rgb(C_ORANGE))
@@ -2167,7 +2122,6 @@ impl AppView {
                             .border_color(color.opacity(0.5))
                             .bg(color.opacity(0.13))
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(8.))
                             .line_height(px(11.))
                             .text_color(color)
@@ -2227,7 +2181,6 @@ impl AppView {
                     rgba(0x00000000)
                 })
                 .font_family(FONT_LABEL)
-                .font_weight(FontWeight::BOLD)
                 .text_size(px(9.5))
                 .text_color(if active { rgb(0x0c0d0f) } else { rgb(0x636873) })
                 .child(label.to_string())
@@ -2251,7 +2204,6 @@ impl AppView {
                     .child(
                         div()
                             .font_family(FONT_LABEL)
-                            .font_weight(FontWeight::BOLD)
                             .text_size(px(11.5))
                             .text_color(rgb(C_TEXT))
                             .child("MARATHON"),
