@@ -581,7 +581,7 @@ mod tests {
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
         assert_eq!(data.items.iter().filter(|item| !item.default).count(), 479);
         assert_eq!(stats.defaults, 32);
-        assert_eq!(stats.trackable, 731);
+        assert_eq!(stats.trackable, 733);
         assert_eq!(stats.unlocked, 0);
     }
 
@@ -866,10 +866,8 @@ mod tests {
                     | "Darksight Scope"
                     | "Darksight Surveyor"
                     | "Darksight Lens"
-                    | "Cold Vigilance Scope"
-                    | "TwinScope Optic"
             ) {
-                // Darksight mods and scopes never roll Enhanced.
+                // Darksight mods never roll Enhanced; other scopes can.
                 assert_eq!(tiers, ["Deluxe", "Superior"], "{}", item.name);
                 assert_eq!(item.rarity.as_str(), "Deluxe");
                 darksight_or_scope += 1;
@@ -893,8 +891,8 @@ mod tests {
                 triple += 1;
             }
         }
-        assert_eq!(triple, 83);
-        assert_eq!(darksight_or_scope, 7);
+        assert_eq!(triple, 85);
+        assert_eq!(darksight_or_scope, 5);
         assert_eq!(single, 23);
         assert_eq!(gold, 31);
     }
@@ -961,7 +959,7 @@ mod tests {
             &unlocked,
         );
         assert_eq!(stats.unlocked, 1);
-        assert_eq!(stats.trackable, 400);
+        assert_eq!(stats.trackable, 402);
         assert_eq!(stats.defaults, 10);
         assert_eq!(stats.total, 237);
     }
