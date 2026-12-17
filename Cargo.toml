@@ -5,6 +5,11 @@ edition = "2024"
 description = "Armory-styled schema tracker for Marathon"
 publish = false
 
+[lib]
+name = "marathon_schema_tracker"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
 compact_str = "=0.10.0"
 gpui-kit = "1"
