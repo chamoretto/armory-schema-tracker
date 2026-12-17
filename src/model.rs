@@ -581,7 +581,7 @@ mod tests {
         let stats = stats_for(data.items.iter(), &BTreeSet::new());
         assert_eq!(data.items.iter().filter(|item| !item.default).count(), 479);
         assert_eq!(stats.defaults, 32);
-        assert_eq!(stats.trackable, 737);
+        assert_eq!(stats.trackable, 731);
         assert_eq!(stats.unlocked, 0);
     }
 
@@ -847,6 +847,7 @@ mod tests {
         let mut triple = 0;
         let mut single = 0;
         let mut gold = 0;
+        let mut darksight_or_scope = 0;
         for item in &mods {
             let tiers: Vec<&str> = item.schema_tiers.iter().map(|tier| tier.as_str()).collect();
             let roman = item
@@ -858,9 +859,20 @@ mod tests {
                     "III" => Some("Superior"),
                     _ => None,
                 });
-            if item.name.as_str() == "Darksight Lens" {
-                assert_eq!(tiers, ["Deluxe", "Superior"]);
+            if matches!(
+                item.name.as_str(),
+                "Darksight Holo"
+                    | "Darksight Optic"
+                    | "Darksight Scope"
+                    | "Darksight Surveyor"
+                    | "Darksight Lens"
+                    | "Cold Vigilance Scope"
+                    | "TwinScope Optic"
+            ) {
+                // Darksight mods and scopes never roll Enhanced.
+                assert_eq!(tiers, ["Deluxe", "Superior"], "{}", item.name);
                 assert_eq!(item.rarity.as_str(), "Deluxe");
+                darksight_or_scope += 1;
             } else if matches!(
                 item.name.as_str(),
                 "Duelist Lens" | "Shortwave Scout Optic" | "Thermal Optic"
@@ -881,7 +893,8 @@ mod tests {
                 triple += 1;
             }
         }
-        assert_eq!(triple, 89);
+        assert_eq!(triple, 83);
+        assert_eq!(darksight_or_scope, 7);
         assert_eq!(single, 23);
         assert_eq!(gold, 31);
     }
@@ -948,7 +961,7 @@ mod tests {
             &unlocked,
         );
         assert_eq!(stats.unlocked, 1);
-        assert_eq!(stats.trackable, 406);
+        assert_eq!(stats.trackable, 400);
         assert_eq!(stats.defaults, 10);
         assert_eq!(stats.total, 237);
     }

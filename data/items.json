@@ -1808,116 +1808,6 @@
    "price": 69
   },
   {
-   "id": "mod-precision-optic-mods-cold-vigilance-scope",
-   "name": "Cold Vigilance Scope",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [
-    "enhanced-cold-vigilance-scope-schema",
-    "superior-cold-vigilance-scope-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/cold-vigilance-scope-e.Xnc_mVQK.webp",
-   "description": "Slightly increases zoom, ADS speed, ADS accuracy, and accuracy while moving.",
-   "type_text": "Precision Optic Mod",
-   "price": 69
-  },
-  {
-   "id": "mod-lmg-optic-mods-darksight-holo",
-   "name": "Darksight Holo",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [],
-   "schema_indexed": false,
-   "default": false,
-   "image": "assets/items/darksight-holo-d.By3--Hpk.webp",
-   "description": "Increases ADS accuracy and ADS speed.",
-   "type_text": "LMG Optic Mod",
-   "price": 234
-  },
-  {
-   "id": "mod-ar-optic-mods-darksight-optic",
-   "name": "Darksight Optic",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [],
-   "schema_indexed": false,
-   "default": false,
-   "image": "assets/items/darksight-optic-d.BlWywdFY.webp",
-   "description": "Increases ADS accuracy.",
-   "type_text": "Assault Optic Mod",
-   "price": 234
-  },
-  {
-   "id": "mod-precision-optic-mods-darksight-scope",
-   "name": "Darksight Scope",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [
-    "superior-darksight-scope-schema"
-   ],
-   "schema_indexed": true,
-   "default": false,
-   "image": "assets/items/darksight-scope-d.CovT3DWM.webp",
-   "description": "Increases ADS accuracy and aim assist.",
-   "type_text": "Precision Optic Mod",
-   "price": 234
-  },
-  {
-   "id": "mod-sniper-optic-mods-darksight-surveyor",
-   "name": "Darksight Surveyor",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [],
-   "schema_indexed": false,
-   "default": false,
-   "image": "assets/items/darksight-surveyor-d.v0jXgkhw.webp",
-   "description": "Increases ADS speed and ADS accuracy.",
-   "type_text": "Sniper Optic Mod",
-   "price": 234
-  },
-  {
    "id": "mod-ar-optic-mods-far-reach-optic",
    "name": "Far Reach Optic",
    "category": "weapons",
@@ -2118,27 +2008,6 @@
    "price": 69
   },
   {
-   "id": "mod-ar-optic-mods-twinscope-optic",
-   "name": "TwinScope Optic",
-   "category": "weapons",
-   "section": "WEAPON OPTIC MODS",
-   "kind": "mod",
-   "slot": "",
-   "rarity": "Enhanced",
-   "schema_tiers": [
-    "Enhanced",
-    "Deluxe",
-    "Superior"
-   ],
-   "schema_slugs": [],
-   "schema_indexed": false,
-   "default": false,
-   "image": "assets/items/twinscope-optic-e.CnDZ8xUk.webp",
-   "description": "Slightly increases zoom, ADS speed, and ADS accuracy.",
-   "type_text": "Assault Optic Mod",
-   "price": 69
-  },
-  {
    "id": "mod-cqc-optic-mods-vigilant-lens",
    "name": "Vigilant Lens",
    "category": "weapons",
@@ -2163,6 +2032,49 @@
    "price": 51
   },
   {
+   "id": "mod-precision-optic-mods-cold-vigilance-scope",
+   "name": "Cold Vigilance Scope",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [
+    "enhanced-cold-vigilance-scope-schema",
+    "superior-cold-vigilance-scope-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/cold-vigilance-scope-e.Xnc_mVQK.webp",
+   "description": "Slightly increases zoom, ADS speed, ADS accuracy, and accuracy while moving.",
+   "type_text": "Precision Optic Mod",
+   "price": 69
+  },
+  {
+   "id": "mod-lmg-optic-mods-darksight-holo",
+   "name": "Darksight Holo",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/darksight-holo-d.By3--Hpk.webp",
+   "description": "Increases ADS accuracy and ADS speed.",
+   "type_text": "LMG Optic Mod",
+   "price": 234
+  },
+  {
    "id": "mod-cqc-optic-mods-darksight-lens",
    "name": "Darksight Lens",
    "category": "weapons",
@@ -2180,6 +2092,68 @@
    "image": "assets/items/darksight-lens-d.DQzO4dld.webp",
    "description": "Increases ADS speed and aim assist.",
    "type_text": "Pistol Optic Mod",
+   "price": 234
+  },
+  {
+   "id": "mod-ar-optic-mods-darksight-optic",
+   "name": "Darksight Optic",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/darksight-optic-d.BlWywdFY.webp",
+   "description": "Increases ADS accuracy.",
+   "type_text": "Assault Optic Mod",
+   "price": 234
+  },
+  {
+   "id": "mod-precision-optic-mods-darksight-scope",
+   "name": "Darksight Scope",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [
+    "superior-darksight-scope-schema"
+   ],
+   "schema_indexed": true,
+   "default": false,
+   "image": "assets/items/darksight-scope-d.CovT3DWM.webp",
+   "description": "Increases ADS accuracy and aim assist.",
+   "type_text": "Precision Optic Mod",
+   "price": 234
+  },
+  {
+   "id": "mod-sniper-optic-mods-darksight-surveyor",
+   "name": "Darksight Surveyor",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/darksight-surveyor-d.v0jXgkhw.webp",
+   "description": "Increases ADS speed and ADS accuracy.",
+   "type_text": "Sniper Optic Mod",
    "price": 234
   },
   {
@@ -2240,6 +2214,26 @@
    "description": "Slightly increases zoom and increases ADS accuracy, range, and accuracy while moving.",
    "type_text": "LMG Optic Mod",
    "price": 207
+  },
+  {
+   "id": "mod-ar-optic-mods-twinscope-optic",
+   "name": "TwinScope Optic",
+   "category": "weapons",
+   "section": "WEAPON OPTIC MODS",
+   "kind": "mod",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [
+    "Deluxe",
+    "Superior"
+   ],
+   "schema_slugs": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/items/twinscope-optic-e.CnDZ8xUk.webp",
+   "description": "Slightly increases zoom, ADS speed, and ADS accuracy.",
+   "type_text": "Assault Optic Mod",
+   "price": 69
   },
   {
    "id": "mod-cqc-optic-mods-duelist-lens",

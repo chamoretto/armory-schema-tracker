@@ -7,7 +7,7 @@ An Armory-styled desktop tracker for **Marathon** schemas, built with Rust, [GPU
 ## What it tracks
 
 - **511 items** from Bem's Schema Checklist V1.3 (2026-12-16), de-duplicated into 5 Armory tabs.
-- **479 trackable items (737 schema tiers)** and **32 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
+- **479 trackable items (731 schema tiers)** and **32 default-available items**, confirmed against in-game Armory screenshots. Multi-tier items track each tier independently.
 - **Tracked for Search** — a persistent target list on every page, with a `TRACK FOR SEARCH` toggle in the Featured panel. Saved alongside progress.
 - **Possible spawns** — map / event / tier / note reports shown on each item detail; the system is wired to `data/spawns.json` and ready for spawn data.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory empty states — neither is unlocked through schemas.
@@ -61,7 +61,7 @@ Cards sort and tint by the lowest tier of the mod; multi-tier mods show all tier
 | State | Look | Click |
 | --- | --- | --- |
 | **Default available** | Darkest card, dimmed art, diagonal hatch, `DEFAULT AVAILABLE` prompt | Card click selects and opens details; never toggles |
-| **Schema missing** | Grayed-out art (brighter than default, no hatch), darker rarity-shaded **X** badge | Card click selects; clicking the **X** badge (or the tier button) marks that schema tier unlocked |
+| **Schema missing** | Grayed-out art (brighter than default, no hatch), darker rarity-shaded **X** badge with subtle gray frame | Card click selects; clicking the **X** badge (or the tier button) marks that schema tier unlocked |
 | **Schema unlocked** | Full-colour art, rarity-coloured **check** badge | Card click selects; clicking the **check** badge (or the tier button) marks that schema tier missing again |
 | **Selected** | Lime outline (beige for defaults) | Opens the **Featured** panel; each tier badge is its own hit target |
 
@@ -161,7 +161,7 @@ cargo run
 
 Dependencies are compiled with `opt-level = 2` even in the dev profile, so the app is smooth while staying quick to rebuild. For a standalone executable, use `cargo build --release`.
 
-A fresh launch starts at `0 / 737` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
+A fresh launch starts at `0 / 731` unlocked. Progress is saved locally after every toggle (legacy state files with plain item ids keep working — a plain id unlocks all tiers of a multi-tier item):
 
 - Windows: `%APPDATA%\marathon-schema-tracker\state.json`
 - macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
@@ -188,11 +188,11 @@ cargo test
 
 Eleven model tests cover:
 
-- dataset shape: 511 items, 32 defaults, 479 trackable items / 737 schema tiers, unique IDs, every item has an image
+- dataset shape: 511 items, 32 defaults, 479 trackable items / 731 schema tiers, unique IDs, every item has an image
 - the 32 screenshot-derived defaults are marked correctly and the two advanced consumables are not
 - Armory section names and order for Weapons, Consumables, Implants and Cores
 - common → rare ordering in every sorted section, big-before-compact within `WEAPONS`, plus rare → common for `CONSUMABLES`
-- weapon-mod rarity rules (triple-tier, gold, Darksight Lens, thermal sights, Roman-numeral tiers)
+- weapon-mod rarity rules (triple-tier, gold, Darksight mods/scopes never Enhanced, thermal sights, Roman-numeral tiers)
 - the 12 compact weapon tiles and the 20 full-width weapon tiles
 - cross-category, multi-word and accent-insensitive search
 - progress stats ignore defaults while still toggling tracked schemas

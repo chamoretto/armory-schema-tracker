@@ -143,7 +143,14 @@ fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {
         .rounded(px(2.))
         .bg(bg)
         .child(Icon::new(icon).size(px(size * 0.70)).text_color(fg));
-    badge.into_any_element()
+    if unlocked {
+        badge.into_any_element()
+    } else {
+        badge
+            .border_1()
+            .border_color(rgba(0xffffff4d))
+            .into_any_element()
+    }
 }
 
 fn progress_bar(fraction: f32) -> AnyElement {
@@ -772,7 +779,7 @@ impl AppView {
         } else {
             0.56
         };
-        let tiers = display_tiers(item);
+        let checkbox_tiers = unlock_tiers(item);
         let rcolor = rarity_color(primary_rarity(item));
         let border = if selected {
             if is_default { C_BEIGE } else { C_LIME }
@@ -872,8 +879,9 @@ impl AppView {
             card = card.child(div().absolute().inset_0().bg(rgba(0x06070914)));
         }
 
-        if !is_default && tiers.len() > 1 {
-            // Multi-tier mods get a segmented strip so their rarity range is visible.
+        if !is_default && checkbox_tiers.len() > 1 {
+            // Multi-tier items get a segmented strip so each rarity has its own
+            // equal-width segment.
             card = card.child(
                 div()
                     .absolute()
@@ -882,7 +890,7 @@ impl AppView {
                     .right_0()
                     .h(px(3.))
                     .flex()
-                    .children(tiers.iter().map(|tier| {
+                    .children(checkbox_tiers.iter().map(|tier| {
                         div()
                             .h_full()
                             .flex_1()
@@ -894,15 +902,14 @@ impl AppView {
 
         if !is_default {
             // Each check / X badge is its own hit target: clicking a tier badge
-            // toggles that schema without selecting the card.
-            let checkbox_tiers = unlock_tiers(item);
+            // toggles that schema without selecting the card. Multi-tier badges
+            // sit in an equal-width column under their matching top stripe.
             let multi = checkbox_tiers.len() > 1;
-            let mut badges = div()
-                .absolute()
-                .top(px(2.))
-                .right(px(2.))
-                .flex()
-                .gap(px(1.));
+            let mut badges = if multi {
+                div().absolute().top(px(3.)).left_0().right_0().flex()
+            } else {
+                div().absolute().top(px(2.)).right(px(2.)).flex()
+            };
             for tier in checkbox_tiers.iter() {
                 let badge_id = item.id.clone();
                 let tier_owned = tier.to_string();
@@ -914,20 +921,23 @@ impl AppView {
                 } else {
                     22.
                 };
-                badges = badges.child(
-                    div()
-                        .id(format!("status-toggle-{}-{}", item.id, tier))
-                        .p(px(if multi { 2. } else { 4. }))
-                        .rounded(px(3.))
-                        .cursor_pointer()
-                        .hover(|style| style.bg(rgba(0xffffff24)))
-                        .on_click(cx.listener(move |this, _, _window, cx| {
-                            cx.stop_propagation();
-                            let tier = multi.then_some(tier_owned.as_str());
-                            this.toggle_item_tier(&badge_id, tier, cx);
-                        }))
-                        .child(status_badge(tier_is_unlocked, tier, badge_size)),
-                );
+                let badge = div()
+                    .id(format!("status-toggle-{}-{}", item.id, tier))
+                    .p(px(if multi { 2. } else { 4. }))
+                    .rounded(px(3.))
+                    .cursor_pointer()
+                    .hover(|style| style.bg(rgba(0xffffff24)))
+                    .on_click(cx.listener(move |this, _, _window, cx| {
+                        cx.stop_propagation();
+                        let tier = multi.then_some(tier_owned.as_str());
+                        this.toggle_item_tier(&badge_id, tier, cx);
+                    }))
+                    .child(status_badge(tier_is_unlocked, tier, badge_size));
+                if multi {
+                    badges = badges.child(div().flex_1().flex().justify_center().child(badge));
+                } else {
+                    badges = badges.child(badge);
+                }
             }
             card = card.child(badges);
         }
@@ -1612,7 +1622,7 @@ impl AppView {
                     .child(legend_row(
                         status_badge(false, "Superior", 22.),
                         "SCHEMA MISSING",
-                        "Dimmed item with a darker rarity tile and light X. Click its X to mark that schema tier as extracted.",
+                        "Dimmed item with a darker rarity tile, light X and subtle gray frame. Click its X to mark that schema tier as extracted.",
                     ))
                     .child(legend_row(
                         div()
@@ -1658,7 +1668,6 @@ impl AppView {
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let checkbox_tiers = unlock_tiers(item);
         let tiers = item.schema_tiers.clone();
-        let tier_colors_wanted = display_tiers(item);
         let primary = primary_rarity(item).to_string();
         let rcolor = rarity_color(&primary);
         let description = item.description.trim().to_string();
@@ -1738,7 +1747,7 @@ impl AppView {
         } else if !unlocked {
             preview = preview.child(div().absolute().inset_0().bg(rgba(0x0607091c)));
         }
-        if !is_default && tier_colors_wanted.len() > 1 {
+        if !is_default && checkbox_tiers.len() > 1 {
             preview = preview.child(
                 div()
                     .absolute()
@@ -1747,7 +1756,7 @@ impl AppView {
                     .right_0()
                     .h(px(3.))
                     .flex()
-                    .children(tier_colors_wanted.iter().map(|tier| {
+                    .children(checkbox_tiers.iter().map(|tier| {
                         div()
                             .h_full()
                             .flex_1()

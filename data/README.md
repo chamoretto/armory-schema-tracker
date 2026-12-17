@@ -38,9 +38,9 @@ Items in `items.json` are stored in display order, so the app can group contiguo
 
 Attachment mods (`kind: "mod"`) use the in-game rarity sets, stored in `rarity` (lowest tier, used for sorting and tinting) and `schema_tiers`:
 
-- **Normal non-gold mods** (89): `Enhanced`, `Deluxe`, `Superior`.
+- **Normal non-gold mods** (83): `Enhanced`, `Deluxe`, `Superior`.
 - **Gold mods** (31): `Prestige` only — unique mods.
-- **Darksight Lens**: `Deluxe`, `Superior`.
+- **Darksight mods and scopes** (7) - Darksight Holo/Optic/Scope/Surveyor/Lens, Cold Vigilance Scope, TwinScope Optic: `Deluxe`, `Superior` only (no Enhanced tier).
 - **Thermal sights** — `Duelist Lens`, `Shortwave Scout Optic`, `Thermal Optic`: `Superior` only.
 - **Roman-numeral mods** (20): suffix is the tier — `I` = Enhanced, `II` = Deluxe, `III` = Superior.
 - **Chips** keep their individual chip rarities and are not expanded.
