@@ -89,11 +89,14 @@ impl super::AppView {
         } else {
             // Armory-style corner wash: brightest at the top-left corner,
             // falling into a dark neutral toward the bottom-right.
-            card.bg(linear_gradient(
-                135.,
-                linear_color_stop(rcolor.opacity(if unlocked { 0.36 } else { 0.24 }), 0.0),
-                linear_color_stop(rgb(0x14171b).opacity(0.98), 0.65),
-            ))
+            card.bg(
+                linear_gradient(
+                    150.,
+                    linear_color_stop(rcolor.opacity(if unlocked { 0.20 } else { 0.15 }), 0.0),
+                    linear_color_stop(rgb(0x1c1b20), 0.75),
+                )
+                .color_space(ColorSpace::Oklab),
+            )
         };
         card = card.child(
             div()

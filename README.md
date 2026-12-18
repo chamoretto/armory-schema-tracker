@@ -134,6 +134,8 @@ item ordering may be off.
   uses the chip icon from marathon-guide.com, and Drum Mag (Vector Rounds) /
   Maintenance Office reuse the closest matching rhea art.
 - **Salvage price icons:** rhea.sarl salvage index.
+- **App icon:** Phosphor Icons `blueprint` (MIT License, see
+  `assets/icons/LICENSE-phosphor.txt`).
 - **Equipment grouping and spawn reports:** community equipment indexes and
   player reports (see `data/README.md` and `data/spawns.json`).
 - **Spoiler/accuracy note:** data is a static community snapshot with no live
@@ -142,7 +144,7 @@ item ordering may be off.
 
 **Ownership and legal notice:** © Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.
 
-Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms. The app uses a custom geometric mark, not an official Marathon logo.
+Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms. The app icon uses the Phosphor Icons `blueprint` icon (MIT License, see `assets/icons/LICENSE-phosphor.txt`); it is not an official Marathon logo.
 
 **Bungie fan-content policy:** Bungie's official
 [Intellectual Property and Trademarks](https://help.bungie.net/hc/en-us/articles/360049201911-Intellectual-Property-and-Trademarks)

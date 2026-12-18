@@ -34,7 +34,7 @@ impl super::AppView {
                     .flex()
                     .items_center()
                     .gap(px(10.))
-                    .child(div().size(px(9.)).rounded(px(1.)).bg(rgb(C_LIME)))
+                    .child(Icon::default().data(ICON_APP).size(px(16.)).text_color(rgb(C_LIME)))
                     .child(
                         div()
                             .font_family(FONT_LABEL)

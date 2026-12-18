@@ -241,6 +241,15 @@ Sorting rules:
 - Adding image/pattern/salvage files needs no manual list edit: `build.rs`
   scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`.
   Then rebuild wasm so the embedded table refreshes.
+- App icon: Phosphor Icons `blueprint` (regular and fill) under
+  `assets/icons/phosphor-blueprint*.svg`, MIT license in
+  `assets/icons/LICENSE-phosphor.txt`. `assets/icons/app-icon.svg` and
+  `app-icon.ico` (multi-size) are the branded dark-tile version; `build.rs`
+  compiles the `.ico` into Windows executables with `rc.exe` (resource ID 1,
+  which GPUI loads as the window/taskbar icon). Web favicon files live in
+  `web/favicon.svg`, `web/favicon.ico` and `web/favicon.png`; the topbar uses
+  the fill SVG via `ICON_APP` in `src/ui.rs`. Do not use an official Marathon
+  or Bungie logo.
 - Fonts are bundled via `include_bytes!` in `src/ui.rs` (`Belgiano Serif`,
   `Bounded`, `Iosevka Extended`, `UAV OSD Sans Mono`). They are single-weight
   faces: avoid `FontWeight::BOLD` on `FONT_LABEL` (synthetic bold gives uneven
@@ -261,9 +270,12 @@ Sorting rules:
     icon.
   - Multi-tier items get one badge per tier; do not show a single combined
     badge.
-- Rarity gradients on cards/previews are corner washes: 135 degrees from top-left
-  (rarity tint) to bottom-right (dark neutral), dark stop at ~65% on cards /
-  ~68% on preview. Keep edits in `cards.rs` and `detail.rs` together if tuning.
+- Rarity gradients follow rhea.sarl's CSS (`bg-linear-150 from-(--rarity)/20
+  to-surface to-75%`): cards use a 150-degree Oklab linear gradient from the
+  rarity color at 20% alpha (15% for missing cards) at 0% to rhea `surface`
+  (`#1c1b20`) at 75%. The detail preview uses 125 degrees, rarity at 15% to
+  `#1c1b20` at 75%, also in Oklab. Keep edits in `cards.rs` and `detail.rs`
+  together if tuning.
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.

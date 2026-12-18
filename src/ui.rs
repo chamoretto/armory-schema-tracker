@@ -30,6 +30,7 @@ pub const FONT_NUM: &str = "UAV OSD Sans Mono";
 
 pub const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
 pub const CREDIT_ICON: &[u8] = include_bytes!("../assets/icons/credits.svg");
+pub const ICON_APP: &[u8] = include_bytes!("../assets/icons/phosphor-blueprint-fill.svg");
 
 pub fn archive_code(id: &str) -> String {
     use std::hash::{Hash, Hasher};

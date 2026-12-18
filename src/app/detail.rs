@@ -63,11 +63,14 @@ impl super::AppView {
         preview = if is_default {
             preview.bg(rgb(0x15140f))
         } else {
-            preview.bg(linear_gradient(
-                135.,
-                linear_color_stop(rcolor.opacity(0.32), 0.0),
-                linear_color_stop(rgb(0x121418).opacity(0.98), 0.68),
-            ))
+            preview.bg(
+                linear_gradient(
+                    125.,
+                    linear_color_stop(rcolor.opacity(0.15), 0.0),
+                    linear_color_stop(rgb(0x1c1b20), 0.75),
+                )
+                .color_space(ColorSpace::Oklab),
+            )
         };
         let (preview_w, preview_h) = if item.kind.as_str() == "weapon" {
             (220.0, 92.0)
