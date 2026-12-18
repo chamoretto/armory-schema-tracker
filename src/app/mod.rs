@@ -11,12 +11,43 @@ use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
+#[cfg(not(target_family = "wasm"))]
+use std::time::Instant;
+#[cfg(target_family = "wasm")]
+use web_time::Instant;
 
 #[derive(Clone, Default)]
 pub struct Cli {
     pub category: Option<Category>,
     pub select: Option<String>,
     pub query: String,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum ScrollArea {
+    Content,
+    Sidebar,
+    Featured,
+}
+
+struct SmoothScroll {
+    handle: ScrollHandle,
+    target_y: f32,
+    last_offset: f32,
+    last_tick: Option<Instant>,
+    generation: u64,
+}
+
+impl SmoothScroll {
+    fn new() -> Self {
+        Self {
+            handle: ScrollHandle::new(),
+            target_y: 0.0,
+            last_offset: 0.0,
+            last_tick: None,
+            generation: 0,
+        }
+    }
 }
 
 pub struct AppView {
@@ -34,6 +65,7 @@ pub struct AppView {
     query: String,
     focus_handle: FocusHandle,
     scroll_generation: usize,
+    scrolls: [SmoothScroll; 3],
     strip_shortcut_char: Option<char>,
     _subscriptions: Vec<Subscription>,
 }
@@ -85,6 +117,7 @@ impl AppView {
                     if this.query != value {
                         this.query = value;
                         this.scroll_generation += 1;
+                        this.reset_scroll(ScrollArea::Content);
                         cx.notify();
                     }
                 }
@@ -107,9 +140,90 @@ impl AppView {
             query,
             focus_handle,
             scroll_generation: 0,
+            scrolls: [SmoothScroll::new(), SmoothScroll::new(), SmoothScroll::new()],
             strip_shortcut_char: None,
             _subscriptions: subscriptions,
         }
+    }
+
+    pub(super) fn smooth_scroll(
+        &mut self,
+        area: ScrollArea,
+        event: &ScrollEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let delta = event.delta.pixel_delta(window.line_height()).y;
+        if delta.is_zero() {
+            return;
+        }
+        let scroll = &mut self.scrolls[area as usize];
+        let current = f32::from(scroll.handle.offset().y);
+        let max = f32::from(scroll.handle.max_offset().y);
+        if scroll.last_tick.is_none() {
+            scroll.target_y = current;
+        }
+        scroll.target_y = (scroll.target_y + f32::from(delta)).clamp(-max, 0.0);
+        if scroll.last_tick.is_some() {
+            return;
+        }
+        if (scroll.target_y - current).abs() < 0.1 {
+            return;
+        }
+        scroll.generation = scroll.generation.wrapping_add(1);
+        scroll.last_offset = current;
+        scroll.last_tick = Some(cx.background_executor().now());
+        let generation = scroll.generation;
+        cx.on_next_frame(window, move |this, window, cx| {
+            this.tick_scroll(area, generation, window, cx);
+        });
+    }
+
+    fn tick_scroll(&mut self, area: ScrollArea, generation: u64, window: &mut Window, cx: &mut Context<Self>) {
+        let scroll = &mut self.scrolls[area as usize];
+        if scroll.generation != generation {
+            return;
+        }
+        let Some(last_tick) = scroll.last_tick else {
+            return;
+        };
+        let now = cx.background_executor().now();
+        let dt = now.duration_since(last_tick).as_secs_f32().clamp(0.0, 0.05);
+        let current = f32::from(scroll.handle.offset().y);
+        if (current - scroll.last_offset).abs() > 0.5 {
+            // Scrollbar drag (or another writer) moved the view; let it own the offset.
+            scroll.target_y = current;
+            scroll.last_tick = None;
+            return;
+        }
+        let max = f32::from(scroll.handle.max_offset().y);
+        let target = scroll.target_y.clamp(-max, 0.0);
+        let diff = target - current;
+        let next = if diff.abs() < 0.35 {
+            target
+        } else {
+            current + diff * (1.0 - (-dt / 0.05).exp())
+        };
+        scroll.handle.set_offset(point(px(0.0), px(next)));
+        scroll.target_y = target;
+        scroll.last_offset = next;
+        let done = (target - next).abs() < 0.35;
+        scroll.last_tick = if done { None } else { Some(now) };
+        cx.notify();
+        if !done {
+            cx.on_next_frame(window, move |this, window, cx| {
+                this.tick_scroll(area, generation, window, cx);
+            });
+        }
+    }
+
+    fn reset_scroll(&mut self, area: ScrollArea) {
+        let scroll = &mut self.scrolls[area as usize];
+        scroll.handle.set_offset(point(px(0.0), px(0.0)));
+        scroll.target_y = 0.0;
+        scroll.last_offset = 0.0;
+        scroll.last_tick = None;
+        scroll.generation = scroll.generation.wrapping_add(1);
     }
 
     #[cfg_attr(target_family = "wasm", allow(dead_code))]
@@ -164,7 +278,10 @@ impl AppView {
     /// by the check / X badge on the card or the button in the Featured panel.
     pub(super) fn select_item(&mut self, id: &str, cx: &mut Context<Self>) {
         if let Some(index) = self.item_index(id) {
-            self.selected = Some(index);
+            if self.selected != Some(index) {
+                self.selected = Some(index);
+                self.reset_scroll(ScrollArea::Featured);
+            }
             cx.notify();
         }
     }
@@ -179,8 +296,11 @@ impl AppView {
     }
 
     pub(super) fn toggle_selected(&mut self, id: &str, tier: Option<&str>, cx: &mut Context<Self>) {
-        if let Some(index) = self.item_index(id) {
+        if let Some(index) = self.item_index(id)
+            && self.selected != Some(index)
+        {
             self.selected = Some(index);
+            self.reset_scroll(ScrollArea::Featured);
         }
         self.toggle_item_tier(id, tier, cx);
     }
@@ -212,6 +332,8 @@ impl AppView {
         self.query.clear();
         self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
+        self.reset_scroll(ScrollArea::Content);
+        self.reset_scroll(ScrollArea::Featured);
         window.focus(&self.focus_handle, cx);
         cx.notify();
     }
@@ -222,6 +344,8 @@ impl AppView {
         self.query.clear();
         self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
+        self.reset_scroll(ScrollArea::Content);
+        self.reset_scroll(ScrollArea::Featured);
         window.focus(&self.focus_handle, cx);
         cx.notify();
     }
@@ -230,6 +354,7 @@ impl AppView {
         self.query.clear();
         self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
+        self.reset_scroll(ScrollArea::Content);
         window.focus(&self.focus_handle, cx);
         cx.notify();
     }
@@ -273,6 +398,7 @@ impl Render for AppView {
                         this.clear_search(window, cx);
                     } else if this.selected.is_some() {
                         this.selected = None;
+                        this.reset_scroll(ScrollArea::Featured);
                         cx.notify();
                     }
                     cx.stop_propagation();
@@ -296,7 +422,7 @@ impl Render for AppView {
                     .flex()
                     .gap(px(24.))
                     .child(self.render_sidebar(cx))
-                    .child(self.render_content(cx))
+                    .child(self.render_content(window, cx))
                     .child(self.render_featured(cx)),
             )
             .child(self.render_footer())

@@ -285,6 +285,13 @@ Sorting rules:
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
+- The item grid is row-virtualized in `src/app/content.rs`: only rows within
+  the viewport plus `VIRTUAL_OVERSCAN` are built; offscreen rows are height
+  placeholders. Card sizes, gaps, group header height, group bottom margin and
+  `CONTENT_CHROME_W` (sidebar 252, featured 316, root padding/gaps, scroll body
+  padding) drive row geometry and must stay in sync with the layout. Cards that
+  change size, or new grid sections with different tiles, need a `Tile::size`
+  case and matching planning.
 - Featured detail:
   - Preview (152px tall) + status callout + action controls.
   - Multi-tier items show one rarity-colored button per tier.

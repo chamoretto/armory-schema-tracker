@@ -1,3 +1,4 @@
+use super::ScrollArea;
 use crate::model::*;
 use crate::ui::*;
 use gpui_kit::component::Icon;
@@ -181,13 +182,11 @@ impl super::AppView {
         let tracked_rows: Vec<AnyElement> = self.tracked.iter().filter_map(|id| self.tracked_row(id, cx)).collect();
         let tracked_empty = tracked_rows.is_empty();
         let tracked_count = tracked_rows.len();
-        div()
-            .w(px(252.))
-            .h_full()
-            .flex_shrink_0()
-            .overflow_y_scrollbar()
-            .id("sidebar-scroll")
+        let scroll_handle = self.scrolls[ScrollArea::Sidebar as usize].handle.clone();
+        let sidebar_content = div()
+            .w_full()
             .pr(px(4.))
+            .flex_none()
             .flex()
             .flex_col()
             .child(
@@ -322,7 +321,26 @@ impl super::AppView {
                                 total.unlocked, total.trackable
                             )),
                     ),
+            );
+        div()
+            .relative()
+            .w(px(252.))
+            .h_full()
+            .flex_shrink_0()
+            .child(
+                div()
+                    .id("sidebar-scroll")
+                    .size_full()
+                    .flex()
+                    .flex_col()
+                    .overflow_hidden()
+                    .track_scroll(&scroll_handle)
+                    .on_scroll(cx.listener(move |this, event: &ScrollEvent, window, cx| {
+                        this.smooth_scroll(ScrollArea::Sidebar, event, window, cx);
+                    }))
+                    .child(sidebar_content),
             )
+            .vertical_scrollbar(&scroll_handle)
             .into_any_element()
     }
 

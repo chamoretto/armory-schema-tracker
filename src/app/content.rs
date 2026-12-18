@@ -1,10 +1,69 @@
+use super::ScrollArea;
 use crate::model::*;
 use crate::ui::*;
 use gpui_kit::component::Icon;
 use gpui_kit::component::scroll::ScrollableElement;
-use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use std::collections::BTreeSet;
+
+const CARD_W: f32 = 118.0;
+const CARD_H: f32 = 114.0;
+const CARD_GAP: f32 = 8.0;
+const WEAPON_BIG_W: f32 = 300.0;
+const COMPACT_WEAPON_W: f32 = 145.0;
+const WEAPON_H: f32 = 154.0;
+const WEAPON_GAP: f32 = 10.0;
+const GROUP_HEADER_H: f32 = 18.0;
+const GROUP_HEADER_GAP: f32 = 10.0;
+const GROUP_GAP: f32 = 22.0;
+const VIRTUAL_OVERSCAN: f32 = 160.0;
+/// Fixed horizontal chrome around the content column: root px(28) twice,
+/// sidebar 252, featured 316, two 24 px gaps, and the scroll body's right padding.
+const CONTENT_CHROME_W: f32 = 28.0 * 2.0 + 24.0 * 2.0 + 252.0 + 316.0 + 10.0;
+
+#[derive(Clone, Copy)]
+enum Tile {
+    Card { index: usize, full: bool, compact: bool },
+    Placeholder,
+}
+
+impl Tile {
+    fn size(self) -> (f32, f32) {
+        match self {
+            Tile::Card { full: true, .. } => (WEAPON_BIG_W, WEAPON_H),
+            Tile::Card { compact: true, .. } => (COMPACT_WEAPON_W, WEAPON_H),
+            _ => (CARD_W, CARD_H),
+        }
+    }
+}
+
+struct PlannedSection {
+    rows: Vec<(Vec<Tile>, f32)>,
+    gap: f32,
+}
+
+/// Greedy flex-wrap row layout matching GPUI's wrap behavior for fixed tiles.
+fn plan_rows(tiles: Vec<Tile>, width: f32, gap: f32) -> PlannedSection {
+    let mut rows: Vec<(Vec<Tile>, f32)> = Vec::new();
+    let mut row: Vec<Tile> = Vec::new();
+    let mut row_width = 0.0_f32;
+    let mut row_height = 0.0_f32;
+    for tile in tiles {
+        let (w, h) = tile.size();
+        if !row.is_empty() && row_width + gap + w > width + 0.01 {
+            rows.push((std::mem::take(&mut row), row_height));
+            row_width = 0.0;
+            row_height = 0.0;
+        }
+        row_width = if row.is_empty() { w } else { row_width + gap + w };
+        row_height = row_height.max(h);
+        row.push(tile);
+    }
+    if !row.is_empty() {
+        rows.push((row, row_height));
+    }
+    PlannedSection { rows, gap }
+}
 
 impl super::AppView {
     pub(super) fn group_header(&self, label: &str, indices: &[usize]) -> AnyElement {
@@ -27,7 +86,8 @@ impl super::AppView {
             .items_end()
             .justify_between()
             .w_full()
-            .mb(px(10.))
+            .h(px(GROUP_HEADER_H))
+            .mb(px(GROUP_HEADER_GAP))
             .child(section_title(label, 13.))
             .child(
                 div()
@@ -40,7 +100,7 @@ impl super::AppView {
             .into_any_element()
     }
 
-    pub(super) fn render_content(&self, cx: &mut Context<Self>) -> AnyElement {
+    pub(super) fn render_content(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let searching = self.searching();
         let results = if searching {
             filter_items(&self.items, &self.query)
@@ -106,14 +166,14 @@ impl super::AppView {
             (active_category.label().to_string(), meta)
         };
 
-        let mut scroll_body = div()
-            .flex_1()
-            .min_h_0()
-            .w_full()
-            .overflow_y_scrollbar()
-            .id(format!("armory-scroll-{}", self.scroll_generation))
-            .pr(px(10.))
-            .pb(px(18.));
+        let scroll_handle = self.scrolls[ScrollArea::Content as usize].handle.clone();
+        let viewport = window.viewport_size();
+        let grid_width = (f32::from(viewport.width) - CONTENT_CHROME_W).max(1.0);
+        let scroll_top = -f32::from(scroll_handle.offset().y);
+        let visible_top = scroll_top - VIRTUAL_OVERSCAN;
+        let visible_bottom = scroll_top + f32::from(viewport.height) + VIRTUAL_OVERSCAN;
+        let mut cursor = 0.0_f32;
+        let mut scroll_body = div().w_full().flex().flex_col().flex_none().pr(px(10.)).pb(px(18.));
 
         if searching && results.is_empty() {
             scroll_body = scroll_body.child(self.empty_state(
@@ -139,96 +199,136 @@ impl super::AppView {
             scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
         } else {
             for (group_index, (label, indices)) in groups.iter().enumerate() {
+                let show_header = !(!searching && group_index == 0 && label == &title);
                 let weapon_group =
                     !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
-                let card_grid = if label == "STANDARD IMPLANTS" && indices.is_empty() {
-                    let placeholders = (0..3).map(|_| {
-                        div()
-                            .relative()
-                            .w(px(118.))
-                            .h(px(114.))
-                            .flex_shrink_0()
-                            .rounded(px(2.))
-                            .border_1()
-                            .border_color(rgb(0x23262b))
-                            .bg(rgb(0x0e0f11))
-                            .overflow_hidden()
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .child(
-                                div().absolute().inset_0().child(
-                                    img(self.pattern_image("hatch_small.png"))
-                                        .size_full()
-                                        .object_fit(ObjectFit::Fill),
-                                ),
-                            )
-                            .child(
-                                div()
-                                    .px(px(6.))
-                                    .py(px(3.))
-                                    .rounded(px(1.))
-                                    .bg(rgba(0x08090bf2))
-                                    .border_1()
-                                    .border_color(rgba(0xffffff12))
-                                    .font_family(FONT_LABEL)
-                                    .text_size(px(8.))
-                                    .line_height(px(10.))
-                                    .text_color(rgb(C_MUTED))
-                                    .child("ROTATION ITEM"),
-                            )
-                            .into_any_element()
-                    });
-                    div()
-                        .flex()
-                        .flex_wrap()
-                        .gap(px(8.))
-                        .w_full()
-                        .children(placeholders)
-                        .into_any_element()
+                let sections: Vec<PlannedSection> = if label == "STANDARD IMPLANTS" && indices.is_empty() {
+                    vec![plan_rows(vec![Tile::Placeholder; 3], grid_width, CARD_GAP)]
                 } else if weapon_group {
                     // Armory weapon grid: big tiles first, then compact weapons
                     // (and standard chips) start on a fresh row below.
                     let mut big = Vec::new();
                     let mut small = Vec::new();
                     for &index in indices {
-                        let is_weapon = self.items[index].kind.as_str() == "weapon";
-                        let compact = is_weapon && is_compact_weapon(&self.items[index].name);
+                        let item = &self.items[index];
+                        let is_weapon = item.kind.as_str() == "weapon";
+                        let compact = is_weapon && is_compact_weapon(&item.name);
                         if is_weapon && !compact {
-                            big.push(self.card(index, true, false, cx));
+                            big.push(Tile::Card {
+                                index,
+                                full: true,
+                                compact: false,
+                            });
                         } else {
-                            small.push(self.card(index, false, compact, cx));
+                            small.push(Tile::Card {
+                                index,
+                                full: false,
+                                compact,
+                            });
                         }
                     }
-                    let mut column = div().w_full().flex().flex_col().gap(px(10.));
+                    let mut sections = Vec::new();
                     if !big.is_empty() {
-                        column = column.child(div().flex().flex_wrap().gap(px(10.)).w_full().children(big));
+                        sections.push(plan_rows(big, grid_width, WEAPON_GAP));
                     }
                     if !small.is_empty() {
-                        column = column.child(div().flex().flex_wrap().gap(px(10.)).w_full().children(small));
+                        sections.push(plan_rows(small, grid_width, WEAPON_GAP));
                     }
-                    column.into_any_element()
+                    sections
                 } else {
-                    let cards = indices.iter().map(|&index| self.card(index, false, false, cx));
-                    div()
-                        .flex()
-                        .flex_wrap()
-                        .gap(px(8.))
-                        .w_full()
-                        .children(cards)
-                        .into_any_element()
-                };
-                scroll_body = scroll_body.child(
-                    div()
-                        .w_full()
-                        .mb(px(22.))
-                        .when(!(!searching && group_index == 0 && label == &title), |this| {
-                            this.child(self.group_header(label, indices))
+                    let tiles = indices
+                        .iter()
+                        .map(|&index| Tile::Card {
+                            index,
+                            full: false,
+                            compact: false,
                         })
-                        .child(card_grid),
-                );
+                        .collect();
+                    vec![plan_rows(tiles, grid_width, CARD_GAP)]
+                };
+                let section_gap = if sections.len() > 1 { WEAPON_GAP } else { 0.0 };
+                let mut y = cursor
+                    + if show_header {
+                        GROUP_HEADER_H + GROUP_HEADER_GAP
+                    } else {
+                        0.0
+                    };
+                let mut section_elements = Vec::with_capacity(sections.len());
+                for (section_ix, section) in sections.iter().enumerate() {
+                    if section_ix > 0 {
+                        y += section_gap;
+                    }
+                    let mut row_elements = Vec::with_capacity(section.rows.len());
+                    let mut row_offset = 0.0_f32;
+                    for (row, row_height) in &section.rows {
+                        let row_top = y + row_offset;
+                        let row_bottom = row_top + row_height;
+                        if row_bottom >= visible_top && row_top <= visible_bottom {
+                            let cards = row.iter().map(|tile| self.tile_element(*tile, cx));
+                            row_elements.push(
+                                div()
+                                    .flex()
+                                    .gap(px(section.gap))
+                                    .h(px(*row_height))
+                                    .w_full()
+                                    .children(cards)
+                                    .into_any_element(),
+                            );
+                        } else {
+                            row_elements.push(div().w_full().h(px(*row_height)).into_any_element());
+                        }
+                        row_offset += row_height + section.gap;
+                    }
+                    let section_height = if section.rows.is_empty() {
+                        0.0
+                    } else {
+                        row_offset - section.gap
+                    };
+                    section_elements.push(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap(px(section.gap))
+                            .w_full()
+                            .children(row_elements)
+                            .into_any_element(),
+                    );
+                    y += section_height;
+                }
+                let card_grid = div()
+                    .flex()
+                    .flex_col()
+                    .gap(px(section_gap))
+                    .w_full()
+                    .children(section_elements);
+                let mut group = div().w_full().mb(px(GROUP_GAP));
+                if show_header {
+                    group = group.child(self.group_header(label, indices));
+                }
+                scroll_body = scroll_body.child(group.child(card_grid));
+                cursor = y + GROUP_GAP;
             }
         }
+
+        let scroll_frame = div()
+            .relative()
+            .flex_1()
+            .min_h_0()
+            .w_full()
+            .child(
+                div()
+                    .id(format!("armory-scroll-{}", self.scroll_generation))
+                    .size_full()
+                    .flex()
+                    .flex_col()
+                    .overflow_hidden()
+                    .track_scroll(&scroll_handle)
+                    .on_scroll(cx.listener(move |this, event: &ScrollEvent, window, cx| {
+                        this.smooth_scroll(ScrollArea::Content, event, window, cx);
+                    }))
+                    .child(scroll_body),
+            )
+            .vertical_scrollbar(&scroll_handle);
 
         div()
             .flex_1()
@@ -261,7 +361,52 @@ impl super::AppView {
                             .child(meta_text),
                     ),
             )
-            .child(scroll_body)
+            .child(scroll_frame)
+            .into_any_element()
+    }
+
+    fn tile_element(&self, tile: Tile, cx: &mut Context<Self>) -> AnyElement {
+        match tile {
+            Tile::Card { index, full, compact } => self.card(index, full, compact, cx),
+            Tile::Placeholder => self.placeholder_card(),
+        }
+    }
+
+    fn placeholder_card(&self) -> AnyElement {
+        div()
+            .relative()
+            .w(px(CARD_W))
+            .h(px(CARD_H))
+            .flex_shrink_0()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(0x23262b))
+            .bg(rgb(0x0e0f11))
+            .overflow_hidden()
+            .flex()
+            .items_center()
+            .justify_center()
+            .child(
+                div().absolute().inset_0().child(
+                    img(self.pattern_image("hatch_small.png"))
+                        .size_full()
+                        .object_fit(ObjectFit::Fill),
+                ),
+            )
+            .child(
+                div()
+                    .px(px(6.))
+                    .py(px(3.))
+                    .rounded(px(1.))
+                    .bg(rgba(0x08090bf2))
+                    .border_1()
+                    .border_color(rgba(0xffffff12))
+                    .font_family(FONT_LABEL)
+                    .text_size(px(8.))
+                    .line_height(px(10.))
+                    .text_color(rgb(C_MUTED))
+                    .child("ROTATION ITEM"),
+            )
             .into_any_element()
     }
 

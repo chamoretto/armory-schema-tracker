@@ -1,3 +1,4 @@
+use super::ScrollArea;
 use crate::model::*;
 use crate::ui::*;
 use gpui_kit::component::Icon;
@@ -14,22 +15,38 @@ impl super::AppView {
             total.unlocked as f32 / total.trackable as f32
         };
 
-        let mut body = div()
+        let scroll_handle = self.scrolls[ScrollArea::Featured as usize].handle.clone();
+        let scroll_id = self
+            .selected
+            .map(|i| format!("featured-scroll-{}", self.items[i].id))
+            .unwrap_or_else(|| "featured-scroll-none".to_string());
+        let mut body_content = div().w_full().flex().flex_col().flex_none().pr(px(6.));
+
+        body_content = if let Some(index) = self.selected {
+            body_content.child(self.detail_view(&self.items[index], cx))
+        } else {
+            body_content.child(self.idle_view(total, cx))
+        };
+
+        let body = div()
+            .relative()
             .flex_1()
             .min_h_0()
             .w_full()
-            .overflow_y_scrollbar()
-            .id(self
-                .selected
-                .map(|i| format!("featured-scroll-{}", self.items[i].id))
-                .unwrap_or_else(|| "featured-scroll-none".to_string()))
-            .pr(px(6.));
-
-        body = if let Some(index) = self.selected {
-            body.child(self.detail_view(&self.items[index], cx))
-        } else {
-            body.child(self.idle_view(total, cx))
-        };
+            .child(
+                div()
+                    .id(scroll_id)
+                    .size_full()
+                    .flex()
+                    .flex_col()
+                    .overflow_hidden()
+                    .track_scroll(&scroll_handle)
+                    .on_scroll(cx.listener(move |this, event: &ScrollEvent, window, cx| {
+                        this.smooth_scroll(ScrollArea::Featured, event, window, cx);
+                    }))
+                    .child(body_content),
+            )
+            .vertical_scrollbar(&scroll_handle);
 
         div()
             .w(px(316.))

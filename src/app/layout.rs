@@ -87,7 +87,7 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(11.))
                             .text_color(rgb(C_DIM))
-                            .child("SEASON 2 // SYMBIOSIS"),
+                            .child("SEASON 4 // SYMBIOSIS"),
                     ),
             )
             .into_any_element()
