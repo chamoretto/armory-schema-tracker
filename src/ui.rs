@@ -102,10 +102,10 @@ pub fn unlock_tiers(item: &Item) -> SmallVec<[&str; 4]> {
 
 /// Lowest/representative rarity used for gradients, badges and sorting.
 pub fn primary_rarity(item: &Item) -> &str {
-    if matches!(item.kind.as_str(), "weapon" | "mod") {
-        if let Some(first) = item.schema_tiers.first() {
-            return first.as_str();
-        }
+    if matches!(item.kind.as_str(), "weapon" | "mod")
+        && let Some(first) = item.schema_tiers.first()
+    {
+        return first.as_str();
     }
     item.rarity.as_str()
 }

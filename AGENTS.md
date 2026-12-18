@@ -319,11 +319,13 @@ Sorting rules:
 - Keep helper scripts, screenshots, and temporary states out of tracked files
   and out of the repository root; use an ignored scratch/temp location.
 - Before committing run:
-  - `cargo fmt --check`
-  - `cargo test`
+  - `cargo fmt --all --check`
+  - `cargo clippy --all-targets --all-features -- -D warnings`
+  - `cargo test --all-targets`
   - `cargo check --lib --target wasm32-unknown-unknown` if web/shared code changed
   - `cargo build --release` for desktop-visible changes
   - `./web/build.ps1` or `./web/build.sh` when web output is needed.
+  - `CONTRIBUTING.md` has the contributor-facing version of this checklist.
 
 ### Web build details
 
@@ -341,6 +343,12 @@ Sorting rules:
   and open `http://127.0.0.1:8080/`. Generated `web/wasm/` is gitignored.
 - Web renderer prefers WebGPU and falls back to WebGL2. The wasm release
   binary is large (~31 MB); do not commit `web/wasm/`.
+- `.github/workflows/ci.yml` gates desktop on Windows and the wasm build on
+  Linux; `pages.yml` deploys the staged web bundle to GitHub Pages on `main`
+  and `release.yml` publishes the Windows desktop zip plus the web zip on `v*`
+  tags. All three pin `wasm-bindgen-cli` 0.2.130; update them together with
+  `Cargo.lock` when bumping `wasm-bindgen`. Pages needs no COOP/COEP headers
+  because the web build is single-threaded and uses relative paths.
 
 ---
 

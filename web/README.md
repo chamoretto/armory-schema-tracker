@@ -35,3 +35,23 @@ python -m http.server 8080 --directory web
 
 Open http://localhost:8080. Use a browser with WebGL2 (or WebGPU); the app
 falls back to WebGL2 automatically when WebGPU is unavailable.
+
+## Hosting on GitHub Pages
+
+`web/` is a plain static site, so it can be served from GitHub Pages under a
+repository subpath such as `https://<owner>.github.io/<repo>/`:
+
+- `index.html`, `main.js` and the favicon links use relative paths.
+- `main.js` imports `./wasm/armory_schema_tracker.js`, and wasm-bindgen loads
+  the `.wasm` file relative to that module.
+- The wasm build is single-threaded, so no `SharedArrayBuffer` and no COOP/COEP
+  response headers are required (GitHub Pages cannot set custom headers).
+- GitHub Pages serves `.wasm` as `application/wasm`; the binary is about 31 MB,
+  which is within the Pages per-file limit.
+- Progress is saved in `localStorage` per origin, so it is separate from the
+  desktop state file.
+
+The workflow `.github/workflows/pages.yml` builds `web/wasm/`, stages only the
+static files (`index.html`, `main.js`, favicons, `wasm/`) and deploys them with
+`actions/deploy-pages` on every push to `main`. Enable it once in the repository
+settings: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.

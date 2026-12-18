@@ -49,10 +49,10 @@ const STATE_STORAGE_KEY: &str = "armory-schema-tracker-state";
 
 #[cfg(not(target_family = "wasm"))]
 pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
-    if let Some(parent) = path.parent() {
-        if !parent.as_os_str().is_empty() {
-            fs::create_dir_all(parent)?;
-        }
+    if let Some(parent) = path.parent()
+        && !parent.as_os_str().is_empty()
+    {
+        fs::create_dir_all(parent)?;
     }
     let bytes = serde_json::to_vec_pretty(state).map_err(io::Error::other)?;
     fs::write(path, bytes)
@@ -99,22 +99,20 @@ pub fn asset_root() -> PathBuf {
     if let Ok(path) = std::env::var("ARMORY_TRACKER_ASSETS") {
         return PathBuf::from(path);
     }
-    if let Ok(cwd) = std::env::current_dir() {
-        if cwd.join("assets").join("items").is_dir() {
-            return cwd.join("assets");
-        }
+    if let Ok(cwd) = std::env::current_dir()
+        && cwd.join("assets").join("items").is_dir()
+    {
+        return cwd.join("assets");
     }
     let manifest_assets = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("assets");
     if manifest_assets.join("items").is_dir() {
         return manifest_assets;
     }
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(dir) = exe.parent() {
-            let next_to_exe = dir.join("assets");
-            if next_to_exe.join("items").is_dir() {
-                return next_to_exe;
-            }
-        }
+    if let Ok(exe) = std::env::current_exe()
+        && let Some(dir) = exe.parent()
+        && dir.join("assets").join("items").is_dir()
+    {
+        return dir.join("assets");
     }
     PathBuf::from("assets")
 }

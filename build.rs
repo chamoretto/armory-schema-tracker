@@ -55,15 +55,14 @@ fn main() {
 
 #[cfg(target_os = "windows")]
 fn find_rc() -> Option<PathBuf> {
-    if let Ok(output) = std::process::Command::new("where").arg("rc.exe").output() {
-        if output.status.success() {
-            let text = String::from_utf8_lossy(&output.stdout);
-            if let Some(line) = text.lines().next() {
-                let path = PathBuf::from(line.trim());
-                if path.is_file() {
-                    return Some(path);
-                }
-            }
+    if let Ok(output) = std::process::Command::new("where").arg("rc.exe").output()
+        && output.status.success()
+        && let Ok(text) = std::str::from_utf8(&output.stdout)
+        && let Some(line) = text.lines().next()
+    {
+        let path = PathBuf::from(line.trim());
+        if path.is_file() {
+            return Some(path);
         }
     }
     let kits = PathBuf::from(std::env::var("ProgramFiles(x86)").ok()?)

@@ -347,7 +347,7 @@ impl super::AppView {
                 .into_any_element();
         };
         let item = &self.items[index];
-        let tracked = self.tracked.iter().any(|id| id == &item.id);
+        let tracked = self.tracked.iter().any(|id| id.as_str() == item.id.as_str());
         let id = item.id.clone();
         let (label, icon, bg, border, fg, hover_bg) = if tracked {
             ("TRACKED FOR SEARCH · CLICK TO REMOVE", IconName::Check, 0x121a0c, 0x3d5a16, C_LIME, 0x1a270e)

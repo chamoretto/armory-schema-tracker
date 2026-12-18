@@ -1,0 +1,63 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: build web bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm32
+
+      # keep the CLI version in sync with the wasm-bindgen crate in Cargo.lock
+      - name: install wasm-bindgen
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: build web
+        run: ./web/build.sh
+
+      - name: stage static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg _site/
+          cp -r web/wasm _site/wasm
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    name: deploy github pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

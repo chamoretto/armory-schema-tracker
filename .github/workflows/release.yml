@@ -1,0 +1,133 @@
+name: release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: tag to (re)publish, e.g. v0.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows-desktop
+            os: windows-latest
+          - name: web-bundle
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: add wasm target
+        if: matrix.name == 'web-bundle'
+        run: rustup target add wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+
+      - name: build desktop
+        if: matrix.name == 'windows-desktop'
+        run: cargo build --release --locked
+
+      - name: package desktop
+        if: matrix.name == 'windows-desktop'
+        shell: pwsh
+        run: |
+          $name = "armory-schema-tracker-$env:TAG-x86_64-pc-windows-msvc"
+          New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
+          Copy-Item target/release/armory-schema-tracker.exe "dist/$name/"
+          Copy-Item assets "dist/$name/assets" -Recurse
+          Copy-Item README.md, LICENSE "dist/$name/"
+          Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          [System.IO.File]::WriteAllText("$PWD/dist/SHA256SUMS-windows", "$hash  $name.zip`n")
+          Get-Content "dist/SHA256SUMS-windows"
+
+      - name: install wasm-bindgen
+        if: matrix.name == 'web-bundle'
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+
+      - name: build web
+        if: matrix.name == 'web-bundle'
+        run: ./web/build.sh
+
+      - name: package web
+        if: matrix.name == 'web-bundle'
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="armory-schema-tracker-${TAG}-web"
+          mkdir -p "dist/${name}/wasm"
+          cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg "dist/${name}/"
+          cp web/wasm/armory_schema_tracker.js web/wasm/armory_schema_tracker_bg.wasm "dist/${name}/wasm/"
+          cp README.md LICENSE "dist/${name}/"
+          (cd dist && zip -qr "${name}.zip" "${name}")
+          rm -rf "dist/${name}"
+          (cd dist && sha256sum "${name}.zip" > SHA256SUMS-web)
+          cat dist/SHA256SUMS-web
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bin-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: publish github release
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: bin-windows-desktop
+          path: artifacts
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: bin-web-bundle
+          path: artifacts
+
+      - name: merge and verify checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat artifacts/SHA256SUMS-* > artifacts/SHA256SUMS
+          rm artifacts/SHA256SUMS-*
+          sort -k2 artifacts/SHA256SUMS -o artifacts/SHA256SUMS
+          (cd artifacts && sha256sum -c SHA256SUMS)
+          cat artifacts/SHA256SUMS
+
+      - name: create release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.TAG }}
+          files: artifacts/*
+          generate_release_notes: true
+          make_latest: true
+          fail_on_unmatched_files: true

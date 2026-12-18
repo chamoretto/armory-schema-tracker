@@ -1,0 +1,157 @@
+# Contributing
+
+Default branch: `main`. Keep the history readable: Conventional Commits
+(`feat:`, `fix:`, `docs:`, `test:`, `chore:`, ...), see the
+[specification](https://www.conventionalcommits.org/en/v1.0.0/). A squash
+merge uses the PR title as the commit subject, so write PR titles as
+Conventional Commit subjects too.
+
+Informational issues are welcome. Spawn locations ("this thing spawns there"),
+price or tier corrections, ordering, description or art fixes and other
+catalogue reports use the "Informational / Data Report" issue form. You do not
+need to write code, and a source link is optional; in-game screenshots or
+community references help verify the report. Issue forms apply the `bug`,
+`enhancement` and `data` labels; create `data` in the repository settings if it
+does not exist yet.
+
+Read [AGENTS.md](AGENTS.md) before changing code or data: it documents the
+module layout, catalogue rules and the workflow checklist.
+
+## Checks before opening a PR
+
+```sh
+cargo fmt --all --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
+```
+
+Web changes also need the wasm build:
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo binstall wasm-bindgen-cli@0.2.130   # keep in sync with Cargo.lock
+cargo check --lib --target wasm32-unknown-unknown
+./web/build.ps1                            # or ./web/build.sh
+```
+
+Then serve `web/` with `python -m http.server 8080 --directory web` and
+smoke-test the page in a browser (WebGL2 or WebGPU) when UI code changed.
+Desktop-visible changes should also pass `cargo build --release`.
+
+## Project rules that matter
+
+- Keep the catalogue invariants in sync: 506 items, 29 defaults, 477 trackable
+  items, 740 schema tiers. Adding or removing items means updating
+  `data/items.json` (display/section/sort order), `src/model/tests.rs`,
+  `data/spawns.json`, `README.md` and `data/README.md` together.
+- Spawn reports belong in `data/spawns.json` keyed by item id; use `Any Map` /
+  `Various Containers` only for map-agnostic reports. Informational issues are
+  accepted even when they have no source; maintainers verify what they can.
+- Keep art within the memory limits in AGENTS.md (alpha-cropped, never
+  upscaled, longest side <= 192 px for items, <= 512 px for weapons, <= 96 px
+  for salvage icons). GPUI keeps every decoded image for the session, so
+  oversized art costs RAM and slows the grid.
+- Reference art with `self.asset_image(...)` / `self.pattern_image(...)` so
+  desktop disk loading and web embedded loading both work. Never commit
+  `target/` or `web/wasm/`.
+- No `panic!()` or new unchecked `unwrap()` in fallible library code; keep
+  validation at trust boundaries and error handling that prevents state loss.
+- New or updated dependencies use exact `=x.y.z` pins and must build for both
+  desktop and `wasm32-unknown-unknown`. Do not enable nightly-only or
+  multi-threaded wasm features.
+- No section-bar comment banners in Rust sources; comments only where code is
+  complex, and in one line where possible. Do not use en/em dashes in comments
+  or docs; use `-`.
+- Keep the legal and fair-use notes accurate: Bungie ownership notice in
+  `README.md`, the app footer and `data/README.md`; no official Marathon or
+  Bungie logo; the app icon is Phosphor `blueprint` (MIT License, see
+  `assets/icons/LICENSE-phosphor.txt`); do not put a Bungie game name in the
+  visible title. The project stays non-commercial: no ads, sales,
+  subscriptions or donation solicitation.
+- Do not commit personal details, usernames, secrets, machine names, temp
+  state files, screenshots from a real saved state, or absolute local paths.
+  Use relative paths and keep scratch files under the ignored `.ai/` folder.
+
+## AI assistance
+
+This project is developed with AI agents (see `AGENTS.md`). If you used an AI
+assistant in your PR, say so in the description and be ready to explain the
+code and verify it yourself. AI-assisted informational reports are fine too;
+check that the data claim is plausible and say how it was verified when you
+can.
+
+## Local CI gate
+
+CI runs the same gates in `.github/workflows/ci.yml`:
+
+- `desktop (windows)`: fmt, clippy, build and test with stable Rust.
+- `web (wasm)`: builds `web/wasm/` with `wasm-bindgen` 0.2.130 on Linux.
+
+Run the same commands locally before pushing; checking only one target is not
+enough. There are no automated UI tests: for visual or behavioural changes
+launch the desktop app with an isolated `ARMORY_TRACKER_STATE` file (or the web
+build) and verify the affected category, item, search, badges, tier prices,
+spawns and `Ctrl+F` / `/` shortcuts. The ignored memory report test is
+optional:
+
+```sh
+cargo test memory_report -- --ignored --test-threads=1 --nocapture
+```
+
+Prefer feature branches with pull requests: `ci.yml` runs on `pull_request`, so
+`main` stays releasable.
+
+## Web deployment (GitHub Pages)
+
+The web build is a static bundle (`web/`), so it can be hosted on GitHub Pages.
+All asset paths are relative, the wasm is single-threaded (no COOP/COEP headers
+needed) and the page works under a repository subpath such as
+`https://<owner>.github.io/<repo>/`. Generated `web/wasm/` stays ignored; the
+`pages` workflow builds it and deploys the staged site on every push to `main`.
+
+One-time setup: repository Settings -> Pages -> Build and deployment -> Source:
+GitHub Actions. No custom headers or backend are needed.
+
+## Release routine (maintainers)
+
+Run on `main` with a clean tree. The steps mirror
+`.github/workflows/release.yml`; the workflow only runs on GitHub, so run the
+CI gate before pushing.
+
+1. Pick the version: in `0.y.z` the minor version goes up for features, the
+   patch version for fixes. Bump `version` in `Cargo.toml` (or
+   `cargo set-version 0.1.1`) and keep the matching `Cargo.lock` entry.
+
+2. Run the CI gate after the bump:
+
+   ```sh
+   cargo fmt --all --check
+   cargo clippy --all-targets --all-features -- -D warnings
+   cargo test --all-targets
+   ./web/build.ps1   # or ./web/build.sh
+   ```
+
+3. Commit the release, tag it with an annotated tag, push:
+
+   ```sh
+   git add Cargo.toml Cargo.lock
+   git commit -m "chore(release): prepare for v0.1.1"
+   git tag -a v0.1.1 -m "v0.1.1"
+   git push origin main --follow-tags
+   ```
+
+   Pushing the tag starts the release workflow. It publishes:
+
+   - `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.zip` (desktop exe,
+     `assets/`, `README.md`, `LICENSE`);
+   - `armory-schema-tracker-<tag>-web.zip` (`index.html`, `main.js`, favicons,
+     `wasm/`, `README.md`, `LICENSE`);
+   - `SHA256SUMS` covering both archives.
+
+4. Verify what GitHub published: download the assets, run
+   `sha256sum -c SHA256SUMS`, smoke-run the desktop exe and serve the web
+   bundle once.
+
+5. To republish notes or assets without moving the tag: Actions -> `release` ->
+   Run workflow, and pass the tag. Never move a tag that was already pushed:
+   consumers pin on it.

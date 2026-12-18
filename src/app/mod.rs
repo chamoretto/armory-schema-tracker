@@ -74,13 +74,13 @@ impl AppView {
                     let mut value = state.read(cx).value().to_string();
                     // The shortcut that focused search must not become the first
                     // character of the query (F -> "f...", / -> "/...").
-                    if let Some(shortcut) = this.strip_shortcut_char.take() {
-                        if value.starts_with(shortcut) {
-                            value = value[shortcut.len_utf8()..].to_string();
-                            state.update(cx, |input, cx| {
-                                input.set_value(value.clone(), window, cx);
-                            });
-                        }
+                    if let Some(shortcut) = this.strip_shortcut_char.take()
+                        && value.starts_with(shortcut)
+                    {
+                        value = value[shortcut.len_utf8()..].to_string();
+                        state.update(cx, |input, cx| {
+                            input.set_value(value.clone(), window, cx);
+                        });
                     }
                     if this.query != value {
                         this.query = value;
@@ -162,7 +162,6 @@ impl AppView {
 
     /// Clicking the card body only selects the item. Schema state is toggled
     /// by the check / X badge on the card or the button in the Featured panel.
-
     pub(super) fn select_item(&mut self, id: &str, cx: &mut Context<Self>) {
         if let Some(index) = self.item_index(id) {
             self.selected = Some(index);
@@ -204,7 +203,6 @@ impl AppView {
     }
 
     /// Jumping from the tracked list opens the item's Armory tab and selects it.
-
     pub(super) fn open_tracked(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
         let Some(index) = self.item_index(id) else {
             return;

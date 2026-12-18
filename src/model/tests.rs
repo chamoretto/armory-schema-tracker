@@ -527,7 +527,8 @@ fn spawn_data_is_valid_and_uses_known_items() {
             }
         }
     }
-    let loc = |id: &str| -> Vec<(&str, Option<&str>, Option<&str>, Option<&str>)> {
+    type SpawnRow<'a> = (&'a str, Option<&'a str>, Option<&'a str>, Option<&'a str>);
+    let loc = |id: &str| -> Vec<SpawnRow<'_>> {
         spawns
             .spawns
             .get(id)

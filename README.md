@@ -99,18 +99,26 @@ Open `http://127.0.0.1:8080/` in a browser with WebGL2 (WebGPU is used when
 available, WebGL2 is the automatic fallback). Generated `web/wasm/` output is
 ignored by git; see [web/README.md](web/README.md) for details.
 
+The web bundle is static and works on GitHub Pages under a repository subpath.
+The included `pages` workflow builds `web/wasm/` and deploys the site on every
+push to `main` once Pages is enabled with the GitHub Actions source in the
+repository settings.
+
 ## Development and verification
 
-Contributors and LLM agents should read [AGENTS.md](AGENTS.md) for the module
-layout, data rules and workflow checklist.
+Contributors should read [CONTRIBUTING.md](CONTRIBUTING.md) for the PR checks,
+rules and issue forms. LLM agents should also read [AGENTS.md](AGENTS.md) for
+the module layout, data rules and workflow checklist.
 
 ```sh
-cargo test
+cargo fmt --all --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets
 ```
 
-`cargo test` validates dataset shape and ordering, schema tracking, prices,
-spawn data, search, state round-trips and spawn references. The ignored
-`memory_report` test can be run with:
+The tests validate dataset shape and ordering, schema tracking, prices,
+spawn data, search, state round-trips, spawn references and gradient math. The
+ignored `memory_report` test can be run with:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture

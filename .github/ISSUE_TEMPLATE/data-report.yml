@@ -1,0 +1,49 @@
+name: Informational / Data Report
+description: Share item info such as spawn locations, prices, tiers, ordering, art fixes, or corrections
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for informational reports ("this thing spawns there", corrected prices or tiers, item ordering, description/name/art fixes, missing or wrong catalogue entries). You do not need to write code, and a source is optional.
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: item name, plus the ARCHIVE code shown in the Featured panel if available
+      placeholder: Ballistic Turbine
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of report
+      options:
+        - Spawn location
+        - Price or schema tier
+        - Ordering or section grouping
+        - Description, name or art
+        - Missing or wrong item
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: what is wrong or missing and what it should be; include map, event, container, tier or price as relevant
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source (optional)
+      description: in-game screenshot, community sheet, or link
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have not included personal information, usernames, or secrets in this report
+          required: true
