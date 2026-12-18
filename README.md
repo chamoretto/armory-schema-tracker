@@ -148,17 +148,41 @@ fan-made tool and is not affiliated with, sponsored by, or endorsed by Bungie,
 Inc. or any other rights holder. Bundled fonts and third-party data remain
 subject to their original licenses and terms.
 
-**Fair use note:** In jurisdictions that recognize fair use (for example,
-under 17 U.S.C. section 107 in the United States), non-commercial and
-transformative fan projects such as wikis, checklists and companion tools often
-rely on fair use when they reference or reproduce limited in-game data, names,
-icons or imagery for reference, organization or commentary. Whether a
-particular use is fair use is a fact-specific defence that depends on the
-purpose and character of the use, the nature of the copyrighted work, the
-amount used and its effect on the market; it is not an automatic permission or
-guarantee, and trademark, contract/EULA or other laws may still apply. This
-project is non-commercial and is not intended to replace the game or its
-official services. Nothing here is legal advice.
+**Bungie fan-content policy:** Bungie's official
+[Intellectual Property and Trademarks](https://help.bungie.net/hc/en-us/articles/360049201911-Intellectual-Property-and-Trademarks)
+page ("Guidelines On Fan-Created Media And Art") says Bungie strongly supports
+non-commercial community content that uses video, images, footage, music,
+sounds, dialogue or other assets from its games, subject to its guidelines. It
+states that the guidelines can change without notice, nothing in them is
+permission to use Bungie IP, fan work is posted at your own risk and may be
+removed at any time, and commercial use requires Bungie's prior permission or a
+license. Bungie's
+[Terms of Use](https://www.bungie.net/en-us/view/bungie/terms) ("Game Content
+Usage Rules") add that use must be non-commercial; you must not sell the content
+or earn revenue from it (including ads or subscriptions), use it in paid or
+ad-supported apps, use the name of a Bungie game in the title of your content,
+grant exclusive distribution rights, or infringe others' rights; Bungie may
+change the policy or order you to stop at any time. The Terms also ask shared
+content to include this notice:
+
+> © Bungie, Inc. All rights reserved. Destiny, the Destiny Logo, Bungie and the
+> Bungie logo are among the trademarks of Bungie, Inc.
+
+The Help page describes soliciting donations as commercial, while the Terms
+allow a donations-request page; to stay conservative this project has no ads,
+sales, subscriptions, paid tiers or donation solicitation. We claim no ownership
+of Bungie's content and rely on Bungie's non-commercial fan-content guidelines
+and, where applicable, fair use (for example, the four factors in 17 U.S.C.
+section 107 in the United States). Fair use is a fact-specific defence and not
+an automatic permission or guarantee; trademark, EULA/contract and other laws
+may still apply. Nothing in this README is legal advice.
+
+**Note on the working title:** the Game Content Usage Rules state that the name
+of a Bungie game must not be used in the title of fan content. This repository
+and the desktop window currently use the working title "Marathon Schema
+Tracker" / "The Armory - Marathon Schema Tracker"; rename the visible title
+before public distribution to comply with that rule.
 
 If you are a rights holder and believe that the project violates fair use
-principles, something should be corrected or removed, please open an issue.
+principles or Bungie's content usage rules, something should be corrected or
+removed, please open an issue.
