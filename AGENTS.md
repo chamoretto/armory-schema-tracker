@@ -1,0 +1,325 @@
+# AGENTS.md — Working on The Armory (Marathon Schema Tracker)
+
+This repository is a Rust desktop + web application built with **GPUI** and
+**GPUI Kit**. It renders an Armory-styled database of Marathon items and tracks
+extracted schemas.
+
+Read this file before making changes. Keep every path relative to the repository
+root. Do **not** put personal details, usernames, absolute local paths, machine
+names, or secrets in repository files or commits.
+
+---
+
+## Quick start
+
+```sh
+cargo run                 # desktop dev build
+cargo test                # model/data tests (12 active + 1 ignored memory test)
+cargo build --release     # desktop release binary
+```
+
+### Interactive CLI flags
+
+The desktop binary accepts these flags (useful for opening a specific screen):
+
+```sh
+cargo run -- --category implants --select implant-head-pinata
+cargo run -- --category consumables
+cargo run -- --search optic
+```
+
+- `--category`: `weapons`, `shields_backpacks`, `consumables`, `implants`,
+  `cores`, `salvage`, or `carri`.
+- `--select`: item id (opens the Featured/detail panel for that item).
+- `--search`: initial cross-category search query.
+
+### State / assets overrides
+
+- `MARATHON_TRACKER_STATE=/path/to/state.json` isolates progress + tracked
+  items (use a temp/scratch file when testing UI so real state is untouched).
+- `MARATHON_TRACKER_ASSETS=/path/to/assets` overrides the desktop asset folder.
+- Desktop state otherwise lives at:
+  - Windows: `%APPDATA%\marathon-schema-tracker\state.json`
+  - macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
+- Web state is stored in browser `localStorage` under
+  `marathon-schema-tracker-state`.
+
+### Scrolling and keyboard
+
+- Mouse wheel scrolls the item grid, sidebar, and Featured panel.
+- `Ctrl+F` or `/` focuses search; `Esc` clears search, then closes selection.
+- Pressing plain `F` does **not** hijack focus.
+- Clicking a card body only selects it. Schema changes happen only through the
+  card checkbox badges, per-tier Featured buttons, and Track toggle.
+- Clicking a non-default badge must restore root focus so shortcuts keep
+  working (`window.focus(&this.focus_handle, cx)`).
+
+---
+
+## Architecture
+
+```
+src/main.rs          Desktop entrypoint: CLI parsing, window bootstrap, fonts
+src/lib.rs           Shared library root (desktop + wasm) and test allocator
+src/ui.rs            Palette, font names/loading, theme, rarity + badge helpers
+src/app/mod.rs       AppView struct, state mutations, persistence, Render impl
+src/app/layout.rs    Top bar, header/search box, footer
+src/app/sidebar.rs   Category nav, Tracked for Search list, Track button
+src/app/content.rs   Section grouping, scrollable card grid, empty state
+src/app/cards.rs     Item card: art, gradient, checkboxes, eye badge, label
+src/app/featured.rs  Featured panel shell + idle/legend view
+src/app/detail.rs    Item detail: preview, status, action buttons, prices, spawns
+src/model/mod.rs     Shared catalogue constants + module re-exports
+src/model/item.rs    Item/DataFile, ijson loader, categories, search/fold
+src/model/unlock.rs  Per-tier unlock keys, toggle logic, stats
+src/model/prices.rs  Credits/salvage price rules, formatting, salvage names
+src/model/spawns.rs  Spawn types + spawns.json parser
+src/model/state.rs   TrackerState load/save (desktop JSON / web localStorage)
+src/model/tests.rs   Data/model regression tests
+src/assets.rs        Web AssetSource (embedded images + kit icons)
+src/web.rs           wasm-bindgen `run()` entrypoint
+build.rs             Generates embedded asset table for wasm builds
+web/                 Static web shell, build scripts, web README
+data/                items.json, spawns.json, provenance README, source .ods
+assets/              item/weapon images, salvage price icons, fonts, patterns
+docs/screenshots/    UI captures
+```
+
+The crate is both a library (`marathon_schema_tracker`) and a desktop binary.
+The library is shared by the desktop binary and the wasm (`cdylib`) build.
+
+---
+
+## Data model and rules
+
+### Catalogue counts and invariants
+
+Current dataset invariants (asserted in `src/model/tests.rs`):
+
+- **506 items**, **29 defaults**, **477 trackable items**, **740 schema tiers**
+  (stats count schema tiers, not base items).
+- Every item has a unique `id` and an image path.
+- `data/items.json` is stored in display/section/sort order. The UI groups
+  contiguous rows by `category` + `section`.
+- `data/items.json` and `data/spawns.json` are embedded at compile time
+  (`include_str!`). Editing them requires rebuilding.
+
+If you add/remove items, update all of these together:
+
+1. `data/items.json` (order matters for sections/sorting).
+2. Counts/rules in `src/model/tests.rs`.
+3. `data/spawns.json` if ids are removed/renamed.
+4. Counts/rules in `README.md`, `data/README.md`, and any UI copy.
+5. Run `cargo test` (spawn validation catches unknown ids).
+
+### Categories and sections
+
+Sections and their order are exact game order (see
+`armory_sections_and_sorting_follow_game_order`):
+
+- **Weapons:** `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` →
+  `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` →
+  `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS`.
+- **Shields/Backpacks:** `BACKPACKS` → `SHIELDS`.
+- **Consumables:** `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` →
+  `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS`.
+- **Implants:** `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` →
+  `LEG IMPLANTS`.
+- **Cores:** `STANDARD CORES` → `DESTROYER/RECON/VANDAL/TRIAGE/ASSASSIN/THIEF/`
+  `SENTINEL/BISHOP CORES`.
+
+Sorting rules:
+
+- Fixed-order sections: `STANDARD WEAPONS`, `STANDARD CONSUMABLES`,
+  `STANDARD EQUIPMENT`, `STANDARD IMPLANTS`, `STANDARD CORES`, plus
+  `CONSUMABLES` (explicit list below).
+- `CONSUMABLES` exact order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp,
+  Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug,
+  Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack.
+- Everything else sorts common → rare then accent-folded name.
+- `WEAPONS` puts large weapon tiles first, compact weapons on a fresh row.
+- All **implants are markable** (no `default: true` implants).
+  `STANDARD IMPLANTS` is three UI-only `ROTATION ITEM` placeholders; common
+  implants live in their Head/Torso/Leg sections and show a greyed
+  `DEFAULT (IN ARMOURY ROTATION)` notice above their tier controls.
+- Current standard/default items are mostly weapons, chips, backpacks,
+  consumables, equipment, and cores. `default: true` items are hatched,
+  non-trackable, and excluded from progress stats.
+
+### Multi-tier schema tracking
+
+- An item with more than one `schema_tiers` entry is multi-tier. Each tier is
+  persisted independently in `unlocked` with key `"{item_id}::{tier}"`.
+- Single-tier/non-multi items keep the plain `item_id` key.
+- **Legacy compatibility:** a plain id for a multi-tier item means all tiers
+  unlocked; toggling one tier expands to explicit keys first.
+- `unlock_tiers()` / `display_tiers()` in `src/ui.rs` decide which tiers get
+  checkboxes/badges. Multi-tier cards get one equal-width badge under each top
+  rarity stripe; the Featured panel gets one button per tier.
+- `stats_for()` in `src/model/unlock.rs` counts schema tiers. Keep
+  `dataset_has_expected_shape` and the README counts in sync.
+
+### Prices
+
+`src/model/prices.rs::tier_price(item, tier)` is the source of truth:
+
+- Credits format via `format_credits` (`500`, `1.2k`, `4k`, `8.2k`).
+- Salvage prices use `Price::Salvage { qty, icon }` with icons in
+  `assets/salvage/<icon>.webp`; `salvage_name(icon)` provides the full tooltip
+  name.
+- Mods and chips share the mod slot price rules.
+- Implant prices depend on the slot section (Head/Torso/Leg) and rarity; all
+  Standard/common implants cost 2 Unstable Gel and show a `STANDARD` price row.
+- Unknown prices return `None` and render as `-` (e.g. Superior shields,
+  Prestige backpacks, some consumable tiers).
+- Prices render in the `SCHEMA TIERS` vertical rows in `src/app/detail.rs`
+  (tier name left, qty + 40x40 icon tile right, hover tooltip with full name).
+- Any price change: update `tier_price` and
+  `tier_prices_match_armory_economy`; any new salvage icon: add the image and
+  the `salvage_name` arm.
+
+### Spawns
+
+- `data/spawns.json` is keyed by item id with arrays of
+  `{ map, event?, tier?, note? }`.
+- Currently populated for weapons, mods, chips, backpacks, consumables,
+  implants, cores, and the Deluxe shield note; items without reports show
+  `NO SPAWN DATA YET`.
+- `spawn_data_is_valid_and_uses_known_items` validates known ids, non-empty
+  maps, and key rule assertions. Update both data and assertions when rules
+  change.
+- Use `Any Map` / `Various Containers` only when the source report is
+  map-agnostic; keep concrete map/event chips otherwise.
+
+### Images and assets
+
+- Asset dimensions drive RAM: GPUI decodes each loaded image to full RGBA and
+  keeps it cached for the session. Item cards render all items at once.
+  Keep item art alpha-cropped, never upscaled, longest side <= 192 px; weapons
+  <= 512 px wide; salvage icons cropped and <= 96 px; healing consumables keep
+  their padded 160 px canvas.
+- Card/preview images use `.size_full().aspect_ratio(box_w / box_h).object_fit(Contain)`
+  inside a fixed box. GPUI otherwise sizes the image from its natural aspect
+  ratio and lets tall art overflow. Always set an explicit box aspect ratio.
+- Desktop loads images from `assets/` on disk. Web embeds everything through
+  `build.rs` → `OUT_DIR/embedded_assets.rs` and `src/assets.rs::AppAssets`.
+  When referencing art in UI code, use `self.asset_image(relative)` /
+  `self.pattern_image(name)` rather than `PathBuf` directly so desktop and web
+  both work.
+- Adding image/pattern/salvage files needs no manual list edit: `build.rs`
+  scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`.
+  Then rebuild wasm so the embedded table refreshes.
+- Fonts are bundled via `include_bytes!` in `src/ui.rs` (`Belgiano Serif`,
+  `Bounded`, `Iosevka Extended`, `UAV OSD Sans Mono`). They are single-weight
+  faces: avoid `FontWeight::BOLD` on `FONT_LABEL` (synthetic bold gives uneven
+  strokes). On web, fontdb registers the Iosevka typographic family as
+  `Iosevka`; `FONT_BODY` is `cfg`-selected for that reason.
+
+---
+
+## UI conventions
+
+- Palette and helper functions live in `src/ui.rs` (`C_*` constants,
+  `rarity_color`, `status_badge`, `progress_bar`, `kbd`, `section_title`).
+- Card states:
+  - **Default:** dark neutral, diagonal hatch, `DEFAULT AVAILABLE` prompt,
+    never toggles.
+  - **Missing:** dimmed badge (`X` with light icon + subtle gray frame), art
+    still readable; unlocked check badge uses bright rarity color with dark
+    icon.
+  - Multi-tier items get one badge per tier; do not show a single combined
+    badge.
+- Rarity gradients on cards/previews are corner washes: 135° from top-left
+  (rarity tint) to bottom-right (dark neutral), dark stop at ~65% on cards /
+  ~68% on preview. Keep edits in `cards.rs` and `detail.rs` together if tuning.
+- Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
+  their card; the name label shifts to bottom-right. Keep the label from
+  overlapping the eye.
+- Featured detail:
+  - Preview (152px tall) + status callout + action controls.
+  - Multi-tier items show one rarity-colored button per tier.
+  - `STANDARD IMPLANTS` and common implants show the greyed
+    `DEFAULT (IN ARMOURY ROTATION)` notice.
+  - `SCHEMA TIERS` rows are vertical with prices; unknown price is `-`.
+  - `POSSIBLE SPAWNS` rows show lime map chip, orange event chip, rarity tier
+    chip, and optional note.
+- Search is accent/case-insensitive (`fold()`), cross-category, grouped as
+  `CATEGORY / SECTION`; results ignore empty query.
+- Use `Tooltip::new(...)` from `gpui_kit::component::tooltip` for hover hints
+  (salvage/credits price icons use full salvage names).
+- Keep code in the split modules: new screen areas belong in `src/app/`,
+  domain logic in `src/model/`, shared visual helpers in `src/ui.rs`. Avoid
+  adding UI logic back into `main.rs`.
+
+---
+
+## Testing and verification
+
+- `cargo test` runs the model/data tests in `src/model/tests.rs` (tests live
+  there because `main.rs`/GPUI glob imports shadow Rust's `#[test]`).
+- `cargo test memory_report -- --ignored --test-threads=1 --nocapture`
+  measures the catalogue allocator report (single-threaded because of the
+  counting global allocator).
+- There are no automated UI tests. For visual/behavior changes, launch the
+  desktop app with an isolated `MARATHON_TRACKER_STATE` file and CLI flags,
+  exercise the relevant category/item/search, and verify:
+  - card badges/tracked eye/price rows/spawns/featured buttons;
+  - focus still works after clicks (`Ctrl+F`/`/`, `Esc`);
+  - state round-trips after reload.
+- Keep helper scripts, screenshots, and temporary states out of tracked files
+  and out of the repository root; use an ignored scratch/temp location.
+- Before committing run:
+  - `cargo fmt --check`
+  - `cargo test`
+  - `cargo check --lib --target wasm32-unknown-unknown` if web/shared code changed
+  - `cargo build --release` for desktop-visible changes
+  - `./web/build.ps1` or `./web/build.sh` when web output is needed.
+
+### Web build details
+
+- Requires `rustup target add wasm32-unknown-unknown` and a `wasm-bindgen` CLI
+  matching the crate version in `Cargo.lock` (currently `0.2.130`).
+- `gpui-kit` is configured with `default-features = false` and
+  `["gpui-pre", "component", "assets"]` so the web build uses the single-
+  threaded web platform and avoids the nightly-only `wasm_thread` dependency.
+  If you enable `web-threads`, you need nightly Rust and COOP/COEP headers.
+- `src/web.rs` exports `run()` with `wasm_bindgen` and launches the shared
+  `AppView`. Web assets are embedded through `src/assets.rs` + `build.rs`;
+  `web/index.html` + `web/main.js` are the static shell.
+- Build: `./web/build.ps1` (or `./web/build.sh`), then serve `web/` with any
+  static HTTP server (e.g. `python -m http.server 8080 --bind 127.0.0.1 --directory web`)
+  and open `http://127.0.0.1:8080/`. Generated `web/wasm/` is gitignored.
+- Web renderer prefers WebGPU and falls back to WebGL2. The wasm release
+  binary is large (~31 MB); do not commit `web/wasm/`.
+
+---
+
+## Agent workflow checklist
+
+1. Read the relevant modules before editing; keep changes minimal and aligned
+   with the existing split architecture.
+2. If data changes: update `data/*.json`, ordering, tests, spawns, and README
+   counts/rules. Run `cargo test`.
+3. If UI changes: update the right `src/app/*` module and shared `src/ui.rs`
+   helpers; use relative asset helpers so web keeps working; verify visually.
+4. If adding a dependency or feature: check both desktop and
+   `wasm32-unknown-unknown` targets; avoid nightly-only crates unless
+   unavoidable.
+5. Never commit:
+   - absolute local paths, personal names, machine-specific details, secrets;
+   - generated `target/`, `web/wasm/`, scratch scripts, temp state files;
+   - large unused assets.
+6. Commit messages should describe the behavior change (not internal prompt
+   chatter). Leave the working tree clean after committing.
+
+## Known limitations / current design notes
+
+- Layout is fixed desktop-style: three columns with a 1180 px minimum width;
+  web viewports narrower than that can clip.
+- Default item set reflects in-game screenshots plus current corrections;
+  standard implants rotate, so they are marked as UI placeholders, not items.
+- `data/spawns.json` is a static community snapshot; categories without
+  reports stay empty and render `NO SPAWN DATA YET`.
+- Tracking is per schema tier (legacy plain-id saves still load and unlock all
+  tiers of multi-tier items).
+- No automated browser tests; web verification is manual/headless smoke tests.
