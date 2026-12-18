@@ -109,10 +109,7 @@ pub fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {
     if unlocked {
         badge.into_any_element()
     } else {
-        badge
-            .border_1()
-            .border_color(rgba(0xffffff4d))
-            .into_any_element()
+        badge.border_1().border_color(rgba(0xffffff4d)).into_any_element()
     }
 }
 
@@ -124,13 +121,7 @@ pub fn progress_bar(fraction: f32) -> AnyElement {
         .rounded_full()
         .bg(rgb(0x24272d))
         .overflow_hidden()
-        .child(
-            div()
-                .h_full()
-                .w(relative(clamped))
-                .bg(rgb(C_LIME))
-                .rounded_full(),
-        )
+        .child(div().h_full().w(relative(clamped)).bg(rgb(C_LIME)).rounded_full())
         .into_any_element()
 }
 

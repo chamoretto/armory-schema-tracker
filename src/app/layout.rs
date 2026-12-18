@@ -13,11 +13,7 @@ impl super::AppView {
                 .flex()
                 .items_center()
                 .rounded(px(2.))
-                .bg(if active {
-                    rgb(0xe9e6df)
-                } else {
-                    rgba(0x00000000)
-                })
+                .bg(if active { rgb(0xe9e6df) } else { rgba(0x00000000) })
                 .font_family(FONT_LABEL)
                 .text_size(px(9.5))
                 .text_color(if active { rgb(0x0c0d0f) } else { rgb(0x636873) })
@@ -83,11 +79,7 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(11.))
                             .text_color(rgb(if self.save_failed { C_RED } else { C_MUTED }))
-                            .child(if self.save_failed {
-                                "SAVE ERROR"
-                            } else {
-                                "LOCAL SAVE"
-                            }),
+                            .child(if self.save_failed { "SAVE ERROR" } else { "LOCAL SAVE" }),
                     )
                     .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
                     .child(
@@ -171,12 +163,10 @@ impl super::AppView {
                             .text_size(px(13.))
                             .line_height(px(18.))
                             .text_color(rgb(0x989ca5))
-                            .child("Track extracted schemas and default stock for your custom loadout, only for use in ")
                             .child(
-                                div()
-                                    .text_color(rgb(C_ORANGE))
-                                    .child("Extraction mode."),
-                            ),
+                                "Track extracted schemas and default stock for your custom loadout, only for use in ",
+                            )
+                            .child(div().text_color(rgb(C_ORANGE)).child("Extraction mode.")),
                     ),
             )
             .child(
@@ -196,31 +186,18 @@ impl super::AppView {
                         this.focus_search(window, cx);
                     }))
                     .child(
-                        div()
-                            .pl(px(10.))
-                            .pr(px(5.))
-                            .flex()
-                            .items_center()
-                            .child(
-                                Icon::new(IconName::Search)
-                                    .size(px(15.))
-                                    .text_color(rgb(if search_focused {
-                                        C_LIME
-                                    } else {
-                                        C_MUTED
-                                    })),
-                            ),
+                        div().pl(px(10.)).pr(px(5.)).flex().items_center().child(
+                            Icon::new(IconName::Search)
+                                .size(px(15.))
+                                .text_color(rgb(if search_focused { C_LIME } else { C_MUTED })),
+                        ),
                     )
                     .child(
                         div()
                             .flex_1()
                             .min_w_0()
                             .h_full()
-                            .child(
-                                Input::new(&self.search)
-                                    .appearance(false)
-                                    .cleanable(true),
-                            ),
+                            .child(Input::new(&self.search).appearance(false).cleanable(true)),
                     )
                     .child(
                         div()

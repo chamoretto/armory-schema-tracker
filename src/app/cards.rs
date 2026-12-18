@@ -115,41 +115,30 @@ impl super::AppView {
         );
 
         if is_default {
-            card = card
-                .child(div().absolute().inset_0().bg(rgba(0x06070847)))
-                .child(
-                    div().absolute().inset_0().child(
-                        img(self.pattern_image(if full_weapon {
-                            "hatch_wide.png"
-                        } else if compact_weapon {
-                            "hatch_compact.png"
-                        } else {
-                            "hatch_small.png"
-                        }))
-                        .size_full()
-                        .object_fit(ObjectFit::Fill),
-                    ),
-                );
+            card = card.child(div().absolute().inset_0().bg(rgba(0x06070847))).child(
+                div().absolute().inset_0().child(
+                    img(self.pattern_image(if full_weapon {
+                        "hatch_wide.png"
+                    } else if compact_weapon {
+                        "hatch_compact.png"
+                    } else {
+                        "hatch_small.png"
+                    }))
+                    .size_full()
+                    .object_fit(ObjectFit::Fill),
+                ),
+            );
         }
 
         if !is_default && checkbox_tiers.len() > 1 {
             // Multi-tier items get a segmented strip so each rarity has its own
             // equal-width segment.
             card = card.child(
-                div()
-                    .absolute()
-                    .top_0()
-                    .left_0()
-                    .right_0()
-                    .h(px(3.))
-                    .flex()
-                    .children(checkbox_tiers.iter().map(|tier| {
-                        div()
-                            .h_full()
-                            .flex_1()
-                            .bg(rarity_color(tier))
-                            .into_any_element()
-                    })),
+                div().absolute().top_0().left_0().right_0().h(px(3.)).flex().children(
+                    checkbox_tiers
+                        .iter()
+                        .map(|tier| div().h_full().flex_1().bg(rarity_color(tier)).into_any_element()),
+                ),
             );
         }
 
@@ -249,10 +238,7 @@ impl super::AppView {
         } else {
             w - label_inset
         };
-        let mut label = div()
-            .absolute()
-            .bottom(px(label_bottom))
-            .max_w(px(label_max_w));
+        let mut label = div().absolute().bottom(px(label_bottom)).max_w(px(label_max_w));
         label = if is_tracked {
             label.right(px(label_left))
         } else {
@@ -290,7 +276,7 @@ impl super::AppView {
                         8.5
                     }))
                     .text_color(rgb(C_BEIGE))
-                    .child("DEFAULT AVAILABLE"),
+                    .child("AVAILABLE BY DEFAULT"),
             );
         }
         card = card.child(label);

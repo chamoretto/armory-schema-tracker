@@ -6,7 +6,7 @@
 - Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
   - Grenades: Flechette, Frag, Hack, Heat, Throwing Knife, Vector, Chem, EMP (and Smoke, which is standard stock).
   - Gadgets: Ammo Crates, Medical Crates, Bubble Shield, Frost Mine, Proximity Sensor, Trap Pack (and standard Ammo Crate / Claymore Mine).
-- The **29 default-available** items follow the in-game Armory screenshots and the latest user correction:
+- The **29 items available by default** follow the in-game Armory screenshots and community reports/corrections:
   - Weapons (7): Hardline PR, Overrun AR, Retaliator LMG, CE Tactical Sidearm, V11 Punch, V22 Volt Thrower, V17 Flamethrower
   - Chips (3): Endless Runner, Background Process, Buffer Overflow
   - Shields/Backpacks (2): 8XS Base Pack, Protector V1
@@ -78,4 +78,8 @@ Possible map/event locations are keyed by item id:
 
 Names follow rhea/game spelling (for example *Demolition HMG*, *Chem Grenade*, *Guerrilla*, *Inoculation Kit*, *Piñata*, *Regen Matrix*). Sheet-only entries (*Maintenance Office*, *Stack Overflow*, *Drum Mag (Vector Rounds)*) use a closely matching image and remain trackable manually.
 
-All Marathon assets and content are © Bungie, Inc. This is an unofficial fan tool.
+Marathon is a trademark of Bungie, Inc. All Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners, including Bungie, Inc. and the community sources credited in this file. This is an unofficial, non-commercial, fan-made tool and is not affiliated with, sponsored by, or endorsed by Bungie, Inc. or any other rights holder. Third-party data, fonts and assets remain subject to their original licenses and terms.
+
+Fair use note: non-commercial and transformative fan projects such as wikis, checklists and companion tools often rely on fair use in jurisdictions that recognize it (for example, 17 U.S.C. section 107 in the United States) when referencing limited in-game data, names or imagery for reference and organization. Fair use is a fact-specific defence, not an automatic permission, and other rights such as trademark or contract terms may still apply. This project is non-commercial and is not legal advice from its contributors.
+
+If you are a rights holder and believe that the project violates fair use principles, something should be corrected or removed, please open an issue.

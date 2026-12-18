@@ -16,10 +16,10 @@ fn parse_cli() -> Cli {
                 if let Some(value) = args.next() {
                     cli.category = Category::from_slug(&value);
                 }
-            }
+            },
             "--select" => cli.select = args.next(),
             "--search" => cli.query = args.next().unwrap_or_default(),
-            _ => {}
+            _ => {},
         }
     }
     cli
@@ -46,9 +46,7 @@ fn main() {
                 ..Default::default()
             };
 
-            gpui_kit::open_window(options, cx, |window, cx| {
-                cx.new(|cx| AppView::new(window, cx, cli))
-            })
-            .detach_and_log_err(cx);
+            gpui_kit::open_window(options, cx, |window, cx| cx.new(|cx| AppView::new(window, cx, cli)))
+                .detach_and_log_err(cx);
         });
 }

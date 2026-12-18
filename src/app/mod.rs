@@ -170,12 +170,7 @@ impl AppView {
         }
     }
 
-    pub(super) fn toggle_item_tier(
-        &mut self,
-        id: &str,
-        tier: Option<&str>,
-        cx: &mut Context<Self>,
-    ) {
+    pub(super) fn toggle_item_tier(&mut self, id: &str, tier: Option<&str>, cx: &mut Context<Self>) {
         let Some(index) = self.item_index(id) else {
             return;
         };
@@ -217,24 +212,17 @@ impl AppView {
         self.active_category = category_of(&self.items[index]);
         self.selected = Some(index);
         self.query.clear();
-        self.search
-            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
         window.focus(&self.focus_handle, cx);
         cx.notify();
     }
 
-    pub(super) fn select_category(
-        &mut self,
-        category: Category,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
+    pub(super) fn select_category(&mut self, category: Category, window: &mut Window, cx: &mut Context<Self>) {
         self.active_category = category;
         self.selected = None;
         self.query.clear();
-        self.search
-            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
         window.focus(&self.focus_handle, cx);
         cx.notify();
@@ -242,8 +230,7 @@ impl AppView {
 
     pub(super) fn clear_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.query.clear();
-        self.search
-            .update(cx, |state, cx| state.set_value("", window, cx));
+        self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
         window.focus(&self.focus_handle, cx);
         cx.notify();
@@ -259,12 +246,7 @@ impl AppView {
     }
 
     pub(super) fn category_stats(&self, category: Category) -> Stats {
-        stats_for(
-            self.items
-                .iter()
-                .filter(|item| category_of(item) == category),
-            &self.unlocked,
-        )
+        stats_for(self.items.iter().filter(|item| category_of(item) == category), &self.unlocked)
     }
 
     pub(super) fn total_stats(&self) -> Stats {
@@ -279,10 +261,9 @@ impl Render for AppView {
             .track_focus(&self.focus_handle)
             .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
                 let key = event.keystroke.key.to_ascii_lowercase();
-                let with_command =
-                    event.keystroke.modifiers.control || event.keystroke.modifiers.platform;
-                let search_shortcut = (key == "f" && with_command)
-                    || (key == "/" && !with_command && !event.keystroke.modifiers.alt);
+                let with_command = event.keystroke.modifiers.control || event.keystroke.modifiers.platform;
+                let search_shortcut =
+                    (key == "f" && with_command) || (key == "/" && !with_command && !event.keystroke.modifiers.alt);
                 if search_shortcut {
                     if key == "/" {
                         this.strip_shortcut_char = Some('/');

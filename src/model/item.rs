@@ -48,10 +48,7 @@ pub(super) fn optional_string(object: &IObject, key: &str) -> Option<IString> {
 }
 
 fn field_bool(object: &IObject, key: &str) -> bool {
-    object
-        .get(key)
-        .and_then(|value| value.to_bool())
-        .unwrap_or(false)
+    object.get(key).and_then(|value| value.to_bool()).unwrap_or(false)
 }
 
 fn field_strings(object: &IObject, key: &str) -> StringList {
@@ -147,7 +144,7 @@ impl Category {
             Category::Weapons => include_bytes!("../../assets/icons/weapons.svg"),
             Category::ShieldsBackpacks => {
                 include_bytes!("../../assets/icons/shields_backpacks.svg")
-            }
+            },
             Category::Consumables => include_bytes!("../../assets/icons/consumables.svg"),
             Category::Implants => include_bytes!("../../assets/icons/implants.svg"),
             Category::Cores => include_bytes!("../../assets/icons/cores.svg"),
@@ -220,9 +217,7 @@ pub fn item_haystack(item: &Item) -> String {
 
 pub fn matches_query(item: &Item, query: &str) -> bool {
     let haystack = fold(&item_haystack(item));
-    fold(query)
-        .split_whitespace()
-        .all(|token| haystack.contains(token))
+    fold(query).split_whitespace().all(|token| haystack.contains(token))
 }
 
 /// Cross-category search: searches every item regardless of the active Armory tab.

@@ -52,10 +52,7 @@ impl AssetSource for AppAssets {
     fn list(&self, path: &str) -> anyhow::Result<Vec<SharedString>> {
         #[cfg(target_family = "wasm")]
         {
-            let mut out: Vec<SharedString> = embedded::list(path)
-                .into_iter()
-                .map(SharedString::from)
-                .collect();
+            let mut out: Vec<SharedString> = embedded::list(path).into_iter().map(SharedString::from).collect();
             out.extend(KitIcons.list(path)?);
             return Ok(out);
         }

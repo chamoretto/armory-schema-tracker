@@ -14,10 +14,7 @@ impl super::AppView {
         let mut tier_labels: SmallVec<[&str; 4]> = SmallVec::new();
         if item.kind.as_str() == "implant"
             && item.rarity.as_str() == "Standard"
-            && !item
-                .schema_tiers
-                .iter()
-                .any(|tier| tier.as_str() == "Standard")
+            && !item.schema_tiers.iter().any(|tier| tier.as_str() == "Standard")
         {
             tier_labels.push(item.rarity.as_str());
         }
@@ -93,32 +90,21 @@ impl super::AppView {
             ),
         );
         if is_default {
-            preview = preview
-                .child(div().absolute().inset_0().bg(rgba(0x06070855)))
-                .child(
-                    div().absolute().inset_0().child(
-                        img(self.pattern_image("hatch_detail.png"))
-                            .size_full()
-                            .object_fit(ObjectFit::Fill),
-                    ),
-                );
+            preview = preview.child(div().absolute().inset_0().bg(rgba(0x06070855))).child(
+                div().absolute().inset_0().child(
+                    img(self.pattern_image("hatch_detail.png"))
+                        .size_full()
+                        .object_fit(ObjectFit::Fill),
+                ),
+            );
         }
         if !is_default && checkbox_tiers.len() > 1 {
             preview = preview.child(
-                div()
-                    .absolute()
-                    .top_0()
-                    .left_0()
-                    .right_0()
-                    .h(px(3.))
-                    .flex()
-                    .children(checkbox_tiers.iter().map(|tier| {
-                        div()
-                            .h_full()
-                            .flex_1()
-                            .bg(rarity_color(tier))
-                            .into_any_element()
-                    })),
+                div().absolute().top_0().left_0().right_0().h(px(3.)).flex().children(
+                    checkbox_tiers
+                        .iter()
+                        .map(|tier| div().h_full().flex_1().bg(rarity_color(tier)).into_any_element()),
+                ),
             );
         }
         preview = preview.child(
@@ -147,19 +133,11 @@ impl super::AppView {
         );
         if !is_default {
             let multi = checkbox_tiers.len() > 1;
-            let mut preview_badges = div()
-                .absolute()
-                .top(px(10.))
-                .right(px(10.))
-                .flex()
-                .gap(px(4.));
+            let mut preview_badges = div().absolute().top(px(10.)).right(px(10.)).flex().gap(px(4.));
             for tier in checkbox_tiers.iter() {
                 let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
-                preview_badges = preview_badges.child(status_badge(
-                    tier_is_unlocked,
-                    tier,
-                    if multi { 20. } else { 24. },
-                ));
+                preview_badges =
+                    preview_badges.child(status_badge(tier_is_unlocked, tier, if multi { 20. } else { 24. }));
             }
             preview = preview.child(preview_badges);
         }
@@ -170,56 +148,49 @@ impl super::AppView {
             .filter(|tier| tier_unlocked(item, tier, &self.unlocked))
             .count();
         let tier_count = checkbox_tiers.len();
-        let (status_title, status_copy, status_bg, status_border, status_fg): (
-            String,
-            String,
-            u32,
-            u32,
-            u32,
-        ) = if is_default {
-            (
-                "DEFAULT AVAILABLE".to_string(),
-                "Always in stock — no schema is required to buy this item.".to_string(),
-                0x191710,
-                0x514a3a,
-                C_BEIGE,
-            )
-        } else if tier_count > 1 && unlocked_tiers == tier_count {
-            (
-                "ALL SCHEMAS UNLOCKED".to_string(),
-                format!("All {tier_count} tiers are recorded in your tracker."),
-                0x121a0c,
-                0x3d5a16,
-                C_LIME,
-            )
-        } else if tier_count > 1 && unlocked_tiers == 0 {
-            (
-                "SCHEMA MISSING".to_string(),
-                "You haven't extracted any tier yet. Use the tier buttons below to mark one unlocked."
-                    .to_string(),
-                0x1b1112,
-                0x5c2529,
-                0xff7a7c,
-            )
-        } else if tier_count > 1 {
-            (
-                format!("{unlocked_tiers} / {tier_count} TIERS UNLOCKED"),
-                "Toggle each tier below as you extract its schema.".to_string(),
-                0x141712,
-                0x3d4a1c,
-                C_LIME,
-            )
-        } else if unlocked {
-            (
-                "SCHEMA UNLOCKED".to_string(),
-                "Recorded in your tracker. This item is marked as available in your Armory."
-                    .to_string(),
-                0x121a0c,
-                0x3d5a16,
-                C_LIME,
-            )
-        } else {
-            (
+        let (status_title, status_copy, status_bg, status_border, status_fg): (String, String, u32, u32, u32) =
+            if is_default {
+                (
+                    "AVAILABLE BY DEFAULT".to_string(),
+                    "Always in stock — no schema is required to buy this item.".to_string(),
+                    0x191710,
+                    0x514a3a,
+                    C_BEIGE,
+                )
+            } else if tier_count > 1 && unlocked_tiers == tier_count {
+                (
+                    "ALL SCHEMAS UNLOCKED".to_string(),
+                    format!("All {tier_count} tiers are recorded in your tracker."),
+                    0x121a0c,
+                    0x3d5a16,
+                    C_LIME,
+                )
+            } else if tier_count > 1 && unlocked_tiers == 0 {
+                (
+                    "SCHEMA MISSING".to_string(),
+                    "You haven't extracted any tier yet. Use the tier buttons below to mark one unlocked.".to_string(),
+                    0x1b1112,
+                    0x5c2529,
+                    0xff7a7c,
+                )
+            } else if tier_count > 1 {
+                (
+                    format!("{unlocked_tiers} / {tier_count} TIERS UNLOCKED"),
+                    "Toggle each tier below as you extract its schema.".to_string(),
+                    0x141712,
+                    0x3d4a1c,
+                    C_LIME,
+                )
+            } else if unlocked {
+                (
+                    "SCHEMA UNLOCKED".to_string(),
+                    "Recorded in your tracker. This item is marked as available in your Armory.".to_string(),
+                    0x121a0c,
+                    0x3d5a16,
+                    C_LIME,
+                )
+            } else {
+                (
                 "SCHEMA MISSING".to_string(),
                 "You haven't extracted this schema yet. Click the X badge on the card or the button below to mark it unlocked."
                     .to_string(),
@@ -227,7 +198,7 @@ impl super::AppView {
                 0x5c2529,
                 0xff7a7c,
             )
-        };
+            };
         let status_icon = if is_default {
             Icon::default()
                 .data(ICON_MARK)
@@ -362,24 +333,21 @@ impl super::AppView {
                             .text_color(rgb(0x0b0d07))
                             .hover(|style| style.border_color(rgb(0xf1eee7)))
                     };
-                    buttons =
-                        buttons.child(
-                            button
-                                .font_family(FONT_LABEL)
-                                .text_size(px(10.))
-                                .child(Icon::new(icon).size(px(14.)).text_color(
-                                    if tier_is_unlocked {
-                                        rgb(C_TEXT)
-                                    } else {
-                                        rgb(0x0b0d07)
-                                    },
-                                ))
-                                .child(label)
-                                .on_click(cx.listener(move |this, _, window, cx| {
-                                    window.focus(&this.focus_handle, cx);
-                                    this.toggle_selected(&id, Some(&tier_owned), cx);
-                                })),
-                        );
+                    buttons = buttons.child(
+                        button
+                            .font_family(FONT_LABEL)
+                            .text_size(px(10.))
+                            .child(Icon::new(icon).size(px(14.)).text_color(if tier_is_unlocked {
+                                rgb(C_TEXT)
+                            } else {
+                                rgb(0x0b0d07)
+                            }))
+                            .child(label)
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                window.focus(&this.focus_handle, cx);
+                                this.toggle_selected(&id, Some(&tier_owned), cx);
+                            })),
+                    );
                 }
                 view = view.child(buttons);
             } else {
@@ -389,11 +357,7 @@ impl super::AppView {
                 } else {
                     "MARK AS UNLOCKED"
                 };
-                let icon = if unlocked {
-                    IconName::Close
-                } else {
-                    IconName::Check
-                };
+                let icon = if unlocked { IconName::Close } else { IconName::Check };
                 let mut button = div()
                     .id("featured-toggle")
                     .mt(px(10.))
@@ -509,93 +473,94 @@ impl super::AppView {
                         .text_color(rgb(C_DIM))
                         .child(tiers_heading),
                 )
-                .child(div().mt(px(8.)).flex().flex_col().gap(px(4.)).children(
-                    tier_labels.iter().map(|tier| {
-                        let c = rarity_color(tier);
-                        let mut price_row = div().flex().items_center().gap(px(5.));
-                        price_row = match tier_price(item, tier) {
-                            Some(Price::Credits(amount)) => price_row
-                                .child(
+                .child(
+                    div()
+                        .mt(px(8.))
+                        .flex()
+                        .flex_col()
+                        .gap(px(4.))
+                        .children(tier_labels.iter().map(|tier| {
+                            let c = rarity_color(tier);
+                            let mut price_row = div().flex().items_center().gap(px(5.));
+                            price_row = match tier_price(item, tier) {
+                                Some(Price::Credits(amount)) => price_row
+                                    .child(
+                                        div()
+                                            .font_family(FONT_NUM)
+                                            .text_size(px(13.))
+                                            .text_color(rgb(C_TEXT))
+                                            .child(format_credits(amount)),
+                                    )
+                                    .child(
+                                        div()
+                                            .id(format!("credit-price-{}-{tier}", item.id))
+                                            .tooltip(|window, cx| Tooltip::new("Credits").build(window, cx))
+                                            .child(
+                                                Icon::default()
+                                                    .data(CREDIT_ICON)
+                                                    .size(px(16.))
+                                                    .text_color(rgb(C_TEXT_SOFT)),
+                                            ),
+                                    ),
+                                Some(Price::Salvage { qty, icon }) => price_row
+                                    .child(
+                                        div()
+                                            .font_family(FONT_NUM)
+                                            .text_size(px(13.))
+                                            .text_color(rgb(C_TEXT))
+                                            .child(qty.to_string()),
+                                    )
+                                    .child(
+                                        div()
+                                            .id(format!("salvage-price-{}-{tier}", item.id))
+                                            .tooltip(move |window, cx| {
+                                                Tooltip::new(salvage_name(icon)).build(window, cx)
+                                            })
+                                            .w(px(40.))
+                                            .h(px(40.))
+                                            .p(px(4.))
+                                            .rounded(px(2.))
+                                            .border_1()
+                                            .border_color(rgb(0x2f3431))
+                                            .bg(rgb(0x111412))
+                                            .child(
+                                                img(self.asset_image(&format!("assets/salvage/{icon}.webp")))
+                                                    .size_full()
+                                                    .aspect_ratio(1.)
+                                                    .object_fit(ObjectFit::Contain),
+                                            ),
+                                    ),
+                                None => price_row.child(
                                     div()
                                         .font_family(FONT_NUM)
-                                        .text_size(px(13.))
-                                        .text_color(rgb(C_TEXT))
-                                        .child(format_credits(amount)),
-                                )
-                                .child(
-                                    div()
-                                        .id(format!("credit-price-{}-{tier}", item.id))
-                                        .tooltip(|window, cx| {
-                                            Tooltip::new("Credits").build(window, cx)
-                                        })
-                                        .child(
-                                            Icon::default()
-                                                .data(CREDIT_ICON)
-                                                .size(px(16.))
-                                                .text_color(rgb(C_TEXT_SOFT)),
-                                        ),
+                                        .text_size(px(11.))
+                                        .text_color(rgb(C_DIM))
+                                        .child("-"),
                                 ),
-                            Some(Price::Salvage { qty, icon }) => price_row
+                            };
+                            div()
+                                .w_full()
+                                .flex()
+                                .items_center()
+                                .justify_between()
+                                .px(px(8.))
+                                .py(px(4.))
+                                .rounded(px(2.))
+                                .border_1()
+                                .border_color(c.opacity(0.38))
+                                .bg(c.opacity(0.10))
                                 .child(
                                     div()
-                                        .font_family(FONT_NUM)
-                                        .text_size(px(13.))
-                                        .text_color(rgb(C_TEXT))
-                                        .child(qty.to_string()),
+                                        .font_family(FONT_LABEL)
+                                        .text_size(px(9.2))
+                                        .line_height(px(12.))
+                                        .text_color(c)
+                                        .child(tier.to_uppercase()),
                                 )
-                                .child(
-                                    div()
-                                        .id(format!("salvage-price-{}-{tier}", item.id))
-                                        .tooltip(move |window, cx| {
-                                            Tooltip::new(salvage_name(icon)).build(window, cx)
-                                        })
-                                        .w(px(40.))
-                                        .h(px(40.))
-                                        .p(px(4.))
-                                        .rounded(px(2.))
-                                        .border_1()
-                                        .border_color(rgb(0x2f3431))
-                                        .bg(rgb(0x111412))
-                                        .child(
-                                            img(self.asset_image(&format!(
-                                                "assets/salvage/{icon}.webp"
-                                            )))
-                                            .size_full()
-                                            .aspect_ratio(1.)
-                                            .object_fit(ObjectFit::Contain),
-                                        ),
-                                ),
-                            None => price_row.child(
-                                div()
-                                    .font_family(FONT_NUM)
-                                    .text_size(px(11.))
-                                    .text_color(rgb(C_DIM))
-                                    .child("-"),
-                            ),
-                        };
-                        div()
-                            .w_full()
-                            .flex()
-                            .items_center()
-                            .justify_between()
-                            .px(px(8.))
-                            .py(px(4.))
-                            .rounded(px(2.))
-                            .border_1()
-                            .border_color(c.opacity(0.38))
-                            .bg(c.opacity(0.10))
-                            .child(
-                                div()
-                                    .font_family(FONT_LABEL)
-                                    .text_size(px(9.2))
-                                    .line_height(px(12.))
-                                    .text_color(c)
-                                    .child(tier.to_uppercase()),
-                            )
-                            .child(price_row)
-                            .into_any_element()
-                    }),
-                ))
+                                .child(price_row)
+                                .into_any_element()
+                        })),
+                )
                 .child(
                     div()
                         .mt(px(9.))
@@ -608,23 +573,11 @@ impl super::AppView {
         );
 
         // Possible spawns (maps + events), populated from data/spawns.json.
-        let spawns: &[Spawn] = self
-            .spawns
-            .get(item.id.as_str())
-            .map(SmallVec::as_slice)
-            .unwrap_or(&[]);
+        let spawns: &[Spawn] = self.spawns.get(item.id.as_str()).map(SmallVec::as_slice).unwrap_or(&[]);
         let spawns_heading = if spawns.is_empty() {
             "POSSIBLE SPAWNS".to_string()
         } else {
-            format!(
-                "POSSIBLE SPAWNS  ·  {} {}",
-                spawns.len(),
-                if spawns.len() == 1 {
-                    "LOCATION"
-                } else {
-                    "LOCATIONS"
-                }
-            )
+            format!("POSSIBLE SPAWNS  ·  {} {}", spawns.len(), if spawns.len() == 1 { "LOCATION" } else { "LOCATIONS" })
         };
         let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
             div()
@@ -736,15 +689,7 @@ impl super::AppView {
                 }
                 row.into_any_element()
             });
-            spawns_block = spawns_block.child(
-                div()
-                    .mt(px(8.))
-                    .w_full()
-                    .flex()
-                    .flex_col()
-                    .gap(px(6.))
-                    .children(rows),
-            );
+            spawns_block = spawns_block.child(div().mt(px(8.)).w_full().flex().flex_col().gap(px(6.)).children(rows));
         }
         view = view.child(spawns_block);
 

@@ -16,11 +16,7 @@ fn dataset_has_expected_shape() {
     assert_eq!(data.items.iter().filter(|i| i.default).count(), 29);
     let mut ids = BTreeSet::new();
     for item in &data.items {
-        assert!(
-            ids.insert(item.id.as_str().to_owned()),
-            "duplicate id {}",
-            item.id
-        );
+        assert!(ids.insert(item.id.as_str().to_owned()), "duplicate id {}", item.id);
         assert!(!item.image.is_empty(), "{} has no image", item.name);
     }
     let stats = stats_for(data.items.iter(), &BTreeSet::new());
@@ -69,7 +65,7 @@ fn screenshots_defaults_are_marked() {
             .iter()
             .find(|i| i.name.as_str() == name)
             .unwrap_or_else(|| panic!("missing {name}"));
-        assert!(item.default, "{name} should be default available");
+        assert!(item.default, "{name} should be available by default");
     }
     // Latest Armory correction: only five consumables are standard stock.
     for name in ["Advanced Patch Kit", "Advanced OS Debug"] {
@@ -78,11 +74,7 @@ fn screenshots_defaults_are_marked() {
         assert_eq!(item.section.as_str(), "CONSUMABLES");
     }
     // Standard implants rotate in Armory (3 UI placeholders, no fixed items).
-    assert!(
-        data.items
-            .iter()
-            .all(|i| i.section.as_str() != "STANDARD IMPLANTS")
-    );
+    assert!(data.items.iter().all(|i| i.section.as_str() != "STANDARD IMPLANTS"));
     for (name, section) in [
         ("Energy Reservoir", "HEAD IMPLANTS"),
         ("Volt Resistance", "HEAD IMPLANTS"),
@@ -169,10 +161,7 @@ fn armory_sections_and_sorting_follow_game_order() {
             "KEYS",
         ]
     );
-    assert_eq!(
-        sections(Category::Implants),
-        vec!["HEAD IMPLANTS", "TORSO IMPLANTS", "LEG IMPLANTS"]
-    );
+    assert_eq!(sections(Category::Implants), vec!["HEAD IMPLANTS", "TORSO IMPLANTS", "LEG IMPLANTS"]);
     assert_eq!(
         sections(Category::Cores),
         vec![
@@ -230,10 +219,8 @@ fn armory_sections_and_sorting_follow_game_order() {
             current_section = section;
             prev = None;
         }
-        let fixed_order = matches!(
-            section,
-            "STANDARD WEAPONS" | "STANDARD CONSUMABLES" | "STANDARD EQUIPMENT" | "CONSUMABLES"
-        );
+        let fixed_order =
+            matches!(section, "STANDARD WEAPONS" | "STANDARD CONSUMABLES" | "STANDARD EQUIPMENT" | "CONSUMABLES");
         if fixed_order || section == "STANDARD CORES" {
             prev = None;
             continue;
@@ -256,8 +243,7 @@ fn armory_sections_and_sorting_follow_game_order() {
         let name = fold(&item.name);
         if let Some((pg, p, pname)) = &prev {
             assert!(
-                *pg < size_group
-                    || (*pg == size_group && (*p < value || (*p == value && *pname <= name))),
+                *pg < size_group || (*pg == size_group && (*p < value || (*p == value && *pname <= name))),
                 "{} out of common->rare order in {}",
                 item.name,
                 item.section
@@ -284,11 +270,7 @@ fn compact_weapon_tiles_match_armory() {
         "KKV-9SD",
         "BRRT SMG",
     ];
-    let weapons: Vec<&Item> = data
-        .items
-        .iter()
-        .filter(|i| i.kind.as_str() == "weapon")
-        .collect();
+    let weapons: Vec<&Item> = data.items.iter().filter(|i| i.kind.as_str() == "weapon").collect();
     assert_eq!(weapons.len(), 32);
     assert_eq!(expected.len(), 12);
     for weapon in &weapons {
@@ -304,11 +286,7 @@ fn compact_weapon_tiles_match_armory() {
 #[test]
 fn weapon_mod_rarities_follow_armory_rules() {
     let data = data();
-    let mods: Vec<&Item> = data
-        .items
-        .iter()
-        .filter(|i| i.kind.as_str() == "mod")
-        .collect();
+    let mods: Vec<&Item> = data.items.iter().filter(|i| i.kind.as_str() == "mod").collect();
     assert_eq!(mods.len(), 144);
     let mut triple = 0;
     let mut single = 0;
@@ -316,31 +294,21 @@ fn weapon_mod_rarities_follow_armory_rules() {
     let mut darksight_or_scope = 0;
     for item in &mods {
         let tiers: Vec<&str> = item.schema_tiers.iter().map(|tier| tier.as_str()).collect();
-        let roman = item
-            .name
-            .rsplit_once(' ')
-            .and_then(|(_, suffix)| match suffix {
-                "I" => Some("Enhanced"),
-                "II" => Some("Deluxe"),
-                "III" => Some("Superior"),
-                _ => None,
-            });
+        let roman = item.name.rsplit_once(' ').and_then(|(_, suffix)| match suffix {
+            "I" => Some("Enhanced"),
+            "II" => Some("Deluxe"),
+            "III" => Some("Superior"),
+            _ => None,
+        });
         if matches!(
             item.name.as_str(),
-            "Darksight Holo"
-                | "Darksight Optic"
-                | "Darksight Scope"
-                | "Darksight Surveyor"
-                | "Darksight Lens"
+            "Darksight Holo" | "Darksight Optic" | "Darksight Scope" | "Darksight Surveyor" | "Darksight Lens"
         ) {
             // Darksight mods never roll Enhanced; other scopes can.
             assert_eq!(tiers, ["Deluxe", "Superior"], "{}", item.name);
             assert_eq!(item.rarity.as_str(), "Deluxe");
             darksight_or_scope += 1;
-        } else if matches!(
-            item.name.as_str(),
-            "Duelist Lens" | "Shortwave Scout Optic" | "Thermal Optic"
-        ) {
+        } else if matches!(item.name.as_str(), "Duelist Lens" | "Shortwave Scout Optic" | "Thermal Optic") {
             assert_eq!(tiers, ["Superior"], "{}", item.name);
             assert_eq!(item.rarity.as_str(), "Superior");
             single += 1;
@@ -368,22 +336,11 @@ fn search_is_cross_category_and_accent_insensitive() {
     let data = data();
     // Same query hits items in different Armory tabs.
     let hits = filter_items(&data.items, "pinata");
-    assert!(
-        hits.iter()
-            .any(|&i| data.items[i].name.as_str() == "Piñata")
-    );
+    assert!(hits.iter().any(|&i| data.items[i].name.as_str() == "Piñata"));
     let hits = filter_items(&data.items, "kinetic");
-    assert!(
-        hits.is_empty()
-            || hits
-                .iter()
-                .all(|&i| matches_query(&data.items[i], "kinetic"))
-    );
+    assert!(hits.is_empty() || hits.iter().all(|&i| matches_query(&data.items[i], "kinetic")));
     let hits = filter_items(&data.items, "overrun");
-    assert!(
-        hits.iter()
-            .any(|&i| data.items[i].name.as_str() == "Overrun AR")
-    );
+    assert!(hits.iter().any(|&i| data.items[i].name.as_str() == "Overrun AR"));
     let hits = filter_items(&data.items, "key perimeter");
     assert!(!hits.is_empty());
     assert!(
@@ -391,10 +348,7 @@ fn search_is_cross_category_and_accent_insensitive() {
             .all(|&i| category_of(&data.items[i]) == Category::Consumables)
     );
     let hits = filter_items(&data.items, "enhanced head");
-    assert!(
-        hits.iter()
-            .any(|&i| data.items[i].section.as_str() == "HEAD IMPLANTS")
-    );
+    assert!(hits.iter().any(|&i| data.items[i].section.as_str() == "HEAD IMPLANTS"));
     // Multi-word search spans categories.
     let hits = filter_items(&data.items, "breathing");
     let breathing: Vec<_> = hits.iter().map(|&i| data.items[i].name.as_str()).collect();
@@ -406,24 +360,11 @@ fn search_is_cross_category_and_accent_insensitive() {
 fn stats_ignore_default_items_for_tracking() {
     let data = data();
     let mut unlocked = BTreeSet::new();
-    let overrun = data
-        .items
-        .iter()
-        .find(|i| i.name.as_str() == "Overrun AR")
-        .unwrap();
-    let ares = data
-        .items
-        .iter()
-        .find(|i| i.name.as_str() == "ARES RG")
-        .unwrap();
+    let overrun = data.items.iter().find(|i| i.name.as_str() == "Overrun AR").unwrap();
+    let ares = data.items.iter().find(|i| i.name.as_str() == "ARES RG").unwrap();
     unlocked.insert(overrun.id.as_str().to_owned());
     unlocked.insert(ares.id.as_str().to_owned());
-    let stats = stats_for(
-        data.items
-            .iter()
-            .filter(|i| category_of(i) == Category::Weapons),
-        &unlocked,
-    );
+    let stats = stats_for(data.items.iter().filter(|i| category_of(i) == Category::Weapons), &unlocked);
     assert_eq!(stats.unlocked, 1);
     assert_eq!(stats.trackable, 402);
     assert_eq!(stats.defaults, 10);
@@ -510,10 +451,7 @@ fn tracked_for_search_keeps_insertion_order() {
         ]
     );
     // Toggling an existing item removes it and keeps the rest in order.
-    assert!(!toggle_tracked(
-        &mut tracked,
-        "key-outpost-command-facility"
-    ));
+    assert!(!toggle_tracked(&mut tracked, "key-outpost-command-facility"));
     assert_eq!(tracked, vec!["weapon-ares-rg", "implant-head-blindside"]);
 }
 
@@ -531,10 +469,7 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(price("Pistol Scope", "Prestige"), s(1, "alien-alloy"));
     assert_eq!(price("Alarmist", "Enhanced"), s(1, "deimosite-rods"));
     assert_eq!(price("Afterburner", "Deluxe"), s(1, "cetinite-rods"));
-    assert_eq!(
-        price("Alternating Current", "Superior"),
-        s(1, "biolens-seed")
-    );
+    assert_eq!(price("Alternating Current", "Superior"), s(1, "biolens-seed"));
     assert_eq!(price("Piñata", "Standard"), s(2, "unstable-gel"));
     assert_eq!(price("Piñata", "Enhanced"), s(1, "fractal-circuit"));
     assert_eq!(price("Piñata", "Deluxe"), s(1, "paradox-circuit"));
@@ -543,31 +478,16 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(price("Bedside Manner", "Enhanced"), s(1, "fractal-circuit"));
     assert_eq!(price("Back in Action", "Enhanced"), s(1, "drone-resin"));
     assert_eq!(price("Back in Action", "Deluxe"), s(1, "biomata-resin"));
-    assert_eq!(
-        price("Adrenal Converter", "Enhanced"),
-        s(1, "dermachem-pack")
-    );
+    assert_eq!(price("Adrenal Converter", "Enhanced"), s(1, "dermachem-pack"));
     assert_eq!(price("Adrenal Converter", "Deluxe"), s(1, "neurochem-pack"));
     assert_eq!(price("Guerrilla", "Enhanced"), s(1, "altered-wire"));
     assert_eq!(price("Guerrilla", "Deluxe"), s(1, "anomalous-wire"));
     assert_eq!(price("Guerrilla", "Superior"), s(1, "reflex-coil"));
     assert_eq!(price("Shadow Strike", "Prestige"), s(1, "synapse-cube"));
-    assert_eq!(
-        price("16XS Ammo Pack", "Deluxe"),
-        Some(Price::Credits(2800))
-    );
-    assert_eq!(
-        price("24XS Ammo Pack", "Superior"),
-        Some(Price::Credits(8200))
-    );
-    assert_eq!(
-        price("8XS Ammo Pack", "Enhanced"),
-        Some(Price::Credits(500))
-    );
-    assert_eq!(
-        price("Reinforced Shields V1", "Enhanced"),
-        Some(Price::Credits(1200))
-    );
+    assert_eq!(price("16XS Ammo Pack", "Deluxe"), Some(Price::Credits(2800)));
+    assert_eq!(price("24XS Ammo Pack", "Superior"), Some(Price::Credits(8200)));
+    assert_eq!(price("8XS Ammo Pack", "Enhanced"), Some(Price::Credits(500)));
+    assert_eq!(price("Reinforced Shields V1", "Enhanced"), Some(Price::Credits(1200)));
     assert_eq!(price("Protector V2", "Deluxe"), Some(Price::Credits(4000)));
     assert_eq!(price("Protector V3", "Superior"), None);
     assert_eq!(price("Panacea Kit", "Superior"), Some(Price::Credits(500)));
@@ -575,20 +495,11 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(price("Cardio Kick", "Deluxe"), s(1, "tarax-seed"));
     assert_eq!(price("Energy Amp", "Deluxe"), s(1, "tarax-seed"));
     assert_eq!(price("Signal Jammer", "Enhanced"), s(1, "sparkleaf"));
-    assert_eq!(
-        price("Advanced Ammo Crate", "Deluxe"),
-        s(1, "volatile-compounds")
-    );
-    assert_eq!(
-        price("Enhanced Ammo Crate", "Enhanced"),
-        s(1, "dynamic-compounds")
-    );
+    assert_eq!(price("Advanced Ammo Crate", "Deluxe"), s(1, "volatile-compounds"));
+    assert_eq!(price("Enhanced Ammo Crate", "Enhanced"), s(1, "dynamic-compounds"));
     assert_eq!(price("Frag Grenade", "Enhanced"), s(2, "dynamic-compounds"));
     assert_eq!(price("Chem Grenade", "Deluxe"), s(2, "volatile-compounds"));
-    assert_eq!(
-        price("Dormitories", "Deluxe"),
-        s(5, "uesc-obedience-matrix")
-    );
+    assert_eq!(price("Dormitories", "Deluxe"), s(5, "uesc-obedience-matrix"));
     assert_eq!(price("Data Wall Upper Level", "Superior"), s(4, "shell-id"));
     assert_eq!(price("AI Uplink Servers", "Prestige"), s(10, "shell-id"));
     assert_eq!(format_credits(500), "500");
@@ -596,10 +507,7 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(format_credits(4000), "4k");
     assert_eq!(format_credits(8200), "8.2k");
     assert_eq!(salvage_name("dynamic-compounds"), "Dynamic Compounds");
-    assert_eq!(
-        salvage_name("uesc-obedience-matrix"),
-        "UESC Obedience Matrix"
-    );
+    assert_eq!(salvage_name("uesc-obedience-matrix"), "UESC Obedience Matrix");
     assert_eq!(salvage_name("shell-id"), "Shell ID");
     assert_eq!(salvage_name("unstable-gel"), "Unstable Gel");
     assert_eq!(salvage_name("fractal-circuit"), "Fractal Circuit");
@@ -610,10 +518,7 @@ fn spawn_data_is_valid_and_uses_known_items() {
     let data = data();
     let spawns = parse_spawns();
     for (id, locations) in &spawns.spawns {
-        assert!(
-            data.items.iter().any(|item| item.id.as_str() == id),
-            "spawn data references unknown item id {id}"
-        );
+        assert!(data.items.iter().any(|item| item.id.as_str() == id), "spawn data references unknown item id {id}");
         assert!(!locations.is_empty(), "empty spawn list for {id}");
         for location in locations {
             assert!(!location.map.trim().is_empty(), "empty map for {id}");
@@ -628,14 +533,7 @@ fn spawn_data_is_valid_and_uses_known_items() {
             .get(id)
             .unwrap_or_else(|| panic!("missing spawns for {id}"))
             .iter()
-            .map(|spawn| {
-                (
-                    spawn.map.as_str(),
-                    spawn.event.as_deref(),
-                    spawn.tier.as_deref(),
-                    spawn.note.as_deref(),
-                )
-            })
+            .map(|spawn| (spawn.map.as_str(), spawn.event.as_deref(), spawn.tier.as_deref(), spawn.note.as_deref()))
             .collect()
     };
     // Weapons and mods: Enhanced anywhere, Deluxe at Pinwheel, Superior strongboxes only.
@@ -671,12 +569,7 @@ fn spawn_data_is_valid_and_uses_known_items() {
     // Backpacks and consumables: Enhanced containers, Deluxe/Superior Tick Queen room.
     assert_eq!(
         loc("consumable-panacea-kit"),
-        [(
-            "Perimeter",
-            Some("Tick Queen"),
-            Some("Superior"),
-            Some("Tick Queen room only.")
-        )]
+        [("Perimeter", Some("Tick Queen"), Some("Superior"), Some("Tick Queen room only."))]
     );
     // Implants and cores: Enhanced containers, Deluxe/Superior Night Dire March challenge.
     let pinata = loc("implant-head-pinata");
@@ -684,29 +577,16 @@ fn spawn_data_is_valid_and_uses_known_items() {
     assert_eq!(pinata[0].0, "Any Map");
     assert_eq!(
         (pinata[1].0, pinata[1].1, pinata[1].2),
-        (
-            "Night Dire March",
-            Some("Upper Complex Challenge"),
-            Some("Deluxe")
-        )
+        ("Night Dire March", Some("Upper Complex Challenge"), Some("Deluxe"))
     );
     assert_eq!(
         (pinata[2].0, pinata[2].1, pinata[2].2),
-        (
-            "Night Dire March",
-            Some("Upper Complex Challenge"),
-            Some("Superior")
-        )
+        ("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"))
     );
     // Deluxe shield almost guaranteed at the challenge-end strongbox.
     assert_eq!(loc("shield-protector-v2").len(), 1);
     assert_eq!(loc("shield-protector-v2")[0].2, Some("Deluxe"));
-    assert!(
-        loc("shield-protector-v2")[0]
-            .3
-            .unwrap()
-            .contains("Almost guaranteed")
-    );
+    assert!(loc("shield-protector-v2")[0].3.unwrap().contains("Almost guaranteed"));
 }
 #[derive(Deserialize)]
 #[allow(dead_code)]
@@ -782,12 +662,6 @@ fn memory_report() {
         100.0 * (1.0 - new_blocks as f64 / legacy_blocks as f64),
         100.0 * (1.0 - new_allocs as f64 / legacy_allocs as f64)
     );
-    assert!(
-        new_live * 100 < legacy_live * 70,
-        "resident catalog should shrink by at least 30%"
-    );
-    assert!(
-        new_blocks * 3 < legacy_blocks,
-        "live allocation blocks should drop by at least two thirds"
-    );
+    assert!(new_live * 100 < legacy_live * 70, "resident catalog should shrink by at least 30%");
+    assert!(new_blocks * 3 < legacy_blocks, "live allocation blocks should drop by at least two thirds");
 }

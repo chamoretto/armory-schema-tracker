@@ -1,4 +1,4 @@
-# AGENTS.md — Working on The Armory (Marathon Schema Tracker)
+# AGENTS.md - Working on The Armory (Marathon Schema Tracker)
 
 This repository is a Rust desktop + web application built with **GPUI** and
 **GPUI Kit**. It renders an Armory-styled database of Marathon items and tracks
@@ -7,6 +7,38 @@ extracted schemas.
 Read this file before making changes. Keep every path relative to the repository
 root. Do **not** put personal details, usernames, absolute local paths, machine
 names, or secrets in repository files or commits.
+
+## General rules
+
+- Use technical English. Do not use emoji.
+- Use comments only for complex or non-obvious code. Prefer clear code over commentary.
+- Do not use en/em dashes in code comments or docs; use `-`.
+- Use `.ai/` for agent-related files (ignored by git): `.ai/tmp` for temporary
+  scripts/output/screenshots, `.ai/worklogs/task-date.md` for task notes, and
+  `.ai/plan/filename-date-task.md` for longer plans.
+- Read economically: locate definitions with `rg`/grep and read only the lines
+  you need; read whole files only when you must understand them as a whole.
+- Make the smallest complete change that fully solves the task, including
+  callers, tests, fixtures, data and docs it affects.
+- Do not introduce `panic!`/new unchecked `unwrap()` in fallible library code.
+  Keep trust-boundary validation and error handling.
+
+### Dependency rules
+
+- Pin dependencies with exact versions (`=x.y.z`) when adding or updating them.
+- Use standard library or existing crates before adding a new dependency.
+- Check both desktop and `wasm32-unknown-unknown` targets when touching shared
+  code or dependencies. Prefer crates that work on both without nightly Rust.
+
+### Git
+
+- Isolate risky or exploratory work in a branch or worktree; keep the main line
+  stable.
+- Use Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`)
+  for new commits.
+- Never commit generated output (`target/`, `web/wasm/`), `.ai/` scratch files,
+  temporary state files, personal names, secrets, machine names or absolute
+  local paths. Use relative paths in repository files.
 
 ---
 
@@ -117,15 +149,15 @@ If you add/remove items, update all of these together:
 Sections and their order are exact game order (see
 `armory_sections_and_sorting_follow_game_order`):
 
-- **Weapons:** `STANDARD WEAPONS` → `WEAPONS` → `WEAPON CHIP MODS` →
-  `WEAPON OPTIC MODS` → `WEAPON MAGAZINE MODS` → `WEAPON MUZZLE MODS` →
-  `WEAPON FOREGRIP MODS` → `SPECIALIZED WEAPON MODS`.
-- **Shields/Backpacks:** `BACKPACKS` → `SHIELDS`.
-- **Consumables:** `STANDARD CONSUMABLES` → `STANDARD EQUIPMENT` →
-  `CONSUMABLES` → `GRENADES` → `GADGETS` → `KEYS`.
-- **Implants:** `STANDARD IMPLANTS` → `HEAD IMPLANTS` → `TORSO IMPLANTS` →
+- **Weapons:** `STANDARD WEAPONS` -> `WEAPONS` -> `WEAPON CHIP MODS` ->
+  `WEAPON OPTIC MODS` -> `WEAPON MAGAZINE MODS` -> `WEAPON MUZZLE MODS` ->
+  `WEAPON FOREGRIP MODS` -> `SPECIALIZED WEAPON MODS`.
+- **Shields/Backpacks:** `BACKPACKS` -> `SHIELDS`.
+- **Consumables:** `STANDARD CONSUMABLES` -> `STANDARD EQUIPMENT` ->
+  `CONSUMABLES` -> `GRENADES` -> `GADGETS` -> `KEYS`.
+- **Implants:** `STANDARD IMPLANTS` -> `HEAD IMPLANTS` -> `TORSO IMPLANTS` ->
   `LEG IMPLANTS`.
-- **Cores:** `STANDARD CORES` → `DESTROYER/RECON/VANDAL/TRIAGE/ASSASSIN/THIEF/`
+- **Cores:** `STANDARD CORES` -> `DESTROYER/RECON/VANDAL/TRIAGE/ASSASSIN/THIEF/`
   `SENTINEL/BISHOP CORES`.
 
 Sorting rules:
@@ -136,7 +168,7 @@ Sorting rules:
 - `CONSUMABLES` exact order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp,
   Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug,
   Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack.
-- Everything else sorts common → rare then accent-folded name.
+- Everything else sorts common -> rare then accent-folded name.
 - `WEAPONS` puts large weapon tiles first, compact weapons on a fresh row.
 - All **implants are markable** (no `default: true` implants).
   `STANDARD IMPLANTS` is three UI-only `ROTATION ITEM` placeholders; common
@@ -202,7 +234,7 @@ Sorting rules:
   inside a fixed box. GPUI otherwise sizes the image from its natural aspect
   ratio and lets tall art overflow. Always set an explicit box aspect ratio.
 - Desktop loads images from `assets/` on disk. Web embeds everything through
-  `build.rs` → `OUT_DIR/embedded_assets.rs` and `src/assets.rs::AppAssets`.
+  `build.rs` -> `OUT_DIR/embedded_assets.rs` and `src/assets.rs::AppAssets`.
   When referencing art in UI code, use `self.asset_image(relative)` /
   `self.pattern_image(name)` rather than `PathBuf` directly so desktop and web
   both work.
@@ -222,14 +254,14 @@ Sorting rules:
 - Palette and helper functions live in `src/ui.rs` (`C_*` constants,
   `rarity_color`, `status_badge`, `progress_bar`, `kbd`, `section_title`).
 - Card states:
-  - **Default:** dark neutral, diagonal hatch, `DEFAULT AVAILABLE` prompt,
+  - **Default:** dark neutral, diagonal hatch, `AVAILABLE BY DEFAULT` prompt,
     never toggles.
   - **Missing:** dimmed badge (`X` with light icon + subtle gray frame), art
     still readable; unlocked check badge uses bright rarity color with dark
     icon.
   - Multi-tier items get one badge per tier; do not show a single combined
     badge.
-- Rarity gradients on cards/previews are corner washes: 135° from top-left
+- Rarity gradients on cards/previews are corner washes: 135 degrees from top-left
   (rarity tint) to bottom-right (dark neutral), dark stop at ~65% on cards /
   ~68% on preview. Keep edits in `cards.rs` and `detail.rs` together if tuning.
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of

@@ -15,11 +15,7 @@ impl super::AppView {
         } else {
             format!("{}/{}", stats.unlocked, stats.trackable)
         };
-        let fg = if active {
-            rgb(0x0c0d0f)
-        } else {
-            rgb(C_TEXT_SOFT)
-        };
+        let fg = if active { rgb(0x0c0d0f) } else { rgb(C_TEXT_SOFT) };
         let count_fg = if active { rgb(0x4b4c4a) } else { rgb(C_DIM) };
         let mut button = div()
             .id(format!("category-nav-{}", category.slug()))
@@ -46,12 +42,7 @@ impl super::AppView {
                     .flex()
                     .items_center()
                     .gap(px(10.))
-                    .child(
-                        Icon::default()
-                            .data(category.icon())
-                            .size(px(19.))
-                            .text_color(fg),
-                    )
+                    .child(Icon::default().data(category.icon()).size(px(19.)).text_color(fg))
                     .child(
                         div()
                             .font_family(FONT_LABEL)
@@ -109,11 +100,7 @@ impl super::AppView {
                 .rounded(px(2.))
                 .border_1()
                 .border_color(if selected { rgb(C_LIME) } else { rgb(0x22252a) })
-                .bg(if selected {
-                    rgb(0x1a1d21)
-                } else {
-                    rgb(0x111317)
-                })
+                .bg(if selected { rgb(0x1a1d21) } else { rgb(0x111317) })
                 .cursor_pointer()
                 .hover(|style| style.bg(rgb(0x1b1e23)).border_color(rgb(0x3a3f47)))
                 .on_click(cx.listener(move |this, _, window, cx| {
@@ -147,11 +134,7 @@ impl super::AppView {
                                 .font_family(FONT_LABEL)
                                 .text_size(px(8.2))
                                 .line_height(px(11.))
-                                .text_color(if selected {
-                                    rgb(C_TEXT)
-                                } else {
-                                    rgb(C_TEXT_SOFT)
-                                })
+                                .text_color(if selected { rgb(C_TEXT) } else { rgb(C_TEXT_SOFT) })
                                 .truncate()
                                 .child(item.name.as_str().to_uppercase()),
                         )
@@ -162,11 +145,7 @@ impl super::AppView {
                                 .line_height(px(12.))
                                 .text_color(rgb(C_DIM))
                                 .truncate()
-                                .child(format!(
-                                    "{} / {}",
-                                    primary_rarity(item).to_uppercase(),
-                                    item.section
-                                )),
+                                .child(format!("{} / {}", primary_rarity(item).to_uppercase(), item.section)),
                         ),
                 )
                 .child(indicator)
@@ -186,11 +165,7 @@ impl super::AppView {
                             this.remove_tracked(&remove_id, cx);
                             window.focus(&this.focus_handle, cx);
                         }))
-                        .child(
-                            Icon::new(IconName::Close)
-                                .size(px(11.))
-                                .text_color(rgb(C_MUTED)),
-                        ),
+                        .child(Icon::new(IconName::Close).size(px(11.)).text_color(rgb(C_MUTED))),
                 )
                 .into_any_element(),
         )
@@ -203,11 +178,7 @@ impl super::AppView {
         } else {
             total.unlocked as f32 / total.trackable as f32
         };
-        let tracked_rows: Vec<AnyElement> = self
-            .tracked
-            .iter()
-            .filter_map(|id| self.tracked_row(id, cx))
-            .collect();
+        let tracked_rows: Vec<AnyElement> = self.tracked.iter().filter_map(|id| self.tracked_row(id, cx)).collect();
         let tracked_empty = tracked_rows.is_empty();
         let tracked_count = tracked_rows.len();
         div()
@@ -379,23 +350,9 @@ impl super::AppView {
         let tracked = self.tracked.iter().any(|id| id == &item.id);
         let id = item.id.clone();
         let (label, icon, bg, border, fg, hover_bg) = if tracked {
-            (
-                "TRACKED FOR SEARCH · CLICK TO REMOVE",
-                IconName::Check,
-                0x121a0c,
-                0x3d5a16,
-                C_LIME,
-                0x1a270e,
-            )
+            ("TRACKED FOR SEARCH · CLICK TO REMOVE", IconName::Check, 0x121a0c, 0x3d5a16, C_LIME, 0x1a270e)
         } else {
-            (
-                "TRACK FOR SEARCH",
-                IconName::Plus,
-                0x17191d,
-                0x343842,
-                C_TEXT,
-                0x202329,
-            )
+            ("TRACK FOR SEARCH", IconName::Plus, 0x17191d, 0x343842, C_TEXT, 0x202329)
         };
         div()
             .id("tracked-toggle")

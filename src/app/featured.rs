@@ -74,21 +74,11 @@ impl super::AppView {
                     .font_family(FONT_BODY)
                     .text_size(px(10.5))
                     .text_color(rgb(C_DIM))
-                    .child(format!(
-                        "{} / {} SCHEMAS UNLOCKED",
-                        total.unlocked, total.trackable
-                    ))
+                    .child(format!("{} / {} SCHEMAS UNLOCKED", total.unlocked, total.trackable))
                     .child(format!("{} DEFAULT", total.defaults)),
             )
             .child(self.track_button(cx))
-            .child(
-                div()
-                    .mt(px(12.))
-                    .h(px(1.))
-                    .w_full()
-                    .bg(rgb(0x1e2126))
-                    .mb(px(12.)),
-            )
+            .child(div().mt(px(12.)).h(px(1.)).w_full().bg(rgb(0x1e2126)).mb(px(12.)))
             .child(body)
             .when_some(self.selected, |this, index| {
                 let item = &self.items[index];
@@ -116,14 +106,7 @@ impl super::AppView {
                 .flex()
                 .items_start()
                 .gap(px(10.))
-                .child(
-                    div()
-                        .mt(px(1.))
-                        .w(px(22.))
-                        .flex()
-                        .justify_center()
-                        .child(badge),
-                )
+                .child(div().mt(px(1.)).w(px(22.)).flex().justify_center().child(badge))
                 .child(
                     div()
                         .w(px(214.))
@@ -240,7 +223,7 @@ impl super::AppView {
                                     .object_fit(ObjectFit::Fill),
                             )
                             .into_any_element(),
-                        "DEFAULT AVAILABLE",
+                        "AVAILABLE BY DEFAULT",
                         "Dark card with diagonal lines. Always in stock — no schema needed.",
                     )),
             )

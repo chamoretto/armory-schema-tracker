@@ -54,10 +54,7 @@ pub fn parse_spawns() -> SpawnData {
         }
     }
     SpawnData {
-        version: root
-            .get("version")
-            .and_then(|value| value.to_u32())
-            .unwrap_or(1),
+        version: root.get("version").and_then(|value| value.to_u32()).unwrap_or(1),
         spawns,
     }
 }

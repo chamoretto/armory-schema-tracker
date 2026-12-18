@@ -62,14 +62,14 @@ pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
                 qty: 1,
                 icon: "ballistic-turbine",
             });
-        }
+        },
         "Cardio Kick" | "Energy Amp" => {
             return Some(Price::Salvage {
                 qty: 1,
                 icon: "tarax-seed",
             });
-        }
-        _ => {}
+        },
+        _ => {},
     }
     let salvage = |qty: u32, icon: &'static str| Some(Price::Salvage { qty, icon });
     match item.kind.as_str() {
@@ -134,7 +134,7 @@ pub fn tier_price(item: &Item, tier: &str) -> Option<Price> {
             } else {
                 None
             }
-        }
+        },
         "key" => match tier {
             "Deluxe" => salvage(5, "uesc-obedience-matrix"),
             "Superior" => salvage(4, "shell-id"),

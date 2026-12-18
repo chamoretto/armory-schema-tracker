@@ -41,19 +41,13 @@ fn main() {
     code.push_str("pub fn get(path: &str) -> Option<&'static [u8]> {\n    match path {\n");
     for (key, path) in &files {
         let escaped = path.to_string_lossy().replace('\\', "\\\\");
-        code.push_str(&format!(
-            "        \"{key}\" => Some(include_bytes!(\"{escaped}\")),\n"
-        ));
+        code.push_str(&format!("        \"{key}\" => Some(include_bytes!(\"{escaped}\")),\n"));
     }
     code.push_str("        _ => None,\n    }\n}\n\n");
-    code.push_str(
-        "pub fn list(prefix: &str) -> Vec<&'static str> {\n    let paths: &[&'static str] = &[\n",
-    );
+    code.push_str("pub fn list(prefix: &str) -> Vec<&'static str> {\n    let paths: &[&'static str] = &[\n");
     for (key, _) in &files {
         code.push_str(&format!("        \"{key}\",\n"));
     }
-    code.push_str(
-        "    ];\n    paths.iter().copied().filter(|path| path.starts_with(prefix)).collect()\n}\n",
-    );
+    code.push_str("    ];\n    paths.iter().copied().filter(|path| path.starts_with(prefix)).collect()\n}\n");
     fs::write(out_dir.join("embedded_assets.rs"), code).expect("write embedded asset table");
 }

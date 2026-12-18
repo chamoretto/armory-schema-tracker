@@ -81,20 +81,13 @@ impl super::AppView {
         }
 
         let (title, meta_text) = if searching {
-            let categories: BTreeSet<&str> = results
-                .iter()
-                .map(|&i| category_of(&self.items[i]).slug())
-                .collect();
+            let categories: BTreeSet<&str> = results.iter().map(|&i| category_of(&self.items[i]).slug()).collect();
             (
                 "SEARCH RESULTS".to_string(),
                 format!(
                     "{} {} ACROSS {} {}",
                     results.len(),
-                    if results.len() == 1 {
-                        "MATCH"
-                    } else {
-                        "MATCHES"
-                    },
+                    if results.len() == 1 { "MATCH" } else { "MATCHES" },
                     categories.len(),
                     if categories.len() == 1 {
                         "CATEGORY"
@@ -146,10 +139,8 @@ impl super::AppView {
             scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
         } else {
             for (group_index, (label, indices)) in groups.iter().enumerate() {
-                let weapon_group = !searching
-                    && indices
-                        .iter()
-                        .any(|&index| self.items[index].kind.as_str() == "weapon");
+                let weapon_group =
+                    !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
                 let card_grid = if label == "STANDARD IMPLANTS" && indices.is_empty() {
                     let placeholders = (0..3).map(|_| {
                         div()
@@ -211,24 +202,14 @@ impl super::AppView {
                     }
                     let mut column = div().w_full().flex().flex_col().gap(px(10.));
                     if !big.is_empty() {
-                        column = column
-                            .child(div().flex().flex_wrap().gap(px(10.)).w_full().children(big));
+                        column = column.child(div().flex().flex_wrap().gap(px(10.)).w_full().children(big));
                     }
                     if !small.is_empty() {
-                        column = column.child(
-                            div()
-                                .flex()
-                                .flex_wrap()
-                                .gap(px(10.))
-                                .w_full()
-                                .children(small),
-                        );
+                        column = column.child(div().flex().flex_wrap().gap(px(10.)).w_full().children(small));
                     }
                     column.into_any_element()
                 } else {
-                    let cards = indices
-                        .iter()
-                        .map(|&index| self.card(index, false, false, cx));
+                    let cards = indices.iter().map(|&index| self.card(index, false, false, cx));
                     div()
                         .flex()
                         .flex_wrap()
@@ -241,10 +222,9 @@ impl super::AppView {
                     div()
                         .w_full()
                         .mb(px(22.))
-                        .when(
-                            !(!searching && group_index == 0 && label == &title),
-                            |this| this.child(self.group_header(label, indices)),
-                        )
+                        .when(!(!searching && group_index == 0 && label == &title), |this| {
+                            this.child(self.group_header(label, indices))
+                        })
                         .child(card_grid),
                 );
             }
@@ -306,12 +286,7 @@ impl super::AppView {
             .justify_center()
             .px(px(34.))
             .py(px(40.))
-            .child(
-                Icon::default()
-                    .data(ICON_MARK)
-                    .size(px(84.))
-                    .text_color(rgb(0x2d3138)),
-            )
+            .child(Icon::default().data(ICON_MARK).size(px(84.)).text_color(rgb(0x2d3138)))
             .child(
                 div()
                     .mt(px(16.))
