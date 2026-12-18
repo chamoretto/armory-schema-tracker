@@ -410,7 +410,7 @@ fn multi_tier_unlocks_are_tracked_per_tier() {
 
 #[test]
 fn state_roundtrip() {
-    let dir = std::env::temp_dir().join(format!("marathon-tracker-test-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("armory-tracker-test-{}", std::process::id()));
     let path = dir.join("state.json");
     let _ = fs::remove_file(&path);
     let mut state = TrackerState::default();

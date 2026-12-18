@@ -1,12 +1,12 @@
 [package]
-name = "marathon-schema-tracker"
+name = "armory-schema-tracker"
 version = "0.1.0"
 edition = "2024"
-description = "Armory-styled schema tracker for Marathon"
+description = "Unofficial Armory schema tracker for Marathon"
 publish = false
 
 [lib]
-name = "marathon_schema_tracker"
+name = "armory_schema_tracker"
 path = "src/lib.rs"
 crate-type = ["cdylib", "rlib"]
 

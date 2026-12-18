@@ -1,7 +1,7 @@
+use armory_schema_tracker::app::{AppView, Cli};
+use armory_schema_tracker::model::Category;
+use armory_schema_tracker::ui::{configure_theme, load_fonts};
 use gpui_kit::*;
-use marathon_schema_tracker::app::{AppView, Cli};
-use marathon_schema_tracker::model::Category;
-use marathon_schema_tracker::ui::{configure_theme, load_fonts};
 
 fn parse_cli() -> Cli {
     let mut cli = Cli {
@@ -39,10 +39,10 @@ fn main() {
                 window_bounds: Some(WindowBounds::centered(None, window_size, cx)),
                 window_min_size: Some(size(px(1180.), px(700.))),
                 titlebar: Some(TitlebarOptions {
-                    title: Some("The Armory - Marathon Schema Tracker".into()),
+                    title: Some("The Armory - Schema Tracker".into()),
                     ..Default::default()
                 }),
-                app_id: Some("marathon-schema-tracker".into()),
+                app_id: Some("armory-schema-tracker".into()),
                 ..Default::default()
             };
 

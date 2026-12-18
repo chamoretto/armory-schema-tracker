@@ -24,8 +24,8 @@ or on bash:
 ./web/build.sh
 ```
 
-This produces `web/wasm/marathon_schema_tracker.js` and
-`web/wasm/marathon_schema_tracker_bg.wasm` (generated output is gitignored).
+This produces `web/wasm/armory_schema_tracker.js` and
+`web/wasm/armory_schema_tracker_bg.wasm` (generated output is gitignored).
 
 ## Run
 

@@ -45,7 +45,7 @@ pub fn load_state(_path: &Path) -> TrackerState {
 }
 
 #[cfg(target_family = "wasm")]
-const STATE_STORAGE_KEY: &str = "marathon-schema-tracker-state";
+const STATE_STORAGE_KEY: &str = "armory-schema-tracker-state";
 
 #[cfg(not(target_family = "wasm"))]
 pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
@@ -71,22 +71,20 @@ pub fn save_state(_path: &Path, state: &TrackerState) -> io::Result<()> {
 
 /// State location can be overridden for tests and screenshot runs.
 pub fn state_path() -> PathBuf {
-    if let Ok(path) = std::env::var("MARATHON_TRACKER_STATE") {
+    if let Ok(path) = std::env::var("ARMORY_TRACKER_STATE") {
         return PathBuf::from(path);
     }
     if let Ok(appdata) = std::env::var("APPDATA") {
-        return PathBuf::from(appdata)
-            .join("marathon-schema-tracker")
-            .join("state.json");
+        return PathBuf::from(appdata).join("armory-schema-tracker").join("state.json");
     }
     if let Ok(home) = std::env::var("HOME") {
         return PathBuf::from(home)
             .join(".local")
             .join("share")
-            .join("marathon-schema-tracker")
+            .join("armory-schema-tracker")
             .join("state.json");
     }
-    PathBuf::from("marathon-schema-state.json")
+    PathBuf::from("armory-schema-state.json")
 }
 
 /// Images are loaded from disk so the binary stays small; locate them next to
@@ -98,7 +96,7 @@ pub fn asset_root() -> PathBuf {
 
 #[cfg(not(target_family = "wasm"))]
 pub fn asset_root() -> PathBuf {
-    if let Ok(path) = std::env::var("MARATHON_TRACKER_ASSETS") {
+    if let Ok(path) = std::env::var("ARMORY_TRACKER_ASSETS") {
         return PathBuf::from(path);
     }
     if let Ok(cwd) = std::env::current_dir() {

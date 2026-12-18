@@ -1,4 +1,4 @@
-# AGENTS.md - Working on The Armory (Marathon Schema Tracker)
+# AGENTS.md - Working on The Armory (Armory Schema Tracker)
 
 This repository is a Rust desktop + web application built with **GPUI** and
 **GPUI Kit**. It renders an Armory-styled database of Marathon items and tracks
@@ -67,14 +67,14 @@ cargo run -- --search optic
 
 ### State / assets overrides
 
-- `MARATHON_TRACKER_STATE=/path/to/state.json` isolates progress + tracked
+- `ARMORY_TRACKER_STATE=/path/to/state.json` isolates progress + tracked
   items (use a temp/scratch file when testing UI so real state is untouched).
-- `MARATHON_TRACKER_ASSETS=/path/to/assets` overrides the desktop asset folder.
+- `ARMORY_TRACKER_ASSETS=/path/to/assets` overrides the desktop asset folder.
 - Desktop state otherwise lives at:
-  - Windows: `%APPDATA%\marathon-schema-tracker\state.json`
-  - macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
+  - Windows: `%APPDATA%\armory-schema-tracker\state.json`
+  - macOS/Linux: `$HOME/.local/share/armory-schema-tracker/state.json`
 - Web state is stored in browser `localStorage` under
-  `marathon-schema-tracker-state`.
+  `armory-schema-tracker-state`.
 
 ### Scrolling and keyboard
 
@@ -117,7 +117,7 @@ assets/              item/weapon images, salvage price icons, fonts, patterns
 docs/screenshots/    UI captures
 ```
 
-The crate is both a library (`marathon_schema_tracker`) and a desktop binary.
+The crate is both a library (`armory_schema_tracker`) and a desktop binary.
 The library is shared by the desktop binary and the wasm (`cdylib`) build.
 
 ---
@@ -293,7 +293,7 @@ Sorting rules:
   measures the catalogue allocator report (single-threaded because of the
   counting global allocator).
 - There are no automated UI tests. For visual/behavior changes, launch the
-  desktop app with an isolated `MARATHON_TRACKER_STATE` file and CLI flags,
+  desktop app with an isolated `ARMORY_TRACKER_STATE` file and CLI flags,
   exercise the relevant category/item/search, and verify:
   - card badges/tracked eye/price rows/spawns/featured buttons;
   - focus still works after clicks (`Ctrl+F`/`/`, `Esc`);

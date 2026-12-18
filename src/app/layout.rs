@@ -40,7 +40,7 @@ impl super::AppView {
                             .font_family(FONT_LABEL)
                             .text_size(px(11.5))
                             .text_color(rgb(C_TEXT))
-                            .child("MARATHON"),
+                            .child("ARMORY"),
                     )
                     .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
                     .child(
@@ -219,41 +219,59 @@ impl super::AppView {
     }
 
     pub(super) fn render_footer(&self) -> AnyElement {
+        let legal = "\u{00a9} Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.";
         div()
-            .h(px(34.))
+            .h(px(46.))
             .w_full()
             .flex_shrink_0()
             .bg(rgb(C_TOPBAR))
             .px(px(20.))
+            .py(px(5.))
             .flex()
-            .items_center()
-            .justify_between()
+            .flex_col()
+            .justify_center()
+            .gap(px(3.))
             .child(
                 div()
+                    .w_full()
                     .flex()
                     .items_center()
-                    .gap(px(8.))
-                    .font_family(FONT_BODY)
-                    .text_size(px(10.5))
-                    .text_color(rgb(C_MUTED))
-                    .child(kbd("CLICK"))
-                    .child("select item")
-                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                    .child(kbd("CHECK / X"))
-                    .child("toggle schema")
-                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                    .child(kbd("CTRL+F"))
-                    .child("search all categories")
-                    .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                    .child(kbd("ESC"))
-                    .child("clear search"),
+                    .justify_between()
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(8.))
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.5))
+                            .text_color(rgb(C_MUTED))
+                            .child(kbd("CLICK"))
+                            .child("select item")
+                            .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
+                            .child(kbd("CHECK / X"))
+                            .child("toggle schema")
+                            .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
+                            .child(kbd("CTRL+F"))
+                            .child("search all categories")
+                            .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
+                            .child(kbd("ESC"))
+                            .child("clear search"),
+                    )
+                    .child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.5))
+                            .text_color(rgb(0x555a64))
+                            .child("DATA: BEM'S SCHEMA CHECKLIST V1.3 + RHEA.SARL  -  UNOFFICIAL FAN TOOL"),
+                    ),
             )
             .child(
                 div()
                     .font_family(FONT_BODY)
-                    .text_size(px(10.5))
+                    .text_size(px(8.4))
+                    .line_height(px(11.))
                     .text_color(rgb(0x555a64))
-                    .child("DATA: BEM'S SCHEMA CHECKLIST V1.3 + RHEA.SARL  ·  UNOFFICIAL FAN TOOL"),
+                    .child(legal.to_string()),
             )
             .into_any_element()
     }

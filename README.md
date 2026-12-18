@@ -1,6 +1,6 @@
-# Marathon Schema Tracker
+# Armory Schema Tracker
 
-An Armory-styled schema tracker for **Marathon**, built with Rust,
+An unofficial Armory schema tracker for **Marathon**, built with Rust,
 [GPUI](https://github.com/zed-industries/gpui) and
 [GPUI Kit](https://github.com/longbridge/gpui-kit). It turns Bem's community
 checklist into a desktop app (and a WebAssembly build) that follows the
@@ -63,11 +63,11 @@ cargo build --release
 A fresh launch starts at `0 / 740` unlocked. Progress and tracked items are
 saved after every change:
 
-- Windows: `%APPDATA%\marathon-schema-tracker\state.json`
-- macOS/Linux: `$HOME/.local/share/marathon-schema-tracker/state.json`
+- Windows: `%APPDATA%\armory-schema-tracker\state.json`
+- macOS/Linux: `$HOME/.local/share/armory-schema-tracker/state.json`
 
-Override the state file with `MARATHON_TRACKER_STATE=/path/to/state.json`, or
-the desktop asset folder with `MARATHON_TRACKER_ASSETS=/path/to/assets`.
+Override the state file with `ARMORY_TRACKER_STATE=/path/to/state.json`, or
+the desktop asset folder with `ARMORY_TRACKER_ASSETS=/path/to/assets`.
 
 ### Optional flags
 
@@ -140,13 +140,9 @@ item ordering may be off.
   game sync; items not indexed by rhea.sarl stay manually trackable, and some
   prices or spawn reports are incomplete or unknown.
 
-**Ownership and legal notice:** Marathon is a trademark of Bungie, Inc. All
-Marathon-related data, item names, images, icons, fonts, artwork and other game
-content belong to their respective owners - including Bungie, Inc. and the
-community sources credited above. This is an unofficial, non-commercial,
-fan-made tool and is not affiliated with, sponsored by, or endorsed by Bungie,
-Inc. or any other rights holder. Bundled fonts and third-party data remain
-subject to their original licenses and terms.
+**Ownership and legal notice:** © Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.
+
+Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms. The app uses a custom geometric mark, not an official Marathon logo.
 
 **Bungie fan-content policy:** Bungie's official
 [Intellectual Property and Trademarks](https://help.bungie.net/hc/en-us/articles/360049201911-Intellectual-Property-and-Trademarks)
@@ -163,10 +159,7 @@ or earn revenue from it (including ads or subscriptions), use it in paid or
 ad-supported apps, use the name of a Bungie game in the title of your content,
 grant exclusive distribution rights, or infringe others' rights; Bungie may
 change the policy or order you to stop at any time. The Terms also ask shared
-content to include this notice:
-
-> © Bungie, Inc. All rights reserved. Destiny, the Destiny Logo, Bungie and the
-> Bungie logo are among the trademarks of Bungie, Inc.
+content to include the notice quoted above.
 
 The Help page describes soliciting donations as commercial, while the Terms
 allow a donations-request page; to stay conservative this project has no ads,
@@ -176,12 +169,6 @@ and, where applicable, fair use (for example, the four factors in 17 U.S.C.
 section 107 in the United States). Fair use is a fact-specific defence and not
 an automatic permission or guarantee; trademark, EULA/contract and other laws
 may still apply. Nothing in this README is legal advice.
-
-**Note on the working title:** the Game Content Usage Rules state that the name
-of a Bungie game must not be used in the title of fan content. This repository
-and the desktop window currently use the working title "Marathon Schema
-Tracker" / "The Armory - Marathon Schema Tracker"; rename the visible title
-before public distribution to comply with that rule.
 
 If you are a rights holder and believe that the project violates fair use
 principles or Bungie's content usage rules, something should be corrected or

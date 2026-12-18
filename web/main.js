@@ -1,4 +1,4 @@
-import init, { run } from './wasm/marathon_schema_tracker.js';
+import init, { run } from './wasm/armory_schema_tracker.js';
 
 // gpui_web reads keyboard/IME input through a 1x1 transparent <input> it
 // appends to the body. On touch-only devices keep the OS keyboard closed.

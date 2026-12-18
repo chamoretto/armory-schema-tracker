@@ -281,6 +281,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "armory-schema-tracker"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "compact_str",
+ "console_error_panic_hook",
+ "gpui-kit",
+ "ijson",
+ "serde",
+ "serde_json",
+ "smallvec",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "arraydeque"
 version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3912,22 +3928,6 @@ name = "macro_rules_attribute-proc_macro"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc04a4c58212d57930a24bf47d3fa87485264a3a054e9c10e042eb373573ad3c"
-
-[[package]]
-name = "marathon-schema-tracker"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "compact_str",
- "console_error_panic_hook",
- "gpui-kit",
- "ijson",
- "serde",
- "serde_json",
- "smallvec",
- "wasm-bindgen",
- "web-sys",
-]
 
 [[package]]
 name = "markdown"
