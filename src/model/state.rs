@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
+#[cfg(not(target_family = "wasm"))]
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -26,6 +27,7 @@ pub fn toggle_tracked(tracked: &mut Vec<String>, id: &str) -> bool {
     }
 }
 
+#[cfg(not(target_family = "wasm"))]
 pub fn load_state(path: &Path) -> TrackerState {
     fs::read(path)
         .ok()
@@ -33,6 +35,19 @@ pub fn load_state(path: &Path) -> TrackerState {
         .unwrap_or_default()
 }
 
+#[cfg(target_family = "wasm")]
+pub fn load_state(_path: &Path) -> TrackerState {
+    web_sys::window()
+        .and_then(|window| window.local_storage().ok().flatten())
+        .and_then(|storage| storage.get_item(STATE_STORAGE_KEY).ok().flatten())
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
+#[cfg(target_family = "wasm")]
+const STATE_STORAGE_KEY: &str = "marathon-schema-tracker-state";
+
+#[cfg(not(target_family = "wasm"))]
 pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
     if let Some(parent) = path.parent() {
         if !parent.as_os_str().is_empty() {
@@ -41,6 +56,17 @@ pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
     }
     let bytes = serde_json::to_vec_pretty(state).map_err(io::Error::other)?;
     fs::write(path, bytes)
+}
+
+#[cfg(target_family = "wasm")]
+pub fn save_state(_path: &Path, state: &TrackerState) -> io::Result<()> {
+    let text = serde_json::to_string(state).map_err(io::Error::other)?;
+    let storage = web_sys::window()
+        .and_then(|window| window.local_storage().ok().flatten())
+        .ok_or_else(|| io::Error::other("localStorage unavailable"))?;
+    storage
+        .set_item(STATE_STORAGE_KEY, &text)
+        .map_err(|_| io::Error::other("failed to save state to localStorage"))
 }
 
 /// State location can be overridden for tests and screenshot runs.
@@ -65,6 +91,12 @@ pub fn state_path() -> PathBuf {
 
 /// Images are loaded from disk so the binary stays small; locate them next to
 /// the repo, the executable, or an explicit override.
+#[cfg(target_family = "wasm")]
+pub fn asset_root() -> PathBuf {
+    PathBuf::from("assets")
+}
+
+#[cfg(not(target_family = "wasm"))]
 pub fn asset_root() -> PathBuf {
     if let Ok(path) = std::env::var("MARATHON_TRACKER_ASSETS") {
         return PathBuf::from(path);

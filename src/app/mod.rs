@@ -21,6 +21,7 @@ pub struct Cli {
 
 pub struct AppView {
     items: Vec<Item>,
+    #[cfg_attr(target_family = "wasm", allow(dead_code))]
     assets: PathBuf,
     unlocked: BTreeSet<String>,
     state_file: PathBuf,
@@ -111,12 +112,40 @@ impl AppView {
         }
     }
 
+    #[cfg_attr(target_family = "wasm", allow(dead_code))]
     pub(super) fn asset(&self, relative: &str) -> PathBuf {
         self.assets.join(relative.trim_start_matches("assets/"))
     }
 
+    #[cfg_attr(target_family = "wasm", allow(dead_code))]
     pub(super) fn pattern(&self, name: &str) -> PathBuf {
         self.assets.join("patterns").join(name)
+    }
+
+    /// Resolve item/salvage art for the current platform: filesystem paths on
+    /// desktop, embedded asset keys served by `AppAssets` on web.
+    pub(super) fn asset_image(&self, relative: &str) -> ImageSource {
+        #[cfg(target_family = "wasm")]
+        {
+            let _ = self;
+            ImageSource::from(relative.trim_start_matches("assets/").to_string())
+        }
+        #[cfg(not(target_family = "wasm"))]
+        {
+            ImageSource::from(self.asset(relative))
+        }
+    }
+
+    pub(super) fn pattern_image(&self, name: &str) -> ImageSource {
+        #[cfg(target_family = "wasm")]
+        {
+            let _ = self;
+            ImageSource::from(format!("patterns/{name}"))
+        }
+        #[cfg(not(target_family = "wasm"))]
+        {
+            ImageSource::from(self.pattern(name))
+        }
     }
 
     pub(super) fn persist(&mut self) {

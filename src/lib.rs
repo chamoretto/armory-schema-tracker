@@ -1,7 +1,6 @@
 pub mod app;
+pub mod assets;
 pub mod model;
 pub mod ui;
-
-#[cfg(test)]
-#[global_allocator]
-static ALLOC: model::alloc_counter::Counting = model::alloc_counter::Counting;
+#[cfg(target_family = "wasm")]
+pub mod web;

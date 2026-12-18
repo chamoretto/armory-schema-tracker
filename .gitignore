@@ -11,3 +11,6 @@ Cargo.lock.bak
 Thumbs.db
 .idea/
 .vscode/
+
+# Generated web build output
+/web/wasm/

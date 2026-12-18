@@ -79,7 +79,7 @@ impl super::AppView {
         };
         preview = preview.child(
             div().w(px(preview_w)).h(px(preview_h)).child(
-                img(self.asset(&item.image))
+                img(self.asset_image(&item.image))
                     .size_full()
                     .aspect_ratio(preview_w / preview_h)
                     .object_fit(ObjectFit::Contain)
@@ -97,7 +97,7 @@ impl super::AppView {
                 .child(div().absolute().inset_0().bg(rgba(0x06070855)))
                 .child(
                     div().absolute().inset_0().child(
-                        img(self.pattern("hatch_detail.png"))
+                        img(self.pattern_image("hatch_detail.png"))
                             .size_full()
                             .object_fit(ObjectFit::Fill),
                     ),
@@ -557,10 +557,12 @@ impl super::AppView {
                                         .border_color(rgb(0x2f3431))
                                         .bg(rgb(0x111412))
                                         .child(
-                                            img(self.asset(&format!("assets/salvage/{icon}.webp")))
-                                                .size_full()
-                                                .aspect_ratio(1.)
-                                                .object_fit(ObjectFit::Contain),
+                                            img(self.asset_image(&format!(
+                                                "assets/salvage/{icon}.webp"
+                                            )))
+                                            .size_full()
+                                            .aspect_ratio(1.)
+                                            .object_fit(ObjectFit::Contain),
                                         ),
                                 ),
                             None => price_row.child(

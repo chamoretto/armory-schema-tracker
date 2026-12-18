@@ -105,7 +105,7 @@ impl super::AppView {
                 .pb(px(bottom_pad))
                 .child(
                     div().w(px(image_w)).h(px(image_h)).child(
-                        img(self.asset(&item.image))
+                        img(self.asset_image(&item.image))
                             .size_full()
                             .aspect_ratio(image_w / image_h)
                             .object_fit(ObjectFit::Contain)
@@ -119,7 +119,7 @@ impl super::AppView {
                 .child(div().absolute().inset_0().bg(rgba(0x06070847)))
                 .child(
                     div().absolute().inset_0().child(
-                        img(self.pattern(if full_weapon {
+                        img(self.pattern_image(if full_weapon {
                             "hatch_wide.png"
                         } else if compact_weapon {
                             "hatch_compact.png"

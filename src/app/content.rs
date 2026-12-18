@@ -167,7 +167,7 @@ impl super::AppView {
                             .justify_center()
                             .child(
                                 div().absolute().inset_0().child(
-                                    img(self.pattern("hatch_small.png"))
+                                    img(self.pattern_image("hatch_small.png"))
                                         .size_full()
                                         .object_fit(ObjectFit::Fill),
                                 ),

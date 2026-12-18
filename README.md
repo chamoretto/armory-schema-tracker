@@ -221,11 +221,37 @@ The built app was exercised through a Win32 harness and inspected via `PrintWind
 - details, tier chips, cross-category search, empty states and the idle legend fit at the default 1440×900 window (1180×700 minimum)
 - screenshots in `docs/screenshots/` were taken from the running app with a seeded progress file (`250 / 479`, 2 tracked items) so all card states and the tracked list are visible; a fresh state file starts at zero
 
+## Web build
+
+The same library compiles to WebAssembly with the official GPUI web platform
+(`gpui_platform_web`). The desktop binary and wasm library share `src/app`,
+`src/model` and `src/ui`; the wasm entrypoint is `src/web.rs` and the bundled
+images/fonts/icons are embedded into the wasm binary via `build.rs` +
+`src/assets.rs`. Progress on the web is stored in `localStorage`.
+
+```powershell
+rustup target add wasm32-unknown-unknown
+cargo binstall wasm-bindgen-cli@0.2.130
+./web/build.ps1                 # or ./web/build.sh
+python -m http.server 8080 --directory web
+```
+
+Open `http://localhost:8080` in a browser with WebGL2 (WebGPU is used when
+available, WebGL2 is the automatic fallback). Generated `web/wasm/` output is
+gitignored; see `web/README.md` for details.
+
 ## Project layout
 
 ```
-src/main.rs          GPUI/GPUI Kit views, styling, input, persistence wiring
-src/model.rs         data model, search, stats, state I/O, unit tests
+src/main.rs          desktop entrypoint (CLI flags, window bootstrap)
+src/lib.rs           shared library root (desktop + wasm)
+src/ui.rs            palette, fonts, rarity/status helpers, theme setup
+src/app/             AppView state + UI split by area (mod, layout, sidebar, content, cards, featured, detail)
+src/model/           catalogue, unlock state, stats, prices, spawns, state I/O, tests
+src/assets.rs        embedded web AssetSource (images, patterns, salvage, kit icons)
+src/web.rs           wasm-bindgen entrypoint using the GPUI web platform
+build.rs             generates the embedded-asset table (wasm builds)
+web/                 static web shell (index.html, main.js) + build scripts/README
 data/items.json      item catalogue in Armory section/sort order (506 entries)
 data/spawns.json     map/event/tier/note spawn reports keyed by item id
 data/source/         original BemSchemas.ods spreadsheet
@@ -233,7 +259,8 @@ data/README.md       data provenance + naming/default/sorting rules
 assets/items/        item art from rhea.sarl (310 files; implant icons cropped to content)
 assets/weapons/      weapon renders composed from rhea.sarl layers
 assets/fonts/        Belgiano Serif, Bounded, Iosevka Extended (Latin subset), UAV OSD Sans Mono
-assets/icons/        Armory line icons + emblem
+assets/icons/        Armory line icons + emblem + credits coin
+assets/salvage/      salvage currency icons for tier prices
 assets/patterns/     diagonal hatch tiles for default items
 docs/screenshots/    captures of the running app
 ```

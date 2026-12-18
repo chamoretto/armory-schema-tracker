@@ -20,7 +20,12 @@ pub const C_BEIGE: u32 = 0xd8cfb8;
 
 pub const FONT_DISPLAY: &str = "Belgiano Serif";
 pub const FONT_LABEL: &str = "Bounded";
+#[cfg(not(target_family = "wasm"))]
 pub const FONT_BODY: &str = "Iosevka Extended";
+/// fontdb on the web registers the typographic family name ("Iosevka") rather
+/// than DirectWrite's WWS family name ("Iosevka Extended").
+#[cfg(target_family = "wasm")]
+pub const FONT_BODY: &str = "Iosevka";
 pub const FONT_NUM: &str = "UAV OSD Sans Mono";
 
 pub const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
@@ -181,6 +186,9 @@ pub fn load_fonts(cx: &mut App) {
         std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/UavOsdMono.ttf")),
     ];
     if let Err(error) = cx.text_system().add_fonts(fonts) {
+        #[cfg(target_family = "wasm")]
+        web_sys::console::error_1(&format!("Could not load bundled fonts: {error:#}").into());
+        #[cfg(not(target_family = "wasm"))]
         eprintln!("Could not load bundled fonts: {error:#}");
     }
 }

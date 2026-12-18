@@ -89,7 +89,7 @@ impl super::AppView {
                 .border_color(rgb(0x3a372f))
                 .overflow_hidden()
                 .child(
-                    img(self.pattern("hatch_small.png"))
+                    img(self.pattern_image("hatch_small.png"))
                         .size_full()
                         .object_fit(ObjectFit::Fill),
                 )
@@ -129,7 +129,7 @@ impl super::AppView {
                         .items_center()
                         .justify_center()
                         .child(
-                            img(self.asset(&item.image))
+                            img(self.asset_image(&item.image))
                                 .size(px(24.))
                                 .object_fit(ObjectFit::Contain)
                                 .opacity(if is_default { 0.5 } else { 1.0 }),

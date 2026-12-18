@@ -235,7 +235,7 @@ impl super::AppView {
                             .border_color(rgb(0x2a2d33))
                             .overflow_hidden()
                             .child(
-                                img(self.pattern("hatch_small.png"))
+                                img(self.pattern_image("hatch_small.png"))
                                     .size_full()
                                     .object_fit(ObjectFit::Fill),
                             )
