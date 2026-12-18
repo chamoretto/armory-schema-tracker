@@ -39,6 +39,32 @@ pub fn archive_code(id: &str) -> String {
     format!("{:016X}", hasher.finish())
 }
 
+/// GPUI's linear gradient shader normalizes the gradient line to the box
+/// extent and scales the short axis, which shortens and skews the gradient on
+/// non-square boxes compared with CSS. Returns the GPUI angle and a stop mapper
+/// that together reproduce `linear-gradient(<css_angle>deg in oklab, ...)` on a
+/// `width` x `height` box. Stops can map outside 0..1 (the virtual CSS line is
+/// longer than GPUI's), which pushes the fade-out past the visible cell.
+pub fn css_linear_gradient(width: f32, height: f32, css_angle: f32) -> (f32, impl Fn(f32) -> f32) {
+    let radians = css_angle.to_radians();
+    let (sin, cos) = radians.sin_cos();
+    let (dx, dy) = (sin, -cos);
+    let (angle, scale) = if width <= 0.0 || height <= 0.0 {
+        (css_angle, 1.0)
+    } else {
+        // Invert the shader's short-axis scaling so its direction matches CSS.
+        let (pre_dx, pre_dy) = if width > height {
+            (dx, dy * width / height)
+        } else {
+            (dx * height / width, dy)
+        };
+        let angle = pre_dy.atan2(pre_dx).to_degrees() + 90.0;
+        let extent = if dx.abs() > dy.abs() { width } else { height };
+        (angle, (width * dx.abs() + height * dy.abs()) / extent)
+    };
+    (angle, move |percent| 0.5 + scale * (percent - 0.5))
+}
+
 pub fn rarity_color(rarity: &str) -> Rgba {
     match rarity.to_ascii_lowercase().as_str() {
         "standard" | "common" => rgb(0xc5c5cb),

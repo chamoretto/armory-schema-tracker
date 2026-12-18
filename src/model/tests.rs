@@ -665,3 +665,34 @@ fn memory_report() {
     assert!(new_live * 100 < legacy_live * 70, "resident catalog should shrink by at least 30%");
     assert!(new_blocks * 3 < legacy_blocks, "live allocation blocks should drop by at least two thirds");
 }
+
+#[test]
+fn css_linear_gradient_compensates_gpui_shader() {
+    for (w, h, css_angle) in [
+        (118.0f32, 114.0f32, 150.0f32),
+        (274.0, 152.0, 125.0),
+        (145.0, 154.0, 125.0),
+    ] {
+        let (angle, stop) = crate::ui::css_linear_gradient(w, h, css_angle);
+        // Reproduce the GPUI shader's normalized gradient coordinate.
+        let radians = (angle - 90.0).to_radians();
+        let (mut dx, mut dy) = (radians.cos(), radians.sin());
+        if w > h {
+            dy *= h / w;
+        } else {
+            dx *= w / h;
+        }
+        let extent = if dx.abs() > dy.abs() { w } else { h };
+        let len = (dx * dx + dy * dy).sqrt();
+        let css = css_angle.to_radians();
+        let (cx, cy) = (css.sin(), -css.cos());
+        let line = w * cx.abs() + h * cy.abs();
+        for p in [0.0f32, 0.25, 0.5, 0.75, 1.0] {
+            let px = w * 0.5 + (p - 0.5) * line * cx;
+            let py = h * 0.5 + (p - 0.5) * line * cy;
+            let u = (((px - w * 0.5) * dx / len) + ((py - h * 0.5) * dy / len)) / extent + 0.5;
+            let t = (u - stop(0.0)) / (stop(1.0) - stop(0.0));
+            assert!((t - p).abs() < 1e-4, "{w}x{h}@{css_angle}: css {p} -> gpui {t}");
+        }
+    }
+}

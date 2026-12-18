@@ -108,7 +108,7 @@ fn embed_windows_icon(manifest: &Path) {
     match status {
         Ok(status) if status.success() => {
             println!("cargo:rustc-link-arg={}", res_file.display());
-        }
+        },
         Ok(status) => println!("cargo:warning=rc.exe failed with {status}"),
         Err(error) => println!("cargo:warning=failed to run rc.exe: {error}"),
     }

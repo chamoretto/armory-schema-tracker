@@ -63,14 +63,30 @@ impl super::AppView {
         preview = if is_default {
             preview.bg(rgb(0x15140f))
         } else {
-            preview.bg(
-                linear_gradient(
-                    125.,
-                    linear_color_stop(rcolor.opacity(0.15), 0.0),
-                    linear_color_stop(rgb(0x1c1b20), 0.75),
-                )
-                .color_space(ColorSpace::Oklab),
+            // rhea.sarl detail wash: `linear-gradient(125deg in oklab,
+            // rarity/15 0%, rarity/5 30%, transparent 100%)` over surface-dark.
+            // GPUI has 2-stop gradients, so layer two: a 5% -> 0 tail over
+            // 30-100%, and a head over 0-30% that compositing over the 5% tail
+            // turns into rarity/15 at the start.
+            // 274 = panel width 316 - 36 padding - 6 scrollbar gutter.
+            let (angle, stop) = css_linear_gradient(274., 152., 125.);
+            let surface_dark = rgb(0x08080a);
+            let tail = linear_gradient(
+                angle,
+                linear_color_stop(rcolor.opacity(0.05), stop(0.30)),
+                linear_color_stop(rcolor.opacity(0.0), stop(1.0)),
             )
+            .color_space(ColorSpace::Oklab);
+            let head = linear_gradient(
+                angle,
+                linear_color_stop(rcolor.opacity(0.10 / 0.95), stop(0.0)),
+                linear_color_stop(rcolor.opacity(0.0), stop(0.30)),
+            )
+            .color_space(ColorSpace::Oklab);
+            preview
+                .bg(surface_dark)
+                .child(div().absolute().inset_0().bg(tail))
+                .child(div().absolute().inset_0().bg(head))
         };
         let (preview_w, preview_h) = if item.kind.as_str() == "weapon" {
             (220.0, 92.0)

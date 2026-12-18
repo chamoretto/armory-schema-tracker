@@ -87,16 +87,19 @@ impl super::AppView {
         card = if is_default {
             card.bg(rgb(0x0e0f11))
         } else {
-            // Armory-style corner wash: brightest at the top-left corner,
-            // falling into a dark neutral toward the bottom-right.
-            card.bg(
-                linear_gradient(
-                    150.,
-                    linear_color_stop(rcolor.opacity(if unlocked { 0.20 } else { 0.15 }), 0.0),
-                    linear_color_stop(rgb(0x1c1b20), 0.75),
-                )
-                .color_space(ColorSpace::Oklab),
+            // rhea.sarl card wash: `linear-gradient(150deg in oklab,
+            // rarity/20 0%, surface 75%)`. CSS interpolates stops with
+            // premultiplied alpha while GPUI interpolates straight alpha, so
+            // precompose the translucent start onto the page backdrop to avoid
+            // a much stronger mid-gradient tint.
+            let alpha = if unlocked { 0.20 } else { 0.15 };
+            let (angle, stop) = css_linear_gradient(w, h, 150.);
+            card.bg(linear_gradient(
+                angle,
+                linear_color_stop(rgb(C_BG).blend(rcolor.opacity(alpha)), stop(0.0)),
+                linear_color_stop(rgb(0x1c1b20), stop(0.75)),
             )
+            .color_space(ColorSpace::Oklab))
         };
         card = card.child(
             div()

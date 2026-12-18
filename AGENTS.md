@@ -270,12 +270,18 @@ Sorting rules:
     icon.
   - Multi-tier items get one badge per tier; do not show a single combined
     badge.
-- Rarity gradients follow rhea.sarl's CSS (`bg-linear-150 from-(--rarity)/20
-  to-surface to-75%`): cards use a 150-degree Oklab linear gradient from the
-  rarity color at 20% alpha (15% for missing cards) at 0% to rhea `surface`
-  (`#1c1b20`) at 75%. The detail preview uses 125 degrees, rarity at 15% to
-  `#1c1b20` at 75%, also in Oklab. Keep edits in `cards.rs` and `detail.rs`
-  together if tuning.
+- Rarity gradients follow rhea.sarl's CSS and use `css_linear_gradient` in
+  `src/ui.rs` to compensate for GPUI's shortened/skewed gradient line (stops can
+  map outside 0..1 so the CSS fade lands correctly):
+  - Cards: 150-degree Oklab gradient, CSS stops rarity at 20% alpha (15% for
+    missing cards) at 0% to rhea surface `#1c1b20` at 75%. CSS interpolates
+    premultiplied alpha while GPUI interpolates straight alpha, so the
+    translucent start is precomposed over `C_BG` (opaque) to keep the
+    mid-gradient tint subtle like rhea.
+  - Detail preview: 125-degree Oklab gradient with CSS stops rarity/15 at 0%,
+    rarity/5 at 30%, transparent at 100% over rhea surface-dark `#08080a`,
+    emulated by layering two 2-stop gradients (a 5% tail and a head over 0-30%).
+  Keep edits in `cards.rs` and `detail.rs` together if tuning.
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
