@@ -70,7 +70,7 @@ impl super::AppView {
                             .text_size(px(13.))
                             .line_height(px(18.))
                             .text_color(rgb(C_TEXT))
-                            .child("FEATURED"),
+                            .child(self.t("featured-title")),
                     )
                     .child(
                         div()
@@ -91,8 +91,14 @@ impl super::AppView {
                     .font_family(FONT_BODY)
                     .text_size(px(10.5))
                     .text_color(rgb(C_DIM))
-                    .child(format!("{} / {} SCHEMAS UNLOCKED", total.unlocked, total.trackable))
-                    .child(format!("{} DEFAULT", total.defaults)),
+                    .child(self.t_args(
+                        "featured-progress",
+                        vec![
+                            ("unlocked", total.unlocked.into()),
+                            ("trackable", total.trackable.into()),
+                        ],
+                    ))
+                    .child(self.t_args("featured-defaults", vec![("count", total.defaults.into())])),
             )
             .child(self.track_button(cx))
             .child(div().mt(px(12.)).h(px(1.)).w_full().bg(rgb(0x1e2126)).mb(px(12.)))
@@ -110,8 +116,8 @@ impl super::AppView {
                         .font_family(FONT_BODY)
                         .text_size(px(9.5))
                         .text_color(rgb(0x535862))
-                        .child(format!("ARCHIVE // {}", archive_code(&item.id)))
-                        .child("SOURCE: RHEA.SARL"),
+                        .child(self.t_args("featured-archive", vec![("code", archive_code(&item.id).into())]))
+                        .child(self.t("featured-source")),
                 )
             })
             .into_any_element()
@@ -161,12 +167,7 @@ impl super::AppView {
                     .flex_col()
                     .items_center()
                     .py(px(10.))
-                    .child(
-                        Icon::default()
-                            .data(ICON_MARK)
-                            .size(px(104.))
-                            .text_color(rgb(0x2b2f36)),
-                    )
+                    .child(Icon::default().data(ICON_MARK).size(px(104.)).text_color(rgb(0x2b2f36)))
                     .child(
                         div()
                             .mt(px(12.))
@@ -182,7 +183,7 @@ impl super::AppView {
                             .text_size(px(11.5))
                             .line_height(px(16.))
                             .text_color(rgb(C_TEXT_SOFT))
-                            .child("SELECT AN ITEM"),
+                            .child(self.t("featured-select-item")),
                     )
                     .child(
                         div()
@@ -192,16 +193,10 @@ impl super::AppView {
                             .text_size(px(11.5))
                             .line_height(px(17.))
                             .text_color(rgb(C_MUTED))
-                            .child("Click an item to inspect it. Use its check / X badge to toggle a schema, and TRACK FOR SEARCH to add it to your active targets."),
+                            .child(self.t("featured-idle-copy")),
                     ),
             )
-            .child(
-                div()
-                    .mt(px(18.))
-                    .h(px(1.))
-                    .w_full()
-                    .bg(rgb(0x1e2126)),
-            )
+            .child(div().mt(px(18.)).h(px(1.)).w_full().bg(rgb(0x1e2126)))
             .child(
                 div()
                     .mt(px(16.))
@@ -209,7 +204,7 @@ impl super::AppView {
                     .text_size(px(10.))
                     .text_color(rgb(C_DIM))
                     .mb(px(12.))
-                    .child("CARD STATES"),
+                    .child(self.t("featured-card-states")),
             )
             .child(
                 div()
@@ -218,13 +213,13 @@ impl super::AppView {
                     .gap(px(12.))
                     .child(legend_row(
                         status_badge(true, "Enhanced", 22.),
-                        "SCHEMA UNLOCKED",
-                        "Full-colour item with a rarity-coloured check. Multi-tier items get one badge per tier.",
+                        &self.t("featured-legend-unlocked-title"),
+                        &self.t("featured-legend-unlocked-copy"),
                     ))
                     .child(legend_row(
                         status_badge(false, "Superior", 22.),
-                        "SCHEMA MISSING",
-                        "Dimmed item with a darker rarity tile, light X and subtle gray frame. Click its X to mark that schema tier as extracted.",
+                        &self.t("featured-legend-missing-title"),
+                        &self.t("featured-legend-missing-copy"),
                     ))
                     .child(legend_row(
                         div()
@@ -240,8 +235,8 @@ impl super::AppView {
                                     .object_fit(ObjectFit::Fill),
                             )
                             .into_any_element(),
-                        "AVAILABLE BY DEFAULT",
-                        "Dark card with diagonal lines. Always in stock — no schema needed.",
+                        &self.t("featured-legend-default-title"),
+                        &self.t("featured-legend-default-copy"),
                     )),
             )
             .child(
@@ -257,9 +252,12 @@ impl super::AppView {
                     .text_size(px(10.5))
                     .line_height(px(16.))
                     .text_color(rgb(C_DIM))
-                    .child(format!(
-                        "{} trackable schemas · {} default items · progress saved on this device",
-                        total.trackable, total.defaults
+                    .child(self.t_args(
+                        "featured-summary",
+                        vec![
+                            ("trackable", total.trackable.into()),
+                            ("defaults", total.defaults.into()),
+                        ],
                     )),
             )
             .into_any_element()

@@ -1,0 +1,10358 @@
+{
+ "version": 1,
+ "stats": {
+  "chip-background-process": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Handling",
+      40
+     ]
+    ]
+   }
+  ],
+  "chip-alarmist": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      30
+     ]
+    ]
+   }
+  ],
+  "chip-chaos-theory": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Reload",
+      40
+     ]
+    ]
+   }
+  ],
+  "chip-eyes-on-fire": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      40
+     ]
+    ]
+   }
+  ],
+  "chip-keyboard-warrior": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Reload",
+      25
+     ]
+    ]
+   }
+  ],
+  "chip-ornithologist": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "chip-torch-bug": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "chip-circuit-tracers": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Charge Time",
+      90
+     ]
+    ]
+   }
+  ],
+  "chip-mini-jammer": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      -40
+     ],
+     [
+      "Aim Assist",
+      -40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-accu-sight-lens": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      25
+     ],
+     [
+      "Range",
+      60
+     ],
+     [
+      "ADS Speed",
+      -20
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-accu-sight-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      50
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      50
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      50
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "Moving Accuracy",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-clear-eyed-lens": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Crouch Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "Crouch Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "Crouch Accuracy",
+      30
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-cold-vigilance-scope": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      70
+     ],
+     [
+      "Moving Accuracy",
+      40
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ar-optic-mods-far-reach-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "ADS Speed",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "Range",
+      60
+     ],
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-hi-zoom-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      30
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      30
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      30
+     ],
+     [
+      "Range",
+      70
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-ar-optic-mods-midsight-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "Moving Accuracy",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-neuro-optic-lens": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      35
+     ],
+     [
+      "ADS Speed",
+      15
+     ],
+     [
+      "ADS Spread",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      35
+     ],
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      35
+     ],
+     [
+      "ADS Speed",
+      60
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-oracle-lens": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      3
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      3
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      3
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-rangefinder-lens": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "Range",
+      50
+     ],
+     [
+      "Moving Accuracy",
+      30
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-rangefinder-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "Range",
+      70
+     ],
+     [
+      "Moving Accuracy",
+      30
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      15
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   }
+  ],
+  "mod-ar-optic-mods-twinscope-optic": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Speed",
+      10
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-vigilant-lens": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "ADS Speed",
+      70
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-darksight-holo": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Speed",
+      60
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-darksight-lens": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      13
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "Aim Assist",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      13
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "Aim Assist",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-ar-optic-mods-darksight-optic": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "ADS Spread",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-darksight-scope": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "Aim Assist",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      16
+     ],
+     [
+      "Aim Assist",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-darksight-surveyor": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      40
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      40
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-long-scope-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      70
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Zoom",
+      15
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-duelist-lens": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      23
+     ],
+     [
+      "Range",
+      60
+     ],
+     [
+      "ADS Speed",
+      -20
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-long-scope-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      70
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-optic-1-4x-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      20
+     ],
+     [
+      "ADS Speed",
+      60
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-optic-mods-rangefinder-optic-1-3x-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      15
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "Moving Accuracy",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-ar-optic-mods-shortwave-scout-optic": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      14
+     ],
+     [
+      "Range",
+      60
+     ],
+     [
+      "ADS Speed",
+      -20
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-thermal-optic": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Zoom",
+      18
+     ],
+     [
+      "ADS Speed",
+      -20
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-sniper-optic-mods-charge-coupled-optic": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Zoom",
+      40
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-lever-overhaul-interface": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Zoom",
+      21
+     ],
+     [
+      "Accuracy",
+      80
+     ],
+     [
+      "Reload",
+      40
+     ],
+     [
+      "ADS Speed",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-optic-mods-pistol-scope": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Zoom",
+      25
+     ],
+     [
+      "ADS Speed",
+      100
+     ],
+     [
+      "Recoil Direction",
+      10
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-q-tap-regen-optic": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Damage",
+      10
+     ],
+     [
+      "Zoom",
+      25
+     ],
+     [
+      "Precision",
+      10
+     ],
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "ADS Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-precision-optic-mods-vital-intel": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Handling",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-cell-mods-air-cooled-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      70
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-balanced-belt": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      50
+     ],
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-balanced-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mag-mods-balanced-payload": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-bfm": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-cloudfeather-belt": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-cloudfeather-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-combat-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   }
+  ],
+  "mod-volt-cell-mods-compression-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      40
+     ],
+     [
+      "Magazine",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      60
+     ],
+     [
+      "Magazine",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-drum-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Reload",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-feather-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-hi-cap-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-hi-cap-cylinder": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-volt-cell-mods-hi-cap-heat-sink": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-hi-cap-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-hi-speed-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mag-mods-hi-velocity-payload": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      50
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      80
+     ],
+     [
+      "Magazine",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-hollow-case-rounds": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-mega-belt": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mag-mods-mega-drive": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-null-grav-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      70
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-range-cylinder": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      50
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-reloader-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-i": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      15
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-speed-cylinder": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      10
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      40
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      60
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-stability-cylinder": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Aim Assist",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Aim Assist",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      60
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Aim Assist",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-stabilizing-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Magazine",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-steady-mag": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Range",
+      15
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-steady-rounds": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ],
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Range",
+      15
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-cell-mods-tapered-heat-sink": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-turbo-belt": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      20
+     ],
+     [
+      "Weight Reduction",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      40
+     ],
+     [
+      "Weight Reduction",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      80
+     ],
+     [
+      "Weight Reduction",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-turbo-chamber": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mag-mods-turbo-drive": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      15
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Magazine",
+      10
+     ],
+     [
+      "Reload",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-ii": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      40
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-compartmental-mag-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "Magazine",
+      30
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-extra-mag-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-fastload-mag-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Reload",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-mag-mods-slick-mag-iii": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      60
+     ],
+     [
+      "Magazine",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-adaptive-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      70
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-adrenal-feedback-rounds": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-flechette-drum": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      95
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mag-mods-impact-shockwave": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-infinity-belt": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      90
+     ],
+     [
+      "Reload",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-interval-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Range",
+      10
+     ],
+     [
+      "Magazine",
+      60
+     ],
+     [
+      "Reload",
+      40
+     ],
+     [
+      "Aim Assist",
+      10
+     ],
+     [
+      "ADS Spread",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-precision-mag-mods-kingmaker-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      90
+     ],
+     [
+      "Reload",
+      70
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-mag-mods-outlaw-legacy": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Rate of Fire",
+      80
+     ],
+     [
+      "Range",
+      90
+     ],
+     [
+      "Accuracy",
+      80
+     ],
+     [
+      "Magazine",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-volt-cell-mods-overclocked-delimiter": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      50
+     ],
+     [
+      "Reload",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-ram-page-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Rate of Fire",
+      100
+     ],
+     [
+      "Magazine",
+      40
+     ],
+     [
+      "Reload",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-rodeo-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Rate of Fire",
+      50
+     ],
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Magazine",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-ar-mag-mods-stopping-mag": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      90
+     ],
+     [
+      "Reload",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-volt-array-mods-thermal-surge-battery": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Magazine",
+      70
+     ],
+     [
+      "Reload",
+      30
+     ],
+     [
+      "Muzzle Velocity",
+      100
+     ]
+    ]
+   }
+  ],
+  "mod-ion-dampener-mods-accu-point-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Spread",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Aim Assist",
+      15
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Aim Assist",
+      40
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-volt-dampener-mods-accu-point-dampener": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      60
+     ],
+     [
+      "Aim Assist",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      90
+     ],
+     [
+      "Aim Assist",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-volt-dampener-mods-hi-focus-dampener": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Weight Reduction",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Weight Reduction",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Weight Reduction",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-volt-dampener-mods-hipshot-dampener": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Accuracy",
+      30
+     ],
+     [
+      "Weight Reduction",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Accuracy",
+      60
+     ],
+     [
+      "Weight Reduction",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Accuracy",
+      90
+     ],
+     [
+      "Weight Reduction",
+      90
+     ],
+     [
+      "Moving Accuracy",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-ironhold-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      60
+     ],
+     [
+      "Handling",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Handling",
+      45
+     ],
+     [
+      "Crouch Accuracy",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-ironhold-choke": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Aim Assist",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Aim Assist",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-long-range-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      15
+     ],
+     [
+      "Accuracy",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      40
+     ],
+     [
+      "Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      70
+     ],
+     [
+      "Accuracy",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-nano-suppressor": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Accuracy",
+      60
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Accuracy",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-pinpoint-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      25
+     ],
+     [
+      "Range",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-precision-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      20
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      50
+     ],
+     [
+      "ADS Spread",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      90
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-precision-choke": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      40
+     ],
+     [
+      "Aim Assist",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      60
+     ],
+     [
+      "Aim Assist",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-ion-dampener-mods-quickfire-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Accuracy",
+      30
+     ],
+     [
+      "Weight Reduction",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Accuracy",
+      50
+     ],
+     [
+      "Weight Reduction",
+      60
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Accuracy",
+      80
+     ],
+     [
+      "Weight Reduction",
+      90
+     ],
+     [
+      "Moving Accuracy",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-ion-dampener-mods-rocksteady-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "Crouch Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      50
+     ],
+     [
+      "Crouch Accuracy",
+      50
+     ],
+     [
+      "ADS Spread",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      80
+     ],
+     [
+      "Crouch Accuracy",
+      90
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ion-dampener-mods-stabilizing-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Range",
+      60
+     ],
+     [
+      "ADS Spread",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-volt-dampener-mods-suppression-dampener": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "ADS Spread",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      45
+     ],
+     [
+      "ADS Spread",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-weighted-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      20
+     ],
+     [
+      "Moving Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Aim Assist",
+      35
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Aim Assist",
+      50
+     ],
+     [
+      "Moving Accuracy",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-flechette-split-action": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Accuracy",
+      15
+     ],
+     [
+      "Handling",
+      15
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-ghost-muzzle": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Accuracy",
+      90
+     ],
+     [
+      "Weight Reduction",
+      10
+     ],
+     [
+      "Recoil Direction",
+      15
+     ],
+     [
+      "Aim Assist",
+      45
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-mips-slug-converter": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Rate of Fire",
+      40
+     ],
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Range",
+      30
+     ],
+     [
+      "Accuracy",
+      30
+     ],
+     [
+      "Aim Assist",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-volt-dampener-mods-overcharge-lens": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Range",
+      15
+     ],
+     [
+      "Accuracy",
+      30
+     ],
+     [
+      "Aim Assist",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-ion-dampener-mods-sonar-shot": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      75
+     ],
+     [
+      "Range",
+      75
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-barrel-mods-triple-barrel": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Damage",
+      -10
+     ],
+     [
+      "Accuracy",
+      90
+     ],
+     [
+      "Weight Reduction",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-ar-grip-mods-combat-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "Handling",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Speed",
+      40
+     ],
+     [
+      "Handling",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      70
+     ],
+     [
+      "Handling",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-grip-mods-guarded-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      15
+     ],
+     [
+      "Handling",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Handling",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Handling",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-grip-mods-hipshot-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Accuracy",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Accuracy",
+      45
+     ],
+     [
+      "Moving Accuracy",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Accuracy",
+      70
+     ],
+     [
+      "Weight Reduction",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-grip-mods-quickdraw-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Weight Reduction",
+      15
+     ],
+     [
+      "Handling",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Weight Reduction",
+      30
+     ],
+     [
+      "Handling",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Weight Reduction",
+      80
+     ],
+     [
+      "Handling",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-grip-mods-snapshot-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Speed",
+      50
+     ],
+     [
+      "Moving Accuracy",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      70
+     ],
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-ar-grip-mods-speed-scout-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      15
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "ADS Spread",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      70
+     ],
+     [
+      "ADS Spread",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-ar-grip-mods-sturdy-brace-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      60
+     ],
+     [
+      "Moving Accuracy",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      70
+     ],
+     [
+      "Moving Accuracy",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-ar-grip-mods-vigilant-grip": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      15
+     ],
+     [
+      "Handling",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      20
+     ],
+     [
+      "Handling",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Handling",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-shotgun-grip-mods-full-auto-selector": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Accuracy",
+      50
+     ],
+     [
+      "ADS Speed",
+      50
+     ],
+     [
+      "ADS Spread",
+      50
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-balanced-shield": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Weight Reduction",
+      10
+     ],
+     [
+      "Handling",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Weight Reduction",
+      30
+     ],
+     [
+      "Handling",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Weight Reduction",
+      60
+     ],
+     [
+      "Handling",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-stock-mods-cantilever-stock": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Moving Accuracy",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Moving Accuracy",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Moving Accuracy",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-control-shield": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      60
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-duelist-shield": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      10
+     ],
+     [
+      "Moving Accuracy",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Moving Accuracy",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      60
+     ],
+     [
+      "Moving Accuracy",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-farshot-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Range",
+      30
+     ],
+     [
+      "ADS Spread",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Range",
+      50
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Range",
+      90
+     ],
+     [
+      "ADS Spread",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-foundation-shield": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Crouch Accuracy",
+      20
+     ],
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Crouch Accuracy",
+      50
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Crouch Accuracy",
+      80
+     ],
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-impulse-brake": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      10
+     ],
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Aim Assist",
+      15
+     ],
+     [
+      "ADS Spread",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Aim Assist",
+      40
+     ],
+     [
+      "ADS Spread",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mods-null-grav-generator": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      20
+     ],
+     [
+      "Charge Time",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Aim Assist",
+      30
+     ],
+     [
+      "Charge Time",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Aim Assist",
+      60
+     ],
+     [
+      "Charge Time",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-stock-mods-rigidbody-stock": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Spread",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Spread",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mods-stabilizing-generator": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Range",
+      40
+     ],
+     [
+      "Handling",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      80
+     ],
+     [
+      "Range",
+      80
+     ],
+     [
+      "Handling",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-steady-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      50
+     ],
+     [
+      "Handling",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Handling",
+      45
+     ],
+     [
+      "Moving Accuracy",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-tru-shot-barrel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Aim Assist",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ],
+     [
+      "Aim Assist",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Aim Assist",
+      70
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mods-tuned-generator": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Handling",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Weight Reduction",
+      60
+     ],
+     [
+      "Handling",
+      50
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Weight Reduction",
+      90
+     ],
+     [
+      "Handling",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mods-turbo-generator": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "ADS Speed",
+      20
+     ],
+     [
+      "Charge Time",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "ADS Speed",
+      30
+     ],
+     [
+      "Charge Time",
+      60
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "ADS Speed",
+      80
+     ],
+     [
+      "Charge Time",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-stock-mods-versatile-stock": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Stability",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Stability",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Stability",
+      40
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-circuit-shield": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      20
+     ]
+    ]
+   }
+  ],
+  "mod-cqc-stock-mods-daredevil-stock": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "ADS Spread",
+      60
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-lockout-muzzle-brake": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Accuracy",
+      90
+     ],
+     [
+      "Weight Reduction",
+      90
+     ]
+    ]
+   }
+  ],
+  "mod-precision-barrel-mods-outland-suppressor": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      40
+     ],
+     [
+      "Range",
+      30
+     ]
+    ]
+   }
+  ],
+  "mod-generator-mods-overclocked-generator": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      90
+     ],
+     [
+      "Accuracy",
+      90
+     ],
+     [
+      "Charge Time",
+      80
+     ]
+    ]
+   }
+  ],
+  "mod-lmg-shield-mods-overclocked-shield": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Stability",
+      15
+     ],
+     [
+      "Weight Reduction",
+      15
+     ]
+    ]
+   }
+  ],
+  "implant-head-blindside": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Firewall",
+      45
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Firewall",
+      50
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-head-clean-slate": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Self-Repair Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      30
+     ],
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      40
+     ],
+     [
+      "Revive Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-energy-reservoir": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Tactical Recovery",
+      5
+     ],
+     [
+      "Prime Recovery",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Tactical Recovery",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Firewall",
+      -10
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Firewall",
+      -10
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      25
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-last-train-out": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Heat Capacity",
+      3
+     ],
+     [
+      "Agility",
+      5
+     ],
+     [
+      "Fall Resistance",
+      5
+     ],
+     [
+      "Loot Speed",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ],
+     [
+      "Loot Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      15
+     ],
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      20
+     ],
+     [
+      "Loot Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      25
+     ],
+     [
+      "Loot Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-neural-stabilizer": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Prime Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      40
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      50
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-never-there": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Firewall",
+      45
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Firewall",
+      50
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-head-ordnance-report": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Ping Duration",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Loot Speed",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Ping Duration",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Loot Speed",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ],
+     [
+      "Ping Duration",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Loot Speed",
+      25
+     ],
+     [
+      "Hardware",
+      30
+     ],
+     [
+      "Ping Duration",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-head-overclocked-cooling": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Firewall",
+      45
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Firewall",
+      50
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-head-pinata": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Heat Capacity",
+      3
+     ],
+     [
+      "Agility",
+      5
+     ],
+     [
+      "Fall Resistance",
+      5
+     ],
+     [
+      "Loot Speed",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ],
+     [
+      "Loot Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      15
+     ],
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      20
+     ],
+     [
+      "Loot Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      25
+     ],
+     [
+      "Loot Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-tox-injectors": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Firewall",
+      45
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Firewall",
+      50
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-head-volt-resistance": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Tactical Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      30
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      40
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      50
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-bedside-manner": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      30
+     ],
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      40
+     ],
+     [
+      "Revive Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-checkmate": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      40
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      50
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-covert-recovery": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      30
+     ],
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      40
+     ],
+     [
+      "Revive Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-emergency-intel": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Ping Duration",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Loot Speed",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Ping Duration",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Loot Speed",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ],
+     [
+      "Ping Duration",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Loot Speed",
+      25
+     ],
+     [
+      "Hardware",
+      30
+     ],
+     [
+      "Ping Duration",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-head-group-therapy": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      30
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      40
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      50
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-immune-response": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Tactical Recovery",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Firewall",
+      -10
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Firewall",
+      -10
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      25
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-counter-intel": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Loot Speed",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Ping Duration",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Loot Speed",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ],
+     [
+      "Ping Duration",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Loot Speed",
+      25
+     ],
+     [
+      "Hardware",
+      30
+     ],
+     [
+      "Ping Duration",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-head-efficient-curatives": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      40
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      50
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-hack-n-slash": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      30
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      40
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      50
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-in-plain-sight": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      15
+     ],
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      20
+     ],
+     [
+      "Loot Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      25
+     ],
+     [
+      "Loot Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-no-stone-unturned": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      15
+     ],
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      20
+     ],
+     [
+      "Loot Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      25
+     ],
+     [
+      "Loot Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-targeting-brace": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      30
+     ],
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      40
+     ],
+     [
+      "Revive Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-walk-it-off": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      30
+     ],
+     [
+      "Firewall",
+      -10
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      40
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      50
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-backdraft": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      40
+     ],
+     [
+      "Revive Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-dynamo": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      25
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-logic-bomb": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      25
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Firewall",
+      -5
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-sprint-kit": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      20
+     ],
+     [
+      "Loot Speed",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      25
+     ],
+     [
+      "Loot Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-head-thick-skull": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Firewall",
+      45
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Firewall",
+      50
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-head-augmented-capacitors": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      50
+     ],
+     [
+      "Hardware",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-energy-harvester": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      50
+     ],
+     [
+      "Firewall",
+      -5
+     ]
+    ]
+   }
+  ],
+  "implant-head-ping": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Loot Speed",
+      25
+     ],
+     [
+      "Hardware",
+      30
+     ],
+     [
+      "Ping Duration",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-head-regen-matrix": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      50
+     ],
+     [
+      "Revive Speed",
+      30
+     ]
+    ]
+   }
+  ],
+  "implant-torso-back-in-action": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      5
+     ],
+     [
+      "Revive Speed",
+      35
+     ],
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Revive Speed",
+      40
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Revive Speed",
+      50
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-ballistic-resistance": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Firewall",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Firewall",
+      30
+     ],
+     [
+      "Hardware",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-haptic-feedback": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      5
+     ],
+     [
+      "Loot Speed",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Loot Speed",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Loot Speed",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Loot Speed",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-torso-herd-immunity": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Firewall",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Firewall",
+      30
+     ],
+     [
+      "Hardware",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-petty-theft": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-savior-complex": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Revive Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      5
+     ],
+     [
+      "Revive Speed",
+      35
+     ],
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Revive Speed",
+      40
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Revive Speed",
+      50
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-sleight-of-hand": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Finisher Siphon",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Finisher Siphon",
+      25
+     ],
+     [
+      "Firewall",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      35
+     ],
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Finisher Siphon",
+      40
+     ],
+     [
+      "Firewall",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      50
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-splash-guard": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Firewall",
+      20
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Firewall",
+      30
+     ],
+     [
+      "Hardware",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-stolen-intel": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Loot Speed",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      5
+     ],
+     [
+      "Loot Speed",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Loot Speed",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Loot Speed",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Loot Speed",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-torso-cold-cuts": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-crowd-control": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Finisher Siphon",
+      25
+     ],
+     [
+      "Firewall",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      35
+     ],
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Finisher Siphon",
+      40
+     ],
+     [
+      "Firewall",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      50
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-dr-killjoy": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Finisher Siphon",
+      25
+     ],
+     [
+      "Firewall",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      35
+     ],
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Finisher Siphon",
+      40
+     ],
+     [
+      "Firewall",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      50
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-edge-runner": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-enzyme-suppressants": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-escape-artist": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Tactical Recovery",
+      5
+     ],
+     [
+      "Revive Speed",
+      35
+     ],
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Revive Speed",
+      40
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Revive Speed",
+      50
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-fight-club": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-freeloader": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      30
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      35
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-sympathetic-reflex": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      5
+     ],
+     [
+      "Loot Speed",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Loot Speed",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Loot Speed",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Loot Speed",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-torso-amped-up": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      35
+     ],
+     [
+      "Firewall",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Finisher Siphon",
+      40
+     ],
+     [
+      "Firewall",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      50
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-impact-ping": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      15
+     ],
+     [
+      "Revive Speed",
+      15
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      20
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      25
+     ],
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      15
+     ],
+     [
+      "Firewall",
+      15
+     ],
+     [
+      "Ping Duration",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-snapshot-rifling": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Self-Repair Speed",
+      15
+     ],
+     [
+      "Revive Speed",
+      15
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      20
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      25
+     ],
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      15
+     ],
+     [
+      "Firewall",
+      15
+     ],
+     [
+      "Ping Duration",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-autonomous-emergency-kit": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      20
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      25
+     ],
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      15
+     ],
+     [
+      "Firewall",
+      15
+     ],
+     [
+      "Ping Duration",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-chain-reaction": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-going-dark": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-helping-hands": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Revive Speed",
+      40
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Revive Speed",
+      50
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-inoculation-kit": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Firewall",
+      35
+     ],
+     [
+      "Hardware",
+      35
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Firewall",
+      40
+     ],
+     [
+      "Hardware",
+      40
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-nimble-fingers": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Loot Speed",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Loot Speed",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-torso-spectre-protocol": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Self-Repair Speed",
+      20
+     ],
+     [
+      "Revive Speed",
+      20
+     ],
+     [
+      "Hardware",
+      10
+     ],
+     [
+      "Firewall",
+      10
+     ],
+     [
+      "Ping Duration",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      25
+     ],
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      15
+     ],
+     [
+      "Firewall",
+      15
+     ],
+     [
+      "Ping Duration",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-triage-cloak": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Tactical Recovery",
+      15
+     ],
+     [
+      "Revive Speed",
+      40
+     ],
+     [
+      "Hardware",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Tactical Recovery",
+      20
+     ],
+     [
+      "Revive Speed",
+      50
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-hurting-hands": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Prime Recovery",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      50
+     ],
+     [
+      "Firewall",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-torso-knife-fight": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      50
+     ],
+     [
+      "Hardware",
+      -10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-torso-survival-kit": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Self-Repair Speed",
+      25
+     ],
+     [
+      "Revive Speed",
+      25
+     ],
+     [
+      "Hardware",
+      15
+     ],
+     [
+      "Firewall",
+      15
+     ],
+     [
+      "Ping Duration",
+      20
+     ]
+    ]
+   }
+  ],
+  "implant-leg-adrenal-converter": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      5
+     ],
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Tactical Recovery",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Tactical Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-balancing-act": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      5
+     ],
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Tactical Recovery",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Tactical Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-crouching-tiger": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Agility",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      30
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      40
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      50
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-duck-and-cover": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-escape-vector": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Hardware",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-explosive-and-melee-resistance": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      5
+     ],
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Tactical Recovery",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Tactical Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-fast-twitch-fiber": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Hardware",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-muscular-augments": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-panic-response": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Hardware",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Hardware",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-rat-pack": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Agility",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      30
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      40
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      50
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-recycler": [
+   {
+    "rarity": "Standard",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      5
+     ],
+     [
+      "Prime Recovery",
+      5
+     ],
+     [
+      "Tactical Recovery",
+      5
+     ]
+    ]
+   },
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Melee Damage",
+      5
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ],
+     [
+      "Prime Recovery",
+      10
+     ],
+     [
+      "Tactical Recovery",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Melee Damage",
+      10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-divebomb": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      5
+     ],
+     [
+      "Hardware",
+      25
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Hardware",
+      35
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-evasive-maneuvers": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Fall Resistance",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-finish-the-job": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Fall Resistance",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-parting-gift": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Heat Capacity",
+      10
+     ],
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Melee Damage",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Melee Damage",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Melee Damage",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-risk-reward": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      10
+     ],
+     [
+      "Fall Resistance",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Fall Resistance",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-second-wind": [
+   {
+    "rarity": "Enhanced",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      10
+     ]
+    ]
+   },
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      30
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      40
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      50
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-frenzy-matrix": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Melee Damage",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Melee Damage",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-heat-siphon": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Melee Damage",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Melee Damage",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-lucky-looter": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Fall Resistance",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Fall Resistance",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Fall Resistance",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-overdrive": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-stealth-servos": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Agility",
+      15
+     ],
+     [
+      "Melee Damage",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Melee Damage",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-the-first-law": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Heat Capacity",
+      30
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      40
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-thermal-sinks": [
+   {
+    "rarity": "Deluxe",
+    "values": [
+     [
+      "Agility",
+      30
+     ],
+     [
+      "Self-Repair Speed",
+      -10
+     ],
+     [
+      "Finisher Siphon",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      40
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      50
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-bionic-legs": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Agility",
+      40
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      50
+     ],
+     [
+      "Self-Repair Speed",
+      -5
+     ],
+     [
+      "Finisher Siphon",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-carnage-cartridge": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      15
+     ],
+     [
+      "Tactical Recovery",
+      15
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-reactive-holster": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-solid-stance": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      15
+     ],
+     [
+      "Hardware",
+      45
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Hardware",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-trailblazer-kit": [
+   {
+    "rarity": "Superior",
+    "values": [
+     [
+      "Heat Capacity",
+      20
+     ],
+     [
+      "Agility",
+      20
+     ],
+     [
+      "Melee Damage",
+      20
+     ]
+    ]
+   },
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      25
+     ],
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Melee Damage",
+      25
+     ]
+    ]
+   }
+  ],
+  "implant-leg-distance-runner": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Heat Capacity",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-graceful-landings": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Agility",
+      25
+     ],
+     [
+      "Fall Resistance",
+      50
+     ]
+    ]
+   }
+  ],
+  "implant-leg-strike-kit": [
+   {
+    "rarity": "Prestige",
+    "values": [
+     [
+      "Melee Damage",
+      20
+     ],
+     [
+      "Finisher Siphon",
+      20
+     ],
+     [
+      "Prime Recovery",
+      25
+     ],
+     [
+      "Tactical Recovery",
+      25
+     ]
+    ]
+   }
+  ]
+ }
+}

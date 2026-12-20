@@ -5,6 +5,7 @@ pub mod featured;
 pub mod layout;
 pub mod sidebar;
 
+use crate::i18n::{Locale, search_haystack};
 use crate::model::*;
 use crate::ui::*;
 use gpui_kit::component::input::{InputEvent, InputState};
@@ -61,12 +62,17 @@ pub struct AppView {
     selected: Option<usize>,
     tracked: Vec<String>,
     spawns: SpawnMap,
+    stats: StatsMap,
     search: Entity<InputState>,
     query: String,
     focus_handle: FocusHandle,
     scroll_generation: usize,
     scrolls: [SmoothScroll; 3],
     strip_shortcut_char: Option<char>,
+    hide_missing: bool,
+    locale: Locale,
+    language_menu_open: bool,
+    search_haystacks: Vec<String>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -75,12 +81,14 @@ impl AppView {
         let data = load_data(DATA_JSON);
         let state_file = state_path();
         let saved = load_state(&state_file);
+        let locale = saved.language;
         let unlocked = saved.unlocked;
         let tracked = saved
             .tracked
             .into_iter()
             .filter(|id| data.items.iter().any(|item| item.id.as_str() == id))
             .collect();
+        let search_haystacks = data.items.iter().map(search_haystack).collect();
         let selected = cli
             .select
             .and_then(|id| data.items.iter().position(|item| item.id == id));
@@ -92,7 +100,7 @@ impl AppView {
         let initial_query = query.clone();
         let search = cx.new(|cx| {
             let input = InputState::new(window, cx)
-                .placeholder("Search all items, mods, implants, keys...")
+                .placeholder(locale.t("search-placeholder"))
                 .clean_on_escape();
             if initial_query.is_empty() {
                 input
@@ -126,7 +134,7 @@ impl AppView {
 
         let focus_handle = cx.focus_handle();
         window.focus(&focus_handle, cx);
-        Self {
+        let view = Self {
             items: data.items,
             assets: asset_root(),
             unlocked,
@@ -136,14 +144,55 @@ impl AppView {
             selected,
             tracked,
             spawns: parse_spawns().spawns,
+            stats: parse_stats(),
             search,
             query,
             focus_handle,
             scroll_generation: 0,
             scrolls: [SmoothScroll::new(), SmoothScroll::new(), SmoothScroll::new()],
             strip_shortcut_char: None,
+            hide_missing: false,
+            locale,
+            language_menu_open: false,
+            search_haystacks,
             _subscriptions: subscriptions,
+        };
+        window.set_window_title(&view.window_title());
+        #[cfg(target_family = "wasm")]
+        crate::i18n::sync_web_language(locale);
+        view
+    }
+
+    pub(super) fn t(&self, key: &str) -> String {
+        self.locale.t(key)
+    }
+
+    pub(super) fn t_args(
+        &self,
+        key: &str,
+        args: Vec<(&'static str, fluent_bundle::types::FluentValue<'static>)>,
+    ) -> String {
+        self.locale.t_args(key, args)
+    }
+
+    pub(super) fn set_language(&mut self, locale: Locale, window: &mut Window, cx: &mut Context<Self>) {
+        if self.locale == locale {
+            return;
         }
+        self.locale = locale;
+        self.persist();
+        let placeholder = self.locale.t("search-placeholder");
+        self.search
+            .update(cx, |state, cx| state.set_placeholder(placeholder, window, cx));
+        window.set_window_title(&self.window_title());
+        #[cfg(target_family = "wasm")]
+        crate::i18n::sync_web_language(self.locale);
+        window.focus(&self.focus_handle, cx);
+        cx.notify();
+    }
+
+    pub(super) fn window_title(&self) -> String {
+        self.t("window-title")
     }
 
     pub(super) fn smooth_scroll(
@@ -266,6 +315,7 @@ impl AppView {
         let state = TrackerState {
             unlocked: self.unlocked.clone(),
             tracked: self.tracked.clone(),
+            language: self.locale,
         };
         self.save_failed = save_state(&self.state_file, &state).is_err();
     }
@@ -364,6 +414,18 @@ impl AppView {
         cx.notify();
     }
 
+    pub(super) fn item_visible(&self, item: &Item) -> bool {
+        visible_with_hide_missing(item, &self.unlocked, self.hide_missing)
+    }
+
+    pub(super) fn toggle_hide_missing(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.hide_missing = !self.hide_missing;
+        self.scroll_generation += 1;
+        self.reset_scroll(ScrollArea::Content);
+        window.focus(&self.focus_handle, cx);
+        cx.notify();
+    }
+
     pub(super) fn searching(&self) -> bool {
         !self.query.trim().is_empty()
     }
@@ -410,7 +472,7 @@ impl Render for AppView {
             .bg(rgb(C_BG))
             .font_family(FONT_BODY)
             .text_color(rgb(C_TEXT))
-            .child(self.render_topbar())
+            .child(self.render_topbar(cx))
             .child(self.render_header(window, cx))
             .child(
                 div()

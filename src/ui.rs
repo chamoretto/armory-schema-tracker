@@ -1,8 +1,9 @@
-use crate::model::Item;
+use crate::model::{Item, any_tier_unlocked};
 use gpui_kit::component::theme::{Theme, ThemeMode};
 use gpui_kit::component::{Icon, IconName};
 use gpui_kit::*;
 use smallvec::SmallVec;
+use std::collections::BTreeSet;
 
 // Armory palette (colours lifted from the in-game captures + rhea.sarl tokens).
 pub const C_BG: u32 = 0x0b0c0e;
@@ -18,15 +19,10 @@ pub const C_ORANGE: u32 = 0xff5a36;
 pub const C_RED: u32 = 0xff4a4d;
 pub const C_BEIGE: u32 = 0xd8cfb8;
 
-pub const FONT_DISPLAY: &str = "Belgiano Serif";
-pub const FONT_LABEL: &str = "Bounded";
-#[cfg(not(target_family = "wasm"))]
-pub const FONT_BODY: &str = "Iosevka Extended";
-/// fontdb on the web registers the typographic family name ("Iosevka") rather
-/// than DirectWrite's WWS family name ("Iosevka Extended").
-#[cfg(target_family = "wasm")]
-pub const FONT_BODY: &str = "Iosevka";
-pub const FONT_NUM: &str = "UAV OSD Sans Mono";
+pub const FONT_DISPLAY: &str = "Playfair Display";
+pub const FONT_LABEL: &str = "Unbounded";
+pub const FONT_BODY: &str = "JetBrains Mono";
+pub const FONT_NUM: &str = "Play";
 
 pub const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
 pub const CREDIT_ICON: &[u8] = include_bytes!("../assets/icons/credits.svg");
@@ -108,6 +104,11 @@ pub fn primary_rarity(item: &Item) -> &str {
         return first.as_str();
     }
     item.rarity.as_str()
+}
+
+/// "Hide missing" keeps default items and items with at least one unlocked tier.
+pub fn visible_with_hide_missing(item: &Item, unlocked: &BTreeSet<String>, hide_missing: bool) -> bool {
+    !hide_missing || item.default || any_tier_unlocked(item, unlocked)
 }
 
 pub fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {
@@ -198,10 +199,10 @@ pub fn configure_theme(cx: &mut App) {
 
 pub fn load_fonts(cx: &mut App) {
     let fonts: Vec<std::borrow::Cow<'static, [u8]>> = vec![
-        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/BelgianoSerif.ttf")),
-        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/Bounded.ttf")),
-        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/IosevkaExtended.ttf")),
-        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/UavOsdMono.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/PlayfairDisplay-Medium.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/Unbounded-Medium.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/JetBrainsMono-Regular.ttf")),
+        std::borrow::Cow::Borrowed(include_bytes!("../assets/fonts/Play-Regular.ttf")),
     ];
     if let Err(error) = cx.text_system().add_fonts(fonts) {
         #[cfg(target_family = "wasm")]

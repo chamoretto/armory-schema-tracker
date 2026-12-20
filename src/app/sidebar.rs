@@ -50,7 +50,7 @@ impl super::AppView {
                             .text_size(px(10.))
                             .line_height(px(13.))
                             .text_color(fg)
-                            .child(category.label()),
+                            .child(self.locale.category(category)),
                     ),
             )
             .child(
@@ -60,6 +60,54 @@ impl super::AppView {
                     .line_height(px(13.))
                     .text_color(count_fg)
                     .child(count),
+            )
+            .into_any_element()
+    }
+
+    pub(super) fn hide_missing_toggle(&self, cx: &mut Context<Self>) -> AnyElement {
+        let active = self.hide_missing;
+        let mut button = div()
+            .id("hide-missing-toggle")
+            .mt(px(8.))
+            .h(px(32.))
+            .w_full()
+            .px(px(10.))
+            .flex()
+            .items_center()
+            .gap(px(9.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(if active { rgb(0x5c8121) } else { rgb(0x24272c) })
+            .bg(if active { rgb(0x141c0c) } else { rgb(0x111317) })
+            .cursor_pointer();
+        if !active {
+            button = button.hover(|style| style.bg(rgb(0x1b1e23)).border_color(rgb(0x3a3f47)));
+        }
+        button
+            .on_click(cx.listener(|this, _, window, cx| {
+                this.toggle_hide_missing(window, cx);
+            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .size(px(13.))
+                    .rounded(px(1.))
+                    .border_1()
+                    .border_color(if active { rgb(C_LIME) } else { rgb(0x4a4f5a) })
+                    .bg(if active { rgb(C_LIME) } else { rgb(0x0e1013) })
+                    .when(active, |this| {
+                        this.child(Icon::new(IconName::Check).size(px(10.)).text_color(rgb(0x0c0d0f)))
+                    }),
+            )
+            .child(
+                div()
+                    .font_family(FONT_LABEL)
+                    .text_size(px(9.))
+                    .line_height(px(12.))
+                    .text_color(if active { rgb(C_TEXT) } else { rgb(C_TEXT_SOFT) })
+                    .child(self.t("content-hide-missing")),
             )
             .into_any_element()
     }
@@ -137,7 +185,7 @@ impl super::AppView {
                                 .line_height(px(11.))
                                 .text_color(if selected { rgb(C_TEXT) } else { rgb(C_TEXT_SOFT) })
                                 .truncate()
-                                .child(item.name.as_str().to_uppercase()),
+                                .child(self.locale.item_name(item).to_uppercase()),
                         )
                         .child(
                             div()
@@ -146,7 +194,11 @@ impl super::AppView {
                                 .line_height(px(12.))
                                 .text_color(rgb(C_DIM))
                                 .truncate()
-                                .child(format!("{} / {}", primary_rarity(item).to_uppercase(), item.section)),
+                                .child(format!(
+                                    "{} / {}",
+                                    self.locale.rarity(primary_rarity(item)).to_uppercase(),
+                                    self.locale.section(item.section.as_str())
+                                )),
                         ),
                 )
                 .child(indicator)
@@ -195,7 +247,7 @@ impl super::AppView {
                     .text_size(px(12.5))
                     .text_color(rgb(C_TEXT))
                     .mb(px(10.))
-                    .child("ITEMS"),
+                    .child(self.t("sidebar-items")),
             )
             .child(
                 div().flex().flex_col().gap(px(6.)).children(
@@ -211,6 +263,7 @@ impl super::AppView {
                     .map(|category| self.nav_button(category, cx)),
                 ),
             )
+            .child(self.hide_missing_toggle(cx))
             .child(
                 div()
                     .font_family(FONT_LABEL)
@@ -218,7 +271,7 @@ impl super::AppView {
                     .text_color(rgb(C_TEXT))
                     .mt(px(20.))
                     .mb(px(10.))
-                    .child("EVENTS"),
+                    .child(self.t("sidebar-events")),
             )
             .child(self.nav_button(Category::Carri, cx))
             .child(
@@ -239,7 +292,7 @@ impl super::AppView {
                                     .text_size(px(10.5))
                                     .line_height(px(14.))
                                     .text_color(rgb(C_TEXT))
-                                    .child("TRACKED FOR SEARCH"),
+                                    .child(self.t("sidebar-tracked")),
                             )
                             .child(
                                 div()
@@ -263,20 +316,11 @@ impl super::AppView {
                                 .text_size(px(10.))
                                 .line_height(px(15.))
                                 .text_color(rgb(C_DIM))
-                                .child(
-                                    "No active targets. Select an item, then press TRACK FOR SEARCH in the Featured panel.",
-                                ),
+                                .child(self.t("sidebar-tracked-empty")),
                         )
                     })
                     .when(!tracked_empty, |this| {
-                        this.child(
-                            div()
-                                .flex()
-                                .flex_col()
-                                .gap(px(5.))
-                                .w_full()
-                                .children(tracked_rows),
-                        )
+                        this.child(div().flex().flex_col().gap(px(5.)).w_full().children(tracked_rows))
                     }),
             )
             .child(
@@ -299,7 +343,7 @@ impl super::AppView {
                                     .font_family(FONT_LABEL)
                                     .text_size(px(9.5))
                                     .text_color(rgb(C_TEXT_SOFT))
-                                    .child("TRACKER PROGRESS"),
+                                    .child(self.t("sidebar-progress")),
                             )
                             .child(
                                 div()
@@ -316,9 +360,12 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(10.))
                             .text_color(rgb(C_DIM))
-                            .child(format!(
-                                "{} / {} schemas unlocked",
-                                total.unlocked, total.trackable
+                            .child(self.t_args(
+                                "sidebar-progress-copy",
+                                vec![
+                                    ("unlocked", total.unlocked.into()),
+                                    ("trackable", total.trackable.into()),
+                                ],
                             )),
                     ),
             );
@@ -361,16 +408,16 @@ impl super::AppView {
                 .text_size(px(8.6))
                 .line_height(px(12.))
                 .text_color(rgb(C_DIM))
-                .child("SELECT AN ITEM TO TRACK FOR SEARCH")
+                .child(self.t("track-select-item"))
                 .into_any_element();
         };
         let item = &self.items[index];
         let tracked = self.tracked.iter().any(|id| id.as_str() == item.id.as_str());
         let id = item.id.clone();
         let (label, icon, bg, border, fg, hover_bg) = if tracked {
-            ("TRACKED FOR SEARCH · CLICK TO REMOVE", IconName::Check, 0x121a0c, 0x3d5a16, C_LIME, 0x1a270e)
+            (self.t("track-button-tracked"), IconName::Check, 0x121a0c, 0x3d5a16, C_LIME, 0x1a270e)
         } else {
-            ("TRACK FOR SEARCH", IconName::Plus, 0x17191d, 0x343842, C_TEXT, 0x202329)
+            (self.t("track-button"), IconName::Plus, 0x17191d, 0x343842, C_TEXT, 0x202329)
         };
         div()
             .id("tracked-toggle")

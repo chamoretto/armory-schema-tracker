@@ -3,6 +3,7 @@
 - `items.json` contains 506 unique items extracted from **Bem's Schema Checklist V1.3** (sheet tab `Schemas V1.3`, dated 2026-12-16); the 5 "Inferior" variants were removed because their schemas are inaccessible in game. The original spreadsheet is kept at `source/BemSchemas.ods`.
 - The sheet repeats several implant and weapon-mod rows (copied dropdown ranges); `items.json` de-duplicates them per category and section.
 - Images, rarities, descriptions and schema-tier information come from [rhea.sarl](https://rhea.sarl) (items + schemas indexes, retrieved 2026-12-17). Weapon renders were composed from rhea's layered weapon images.
+- `stats.json` contains per-rarity numeric ratings for weapon mods and chips plus per-rarity stat values for implants, also from rhea.sarl item cards.
 - Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
   - Grenades: Flechette, Frag, Hack, Heat, Throwing Knife, Vector, Chem, EMP (and Smoke, which is standard stock).
   - Gadgets: Ammo Crates, Medical Crates, Bubble Shield, Frost Mine, Proximity Sensor, Trap Pack (and standard Ammo Crate / Claymore Mine).
@@ -69,9 +70,13 @@ Possible map/event locations are keyed by item id:
 - `tier` uses rarity names (`Standard`, `Enhanced`, `Deluxe`, `Superior`, `Prestige`) and is coloured accordingly.
 - `spawns.json` is populated from the current reports:
   - weapons, weapon mods and chips: Enhanced `Any Map` (various containers; higher chance at weapon lockers/tool cabinets), Deluxe `Outpost / Pinwheel` (red-room + high-end strongboxes), Superior `Outpost / Pinwheel` strongboxes only
-  - backpacks and consumables: Enhanced `Perimeter` various containers; Deluxe/Superior `Perimeter / Tick Queen` room only
+  - backpacks and consumables: Enhanced `Perimeter` various containers plus `Any Map` tool carts; Deluxe/Superior `Perimeter / Tick Queen` room only
+  - equipment and `Reinforced Shields V1`: Enhanced `Any Map` tool carts
   - implants and cores: Enhanced `Any Map` various containers; Deluxe/Superior `Night Dire March / Upper Complex Challenge`
-  - `Protector V2` (Deluxe shield): almost guaranteed from one of the strongboxes at `Upper Complex Challenge` end
+  - `Protector V2` (Deluxe shield): almost guaranteed from one of the strongboxes at `Upper Complex Challenge` end; `Protector V3` (Superior shield): `Upper Complex Challenge`
+  - Superior keys: `Outpost / Pinwheel` strongboxes and `Night Dire March / Upper Complex Challenge` boss loot room
+  - `Misriah 2442`: random Folio near Data Wall on `Perimeter`; `Parting Gift`: tool cart in `Outpost / Pinwheel`
+  - faction standard contracts (any map except TDM): CyberAcme backpacks, NuCaloric consumables, Traxus weapons and weapon mods, MIDA equipment, Arachne implants, Sekiguchi cores; rank 20+ lists Enhanced, VIP 10+ lists Deluxe, and drops have a small chance to upgrade one tier (for example an Enhanced Arachne contract can drop the Deluxe variant)
 - `cargo test` validates that every key is a known item id, every report has a non-empty map, and the main rules above are present.
 
 ## Naming

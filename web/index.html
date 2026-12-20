@@ -16,6 +16,16 @@
 </head>
 <body>
 <div id="loading">LOADING THE ARMORY...</div>
+<script>
+  try {
+    const saved = JSON.parse(localStorage.getItem('armory-schema-tracker-state') || '{}');
+    if (saved.language === 'ru') {
+      document.documentElement.lang = 'ru';
+      document.title = 'АРСЕНАЛ - ТРЕКЕР СХЕМ';
+      document.getElementById('loading').textContent = 'ЗАГРУЗКА АРСЕНАЛА...';
+    }
+  } catch (_) {}
+</script>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

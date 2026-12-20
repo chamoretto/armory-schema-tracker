@@ -1,4 +1,5 @@
 use super::*;
+use crate::i18n::{Locale, search_haystack};
 use ijson::{IString, IValue};
 use serde::Deserialize;
 use smallvec::SmallVec;
@@ -416,6 +417,7 @@ fn state_roundtrip() {
     let mut state = TrackerState::default();
     state.unlocked.insert("weapon-ares-rg".to_string());
     state.tracked.push("weapon-ares-rg".to_string());
+    state.language = Locale::Ru;
     state
         .tracked
         .push("implant-leg-explosive-and-melee-resistance".to_string());
@@ -423,17 +425,157 @@ fn state_roundtrip() {
     let loaded = load_state(&path);
     assert_eq!(loaded.unlocked, state.unlocked);
     assert_eq!(loaded.tracked, state.tracked);
-    // Old state files without the tracked field still load.
+    assert_eq!(loaded.language, Locale::Ru);
+    // Old state files without the tracked or language fields still load.
     fs::write(&path, br#"{"unlocked":["weapon-ares-rg"]}"#).unwrap();
     let legacy = load_state(&path);
     assert_eq!(legacy.unlocked.len(), 1);
     assert!(legacy.tracked.is_empty());
+    assert_eq!(legacy.language, Locale::En);
     // Corrupt state never crashes startup.
     fs::write(&path, b"not json").unwrap();
     let corrupt = load_state(&path);
     assert!(corrupt.unlocked.is_empty());
     assert!(corrupt.tracked.is_empty());
+    assert_eq!(corrupt.language, Locale::En);
     let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn search_is_language_independent_and_case_insensitive() {
+    let data = data();
+    let haystacks: Vec<String> = data.items.iter().map(search_haystack).collect();
+    let ares = data
+        .items
+        .iter()
+        .position(|item| item.id.as_str() == "weapon-ares-rg")
+        .unwrap();
+    let pinata = data
+        .items
+        .iter()
+        .position(|item| item.id.as_str() == "implant-head-pinata")
+        .unwrap();
+    for query in ["ares", "ARES", "рельсотрон", "РЕЛЬСОТРОН"] {
+        let hits = filter_haystacks(&haystacks, query);
+        assert!(hits.contains(&ares), "{query} should find ARES RG");
+    }
+    for query in ["pinata", "Piñata", "пиньята", "ПИНЬЯТА"] {
+        let hits = filter_haystacks(&haystacks, query);
+        assert!(hits.contains(&pinata), "{query} should find Pinata");
+    }
+    // Russian type and rarity labels are searchable from English UI too.
+    assert!(filter_haystacks(&haystacks, "винтовка").len() > 1);
+    assert!(filter_haystacks(&haystacks, "улучшенный").len() > 1);
+    // The Russian overlay is actually loaded for item names and descriptions.
+    assert_eq!(Locale::Ru.item_name(&data.items[ares]), "ARES RG");
+    assert!(!Locale::Ru.item_description(&data.items[ares]).is_empty());
+    assert_ne!(Locale::Ru.item_description(&data.items[ares]), data.items[ares].description.to_string());
+    let key_item = data
+        .items
+        .iter()
+        .find(|item| item.name.as_str() == "AI Uplink Servers")
+        .unwrap();
+    let key_desc = Locale::Ru.item_description(key_item);
+    assert!(key_desc.contains('\n'));
+    assert!(key_desc.contains("РЕГИОН:"));
+    assert!(key_desc.contains("======="));
+}
+
+#[test]
+fn russian_data_overlay_covers_catalogue() {
+    let data = data();
+    for item in &data.items {
+        assert_ne!(
+            Locale::Ru.item_description(item),
+            item.description.to_string(),
+            "missing ru description for {}",
+            item.id
+        );
+        assert_ne!(Locale::Ru.section(item.section.as_str()), item.section.to_string());
+        assert_ne!(Locale::Ru.rarity(item.rarity.as_str()), item.rarity.to_string());
+        assert_ne!(Locale::Ru.kind(item.kind.as_str()), item.kind.to_string());
+        if !item.type_text.trim().is_empty() {
+            assert_ne!(Locale::Ru.item_type(item), item.type_text.to_string());
+        }
+        if !item.slot.is_empty() {
+            assert_ne!(Locale::Ru.slot(item.slot.as_str()), item.slot.to_string());
+        }
+    }
+    for icon in [
+        "deimosite-rods",
+        "cetinite-rods",
+        "biolens-seed",
+        "alien-alloy",
+        "dermachem-pack",
+        "neurochem-pack",
+        "predictive-framework",
+        "hazard-capsule",
+        "altered-wire",
+        "anomalous-wire",
+        "reflex-coil",
+        "synapse-cube",
+        "ballistic-turbine",
+        "tarax-seed",
+        "sparkleaf",
+        "dynamic-compounds",
+        "volatile-compounds",
+        "uesc-obedience-matrix",
+        "shell-id",
+        "unstable-gel",
+        "biomata-node",
+        "drone-resin",
+        "biomata-resin",
+        "fractal-circuit",
+        "paradox-circuit",
+    ] {
+        assert_ne!(Locale::Ru.salvage(icon), salvage_name(icon));
+    }
+    let spawns = parse_spawns();
+    for locations in spawns.spawns.values() {
+        for spawn in locations {
+            assert_ne!(Locale::Ru.spawn_map(spawn.map.as_str()), spawn.map.to_string());
+            if let Some(event) = &spawn.event {
+                assert_ne!(Locale::Ru.spawn_event(event.as_str()), event.to_string());
+            }
+            if let Some(note) = &spawn.note {
+                assert_ne!(Locale::Ru.spawn_note(note.as_str()), note.to_string());
+            }
+        }
+    }
+}
+
+#[test]
+fn ui_translation_keys_and_russian_plurals_work() {
+    fn message_ids(text: &str) -> Vec<&str> {
+        text.lines()
+            .filter(|line| !line.starts_with(' ') && !line.starts_with('#') && !line.trim().is_empty())
+            .filter_map(|line| line.split_once('=').map(|(key, _)| key.trim()))
+            .filter(|key| key.contains('-'))
+            .collect()
+    }
+    let en_ids = message_ids(include_str!("../../locales/en/app.ftl"));
+    let ru_ids = message_ids(include_str!("../../locales/ru/app.ftl"));
+    assert_eq!(en_ids, ru_ids);
+    let parameterized: Vec<&str> = include_str!("../../locales/en/app.ftl")
+        .lines()
+        .filter(|line| !line.starts_with(' ') && line.contains("= ") && line.contains("{ $"))
+        .filter_map(|line| line.split_once('=').map(|(key, _)| key.trim()))
+        .collect();
+    for key in en_ids.iter().filter(|key| !parameterized.contains(key)) {
+        assert!(Locale::En.try_t(key).is_some(), "missing en key {key}");
+        assert!(Locale::Ru.try_t(key).is_some(), "missing ru key {key}");
+    }
+    for key in &parameterized {
+        assert!(!Locale::En.t_args(key, vec![]).is_empty());
+        assert!(!Locale::Ru.t_args(key, vec![]).is_empty());
+    }
+    let plural = |count: usize| Locale::Ru.t_args("header-meta", vec![("count", count.into())]);
+    assert!(plural(1).contains("1 ПРЕДМЕТ") && !plural(1).contains("ПРЕДМЕТОВ"));
+    assert!(plural(2).contains("2 ПРЕДМЕТА"));
+    assert!(plural(5).contains("5 ПРЕДМЕТОВ"));
+    assert!(plural(21).contains("21 ПРЕДМЕТ") && !plural(21).contains("ПРЕДМЕТОВ"));
+    assert!(plural(506).contains("506 ПРЕДМЕТОВ"));
+    assert_eq!(Locale::En.t_args("featured-defaults", vec![("count", 29usize.into())]), "29 DEFAULT");
 }
 
 #[test]
@@ -537,44 +679,63 @@ fn spawn_data_is_valid_and_uses_known_items() {
             .map(|spawn| (spawn.map.as_str(), spawn.event.as_deref(), spawn.tier.as_deref(), spawn.note.as_deref()))
             .collect()
     };
+    let rank20 = Some("Standard contract reward from rank 20+; small chance to drop one tier higher.");
+    let vip10 = Some("Standard contract reward from VIP 10+; small chance to drop one tier higher.");
+    let upgrade = Some("Rare one-tier upgrade from a Deluxe contract reward.");
     // Weapons and mods: Enhanced anywhere, Deluxe at Pinwheel, Superior strongboxes only.
     assert_eq!(
         loc("weapon-ares-rg"),
-        [(
-            "Any Map",
-            None,
-            Some("Enhanced"),
-            Some("Various containers; higher chance at weapon lockers and tool cabinets.")
-        )]
+        [
+            (
+                "Any Map",
+                None,
+                Some("Enhanced"),
+                Some("Various containers; higher chance at weapon lockers and tool cabinets.")
+            ),
+            ("Any Map", Some("Traxus Contracts"), Some("Enhanced"), rank20)
+        ]
     );
     assert_eq!(
         loc("weapon-br33-volley-rifle"),
-        [(
-            "Outpost",
-            Some("Pinwheel"),
-            Some("Deluxe"),
-            Some("Red Room strongboxes and high-end strongboxes at Pinwheel.")
-        )]
+        [
+            (
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Deluxe"),
+                Some("Red Room strongboxes and high-end strongboxes at Pinwheel.")
+            ),
+            ("Any Map", Some("Traxus Contracts"), Some("Deluxe"), vip10)
+        ]
     );
     assert_eq!(
         loc("weapon-impact-h-ar"),
-        [(
-            "Outpost",
-            Some("Pinwheel"),
-            Some("Superior"),
-            Some("Strongboxes only (Red Room / high-end strongboxes at Pinwheel).")
-        )]
+        [
+            (
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Superior"),
+                Some("Strongboxes only (Red Room / high-end strongboxes at Pinwheel).")
+            ),
+            ("Any Map", Some("Traxus Contracts"), Some("Superior"), upgrade)
+        ]
     );
     assert_eq!(loc("mod-lmg-optic-mods-accu-sight-lens")[0].0, "Any Map");
-    assert_eq!(loc("mod-lmg-optic-mods-accu-sight-lens").len(), 3);
+    assert_eq!(loc("mod-lmg-optic-mods-accu-sight-lens").len(), 6);
+    assert_eq!(
+        loc("mod-lmg-optic-mods-accu-sight-lens")[3],
+        ("Any Map", Some("Traxus Contracts"), Some("Enhanced"), rank20)
+    );
     // Backpacks and consumables: Enhanced containers, Deluxe/Superior Tick Queen room.
     assert_eq!(
         loc("consumable-panacea-kit"),
-        [("Perimeter", Some("Tick Queen"), Some("Superior"), Some("Tick Queen room only."))]
+        [
+            ("Perimeter", Some("Tick Queen"), Some("Superior"), Some("Tick Queen room only.")),
+            ("Any Map", Some("NuCaloric Contracts"), Some("Superior"), upgrade)
+        ]
     );
     // Implants and cores: Enhanced containers, Deluxe/Superior Night Dire March challenge.
     let pinata = loc("implant-head-pinata");
-    assert_eq!(pinata.len(), 3);
+    assert_eq!(pinata.len(), 6);
     assert_eq!(pinata[0].0, "Any Map");
     assert_eq!(
         (pinata[1].0, pinata[1].1, pinata[1].2),
@@ -584,10 +745,62 @@ fn spawn_data_is_valid_and_uses_known_items() {
         (pinata[2].0, pinata[2].1, pinata[2].2),
         ("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"))
     );
+    assert_eq!(pinata[3], ("Any Map", Some("Arachne Contracts"), Some("Enhanced"), rank20));
+    assert_eq!(pinata[4], ("Any Map", Some("Arachne Contracts"), Some("Deluxe"), vip10));
+    assert_eq!(pinata[5], ("Any Map", Some("Arachne Contracts"), Some("Superior"), upgrade));
     // Deluxe shield almost guaranteed at the challenge-end strongbox.
     assert_eq!(loc("shield-protector-v2").len(), 1);
     assert_eq!(loc("shield-protector-v2")[0].2, Some("Deluxe"));
     assert!(loc("shield-protector-v2")[0].3.unwrap().contains("Almost guaranteed"));
+    // Video and comment reports: Upper Complex shields and keys, Outpost key rooms,
+    // tool carts on all maps, Perimeter Folio and Outpost Pinwheel tool cart.
+    assert_eq!(
+        loc("shield-protector-v3"),
+        [("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"), None)]
+    );
+    assert_eq!(
+        loc("key-outpost-drone-wing"),
+        [
+            (
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Superior"),
+                Some("Strongboxes only (Red Room / high-end strongboxes at Pinwheel).")
+            ),
+            ("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"), Some("Boss loot room."))
+        ]
+    );
+    for item in data
+        .items
+        .iter()
+        .filter(|item| item.kind.as_str() == "key" && item.rarity.as_str() == "Superior")
+    {
+        let rows = loc(item.id.as_str());
+        assert_eq!(rows.len(), 2, "superior key {} should have both key-room reports", item.id);
+        assert_eq!(rows[0].0, "Outpost");
+        assert_eq!(rows[1].1, Some("Upper Complex Challenge"));
+    }
+    assert_eq!(
+        loc("weapon-misriah-2442")[1],
+        ("Perimeter", None, Some("Superior"), Some("Random Folio near Data Wall."))
+    );
+    assert_eq!(loc("implant-leg-parting-gift")[3], ("Outpost", Some("Pinwheel"), Some("Enhanced"), Some("Tool cart.")));
+    let tool_carts = Some("Tool carts on all maps (expedition and extraction).");
+    assert_eq!(loc("shield-reinforced-shields-v1"), [("Any Map", None, Some("Enhanced"), tool_carts)]);
+    assert_eq!(
+        loc("equipment-frag-grenade"),
+        [
+            ("Any Map", None, Some("Enhanced"), tool_carts),
+            ("Any Map", Some("MIDA Contracts"), Some("Enhanced"), rank20)
+        ]
+    );
+    assert_eq!(loc("backpack-8xs-ammo-pack")[2], ("Any Map", Some("CyberAcme Contracts"), Some("Enhanced"), rank20));
+    assert_eq!(
+        loc("consumable-advanced-os-debug")[2],
+        ("Any Map", Some("NuCaloric Contracts"), Some("Enhanced"), rank20)
+    );
+    // Faction contract mapping for cores, and rare upgrade comment for No Good Deed.
+    assert_eq!(loc("core-triage-no-good-deed")[1], ("Any Map", Some("Sekiguchi Contracts"), Some("Superior"), upgrade));
 }
 #[derive(Deserialize)]
 #[allow(dead_code)]
@@ -696,4 +909,102 @@ fn css_linear_gradient_compensates_gpui_shader() {
             assert!((t - p).abs() < 1e-4, "{w}x{h}@{css_angle}: css {p} -> gpui {t}");
         }
     }
+}
+
+#[test]
+fn hide_missing_filter_keeps_defaults_and_checked_items() {
+    let data = data();
+    let default = data.items.iter().find(|item| item.default).expect("default item");
+    let single = data
+        .items
+        .iter()
+        .find(|item| !item.default && !is_multi_tier(item))
+        .expect("single-tier item");
+    let multi = data
+        .items
+        .iter()
+        .find(|item| !item.default && is_multi_tier(item) && !item.schema_tiers.is_empty())
+        .expect("multi-tier item");
+    let mut unlocked = BTreeSet::new();
+    assert!(crate::ui::visible_with_hide_missing(default, &unlocked, true));
+    assert!(!crate::ui::visible_with_hide_missing(single, &unlocked, true));
+    assert!(crate::ui::visible_with_hide_missing(single, &unlocked, false));
+    unlocked.insert(single.id.to_string());
+    assert!(crate::ui::visible_with_hide_missing(single, &unlocked, true));
+    assert!(!crate::ui::visible_with_hide_missing(multi, &unlocked, true));
+    unlocked.insert(unlock_key(multi.id.as_str(), multi.schema_tiers[0].as_str()));
+    assert!(crate::ui::visible_with_hide_missing(multi, &unlocked, true));
+}
+
+#[test]
+fn stats_cover_mods_and_implants_and_group_by_rarity() {
+    let stats = parse_stats();
+    let data = data();
+    assert_eq!(stats.len(), 249);
+    let implants = data.items.iter().filter(|item| item.kind.as_str() == "implant").count();
+    assert_eq!(implants, 97);
+    assert_eq!(
+        data.items
+            .iter()
+            .filter(|item| item.kind.as_str() == "implant" && stats.contains_key(item.id.as_str()))
+            .count(),
+        97
+    );
+    for (id, tiers) in &stats {
+        let item = data
+            .items
+            .iter()
+            .find(|item| item.id.as_str() == id.as_str())
+            .unwrap_or_else(|| panic!("stats for unknown item {id}"));
+        assert!(matches!(item.kind.as_str(), "mod" | "chip" | "implant"), "unexpected stats on {}", item.name);
+        for tier in tiers {
+            assert!(!tier.values.is_empty());
+            for value in tier.values.iter() {
+                let localized = Locale::Ru.stat(value.name.as_str());
+                assert_ne!(localized, value.name.as_str(), "missing ru stat {}", value.name);
+            }
+        }
+    }
+    let rows = stat_rows(&stats["mod-generator-mag-mods-balanced-payload"]);
+    let stability = rows
+        .iter()
+        .find(|row| row.name.as_str() == "Stability")
+        .expect("Balanced Payload stability stat");
+    let values: Vec<(&str, i32)> = stability
+        .values
+        .iter()
+        .map(|(rarity, value)| (rarity.as_str(), *value))
+        .collect();
+    assert_eq!(values, vec![("Enhanced", 10), ("Deluxe", 20), ("Superior", 30)]);
+    let pinata = stat_rows(&stats["implant-head-pinata"]);
+    let agility = pinata
+        .iter()
+        .find(|row| row.name.as_str() == "Agility")
+        .expect("Pinata agility stat");
+    let values: Vec<(&str, i32)> = agility
+        .values
+        .iter()
+        .map(|(rarity, value)| (rarity.as_str(), *value))
+        .collect();
+    assert_eq!(
+        values,
+        vec![
+            ("Standard", 5),
+            ("Enhanced", 10),
+            ("Deluxe", 15),
+            ("Superior", 20),
+            ("Prestige", 20)
+        ]
+    );
+    let dark = stat_rows(&stats["mod-lmg-optic-mods-darksight-holo"]);
+    let ads_speed = dark
+        .iter()
+        .find(|row| row.name.as_str() == "ADS Speed")
+        .expect("Darksight Holo ADS Speed");
+    let values: Vec<(&str, i32)> = ads_speed
+        .values
+        .iter()
+        .map(|(rarity, value)| (rarity.as_str(), *value))
+        .collect();
+    assert_eq!(values, vec![("Deluxe", 30), ("Superior", 60)]);
 }

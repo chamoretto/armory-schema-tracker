@@ -1,11 +1,109 @@
+use crate::i18n::Locale;
 use crate::ui::*;
+use gpui_kit::base::{Popover, PopoverState};
 use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::component::input::Input;
+use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::*;
 
 impl super::AppView {
-    pub(super) fn render_topbar(&self) -> AnyElement {
+    fn language_dropdown(&self, cx: &mut Context<Self>) -> AnyElement {
+        let open = self.language_menu_open;
+        let current_locale = self.locale;
+        let current_label = match current_locale {
+            Locale::En => "EN",
+            Locale::Ru => "RU",
+        };
+        let tooltip = self.t("language-toggle-tooltip");
+        let trigger = div()
+            .id("language-select")
+            .h(px(22.))
+            .w(px(52.))
+            .px(px(7.))
+            .flex()
+            .items_center()
+            .justify_between()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(if open { 0x4b5a1c } else { 0x22252b }))
+            .bg(rgb(if open { 0x1a240d } else { 0x0d0e11 }))
+            .cursor_pointer()
+            .hover(|style| style.border_color(rgb(0x5b6433)))
+            .font_family(FONT_NUM)
+            .text_size(px(9.5))
+            .text_color(rgb(if open { C_LIME } else { C_TEXT }))
+            .tooltip(move |window, cx| Tooltip::new(tooltip.clone()).build(window, cx))
+            .child(current_label)
+            .child(Icon::new(IconName::ChevronDown).size(px(12.)).text_color(rgb(C_DIM)));
+        let view = cx.entity().downgrade();
+        let view_for_open = view.clone();
+        Popover::new("language-menu")
+            .anchor(Anchor::TopRight)
+            .offset(px(6.))
+            .open(open)
+            .on_open_change(move |open, _, cx| {
+                let Some(view) = view_for_open.upgrade() else {
+                    return;
+                };
+                view.update(cx, |this, cx| {
+                    this.language_menu_open = *open;
+                    cx.notify();
+                });
+            })
+            .trigger_with(move |_, _, _| trigger.into_any_element())
+            .content(move |_: &mut PopoverState, _, _| {
+                let mut menu = div()
+                    .w(px(126.))
+                    .p(px(4.))
+                    .flex()
+                    .flex_col()
+                    .gap(px(2.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x30343b))
+                    .bg(rgb(0x111317));
+                for locale in Locale::ALL {
+                    let active = locale == current_locale;
+                    let entity = view.clone();
+                    let label = match locale {
+                        Locale::En => "EN - English",
+                        Locale::Ru => "RU - Русский",
+                    };
+                    menu = menu.child(
+                        div()
+                            .id(format!("language-option-{}", locale.code()))
+                            .h(px(26.))
+                            .px(px(7.))
+                            .flex()
+                            .items_center()
+                            .rounded(px(2.))
+                            .cursor_pointer()
+                            .bg(rgb(if active { 0x1a240d } else { 0x111317 }))
+                            .hover(|style| style.bg(rgb(0x1c2026)))
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.))
+                            .text_color(rgb(if active { C_LIME } else { C_TEXT }))
+                            .child(label)
+                            .on_click(move |_, window, cx| {
+                                let Some(view) = entity.upgrade() else {
+                                    return;
+                                };
+                                view.update(cx, |this, cx| {
+                                    this.language_menu_open = false;
+                                    this.set_language(locale, window, cx);
+                                    window.focus(&this.focus_handle, cx);
+                                    cx.notify();
+                                });
+                            }),
+                    );
+                }
+                menu
+            })
+            .into_any_element()
+    }
+
+    pub(super) fn render_topbar(&self, cx: &mut Context<Self>) -> AnyElement {
         let tab = |label: &str, active: bool| -> AnyElement {
             div()
                 .h(px(22.))
@@ -40,7 +138,7 @@ impl super::AppView {
                             .font_family(FONT_LABEL)
                             .text_size(px(11.5))
                             .text_color(rgb(C_TEXT))
-                            .child("ARMORY"),
+                            .child(self.t("brand-armory")),
                     )
                     .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
                     .child(
@@ -48,7 +146,7 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(11.5))
                             .text_color(rgb(C_MUTED))
-                            .child("SCHEMA TRACKER"),
+                            .child(self.t("brand-tracker")),
                     ),
             )
             .child(
@@ -56,12 +154,12 @@ impl super::AppView {
                     .flex()
                     .items_center()
                     .gap(px(3.))
-                    .child(tab("SHELLS", false))
-                    .child(tab("VAULT", false))
-                    .child(tab("ARMORY", true))
-                    .child(tab("CRADLE", false))
-                    .child(tab("UPGRADES", false))
-                    .child(tab("CONTRACTS", false)),
+                    .child(tab(&self.t("topbar-shells"), false))
+                    .child(tab(&self.t("topbar-vault"), false))
+                    .child(tab(&self.t("topbar-armory"), true))
+                    .child(tab(&self.t("topbar-cradle"), false))
+                    .child(tab(&self.t("topbar-upgrades"), false))
+                    .child(tab(&self.t("topbar-contracts"), false)),
             )
             .child(
                 div()
@@ -79,7 +177,11 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(11.))
                             .text_color(rgb(if self.save_failed { C_RED } else { C_MUTED }))
-                            .child(if self.save_failed { "SAVE ERROR" } else { "LOCAL SAVE" }),
+                            .child(if self.save_failed {
+                                self.t("topbar-save-error")
+                            } else {
+                                self.t("topbar-local-save")
+                            }),
                     )
                     .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
                     .child(
@@ -87,8 +189,10 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(11.))
                             .text_color(rgb(C_DIM))
-                            .child("SEASON 4 // SYMBIOSIS"),
-                    ),
+                            .child(self.t("topbar-season")),
+                    )
+                    .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
+                    .child(self.language_dropdown(cx)),
             )
             .into_any_element()
     }
@@ -128,7 +232,7 @@ impl super::AppView {
                                     .text_size(px(44.))
                                     .line_height(px(48.))
                                     .text_color(rgb(C_TEXT))
-                                    .child("THE ARMORY"),
+                                    .child(self.t("header-title")),
                             )
                             .child(
                                 div()
@@ -147,10 +251,7 @@ impl super::AppView {
                                             .font_family(FONT_BODY)
                                             .text_size(px(10.5))
                                             .text_color(rgb(C_MUTED))
-                                            .child(format!(
-                                                "SCHEMA TRACKER  //  SHEET V1.3  //  {} ITEMS",
-                                                total.total
-                                            )),
+                                            .child(self.t_args("header-meta", vec![("count", total.total.into())])),
                                     ),
                             ),
                     )
@@ -163,15 +264,17 @@ impl super::AppView {
                             .text_size(px(13.))
                             .line_height(px(18.))
                             .text_color(rgb(0x989ca5))
+                            .child(self.t("header-subtitle-prefix"))
                             .child(
-                                "Track extracted schemas and default stock for your custom loadout, only for use in ",
-                            )
-                            .child(div().text_color(rgb(C_ORANGE)).child("Extraction mode.")),
+                                div()
+                                    .text_color(rgb(C_ORANGE))
+                                    .child(format!(" {}", self.t("header-subtitle-mode"))),
+                            ),
                     ),
             )
             .child(
                 div()
-                    .w(px(360.))
+                    .w(px(420.))
                     .h(px(38.))
                     .flex_shrink_0()
                     .flex()
@@ -212,14 +315,13 @@ impl super::AppView {
                             .text_color(rgb(C_DIM))
                             .cursor_pointer()
                             .hover(|style| style.bg(rgba(0xffffff1a)))
-                            .child("CTRL+F"),
+                            .child(self.t("search-shortcut")),
                     ),
             )
             .into_any_element()
     }
 
     pub(super) fn render_footer(&self) -> AnyElement {
-        let legal = "\u{00a9} Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.";
         div()
             .h(px(46.))
             .w_full()
@@ -245,24 +347,24 @@ impl super::AppView {
                             .font_family(FONT_BODY)
                             .text_size(px(10.5))
                             .text_color(rgb(C_MUTED))
-                            .child(kbd("CLICK"))
-                            .child("select item")
+                            .child(kbd(&self.t("kbd-click")))
+                            .child(self.t("footer-select-item"))
                             .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                            .child(kbd("CHECK / X"))
-                            .child("toggle schema")
+                            .child(kbd(&self.t("kbd-check-x")))
+                            .child(self.t("footer-toggle-schema"))
                             .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                            .child(kbd("CTRL+F"))
-                            .child("search all categories")
+                            .child(kbd(&self.t("search-shortcut")))
+                            .child(self.t("footer-search-all"))
                             .child(div().mx(px(3.)).text_color(rgb(0x3a3e46)).child("/"))
-                            .child(kbd("ESC"))
-                            .child("clear search"),
+                            .child(kbd(&self.t("kbd-esc")))
+                            .child(self.t("footer-clear-search")),
                     )
                     .child(
                         div()
                             .font_family(FONT_BODY)
                             .text_size(px(10.5))
                             .text_color(rgb(0x555a64))
-                            .child("DATA: BEM'S SCHEMA CHECKLIST V1.3 + RHEA.SARL  -  UNOFFICIAL FAN TOOL"),
+                            .child(self.t("footer-data-credit")),
                     ),
             )
             .child(
@@ -271,7 +373,7 @@ impl super::AppView {
                     .text_size(px(8.4))
                     .line_height(px(11.))
                     .text_color(rgb(0x555a64))
-                    .child(legal.to_string()),
+                    .child(self.t("footer-legal")),
             )
             .into_any_element()
     }

@@ -182,22 +182,24 @@ pub fn is_compact_weapon(name: &str) -> bool {
     )
 }
 
-/// Case- and accent-insensitive search text.
+/// Case- and accent-insensitive search text for Latin and Cyrillic.
 pub fn fold(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for ch in s.chars() {
-        let lower = ch.to_ascii_lowercase();
-        let mapped = match lower {
-            'á' | 'à' | 'â' | 'ä' | 'ã' | 'å' => 'a',
-            'é' | 'è' | 'ê' | 'ë' => 'e',
-            'í' | 'ì' | 'î' | 'ï' => 'i',
-            'ó' | 'ò' | 'ô' | 'ö' | 'õ' => 'o',
-            'ú' | 'ù' | 'û' | 'ü' => 'u',
-            'ñ' => 'n',
-            'ç' => 'c',
-            _ => lower,
-        };
-        out.push(mapped);
+        for lower in ch.to_lowercase() {
+            let mapped = match lower {
+                'á' | 'à' | 'â' | 'ä' | 'ã' | 'å' => 'a',
+                'é' | 'è' | 'ê' | 'ë' => 'e',
+                'í' | 'ì' | 'î' | 'ï' => 'i',
+                'ó' | 'ò' | 'ô' | 'ö' | 'õ' => 'o',
+                'ú' | 'ù' | 'û' | 'ü' => 'u',
+                'ñ' => 'n',
+                'ç' => 'c',
+                'ё' => 'е',
+                _ => lower,
+            };
+            out.push(mapped);
+        }
     }
     out
 }
@@ -215,9 +217,13 @@ pub fn item_haystack(item: &Item) -> String {
     )
 }
 
-pub fn matches_query(item: &Item, query: &str) -> bool {
-    let haystack = fold(&item_haystack(item));
+pub fn matches_haystack(haystack: &str, query: &str) -> bool {
+    let haystack = fold(haystack);
     fold(query).split_whitespace().all(|token| haystack.contains(token))
+}
+
+pub fn matches_query(item: &Item, query: &str) -> bool {
+    matches_haystack(&item_haystack(item), query)
 }
 
 /// Cross-category search: searches every item regardless of the active Armory tab.
@@ -229,6 +235,18 @@ pub fn filter_items(items: &[Item], query: &str) -> Vec<usize> {
         .iter()
         .enumerate()
         .filter(|(_, item)| matches_query(item, query))
+        .map(|(index, _)| index)
+        .collect()
+}
+
+pub fn filter_haystacks(haystacks: &[String], query: &str) -> Vec<usize> {
+    if query.trim().is_empty() {
+        return Vec::new();
+    }
+    haystacks
+        .iter()
+        .enumerate()
+        .filter(|(_, haystack)| matches_haystack(haystack, query))
         .map(|(index, _)| index)
         .collect()
 }

@@ -13,6 +13,7 @@ impl super::AppView {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let item = &self.items[index];
+        let name = self.locale.item_name(item);
         let is_default = item.default;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let is_tracked = self.tracked.iter().any(|id| id == item.id.as_str());
@@ -192,8 +193,7 @@ impl super::AppView {
         }
 
         // Keep long single words such as COUNTERATTACK on one line.
-        let longest_word = item
-            .name
+        let longest_word = name
             .split_whitespace()
             .map(|word| word.chars().count())
             .max()
@@ -202,12 +202,16 @@ impl super::AppView {
             15.0
         } else if compact_weapon {
             11.0
+        } else if longest_word >= 16 {
+            6.2
+        } else if longest_word >= 14 {
+            6.8
         } else if longest_word >= 12 {
-            7.7
+            7.3
         } else if longest_word >= 11 {
-            8.2
+            7.9
         } else {
-            8.8
+            8.6
         };
         let name_line = if full_weapon {
             18.0
@@ -261,7 +265,7 @@ impl super::AppView {
             .text_size(px(name_size))
             .line_height(px(name_line))
             .text_color(rgb(name_color))
-            .child(item.name.as_str().to_uppercase());
+            .child(name.to_uppercase());
         if is_default {
             label = label.child(
                 div()
@@ -282,7 +286,7 @@ impl super::AppView {
                         8.5
                     }))
                     .text_color(rgb(C_BEIGE))
-                    .child("AVAILABLE BY DEFAULT"),
+                    .child(self.t("card-available-by-default")),
             );
         }
         card = card.child(label);

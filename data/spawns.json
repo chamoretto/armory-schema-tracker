@@ -6,6 +6,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-conquest-lmg": [
@@ -13,6 +19,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-demolition-hmg": [
@@ -20,6 +32,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-m77-assault-rifle": [
@@ -27,6 +45,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-outland": [
@@ -34,6 +58,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-repeater-hpr": [
@@ -41,6 +71,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-stryder-m1t": [
@@ -48,6 +84,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-twin-tap-hbr": [
@@ -55,6 +97,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-v66-lookout": [
@@ -62,6 +110,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-v85-circuit-breaker": [
@@ -69,6 +123,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-br33-volley-rifle": [
@@ -77,6 +137,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "weapon-longshot": [
@@ -85,6 +151,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "weapon-v00-zeus-rg": [
@@ -93,6 +165,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "weapon-impact-h-ar": [
@@ -101,6 +179,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "weapon-misriah-2442": [
@@ -109,6 +193,17 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Perimeter",
+    "tier": "Superior",
+    "note": "Random Folio near Data Wall."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "weapon-v99-channel-rifle": [
@@ -117,6 +212,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "weapon-brrt-smg": [
@@ -124,6 +225,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-bully-smg": [
@@ -131,6 +238,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-d54-battle-pistol": [
@@ -138,6 +251,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-kkv-9sd": [
@@ -145,6 +264,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "weapon-copperhead-rf": [
@@ -153,6 +278,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "weapon-wstr-combat-shotgun": [
@@ -161,6 +292,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "chip-alarmist": [
@@ -579,6 +716,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-sniper-optic-mods-accu-sight-optic": [
@@ -598,6 +753,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-clear-eyed-lens": [
@@ -617,6 +790,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-optic-mods-cold-vigilance-scope": [
@@ -636,6 +827,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-optic-mods-far-reach-optic": [
@@ -655,6 +864,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-optic-mods-hi-zoom-optic": [
@@ -674,6 +901,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-optic-mods-midsight-optic": [
@@ -693,6 +938,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-sniper-optic-mods-neuro-optic-lens": [
@@ -712,6 +975,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-optic-1-4x-i": [
@@ -719,6 +1000,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-cqc-optic-mods-oracle-lens": [
@@ -738,6 +1025,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-optic-mods-rangefinder-lens": [
@@ -757,6 +1062,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-optic-mods-rangefinder-optic": [
@@ -776,6 +1099,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-rangefinder-optic-1-3x-i": [
@@ -783,6 +1124,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-ar-optic-mods-twinscope-optic": [
@@ -802,6 +1149,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-optic-mods-vigilant-lens": [
@@ -821,6 +1186,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-darksight-holo": [
@@ -835,6 +1218,18 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-optic-mods-darksight-lens": [
@@ -849,6 +1244,18 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-optic-mods-darksight-optic": [
@@ -863,6 +1270,18 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-optic-mods-darksight-scope": [
@@ -877,6 +1296,18 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-sniper-optic-mods-darksight-surveyor": [
@@ -891,6 +1322,18 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-sniper-optic-mods-long-scope-ii": [
@@ -899,6 +1342,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-lmg-optic-mods-optic-1-4x-ii": [
@@ -907,6 +1356,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-lmg-optic-mods-rangefinder-optic-1-3x-ii": [
@@ -915,6 +1370,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-cqc-optic-mods-duelist-lens": [
@@ -923,6 +1384,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-sniper-optic-mods-long-scope-iii": [
@@ -931,6 +1398,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-optic-1-4x-iii": [
@@ -939,6 +1412,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-optic-mods-rangefinder-optic-1-3x-iii": [
@@ -947,6 +1426,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-optic-mods-shortwave-scout-optic": [
@@ -955,6 +1440,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-optic-mods-thermal-optic": [
@@ -963,6 +1454,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-cell-mods-air-cooled-chamber": [
@@ -982,6 +1479,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-belt-fed-mag-mods-balanced-belt": [
@@ -1001,6 +1516,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-balanced-mag": [
@@ -1020,6 +1553,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mag-mods-balanced-payload": [
@@ -1039,6 +1590,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-bfm": [
@@ -1058,6 +1627,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-belt-fed-mag-mods-cloudfeather-belt": [
@@ -1077,6 +1664,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-array-mods-cloudfeather-chamber": [
@@ -1096,6 +1701,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-mag-mods-combat-mag": [
@@ -1115,6 +1738,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-compartmental-mag-i": [
@@ -1122,6 +1763,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-volt-cell-mods-compression-chamber": [
@@ -1141,6 +1788,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-mag-mods-drum-mag": [
@@ -1160,6 +1825,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-mag-mods-drum-mag-vector-rounds": [
@@ -1179,6 +1862,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-extra-mag-i": [
@@ -1186,6 +1887,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-shotgun-mag-mods-fastload-mag-i": [
@@ -1193,6 +1900,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-precision-mag-mods-feather-mag": [
@@ -1212,6 +1925,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-array-mods-hi-cap-chamber": [
@@ -1231,6 +1962,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-hi-cap-cylinder": [
@@ -1250,6 +1999,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-cell-mods-hi-cap-heat-sink": [
@@ -1269,6 +2036,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-mag-mods-hi-cap-mag": [
@@ -1288,6 +2073,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-hi-speed-mag": [
@@ -1307,6 +2110,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mag-mods-hi-velocity-payload": [
@@ -1326,6 +2147,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-mag-mods-hollow-case-rounds": [
@@ -1345,6 +2184,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-belt-fed-mag-mods-mega-belt": [
@@ -1364,6 +2221,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mag-mods-mega-drive": [
@@ -1383,6 +2258,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-array-mods-null-grav-chamber": [
@@ -1402,6 +2295,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-range-cylinder": [
@@ -1421,6 +2332,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-mag-mods-reloader-mag": [
@@ -1440,6 +2369,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-slick-mag-i": [
@@ -1447,6 +2394,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers; higher chance at weapon lockers and tool cabinets."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "mod-cqc-mag-mods-speed-cylinder": [
@@ -1466,6 +2419,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-stability-cylinder": [
@@ -1485,6 +2456,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-mag-mods-stabilizing-mag": [
@@ -1504,6 +2493,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-mag-mods-steady-mag": [
@@ -1523,6 +2530,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-mag-mods-steady-rounds": [
@@ -1542,6 +2567,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-cell-mods-tapered-heat-sink": [
@@ -1561,6 +2604,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-belt-fed-mag-mods-turbo-belt": [
@@ -1580,6 +2641,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-array-mods-turbo-chamber": [
@@ -1599,6 +2678,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mag-mods-turbo-drive": [
@@ -1618,6 +2715,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-compartmental-mag-ii": [
@@ -1626,6 +2741,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-shotgun-mag-mods-extra-mag-ii": [
@@ -1634,6 +2755,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-shotgun-mag-mods-fastload-mag-ii": [
@@ -1642,6 +2769,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-shotgun-mag-mods-slick-mag-ii": [
@@ -1650,6 +2783,12 @@
     "event": "Pinwheel",
     "tier": "Deluxe",
     "note": "Red Room strongboxes and high-end strongboxes at Pinwheel."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "mod-shotgun-mag-mods-compartmental-mag-iii": [
@@ -1658,6 +2797,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-extra-mag-iii": [
@@ -1666,6 +2811,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-fastload-mag-iii": [
@@ -1674,6 +2825,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-mag-mods-slick-mag-iii": [
@@ -1682,6 +2839,12 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ion-dampener-mods-accu-point-barrel": [
@@ -1701,6 +2864,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-dampener-mods-accu-point-dampener": [
@@ -1720,6 +2901,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-dampener-mods-hi-focus-dampener": [
@@ -1739,6 +2938,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-dampener-mods-hipshot-dampener": [
@@ -1758,6 +2975,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-barrel-mods-ironhold-barrel": [
@@ -1777,6 +3012,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-underbarrel-mods-ironhold-choke": [
@@ -1796,6 +3049,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-underbarrel-mods-long-range-barrel": [
@@ -1815,6 +3086,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-barrel-mods-nano-suppressor": [
@@ -1834,6 +3123,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-underbarrel-mods-pinpoint-barrel": [
@@ -1853,6 +3160,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-barrel-mods-precision-barrel": [
@@ -1872,6 +3197,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-underbarrel-mods-precision-choke": [
@@ -1891,6 +3234,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ion-dampener-mods-quickfire-barrel": [
@@ -1910,6 +3271,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ion-dampener-mods-rocksteady-barrel": [
@@ -1929,6 +3308,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ion-dampener-mods-stabilizing-barrel": [
@@ -1948,6 +3345,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-volt-dampener-mods-suppression-dampener": [
@@ -1967,6 +3382,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-barrel-mods-weighted-barrel": [
@@ -1986,6 +3419,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-grip-mods-combat-grip": [
@@ -2005,6 +3456,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-grip-mods-guarded-grip": [
@@ -2024,6 +3493,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-grip-mods-hipshot-grip": [
@@ -2043,6 +3530,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-grip-mods-quickdraw-grip": [
@@ -2062,6 +3567,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-shotgun-grip-mods-snapshot-grip": [
@@ -2081,6 +3604,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-grip-mods-speed-scout-grip": [
@@ -2100,6 +3641,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-grip-mods-sturdy-brace-grip": [
@@ -2119,6 +3678,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-ar-grip-mods-vigilant-grip": [
@@ -2138,6 +3715,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-shield-mods-balanced-shield": [
@@ -2157,6 +3752,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-stock-mods-cantilever-stock": [
@@ -2176,6 +3789,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-shield-mods-control-shield": [
@@ -2195,6 +3826,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-shield-mods-duelist-shield": [
@@ -2214,6 +3863,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-barrel-mods-farshot-barrel": [
@@ -2233,6 +3900,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-lmg-shield-mods-foundation-shield": [
@@ -2252,6 +3937,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-barrel-mods-impulse-brake": [
@@ -2271,6 +3974,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mods-null-grav-generator": [
@@ -2290,6 +4011,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-stock-mods-rigidbody-stock": [
@@ -2309,6 +4048,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mods-stabilizing-generator": [
@@ -2328,6 +4085,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-barrel-mods-steady-barrel": [
@@ -2347,6 +4122,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-precision-barrel-mods-tru-shot-barrel": [
@@ -2366,6 +4159,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mods-tuned-generator": [
@@ -2385,6 +4196,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-generator-mods-turbo-generator": [
@@ -2404,6 +4233,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "mod-cqc-stock-mods-versatile-stock": [
@@ -2423,6 +4270,24 @@
     "event": "Pinwheel",
     "tier": "Superior",
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Traxus Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "consumable-panacea-kit": [
@@ -2431,6 +4296,12 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "consumable-self-revive": [
@@ -2439,6 +4310,12 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "consumable-cardio-kick": [
@@ -2447,6 +4324,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "consumable-energy-amp": [
@@ -2455,6 +4338,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "consumable-advanced-patch-kit": [
@@ -2463,6 +4352,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "consumable-advanced-shield-charge": [
@@ -2471,6 +4366,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "consumable-advanced-os-debug": [
@@ -2478,6 +4379,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "consumable-advanced-mechanics-kit": [
@@ -2485,6 +4397,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "consumable-signal-jammer": [
@@ -2492,6 +4415,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "consumable-anti-virus-pack": [
@@ -2499,6 +4433,320 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "NuCaloric Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-flechette-grenade": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-frag-grenade": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-hack-grenade": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-heat-grenade": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-throwing-knife": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-vector-grenade": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-chem-grenade": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-emp-grenade": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-enhanced-ammo-crate": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-frost-mine": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-medical-crate": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-proximity-sensor": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-trap-pack": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-advanced-ammo-crate": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-advanced-medical-crate": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   }
+  ],
+  "equipment-bubble-shield": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
+   }
+  ],
+  "equipment-superior-medical-crate": [
+   {
+    "map": "Any Map",
+    "event": "MIDA Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
+   }
+  ],
+  "key-dire-marsh-bio-research-tank": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-perimeter-data-wall-upper-level": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-outpost-drone-wing": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-outpost-flight-control": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-dire-marsh-maintenance-canal": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-perimeter-overflow-laboratory": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-outpost-processing-basement": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
+   }
+  ],
+  "key-dire-marsh-quarantine-morgue": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Superior",
+    "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
+   },
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior",
+    "note": "Boss loot room."
    }
   ],
   "backpack-8xs-ammo-pack": [
@@ -2506,6 +4754,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "backpack-8xs-med-pack": [
@@ -2513,6 +4772,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "backpack-8xs-sneak-pack": [
@@ -2520,6 +4790,17 @@
     "map": "Perimeter",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "backpack-16xs-ammo-pack": [
@@ -2528,6 +4809,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "backpack-16xs-base-pack": [
@@ -2536,6 +4823,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "backpack-16xs-med-pack": [
@@ -2544,6 +4837,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "backpack-16xs-sneak-pack": [
@@ -2552,6 +4851,12 @@
     "event": "Tick Queen",
     "tier": "Deluxe",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "backpack-24xs-ammo-pack-2": [
@@ -2560,6 +4865,12 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "backpack-24xs-base-pack": [
@@ -2568,6 +4879,12 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "backpack-24xs-med-pack-2": [
@@ -2576,6 +4893,12 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "backpack-24xs-sneak-pack-2": [
@@ -2584,6 +4907,19 @@
     "event": "Tick Queen",
     "tier": "Superior",
     "note": "Tick Queen room only."
+   },
+   {
+    "map": "Any Map",
+    "event": "CyberAcme Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
+   }
+  ],
+  "shield-reinforced-shields-v1": [
+   {
+    "map": "Any Map",
+    "tier": "Enhanced",
+    "note": "Tool carts on all maps (expedition and extraction)."
    }
   ],
   "shield-protector-v2": [
@@ -2592,6 +4928,13 @@
     "event": "Upper Complex Challenge",
     "tier": "Deluxe",
     "note": "Almost guaranteed from one of the strongboxes at challenge end."
+   }
+  ],
+  "shield-protector-v3": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Superior"
    }
   ],
   "implant-head-energy-reservoir": [
@@ -2609,6 +4952,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-neural-stabilizer": [
@@ -2626,6 +4987,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-ordnance-report": [
@@ -2643,6 +5022,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-pinata": [
@@ -2660,6 +5057,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-tox-injectors": [
@@ -2677,6 +5092,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-volt-resistance": [
@@ -2694,6 +5127,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-bedside-manner": [
@@ -2701,6 +5152,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-head-checkmate": [
@@ -2713,6 +5170,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-covert-recovery": [
@@ -2730,6 +5199,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-emergency-intel": [
@@ -2737,6 +5224,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-head-group-therapy": [
@@ -2744,6 +5237,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-head-immune-response": [
@@ -2761,6 +5260,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-counter-intel": [
@@ -2773,6 +5290,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-efficient-curatives": [
@@ -2785,6 +5314,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-hack-n-slash": [
@@ -2797,6 +5338,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-in-plain-sight": [
@@ -2804,6 +5357,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-head-no-stone-unturned": [
@@ -2811,6 +5370,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-head-targeting-brace": [
@@ -2818,6 +5383,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-head-walk-it-off": [
@@ -2825,6 +5396,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-head-backdraft": [
@@ -2832,6 +5409,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-dynamo": [
@@ -2839,6 +5422,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-logic-bomb": [
@@ -2846,6 +5435,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-sprint-kit": [
@@ -2853,6 +5448,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-head-thick-skull": [
@@ -2860,6 +5461,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-back-in-action": [
@@ -2877,6 +5484,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-ballistic-resistance": [
@@ -2894,6 +5519,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-herd-immunity": [
@@ -2911,6 +5554,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-petty-theft": [
@@ -2928,6 +5589,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-splash-guard": [
@@ -2945,6 +5624,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-cold-cuts": [
@@ -2952,6 +5649,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-crowd-control": [
@@ -2959,6 +5662,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-dr-killjoy": [
@@ -2966,6 +5675,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-edge-runner": [
@@ -2983,6 +5698,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-enzyme-suppressants": [
@@ -3000,6 +5733,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-escape-artist": [
@@ -3017,6 +5768,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-fight-club": [
@@ -3034,6 +5803,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-freeloader": [
@@ -3041,6 +5828,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-sympathetic-reflex": [
@@ -3048,6 +5841,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-amped-up": [
@@ -3055,6 +5854,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-impact-ping": [
@@ -3067,6 +5872,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-snapshot-rifling": [
@@ -3074,6 +5891,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-torso-autonomous-emergency-kit": [
@@ -3081,6 +5904,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-chain-reaction": [
@@ -3088,6 +5917,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-going-dark": [
@@ -3095,6 +5930,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-helping-hands": [
@@ -3102,6 +5943,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-inoculation-kit": [
@@ -3109,6 +5956,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-nimble-fingers": [
@@ -3116,6 +5969,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-spectre-protocol": [
@@ -3123,6 +5982,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-torso-triage-cloak": [
@@ -3130,6 +5995,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-adrenal-converter": [
@@ -3147,6 +6018,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-balancing-act": [
@@ -3164,6 +6053,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-duck-and-cover": [
@@ -3181,6 +6088,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-explosive-and-melee-resistance": [
@@ -3198,6 +6123,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-divebomb": [
@@ -3215,6 +6158,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-evasive-maneuvers": [
@@ -3232,6 +6193,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-finish-the-job": [
@@ -3239,6 +6218,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-leg-parting-gift": [
@@ -3256,6 +6241,30 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Enhanced",
+    "note": "Tool cart."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-risk-reward": [
@@ -3263,6 +6272,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "implant-leg-second-wind": [
@@ -3280,6 +6295,24 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-frenzy-matrix": [
@@ -3292,6 +6325,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-heat-siphon": [
@@ -3299,6 +6344,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-leg-lucky-looter": [
@@ -3311,6 +6362,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-overdrive": [
@@ -3323,6 +6386,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-stealth-servos": [
@@ -3330,6 +6405,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "implant-leg-the-first-law": [
@@ -3342,6 +6423,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-thermal-sinks": [
@@ -3354,6 +6447,18 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-bionic-legs": [
@@ -3361,6 +6466,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-carnage-cartridge": [
@@ -3368,6 +6479,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-reactive-holster": [
@@ -3375,6 +6492,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-solid-stance": [
@@ -3382,6 +6505,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "implant-leg-trailblazer-kit": [
@@ -3389,6 +6518,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Arachne Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-destroyer-bombardier": [
@@ -3396,6 +6531,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-destroyer-heavy-ordnance": [
@@ -3403,6 +6544,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-destroyer-ankle-breaker": [
@@ -3410,6 +6557,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-destroyer-lock-n-load": [
@@ -3417,6 +6570,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-destroyer-myrmidon": [
@@ -3424,6 +6583,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-destroyer-bullrush": [
@@ -3431,6 +6596,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-destroyer-intake-vents": [
@@ -3438,6 +6609,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-recon-bad-cop": [
@@ -3445,6 +6622,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-recon-eye-in-the-sky": [
@@ -3452,6 +6635,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-recon-hunter-killer": [
@@ -3459,6 +6648,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-recon-on-the-trail": [
@@ -3466,6 +6661,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-recon-predator": [
@@ -3473,6 +6674,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-recon-cluster-payload": [
@@ -3480,6 +6687,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-recon-echo-chamber": [
@@ -3487,6 +6700,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-vandal-low-profile": [
@@ -3494,6 +6713,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-vandal-out-of-dodge": [
@@ -3501,6 +6726,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-vandal-blast-off": [
@@ -3508,6 +6739,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-vandal-cut-to-the-chase": [
@@ -3515,6 +6752,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-vandal-mechanized-holsters": [
@@ -3522,6 +6765,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-vandal-adrenal-core": [
@@ -3529,6 +6778,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-vandal-high-octane-propellant": [
@@ -3536,6 +6791,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-triage-high-voltage": [
@@ -3543,6 +6804,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-triage-ounce-of-prevention": [
@@ -3550,6 +6817,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-triage-electron-recapture-sinks": [
@@ -3557,6 +6830,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-triage-friendly-face": [
@@ -3564,6 +6843,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-triage-hypocritic-oath": [
@@ -3571,6 +6856,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-triage-med-drone-overcharge": [
@@ -3578,6 +6869,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-triage-no-good-deed": [
@@ -3585,6 +6882,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-assassin-ghost-protocol": [
@@ -3592,6 +6895,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-assassin-prowl-kit": [
@@ -3599,6 +6908,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-assassin-flexweave-casing": [
@@ -3606,6 +6921,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-assassin-patience": [
@@ -3613,6 +6934,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-assassin-safe-landings": [
@@ -3620,6 +6947,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-assassin-ambush": [
@@ -3627,6 +6960,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-assassin-guerrilla": [
@@ -3634,6 +6973,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-thief-boutique": [
@@ -3641,6 +6986,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-thief-greed-is-good": [
@@ -3648,6 +6999,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-thief-hit-and-run": [
@@ -3655,6 +7012,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-thief-keen-eye": [
@@ -3662,6 +7025,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-thief-premium-package": [
@@ -3669,6 +7038,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-thief-case-the-joint": [
@@ -3676,6 +7051,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-thief-hideout": [
@@ -3683,6 +7064,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-sentinel-hurt-locker": [
@@ -3690,6 +7077,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-sentinel-reversal": [
@@ -3697,6 +7090,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-sentinel-active-recon": [
@@ -3704,6 +7103,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-sentinel-safe-space": [
@@ -3711,6 +7116,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-sentinel-wellness-beacon": [
@@ -3718,6 +7129,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-sentinel-bandolier": [
@@ -3725,6 +7142,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-sentinel-explosives-expert": [
@@ -3732,6 +7155,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-bishop-exhaust-control": [
@@ -3739,6 +7168,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-bishop-security-exploit": [
@@ -3746,6 +7181,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-bishop-airborne-assault": [
@@ -3753,6 +7194,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-bishop-data-miner": [
@@ -3760,6 +7207,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Deluxe",
+    "note": "Standard contract reward from VIP 10+; small chance to drop one tier higher."
    }
   ],
   "core-bishop-vanishing-act": [
@@ -3767,6 +7220,12 @@
     "map": "Any Map",
     "tier": "Enhanced",
     "note": "Various containers."
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Enhanced",
+    "note": "Standard contract reward from rank 20+; small chance to drop one tier higher."
    }
   ],
   "core-bishop-complex-geometry": [
@@ -3774,6 +7233,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ],
   "core-bishop-downforce": [
@@ -3781,6 +7246,12 @@
     "map": "Night Dire March",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
+   },
+   {
+    "map": "Any Map",
+    "event": "Sekiguchi Contracts",
+    "tier": "Superior",
+    "note": "Rare one-tier upgrade from a Deluxe contract reward."
    }
   ]
  }

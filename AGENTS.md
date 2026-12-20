@@ -46,7 +46,7 @@ names, or secrets in repository files or commits.
 
 ```sh
 cargo run                 # desktop dev build
-cargo test                # model/data tests (12 active + 1 ignored memory test)
+cargo test                # model/data/i18n tests (16 active + 1 ignored memory test)
 cargo build --release     # desktop release binary
 ```
 
@@ -94,6 +94,10 @@ cargo run -- --search optic
 src/main.rs          Desktop entrypoint: CLI parsing, window bootstrap, fonts
 src/lib.rs           Shared library root (desktop + wasm) and test allocator
 src/ui.rs            Palette, font names/loading, theme, rarity + badge helpers
+src/i18n.rs          Fluent loader, locale enum, data label/item translation helpers, bilingual search haystacks
+locales/en/app.ftl   English UI copy
+locales/ru/app.ftl   Russian UI copy
+locales/ru/data.ftl  Russian item/section/rarity/spawn/salvage overlays
 src/app/mod.rs       AppView struct, state mutations, persistence, Render impl
 src/app/layout.rs    Top bar, header/search box, footer
 src/app/sidebar.rs   Category nav, Tracked for Search list, Track button
@@ -106,13 +110,14 @@ src/model/item.rs    Item/DataFile, ijson loader, categories, search/fold
 src/model/unlock.rs  Per-tier unlock keys, toggle logic, stats
 src/model/prices.rs  Credits/salvage price rules, formatting, salvage names
 src/model/spawns.rs  Spawn types + spawns.json parser
+src/model/stats.rs   Mod/implant stat types + stats.json parser + per-rarity rows
 src/model/state.rs   TrackerState load/save (desktop JSON / web localStorage)
 src/model/tests.rs   Data/model regression tests
 src/assets.rs        Web AssetSource (embedded images + kit icons)
 src/web.rs           wasm-bindgen `run()` entrypoint
 build.rs             Generates embedded asset table for wasm builds
 web/                 Static web shell, build scripts, web README
-data/                items.json, spawns.json, provenance README, source .ods
+data/                items.json, spawns.json, stats.json, provenance README, source .ods
 assets/              item/weapon images, salvage price icons, fonts, patterns
 docs/screenshots/    UI captures
 ```
@@ -250,11 +255,12 @@ Sorting rules:
   `web/favicon.svg`, `web/favicon.ico` and `web/favicon.png`; the topbar uses
   the fill SVG via `ICON_APP` in `src/ui.rs`. Do not use an official Marathon
   or Bungie logo.
-- Fonts are bundled via `include_bytes!` in `src/ui.rs` (`Belgiano Serif`,
-  `Bounded`, `Iosevka Extended`, `UAV OSD Sans Mono`). They are single-weight
-  faces: avoid `FontWeight::BOLD` on `FONT_LABEL` (synthetic bold gives uneven
-  strokes). On web, fontdb registers the Iosevka typographic family as
-  `Iosevka`; `FONT_BODY` is `cfg`-selected for that reason.
+- Fonts are bundled via `include_bytes!` in `src/ui.rs` and must cover Latin
+  and Cyrillic (all four original Latin-only faces were replaced). The current
+  provisional OFL set is `Playfair Display` (display), `Unbounded` (label),
+  `JetBrains Mono` (body) and `Play` (numbers), with license texts in
+  `assets/fonts/OFL-*.txt`; static single-weight faces are used, so avoid
+  `FontWeight::BOLD` on `FONT_LABEL` (synthetic bold gives uneven strokes).
 
 ---
 
@@ -285,6 +291,10 @@ Sorting rules:
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
+- Sidebar `HIDE MISSING` toggle filters the item grid to default items and items
+  with at least one unlocked schema tier (`visible_with_hide_missing` in
+  `src/ui.rs`, `AppView::hide_missing`, not persisted). Group headers keep
+  full-section stats; empty filtered views show dedicated empty states.
 - The item grid is row-virtualized in `src/app/content.rs`: only rows within
   the viewport plus `VIRTUAL_OVERSCAN` are built; offscreen rows are height
   placeholders. Card sizes, gaps, group header height, group bottom margin and
@@ -303,7 +313,18 @@ Sorting rules:
 - Search is accent/case-insensitive (`fold()`), cross-category, grouped as
   `CATEGORY / SECTION`; results ignore empty query.
 - Use `Tooltip::new(...)` from `gpui_kit::component::tooltip` for hover hints
-  (salvage/credits price icons use full salvage names).
+  (salvage/credits price icons use full salvage names; localize through `Locale`).
+- Translations are Fluent (`fluent-templates` static loader). UI copy lives in
+  `locales/{en,ru}/app.ftl`; Russian data overlays live in
+  `locales/ru/data.ftl` keyed by stable slugs/ids. Render through
+  `Locale::t` / `t_args` / data helpers; never localize IDs used for logic,
+  pricing, grouping or tests. The topbar EN/RU toggle persists `language` in
+  `TrackerState` (desktop `state.json` + web `localStorage`) and re-renders via
+  `cx.notify()`.
+- Search must stay language-independent: each item's haystack includes English
+  and Russian names/labels/types/sections/rarities, and `fold()` lowercases
+  Unicode (including Cyrillic and `ё` -> `е`) so queries work regardless of
+  active UI language or case.
 - Keep code in the split modules: new screen areas belong in `src/app/`,
   domain logic in `src/model/`, shared visual helpers in `src/ui.rs`. Avoid
   adding UI logic back into `main.rs`.

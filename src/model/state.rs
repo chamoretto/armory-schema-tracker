@@ -1,3 +1,4 @@
+use crate::i18n::Locale;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 #[cfg(not(target_family = "wasm"))]
@@ -13,6 +14,8 @@ pub struct TrackerState {
     /// order they were added.
     #[serde(default)]
     pub tracked: Vec<String>,
+    #[serde(default)]
+    pub language: Locale,
 }
 
 /// Adds an item to the tracked-for-search list, or removes it if already there.

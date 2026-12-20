@@ -24,24 +24,30 @@ impl super::AppView {
             tier_labels.push(item.rarity.as_str());
         }
         let primary = primary_rarity(item).to_string();
+        let primary_label = self.locale.rarity(&primary);
         let rcolor = rarity_color(&primary);
-        let description = item.description.trim().to_string();
+        let display_name = self.locale.item_name(item);
+        let display_description = self.locale.item_description(item);
+        let display_type = self.locale.item_type(item);
+        let display_section = self.locale.section(item.section.as_str());
+        let display_kind = self.locale.kind(item.kind.as_str());
+        let description = display_description.trim().to_string();
         let fallback_description = if item.schema_indexed {
-            "No field description is indexed for this item yet."
+            self.t("detail-fallback-indexed")
         } else {
-            "Not listed in the rhea.sarl schema index yet. You can still track this item manually — click the card whenever you confirm the unlock in-game."
+            self.t("detail-fallback-not-indexed")
         };
         let desc_text = if description.is_empty() {
-            fallback_description.to_string()
+            fallback_description
         } else {
             description
         };
         let type_line = if item.type_text.trim().is_empty() {
-            format!("{}  ·  {}", item.section, item.kind.to_uppercase())
+            format!("{}  ·  {}", display_section, display_kind.to_uppercase())
         } else if item.section == item.type_text.to_uppercase() {
-            item.type_text.to_uppercase()
+            display_type.to_uppercase()
         } else {
-            format!("{}  ·  {}", item.type_text.to_uppercase(), item.section)
+            format!("{}  ·  {}", display_type.to_uppercase(), display_section)
         };
 
         // Preview card.
@@ -147,7 +153,7 @@ impl super::AppView {
                         .text_size(px(9.))
                         .line_height(px(11.))
                         .text_color(rcolor)
-                        .child(primary.to_uppercase()),
+                        .child(primary_label.to_uppercase()),
                 ),
         );
         if !is_default {
@@ -170,53 +176,55 @@ impl super::AppView {
         let (status_title, status_copy, status_bg, status_border, status_fg): (String, String, u32, u32, u32) =
             if is_default {
                 (
-                    "AVAILABLE BY DEFAULT".to_string(),
-                    "Always in stock — no schema is required to buy this item.".to_string(),
+                    self.t("detail-status-default-title"),
+                    self.t("detail-status-default-copy"),
                     0x191710,
                     0x514a3a,
                     C_BEIGE,
                 )
             } else if tier_count > 1 && unlocked_tiers == tier_count {
                 (
-                    "ALL SCHEMAS UNLOCKED".to_string(),
-                    format!("All {tier_count} tiers are recorded in your tracker."),
+                    self.t("detail-status-all-unlocked-title"),
+                    self.t_args("detail-status-all-unlocked-copy", vec![("count", tier_count.into())]),
                     0x121a0c,
                     0x3d5a16,
                     C_LIME,
                 )
             } else if tier_count > 1 && unlocked_tiers == 0 {
                 (
-                    "SCHEMA MISSING".to_string(),
-                    "You haven't extracted any tier yet. Use the tier buttons below to mark one unlocked.".to_string(),
+                    self.t("detail-status-missing-title"),
+                    self.t("detail-status-missing-multi-copy"),
                     0x1b1112,
                     0x5c2529,
                     0xff7a7c,
                 )
             } else if tier_count > 1 {
                 (
-                    format!("{unlocked_tiers} / {tier_count} TIERS UNLOCKED"),
-                    "Toggle each tier below as you extract its schema.".to_string(),
+                    self.t_args(
+                        "detail-status-partial-title",
+                        vec![("unlocked", unlocked_tiers.into()), ("count", tier_count.into())],
+                    ),
+                    self.t("detail-status-partial-copy"),
                     0x141712,
                     0x3d4a1c,
                     C_LIME,
                 )
             } else if unlocked {
                 (
-                    "SCHEMA UNLOCKED".to_string(),
-                    "Recorded in your tracker. This item is marked as available in your Armory.".to_string(),
+                    self.t("detail-status-unlocked-title"),
+                    self.t("detail-status-unlocked-copy"),
                     0x121a0c,
                     0x3d5a16,
                     C_LIME,
                 )
             } else {
                 (
-                "SCHEMA MISSING".to_string(),
-                "You haven't extracted this schema yet. Click the X badge on the card or the button below to mark it unlocked."
-                    .to_string(),
-                0x1b1112,
-                0x5c2529,
-                0xff7a7c,
-            )
+                    self.t("detail-status-missing-title"),
+                    self.t("detail-status-missing-single-copy"),
+                    0x1b1112,
+                    0x5c2529,
+                    0xff7a7c,
+                )
             };
         let status_icon = if is_default {
             Icon::default()
@@ -240,7 +248,7 @@ impl super::AppView {
                     .text_size(px(18.))
                     .line_height(px(23.))
                     .text_color(rgb(C_TEXT))
-                    .child(item.name.as_str().to_uppercase()),
+                    .child(display_name.to_uppercase()),
             )
             .child(
                 div()
@@ -306,7 +314,7 @@ impl super::AppView {
                     .font_family(FONT_LABEL)
                     .text_size(px(9.5))
                     .text_color(rgb(C_DIM))
-                    .child("DEFAULT (IN ARMOURY ROTATION)"),
+                    .child(self.t("detail-rotation-notice")),
             );
         }
 
@@ -318,10 +326,11 @@ impl super::AppView {
                     let tier_owned = tier.to_string();
                     let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
                     let rcolor = rarity_color(tier);
+                    let tier_label = self.locale.rarity(tier).to_uppercase();
                     let label = if tier_is_unlocked {
-                        format!("{} — MARK AS MISSING", tier.to_uppercase())
+                        self.t_args("detail-mark-missing-tier", vec![("tier", tier_label.into())])
                     } else {
-                        format!("{} — MARK AS UNLOCKED", tier.to_uppercase())
+                        self.t_args("detail-mark-unlocked-tier", vec![("tier", tier_label.into())])
                     };
                     let icon = if tier_is_unlocked {
                         IconName::Close
@@ -355,7 +364,7 @@ impl super::AppView {
                     buttons = buttons.child(
                         button
                             .font_family(FONT_LABEL)
-                            .text_size(px(10.))
+                            .text_size(px(9.2))
                             .child(Icon::new(icon).size(px(14.)).text_color(if tier_is_unlocked {
                                 rgb(C_TEXT)
                             } else {
@@ -372,9 +381,9 @@ impl super::AppView {
             } else {
                 let id = item.id.clone();
                 let label = if unlocked {
-                    "MARK AS MISSING"
+                    self.t("detail-mark-missing")
                 } else {
-                    "MARK AS UNLOCKED"
+                    self.t("detail-mark-unlocked")
                 };
                 let icon = if unlocked { IconName::Close } else { IconName::Check };
                 let mut button = div()
@@ -435,7 +444,7 @@ impl super::AppView {
                     .font_family(FONT_LABEL)
                     .text_size(px(9.5))
                     .text_color(rgb(C_BEIGE))
-                    .child("NO SCHEMA REQUIRED"),
+                    .child(self.t("detail-no-schema-required")),
             );
         }
 
@@ -447,7 +456,7 @@ impl super::AppView {
                 .text_size(px(10.))
                 .line_height(px(14.))
                 .text_color(rgb(C_DIM))
-                .child("DESCRIPTION"),
+                .child(self.t("detail-description")),
         );
         view = view.child(
             div()
@@ -460,24 +469,99 @@ impl super::AppView {
                 .child(desc_text),
         );
 
+        // Numeric stats for weapon mods, chips, and implants (data/stats.json).
+        if let Some(tiers) = self.stats.get(item.id.as_str()) {
+            let rows = stat_rows(tiers);
+            if !rows.is_empty() {
+                view = view.child(
+                    div()
+                        .mt(px(15.))
+                        .font_family(FONT_LABEL)
+                        .text_size(px(10.))
+                        .line_height(px(14.))
+                        .text_color(rgb(C_DIM))
+                        .child(self.t("detail-stats")),
+                );
+                let mut panel = div()
+                    .mt(px(7.))
+                    .w_full()
+                    .px(px(8.))
+                    .py(px(8.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x24272d))
+                    .bg(rgb(0x111317))
+                    .flex()
+                    .flex_col()
+                    .gap(px(6.));
+                for row in rows {
+                    let mut values = div().flex().items_center().gap(px(3.));
+                    for (index, (tier, value)) in row.values.iter().enumerate() {
+                        if index > 0 {
+                            values = values.child(
+                                div()
+                                    .font_family(FONT_NUM)
+                                    .text_size(px(10.5))
+                                    .text_color(rgb(C_DIM))
+                                    .child("/"),
+                            );
+                        }
+                        let text = if *value > 0 {
+                            format!("+{value}")
+                        } else {
+                            value.to_string()
+                        };
+                        values = values.child(
+                            div()
+                                .font_family(FONT_NUM)
+                                .text_size(px(12.))
+                                .line_height(px(16.))
+                                .text_color(rarity_color(tier.as_str()))
+                                .child(text),
+                        );
+                    }
+                    panel = panel.child(
+                        div()
+                            .w_full()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .gap(px(8.))
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .font_family(FONT_BODY)
+                                    .text_size(px(11.))
+                                    .line_height(px(15.))
+                                    .text_color(rgb(0xc4c7cd))
+                                    .child(self.locale.stat(row.name.as_str())),
+                            )
+                            .child(values),
+                    );
+                }
+                view = view.child(panel);
+            }
+        }
+
         // Schema tiers with Armory prices.
         let tiers_heading = if is_default && !has_indexed_tiers {
-            "NO SCHEMA VARIANTS INDEXED"
+            self.t("detail-tiers-none-default")
         } else if is_default {
-            "SCHEMA VARIANTS INDEXED"
+            self.t("detail-tiers-indexed-default")
         } else if !has_indexed_tiers {
-            "SCHEMA NOT INDEXED"
+            self.t("detail-tiers-not-indexed")
         } else {
-            "SCHEMA TIERS"
+            self.t("detail-tiers-heading")
         };
         let tiers_copy = if is_default && !has_indexed_tiers {
-            "No higher-tier versions are indexed for this item. The default stock is always available without a schema."
+            self.t("detail-tiers-copy-none-default")
         } else if is_default {
-            "The base item is always available. Higher-tier versions can still appear as schemas, but they don't gate the default stock."
+            self.t("detail-tiers-copy-indexed-default")
         } else if !has_indexed_tiers {
-            "This item isn't in the rhea.sarl schema index yet. It stays trackable manually."
+            self.t("detail-tiers-copy-not-indexed")
         } else {
-            "Extract any listed tier to unlock this item in the Armory. Tracking is kept per tier."
+            self.t("detail-tiers-copy-indexed")
         };
         view = view.child(
             div()
@@ -510,17 +594,20 @@ impl super::AppView {
                                             .text_color(rgb(C_TEXT))
                                             .child(format_credits(amount)),
                                     )
-                                    .child(
+                                    .child({
+                                        let credits_tooltip = self.t("detail-credits-tooltip");
                                         div()
                                             .id(format!("credit-price-{}-{tier}", item.id))
-                                            .tooltip(|window, cx| Tooltip::new("Credits").build(window, cx))
+                                            .tooltip(move |window, cx| {
+                                                Tooltip::new(credits_tooltip.clone()).build(window, cx)
+                                            })
                                             .child(
                                                 Icon::default()
                                                     .data(CREDIT_ICON)
                                                     .size(px(16.))
                                                     .text_color(rgb(C_TEXT_SOFT)),
-                                            ),
-                                    ),
+                                            )
+                                    }),
                                 Some(Price::Salvage { qty, icon }) => price_row
                                     .child(
                                         div()
@@ -529,11 +616,12 @@ impl super::AppView {
                                             .text_color(rgb(C_TEXT))
                                             .child(qty.to_string()),
                                     )
-                                    .child(
+                                    .child({
+                                        let salvage_tooltip = self.locale.salvage(icon);
                                         div()
                                             .id(format!("salvage-price-{}-{tier}", item.id))
                                             .tooltip(move |window, cx| {
-                                                Tooltip::new(salvage_name(icon)).build(window, cx)
+                                                Tooltip::new(salvage_tooltip.clone()).build(window, cx)
                                             })
                                             .w(px(40.))
                                             .h(px(40.))
@@ -547,8 +635,8 @@ impl super::AppView {
                                                     .size_full()
                                                     .aspect_ratio(1.)
                                                     .object_fit(ObjectFit::Contain),
-                                            ),
-                                    ),
+                                            )
+                                    }),
                                 None => price_row.child(
                                     div()
                                         .font_family(FONT_NUM)
@@ -574,7 +662,7 @@ impl super::AppView {
                                         .text_size(px(9.2))
                                         .line_height(px(12.))
                                         .text_color(c)
-                                        .child(tier.to_uppercase()),
+                                        .child(self.locale.rarity(tier).to_uppercase()),
                                 )
                                 .child(price_row)
                                 .into_any_element()
@@ -594,9 +682,9 @@ impl super::AppView {
         // Possible spawns (maps + events), populated from data/spawns.json.
         let spawns: &[Spawn] = self.spawns.get(item.id.as_str()).map(SmallVec::as_slice).unwrap_or(&[]);
         let spawns_heading = if spawns.is_empty() {
-            "POSSIBLE SPAWNS".to_string()
+            self.t("detail-spawns-heading")
         } else {
-            format!("POSSIBLE SPAWNS  ·  {} {}", spawns.len(), if spawns.len() == 1 { "LOCATION" } else { "LOCATIONS" })
+            self.t_args("detail-spawns-heading-count", vec![("count", spawns.len().into())])
         };
         let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
             div()
@@ -623,7 +711,7 @@ impl super::AppView {
                             .text_size(px(8.6))
                             .line_height(px(12.))
                             .text_color(rgb(C_MUTED))
-                            .child("NO SPAWN DATA YET"),
+                            .child(self.t("detail-no-spawn-data")),
                     )
                     .child(
                         div()
@@ -632,7 +720,7 @@ impl super::AppView {
                             .text_size(px(11.))
                             .line_height(px(16.5))
                             .text_color(rgb(C_DIM))
-                            .child("Map and event reports will appear here once they are added."),
+                            .child(self.t("detail-no-spawn-copy")),
                     ),
             );
         } else {
@@ -649,7 +737,7 @@ impl super::AppView {
                         .text_size(px(8.))
                         .line_height(px(11.))
                         .text_color(rgb(C_LIME))
-                        .child(spawn.map.to_uppercase()),
+                        .child(self.locale.spawn_map(spawn.map.as_str()).to_uppercase()),
                 );
                 if let Some(event) = &spawn.event {
                     chips = chips.child(
@@ -664,7 +752,7 @@ impl super::AppView {
                             .text_size(px(8.))
                             .line_height(px(11.))
                             .text_color(rgb(C_ORANGE))
-                            .child(event.to_uppercase()),
+                            .child(self.locale.spawn_event(event.as_str()).to_uppercase()),
                     );
                 }
                 if let Some(tier) = &spawn.tier {
@@ -681,7 +769,7 @@ impl super::AppView {
                             .text_size(px(8.))
                             .line_height(px(11.))
                             .text_color(color)
-                            .child(tier.to_uppercase()),
+                            .child(self.locale.rarity(tier.as_str()).to_uppercase()),
                     );
                 }
                 let mut row = div()
@@ -703,7 +791,7 @@ impl super::AppView {
                             .text_size(px(10.5))
                             .line_height(px(15.5))
                             .text_color(rgb(C_MUTED))
-                            .child(note.to_string()),
+                            .child(self.locale.spawn_note(note.as_str())),
                     );
                 }
                 row.into_any_element()

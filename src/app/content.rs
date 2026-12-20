@@ -65,20 +65,28 @@ fn plan_rows(tiles: Vec<Tile>, width: f32, gap: f32) -> PlannedSection {
     PlannedSection { rows, gap }
 }
 
+struct VisibleGroup {
+    section: String,
+    category: Option<Category>,
+    indices: Vec<usize>,
+    all_indices: Vec<usize>,
+}
+
 impl super::AppView {
-    pub(super) fn group_header(&self, label: &str, indices: &[usize]) -> AnyElement {
+    pub(super) fn group_header(&self, section: &str, label: &str, indices: &[usize]) -> AnyElement {
         let stats = stats_for(indices.iter().map(|&i| &self.items[i]), &self.unlocked);
-        let count_text = if label == "STANDARD IMPLANTS" && indices.is_empty() {
-            "IN ARMOURY ROTATION".to_string()
+        let count_text = if section == "STANDARD IMPLANTS" && indices.is_empty() {
+            self.t("group-in-rotation")
         } else if stats.trackable == 0 {
-            format!("{} ITEMS · ALL DEFAULT", stats.total)
+            self.t_args("group-all-default", vec![("count", stats.total.into())])
         } else {
-            format!(
-                "{} / {} UNLOCKED · {} {}",
-                stats.unlocked,
-                stats.trackable,
-                stats.total,
-                if stats.total == 1 { "ITEM" } else { "ITEMS" }
+            self.t_args(
+                "group-unlocked-meta",
+                vec![
+                    ("unlocked", stats.unlocked.into()),
+                    ("trackable", stats.trackable.into()),
+                    ("total", stats.total.into()),
+                ],
             )
         };
         div()
@@ -102,68 +110,110 @@ impl super::AppView {
 
     pub(super) fn render_content(&self, window: &Window, cx: &mut Context<Self>) -> AnyElement {
         let searching = self.searching();
-        let results = if searching {
-            filter_items(&self.items, &self.query)
+        let all_results = if searching {
+            filter_haystacks(&self.search_haystacks, &self.query)
+        } else {
+            Vec::new()
+        };
+        let results: Vec<usize> = if searching {
+            all_results
+                .iter()
+                .copied()
+                .filter(|&index| self.item_visible(&self.items[index]))
+                .collect()
         } else {
             Vec::new()
         };
         let active_category = self.active_category;
 
         // Group visible items by section while preserving dataset order.
-        let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
-        let visible: Vec<usize> = if searching {
-            results.clone()
+        let mut groups: Vec<VisibleGroup> = Vec::new();
+        let source: Vec<(usize, bool)> = if searching {
+            all_results
+                .iter()
+                .map(|&index| (index, self.item_visible(&self.items[index])))
+                .collect()
         } else {
             self.items
                 .iter()
                 .enumerate()
                 .filter(|(_, item)| category_of(item) == active_category)
-                .map(|(index, _)| index)
+                .map(|(index, item)| (index, self.item_visible(item)))
                 .collect()
         };
-        for index in &visible {
-            let item = &self.items[*index];
-            let label = if searching {
-                format!("{}  /  {}", category_of(item).label(), item.section)
-            } else {
-                item.section.to_string()
+        for &(index, visible) in &source {
+            let item = &self.items[index];
+            let section = item.section.to_string();
+            let category = searching.then(|| category_of(item));
+            let group = match groups.last_mut() {
+                Some(group) if group.section == section && group.category == category => group,
+                _ => {
+                    groups.push(VisibleGroup {
+                        section,
+                        category,
+                        indices: Vec::new(),
+                        all_indices: Vec::new(),
+                    });
+                    groups.last_mut().expect("group was just pushed")
+                },
             };
-            match groups.last_mut() {
-                Some((last_label, indices)) if *last_label == label => indices.push(*index),
-                _ => groups.push((label, vec![*index])),
+            group.all_indices.push(index);
+            if visible {
+                group.indices.push(index);
             }
         }
+        if self.hide_missing {
+            groups.retain(|group| !group.indices.is_empty());
+        }
 
-        if !searching && active_category == Category::Implants {
+        if !searching && active_category == Category::Implants && !self.hide_missing {
             // The Armory rotates a common-quality implant pool; the section
             // itself is three placeholder slots, not fixed items.
-            groups.insert(0, ("STANDARD IMPLANTS".to_string(), Vec::new()));
+            groups.insert(
+                0,
+                VisibleGroup {
+                    section: "STANDARD IMPLANTS".to_string(),
+                    category: None,
+                    indices: Vec::new(),
+                    all_indices: Vec::new(),
+                },
+            );
         }
+
+        let group_label = |group: &VisibleGroup| -> String {
+            let section = self.locale.section(&group.section);
+            match group.category {
+                Some(category) => format!("{}  /  {}", self.locale.category(category), section),
+                None => section,
+            }
+        };
 
         let (title, meta_text) = if searching {
             let categories: BTreeSet<&str> = results.iter().map(|&i| category_of(&self.items[i]).slug()).collect();
             (
-                "SEARCH RESULTS".to_string(),
-                format!(
-                    "{} {} ACROSS {} {}",
-                    results.len(),
-                    if results.len() == 1 { "MATCH" } else { "MATCHES" },
-                    categories.len(),
-                    if categories.len() == 1 {
-                        "CATEGORY"
-                    } else {
-                        "CATEGORIES"
-                    }
+                self.t("content-search-results"),
+                self.t_args(
+                    "content-search-meta",
+                    vec![
+                        ("matches", results.len().into()),
+                        ("categories", categories.len().into()),
+                    ],
                 ),
             )
         } else {
             let stats = self.category_stats(active_category);
             let meta = if active_category.is_empty_category() {
-                "NO SCHEMAS TRACKED".to_string()
+                self.t("content-no-schemas-tracked")
             } else {
-                format!("{} / {} UNLOCKED", stats.unlocked, stats.trackable)
+                self.t_args(
+                    "content-category-progress",
+                    vec![
+                        ("unlocked", stats.unlocked.into()),
+                        ("trackable", stats.trackable.into()),
+                    ],
+                )
             };
-            (active_category.label().to_string(), meta)
+            (self.locale.category(active_category), meta)
         };
 
         let scroll_handle = self.scrolls[ScrollArea::Content as usize].handle.clone();
@@ -176,33 +226,35 @@ impl super::AppView {
         let mut scroll_body = div().w_full().flex().flex_col().flex_none().pr(px(10.)).pb(px(18.));
 
         if searching && results.is_empty() {
-            scroll_body = scroll_body.child(self.empty_state(
-                "NO ITEMS FOUND",
-                &format!(
-                    "Nothing in the Armory matches “{}”. Try an item name, slot, rarity, category or key region.",
-                    self.query.trim()
-                ),
-                Some("CLEAR SEARCH"),
-                cx,
-            ));
+            if all_results.is_empty() {
+                let heading = self.t("content-no-results-title");
+                let copy = self.t_args("content-no-results-copy", vec![("query", self.query.trim().to_owned().into())]);
+                let action = self.t("content-clear-search");
+                scroll_body = scroll_body.child(self.empty_state(&heading, &copy, Some(action.as_str()), cx));
+            } else {
+                let heading = self.t("content-hide-missing-search-title");
+                let copy = self
+                    .t_args("content-hide-missing-search-copy", vec![("query", self.query.trim().to_owned().into())]);
+                scroll_body = scroll_body.child(self.empty_state(&heading, &copy, None, cx));
+            }
         } else if !searching && active_category.is_empty_category() {
             let (heading, copy) = match active_category {
-                Category::Salvage => (
-                    "NO SCHEMAS IN SALVAGE",
-                    "Salvage is not unlocked through schemas, so there is nothing to check off here. The Armory keeps Salvage under its own tab for upgrades and bartering.",
-                ),
-                _ => (
-                    "NO SCHEMAS IN C.A.R.R.I.",
-                    "C.A.R.R.I. event rewards are not tracked by schemas. This tab mirrors the Armory navigation and stays empty until event unlocks exist.",
-                ),
+                Category::Salvage => (self.t("content-empty-salvage-title"), self.t("content-empty-salvage-copy")),
+                _ => (self.t("content-empty-carri-title"), self.t("content-empty-carri-copy")),
             };
-            scroll_body = scroll_body.child(self.empty_state(heading, copy, None, cx));
+            scroll_body = scroll_body.child(self.empty_state(&heading, &copy, None, cx));
+        } else if self.hide_missing && groups.is_empty() {
+            let heading = self.t("content-hide-missing-empty-title");
+            let copy = self.t("content-hide-missing-empty-copy");
+            scroll_body = scroll_body.child(self.empty_state(&heading, &copy, None, cx));
         } else {
-            for (group_index, (label, indices)) in groups.iter().enumerate() {
-                let show_header = !(!searching && group_index == 0 && label == &title);
+            for (group_index, group) in groups.iter().enumerate() {
+                let label = group_label(group);
+                let indices = &group.indices;
+                let show_header = !(!searching && group_index == 0 && label == title);
                 let weapon_group =
                     !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
-                let sections: Vec<PlannedSection> = if label == "STANDARD IMPLANTS" && indices.is_empty() {
+                let sections: Vec<PlannedSection> = if group.section == "STANDARD IMPLANTS" && indices.is_empty() {
                     vec![plan_rows(vec![Tile::Placeholder; 3], grid_width, CARD_GAP)]
                 } else if weapon_group {
                     // Armory weapon grid: big tiles first, then compact weapons
@@ -301,11 +353,11 @@ impl super::AppView {
                     .gap(px(section_gap))
                     .w_full()
                     .children(section_elements);
-                let mut group = div().w_full().mb(px(GROUP_GAP));
+                let mut group_el = div().w_full().mb(px(GROUP_GAP));
                 if show_header {
-                    group = group.child(self.group_header(label, indices));
+                    group_el = group_el.child(self.group_header(&group.section, &label, &group.all_indices));
                 }
-                scroll_body = scroll_body.child(group.child(card_grid));
+                scroll_body = scroll_body.child(group_el.child(card_grid));
                 cursor = y + GROUP_GAP;
             }
         }
@@ -405,7 +457,7 @@ impl super::AppView {
                     .text_size(px(8.))
                     .line_height(px(10.))
                     .text_color(rgb(C_MUTED))
-                    .child("ROTATION ITEM"),
+                    .child(self.t("content-rotation-item")),
             )
             .into_any_element()
     }
