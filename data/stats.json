@@ -1,6 +1,18 @@
 {
- "version": 1,
+ "version": 2,
  "stats": {
+  "chip-endless-runner": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Extend",
+      "amount": "+24s, up to 120s",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
   "chip-background-process": [
    {
     "rarity": "Standard",
@@ -9,6 +21,103 @@
       "Handling",
       40
      ]
+    ],
+    "effects": [
+     {
+      "label": "Ballistic Reload",
+      "amount": "100%"
+     },
+     {
+      "label": "Volt Reload",
+      "amount": "50%"
+     }
+    ]
+   }
+  ],
+  "chip-buffer-overflow": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "+35–+50",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-five-finger-discount": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "55%"
+     }
+    ]
+   }
+  ],
+  "chip-heat-sink": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Reduce Heat",
+      "amount": "8"
+     }
+    ]
+   }
+  ],
+  "chip-insomniac": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Extend",
+      "amount": "+24s, up to 120s",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-optimal-prime": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "72s"
+     },
+     {
+      "label": "Extend",
+      "amount": "+40s",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-rorschach-test": [
+   {
+    "rarity": "Standard",
+    "effects": [
+     {
+      "label": "Stability",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Ballistic Reload",
+      "amount": "40%"
+     },
+     {
+      "label": "Volt Reload",
+      "amount": "16%"
+     }
     ]
    }
   ],
@@ -23,6 +132,18 @@
     ]
    }
   ],
+  "chip-battle-runner": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Sprint Speed",
+      "amount": "+0.6 m/s",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
   "chip-chaos-theory": [
    {
     "rarity": "Enhanced",
@@ -34,6 +155,75 @@
     ]
    }
   ],
+  "chip-cloudborn": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Speed",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Weight Reduction",
+      "amount": "+100",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload",
+      "amount": "+80",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-cycling-strike": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Ballistic Reload",
+      "amount": "1"
+     },
+     {
+      "label": "Volt Reload",
+      "amount": "10%"
+     }
+    ]
+   }
+  ],
+  "chip-exterminator": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Damage",
+      "amount": "+12% vs Anomalous",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
   "chip-eyes-on-fire": [
    {
     "rarity": "Enhanced",
@@ -42,6 +232,61 @@
       "Aim Assist",
       40
      ]
+    ],
+    "effects": [
+     {
+      "label": "Tactical Energy",
+      "amount": "18%"
+     }
+    ]
+   }
+  ],
+  "chip-ghillie-suit": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "ADS Spread",
+      "amount": "+45",
+      "polarity": "up"
+     },
+     {
+      "label": "Crouch Accuracy",
+      "amount": "+45",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+25",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+25",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+5",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+25",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-insurrection": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Damage",
+      "amount": "+12% vs UESC",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -53,6 +298,38 @@
       "Reload",
       25
      ]
+    ],
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Crouch Accuracy",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -67,6 +344,323 @@
     ]
    }
   ],
+  "chip-secret-compartment": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "10%"
+     }
+    ]
+   }
+  ],
+  "chip-swarm-directive": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Flechette Seekers",
+      "amount": "6"
+     }
+    ]
+   }
+  ],
+  "chip-trick-reload": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "15%"
+     }
+    ]
+   }
+  ],
+  "chip-urgent-care": [
+   {
+    "rarity": "Enhanced",
+    "effects": [
+     {
+      "label": "Self-Repair Speed",
+      "amount": "+10 per Stack",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-afterburner": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Crouch Accuracy",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Ballistic Reload",
+      "amount": "20%"
+     },
+     {
+      "label": "Volt Reload",
+      "amount": "10%"
+     }
+    ]
+   }
+  ],
+  "chip-bits-per-second": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Stability",
+      "amount": "+7.3–+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload Time",
+      "amount": "-0.9%–-10%",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload",
+      "amount": "+7.3–+80",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-bushwhack": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+60",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+60",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+100",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+25",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-clarity": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+30",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+30",
+      "polarity": "up"
+     },
+     {
+      "label": "Crouch Accuracy",
+      "amount": "+10",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Speed",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+5",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-common-enemy": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Target Damage",
+      "amount": "+35%",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-exit-buddy": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Weight Reduction",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Agility",
+      "amount": "+10"
+     }
+    ]
+   }
+  ],
+  "chip-hacker-surge": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Shield Recharge",
+      "amount": "20"
+     },
+     {
+      "label": "Sprint Speed",
+      "amount": "+1 m/s",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-last-resort": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Body Shot Damage",
+      "amount": "+15%",
+      "polarity": "up"
+     },
+     {
+      "label": "Body Shot Damage (V85 Circuit Breaker)",
+      "amount": "+10%",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-opportunist": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "1%"
+     }
+    ]
+   }
+  ],
+  "chip-refocuser": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "ADS Speed",
+      "amount": "+45",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+45",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-rocket-start": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "36s"
+     }
+    ]
+   }
+  ],
+  "chip-self-sharpening": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Stability",
+      "amount": "+0.96–+24.3",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-slip-protocol": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+50",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-sucker-punch": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Melee Damage",
+      "amount": "+45",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
   "chip-torch-bug": [
    {
     "rarity": "Deluxe",
@@ -75,6 +669,80 @@
       "Reload",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Explosion Damage",
+      "amount": "10–35"
+     }
+    ]
+   }
+  ],
+  "chip-trigger-discipline": [
+   {
+    "rarity": "Deluxe",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Hipfire Spread",
+      "amount": "-50%",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "-50%",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Spread Angle",
+      "amount": "-10%",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+20",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-alternating-current": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Heal",
+      "amount": "12"
+     }
+    ]
+   }
+  ],
+  "chip-brain-freeze": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "16s"
+     },
+     {
+      "label": "Radius",
+      "amount": "4m"
+     }
     ]
    }
   ],
@@ -86,6 +754,91 @@
       "Charge Time",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Reload",
+      "amount": "30%"
+     }
+    ]
+   }
+  ],
+  "chip-ego-challenge": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "0–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "0–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Crouch Accuracy",
+      "amount": "0–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "0–+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "0–+80",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Speed",
+      "amount": "0–+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "0–+80",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-hurricane": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+20",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+20",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+20",
+      "polarity": "up"
+     },
+     {
+      "label": "Airborne Spread",
+      "amount": "-100%",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+20",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -101,6 +854,154 @@
       "Aim Assist",
       -40
      ]
+    ],
+    "effects": [
+     {
+      "label": "Delay",
+      "amount": "1s"
+     }
+    ]
+   }
+  ],
+  "chip-nervous-energy": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Handling",
+      "amount": "+5.48–+60",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Speed",
+      "amount": "+5.48–+60",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload",
+      "amount": "+4.57–+50",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-punishment": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Damage",
+      "amount": "+15% vs Compiler",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-reckless-behavior": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Damage",
+      "amount": "+25%",
+      "polarity": "up"
+     },
+     {
+      "label": "Damage (V85 Circuit Breaker)",
+      "amount": "+10%",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-see-ya": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "4s"
+     }
+    ]
+   }
+  ],
+  "chip-tactical-scrape": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Tactical Energy",
+      "amount": "1%–7%"
+     },
+     {
+      "label": "Tactical Energy",
+      "amount": "2%"
+     }
+    ]
+   }
+  ],
+  "chip-testament": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+90",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-the-hourglass": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Stability",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+50",
+      "polarity": "up"
+     }
+    ]
+   }
+  ],
+  "chip-toxic-replicator": [
+   {
+    "rarity": "Superior",
+    "effects": [
+     {
+      "label": "Radius",
+      "amount": "3m"
+     }
     ]
    }
   ],
@@ -1295,6 +2196,13 @@
       "ADS Speed",
       60
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+10 per Stack",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -1345,6 +2253,13 @@
       "ADS Speed",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+10",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -1360,6 +2275,23 @@
       "Handling",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Handling",
+      "amount": "+10",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+30",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+30",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -2923,6 +3855,48 @@
       "Reload",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+10",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+70",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+70",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Precision",
+      "amount": "+10",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+30",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -2934,6 +3908,18 @@
       "Magazine",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Heat Capacity",
+      "amount": "+8",
+      "polarity": "up"
+     },
+     {
+      "label": "Agility",
+      "amount": "+8",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -2979,6 +3965,13 @@
       "Reload",
       50
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+60",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -3006,6 +3999,48 @@
       "ADS Spread",
       50
      ]
+    ],
+    "effects": [
+     {
+      "label": "Precision",
+      "amount": "+40",
+      "polarity": "up"
+     },
+     {
+      "label": "Rate of Fire",
+      "amount": "+50",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Spread",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Recoil",
+      "amount": "+10",
+      "polarity": "down"
+     },
+     {
+      "label": "Stability",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload Time",
+      "amount": "-10%",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+90",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -3025,6 +4060,18 @@
       "ADS Spread",
       60
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+10 per Stack",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+10 per Stack",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -3086,6 +4133,18 @@
       "Reload",
       20
      ]
+    ],
+    "effects": [
+     {
+      "label": "Aim Assist",
+      "amount": "0–+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Reload",
+      "amount": "0–+50",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -3105,6 +4164,13 @@
       "Magazine",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Stability",
+      "amount": "0–-23.72",
+      "polarity": "down"
+     }
     ]
    }
   ],
@@ -3120,6 +4186,12 @@
       "Reload",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "3s"
+     }
     ]
    }
   ],
@@ -3802,6 +4874,18 @@
       "Handling",
       15
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "-40",
+      "polarity": "down"
+     },
+     {
+      "label": "Rounds per Burst",
+      "amount": "-4",
+      "polarity": "down"
+     }
     ]
    }
   ],
@@ -3829,6 +4913,12 @@
       "Aim Assist",
       45
      ]
+    ],
+    "effects": [
+     {
+      "label": "Duration",
+      "amount": "8s"
+     }
     ]
    }
   ],
@@ -3856,6 +4946,28 @@
       "Aim Assist",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Precision",
+      "amount": "+30",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "-40",
+      "polarity": "down"
+     },
+     {
+      "label": "Range",
+      "amount": "+80",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -3875,6 +4987,12 @@
       "Aim Assist",
       30
      ]
+    ],
+    "effects": [
+     {
+      "label": "Explosion Damage",
+      "amount": "20–40"
+     }
     ]
    }
   ],
@@ -3890,6 +5008,12 @@
       "Range",
       75
      ]
+    ],
+    "effects": [
+     {
+      "label": "Radius",
+      "amount": "25m"
+     }
     ]
    }
   ],
@@ -3909,6 +5033,13 @@
       "Weight Reduction",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Ammo per Shot",
+      "amount": "+2",
+      "polarity": "down"
+     }
     ]
    }
   ],
@@ -4252,6 +5383,43 @@
       "ADS Spread",
       50
      ]
+    ],
+    "effects": [
+     {
+      "label": "Spread Angle",
+      "amount": "+1.1",
+      "polarity": "down"
+     },
+     {
+      "label": "Weight Reduction",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+80",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+20",
+      "polarity": "up"
+     },
+     {
+      "label": "Spread Angle",
+      "amount": "-30%",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+90",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -4837,6 +6005,48 @@
       "ADS Spread",
       60
      ]
+    ],
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Hipfire Spread",
+      "amount": "-99%",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Weight Reduction",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+95",
+      "polarity": "up"
+     },
+     {
+      "label": "Rate of Fire",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "ADS Time",
+      "amount": "-10%",
+      "polarity": "up"
+     },
+     {
+      "label": "Recoil",
+      "amount": "-80%",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -4852,6 +6062,48 @@
       "Weight Reduction",
       90
      ]
+    ],
+    "effects": [
+     {
+      "label": "Accuracy",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Hipfire Spread",
+      "amount": "-99%",
+      "polarity": "up"
+     },
+     {
+      "label": "Moving Accuracy",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Muzzle Velocity",
+      "amount": "+25–+60",
+      "polarity": "up"
+     },
+     {
+      "label": "Weight Reduction",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Stability",
+      "amount": "+95",
+      "polarity": "up"
+     },
+     {
+      "label": "Aim Assist",
+      "amount": "+90",
+      "polarity": "up"
+     },
+     {
+      "label": "Range",
+      "amount": "+25–+60",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -4886,6 +6138,33 @@
       "Charge Time",
       80
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+90%",
+      "polarity": "up"
+     },
+     {
+      "label": "Starting Rate of Fire",
+      "amount": "+90%",
+      "polarity": "up"
+     },
+     {
+      "label": "Rounds per Burst",
+      "amount": "+1",
+      "polarity": "up"
+     },
+     {
+      "label": "Volt Drain",
+      "amount": "-50%",
+      "polarity": "up"
+     },
+     {
+      "label": "Ammo per Shot",
+      "amount": "-50%",
+      "polarity": "up"
+     }
     ]
    }
   ],
@@ -4901,6 +6180,13 @@
       "Weight Reduction",
       15
      ]
+    ],
+    "effects": [
+     {
+      "label": "Rate of Fire",
+      "amount": "+10",
+      "polarity": "up"
+     }
     ]
    }
   ],

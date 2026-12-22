@@ -6,6 +6,18 @@ use gpui_kit::*;
 use smallvec::SmallVec;
 
 impl super::AppView {
+    fn stat_arrow(&self, up: bool) -> AnyElement {
+        img(self.asset_image(if up {
+            "assets/arrows/stat-up.png"
+        } else {
+            "assets/arrows/stat-down.png"
+        }))
+        .size(px(16.))
+        .aspect_ratio(1.)
+        .object_fit(ObjectFit::Contain)
+        .into_any_element()
+    }
+
     pub(super) fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
         let is_default = item.default;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
@@ -500,10 +512,12 @@ impl super::AppView {
                 .child(desc_text),
         );
 
-        // Numeric stats for weapon mods, chips, and implants (data/stats.json).
+        // Stats: numeric values for implants, arrows for mod/chip ratings,
+        // and effects with solid values or arrows (data/stats.json).
         if let Some(tiers) = self.stats.get(item.id.as_str()) {
             let rows = stat_rows(tiers);
-            if !rows.is_empty() {
+            let effects = effect_rows(tiers);
+            if !rows.is_empty() || !effects.is_empty() {
                 view = view.child(
                     div()
                         .mt(px(15.))
@@ -525,31 +539,41 @@ impl super::AppView {
                     .flex()
                     .flex_col()
                     .gap(px(6.));
+                let arrows_only = item.kind.as_str() != "implant";
                 for row in rows {
                     let mut values = div().flex().items_center().gap(px(3.));
-                    for (index, (tier, value)) in row.values.iter().enumerate() {
-                        if index > 0 {
+                    if arrows_only {
+                        let ups: SmallVec<[bool; 5]> = row.values.iter().map(|(_, value)| *value >= 0).collect();
+                        let same = ups.iter().all(|up| *up == ups[0]);
+                        if same {
+                            values = values.child(self.stat_arrow(ups[0]));
+                        } else {
+                            for (index, up) in ups.into_iter().enumerate() {
+                                if index > 0 {
+                                    values = values.child(stat_separator());
+                                }
+                                values = values.child(self.stat_arrow(up));
+                            }
+                        }
+                    } else {
+                        for (index, (tier, value)) in row.values.iter().enumerate() {
+                            if index > 0 {
+                                values = values.child(stat_separator());
+                            }
+                            let text = if *value > 0 {
+                                format!("+{value}")
+                            } else {
+                                value.to_string()
+                            };
                             values = values.child(
                                 div()
                                     .font_family(FONT_NUM)
-                                    .text_size(px(10.5))
-                                    .text_color(rgb(C_DIM))
-                                    .child("/"),
+                                    .text_size(px(12.))
+                                    .line_height(px(16.))
+                                    .text_color(rarity_color(tier.as_str()))
+                                    .child(text),
                             );
                         }
-                        let text = if *value > 0 {
-                            format!("+{value}")
-                        } else {
-                            value.to_string()
-                        };
-                        values = values.child(
-                            div()
-                                .font_family(FONT_NUM)
-                                .text_size(px(12.))
-                                .line_height(px(16.))
-                                .text_color(rarity_color(tier.as_str()))
-                                .child(text),
-                        );
                     }
                     panel = panel.child(
                         div()
@@ -567,6 +591,51 @@ impl super::AppView {
                                     .line_height(px(15.))
                                     .text_color(rgb(0xc4c7cd))
                                     .child(self.locale.stat(row.name.as_str())),
+                            )
+                            .child(values),
+                    );
+                }
+                for row in effects {
+                    let mut values = div().flex().items_center().gap(px(3.));
+                    for (index, effect) in row.values.iter().enumerate() {
+                        if index > 0 {
+                            values = values.child(stat_separator());
+                        }
+                        let amount = effect.amount.as_str();
+                        if effect_is_solid(amount) {
+                            let color = match effect.polarity.as_deref() {
+                                Some("up") => rgb(C_STAT_UP),
+                                Some("down") => rgb(C_STAT_DOWN),
+                                _ => rgb(C_TEXT),
+                            };
+                            values = values.child(
+                                div()
+                                    .font_family(FONT_NUM)
+                                    .text_size(px(12.))
+                                    .line_height(px(16.))
+                                    .text_color(color)
+                                    .child(amount.to_string()),
+                            );
+                        } else {
+                            values = values.child(self.stat_arrow(effect_is_up(effect.polarity.as_deref(), amount)));
+                        }
+                    }
+                    panel = panel.child(
+                        div()
+                            .w_full()
+                            .flex()
+                            .items_center()
+                            .justify_between()
+                            .gap(px(8.))
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .font_family(FONT_BODY)
+                                    .text_size(px(11.))
+                                    .line_height(px(15.))
+                                    .text_color(rgb(0xc4c7cd))
+                                    .child(self.locale.stat(row.label.as_str())),
                             )
                             .child(values),
                     );

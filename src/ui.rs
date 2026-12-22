@@ -18,6 +18,8 @@ pub const C_LIME: u32 = 0xc0fe04;
 pub const C_ORANGE: u32 = 0xff5a36;
 pub const C_RED: u32 = 0xff4a4d;
 pub const C_BEIGE: u32 = 0xd8cfb8;
+pub const C_STAT_UP: u32 = 0x00e3b9;
+pub const C_STAT_DOWN: u32 = 0xe00254;
 
 pub const FONT_DISPLAY: &str = "Playfair Display";
 pub const FONT_LABEL: &str = "Unbounded";
@@ -154,6 +156,15 @@ pub fn progress_bar(fraction: f32) -> AnyElement {
         .bg(rgb(0x24272d))
         .overflow_hidden()
         .child(div().h_full().w(relative(clamped)).bg(rgb(C_LIME)).rounded_full())
+        .into_any_element()
+}
+
+pub fn stat_separator() -> AnyElement {
+    div()
+        .font_family(FONT_NUM)
+        .text_size(px(10.5))
+        .text_color(rgb(C_DIM))
+        .child("/")
         .into_any_element()
 }
 

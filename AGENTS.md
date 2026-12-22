@@ -110,7 +110,7 @@ src/model/item.rs    Item/DataFile, ijson loader, categories, search/fold
 src/model/unlock.rs  Per-tier unlock keys, toggle logic, stats
 src/model/prices.rs  Credits/salvage price rules, formatting, salvage names
 src/model/spawns.rs  Spawn types + spawns.json parser
-src/model/stats.rs   Mod/implant stat types + stats.json parser + per-rarity rows
+src/model/stats.rs   Mod/chip/implant stats + effects + stats.json parser + rows
 src/model/state.rs   TrackerState load/save (desktop JSON / web localStorage)
 src/model/alloc_counter.rs  Counting allocator for the ignored memory test
 src/model/tests.rs   Data/model regression tests
@@ -244,9 +244,9 @@ Sorting rules:
   When referencing art in UI code, use `self.asset_image(relative)` /
   `self.pattern_image(name)` rather than `PathBuf` directly so desktop and web
   both work.
-- Adding image/pattern/salvage files needs no manual list edit: `build.rs`
-  scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`.
-  Then rebuild wasm so the embedded table refreshes.
+- Adding image/pattern/salvage/arrow files needs no manual list edit: `build.rs`
+  scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`,
+  `assets/arrows`. Then rebuild wasm so the embedded table refreshes.
 - App icon: Phosphor Icons `blueprint` (fill) under
   `assets/icons/phosphor-blueprint-fill.svg`, MIT license in
   `assets/icons/LICENSE-phosphor.txt`. `assets/icons/app-icon.svg` and
@@ -309,6 +309,9 @@ Sorting rules:
   - `STANDARD IMPLANTS` and common implants show the greyed
     `DEFAULT (IN ARMOURY ROTATION)` notice.
   - `SCHEMA TIERS` rows are vertical with prices; unknown price is `-`.
+  - `STATS` shows numeric values for implants, rhea up/down arrows for mod/chip
+    ratings and bare relative effects, and text for percent/unit effects
+    (`data/stats.json`).
   - `POSSIBLE SPAWNS` rows show lime map chip, orange event chip, rarity tier
     chip, and optional note.
 - Search is accent/case-insensitive (`fold()`), cross-category, grouped as

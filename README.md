@@ -19,6 +19,9 @@ in-game Armory layout, section grouping, typography and item art.
 - **Tier prices** - every schema tier row shows its Armory price on the right:
   credits with a coin icon, or a quantity and salvage icon with a hover tooltip
   showing the full salvage name. Unknown prices show `-`.
+- **Item stats** - mods and chips show rhea-style up/down arrows for relative
+  stat changes, while solid effects show their percent or duration text;
+  implants show their numeric stat values.
 - **Possible spawns** - community-reported containers, maps, events and notes
   shown on each item detail when data is available.
 - **Search across all categories** - case- and accent-insensitive, grouped by
@@ -147,7 +150,9 @@ item ordering may be off.
   Weapon renders were composed from rhea's default-skin layers; Stack Overflow
   uses the chip icon from marathon-guide.com, and Drum Mag (Vector Rounds) /
   Maintenance Office reuse the closest matching rhea art.
-- **Salvage price icons:** rhea.sarl salvage index.
+- **Salvage price icons and stat arrows:** rhea.sarl salvage index and item cards.
+- **Item stats and effects:** rhea.sarl item cards, including mod ratings and
+  chip/mod effect values.
 - **App icon:** Phosphor Icons `blueprint` (MIT License, see
   `assets/icons/LICENSE-phosphor.txt`).
 - **Equipment grouping and spawn reports:** community equipment indexes and

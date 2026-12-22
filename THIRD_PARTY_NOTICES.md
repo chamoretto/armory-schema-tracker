@@ -14,9 +14,9 @@ Bungie, Inc.
 
 - Item checklist data: Bem's Schema Checklist V1.3 (`@universalhug` on
   Discord), preserved in `data/source/BemSchemas.ods`.
-- Item art, rarities, descriptions, schema tiers, stats and salvage price
-  icons: [rhea.sarl](https://rhea.sarl), with the exceptions credited in
-  `README.md` and `data/README.md`.
+- Item art, rarities, descriptions, schema tiers, stats, stat arrow icons
+  (`assets/arrows/`) and salvage price icons: [rhea.sarl](https://rhea.sarl),
+  with the exceptions credited in `README.md` and `data/README.md`.
 - Equipment grouping and spawn reports: community equipment indexes and
   player reports, as described in `data/README.md` and `data/spawns.json`.
 - No official Marathon or Bungie logo is included.

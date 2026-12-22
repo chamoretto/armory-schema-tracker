@@ -1004,7 +1004,7 @@ fn hide_missing_filter_keeps_defaults_and_checked_items() {
 fn stats_cover_mods_and_implants_and_group_by_rarity() {
     let stats = parse_stats();
     let data = data();
-    assert_eq!(stats.len(), 249);
+    assert_eq!(stats.len(), 293);
     let implants = data.items.iter().filter(|item| item.kind.as_str() == "implant").count();
     assert_eq!(implants, 97);
     assert_eq!(
@@ -1014,6 +1014,20 @@ fn stats_cover_mods_and_implants_and_group_by_rarity() {
             .count(),
         97
     );
+    assert_eq!(
+        data.items
+            .iter()
+            .filter(|item| item.kind.as_str() == "mod" && stats.contains_key(item.id.as_str()))
+            .count(),
+        143
+    );
+    assert_eq!(
+        data.items
+            .iter()
+            .filter(|item| item.kind.as_str() == "chip" && stats.contains_key(item.id.as_str()))
+            .count(),
+        53
+    );
     for (id, tiers) in &stats {
         let item = data
             .items
@@ -1022,10 +1036,17 @@ fn stats_cover_mods_and_implants_and_group_by_rarity() {
             .unwrap_or_else(|| panic!("stats for unknown item {id}"));
         assert!(matches!(item.kind.as_str(), "mod" | "chip" | "implant"), "unexpected stats on {}", item.name);
         for tier in tiers {
-            assert!(!tier.values.is_empty());
+            assert!(!tier.values.is_empty() || !tier.effects.is_empty());
             for value in tier.values.iter() {
                 let localized = Locale::Ru.stat(value.name.as_str());
                 assert_ne!(localized, value.name.as_str(), "missing ru stat {}", value.name);
+            }
+            for effect in tier.effects.iter() {
+                assert!(!effect.label.is_empty());
+                assert!(!effect.amount.is_empty());
+                assert!(matches!(effect.polarity.as_deref(), None | Some("up") | Some("down")));
+                let localized = Locale::Ru.stat(effect.label.as_str());
+                assert_ne!(localized, effect.label.as_str(), "missing ru stat {}", effect.label);
             }
         }
     }
@@ -1071,4 +1092,52 @@ fn stats_cover_mods_and_implants_and_group_by_rarity() {
         .map(|(rarity, value)| (rarity.as_str(), *value))
         .collect();
     assert_eq!(values, vec![("Deluxe", 30), ("Superior", 60)]);
+
+    // Solid percent and duration effects show text; bare relative effects show arrows.
+    let punishment = effect_rows(&stats["chip-punishment"]);
+    assert_eq!(punishment.len(), 1);
+    assert_eq!(punishment[0].label.as_str(), "Damage");
+    assert_eq!(punishment[0].values[0].amount.as_str(), "+15% vs Compiler");
+    assert!(effect_is_solid(punishment[0].values[0].amount.as_str()));
+    assert!(effect_is_up(punishment[0].values[0].polarity.as_deref(), punishment[0].values[0].amount.as_str()));
+    let see_ya = effect_rows(&stats["chip-see-ya"]);
+    assert_eq!(see_ya.len(), 1);
+    assert_eq!(see_ya[0].label.as_str(), "Duration");
+    assert_eq!(see_ya[0].values[0].amount.as_str(), "4s");
+    assert!(effect_is_solid(see_ya[0].values[0].amount.as_str()));
+    let bushwhack = effect_rows(&stats["chip-bushwhack"]);
+    let labels: Vec<&str> = bushwhack.iter().map(|row| row.label.as_str()).collect();
+    assert_eq!(labels, vec!["Accuracy", "ADS Spread", "Moving Accuracy", "Aim Assist"]);
+    for row in &bushwhack {
+        let value = &row.values[0];
+        assert!(!effect_is_solid(value.amount.as_str()));
+        assert!(effect_is_up(value.polarity.as_deref(), value.amount.as_str()));
+    }
+    let mini_jammer = &stats["chip-mini-jammer"];
+    let ads_speed = stat_rows(mini_jammer)
+        .into_iter()
+        .find(|row| row.name.as_str() == "ADS Speed")
+        .expect("Mini Jammer ADS Speed");
+    assert_eq!(ads_speed.values[0].1, -40);
+    let delay = effect_rows(mini_jammer);
+    assert_eq!(delay[0].label.as_str(), "Delay");
+    assert_eq!(delay[0].values[0].amount.as_str(), "1s");
+    assert!(effect_is_solid(delay[0].values[0].amount.as_str()));
+    let thermal = stat_rows(&stats["mod-precision-optic-mods-thermal-optic"]);
+    let thermal_values: Vec<(&str, i32)> = thermal.iter().map(|row| (row.name.as_str(), row.values[0].1)).collect();
+    assert_eq!(
+        thermal_values,
+        vec![
+            ("Zoom", 18),
+            ("ADS Speed", -20),
+            ("Moving Accuracy", 60),
+            ("ADS Spread", 60)
+        ]
+    );
+    assert!(effect_is_solid("100%"));
+    assert!(!effect_is_solid("+60"));
+    assert!(!effect_is_solid("+25–+60"));
+    assert!(effect_is_up(Some("up"), "+25–+60"));
+    assert!(!effect_is_up(Some("down"), "+1.1"));
+    assert!(!effect_is_up(None, "-40"));
 }

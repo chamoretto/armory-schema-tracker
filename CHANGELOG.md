@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Match rhea.sarl gradients with CSS stop/angle compensation
 - Harden state, search, accessibility and release packaging
+- Display item stats with values and rhea arrows
 
 ### Removed
 
