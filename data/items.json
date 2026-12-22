@@ -1493,6 +1493,12 @@
    "default": false,
    "image": "assets/items/accu-sight-lens-s.BDf-8Ly8.webp",
    "description": "Greatly increases zoom, range, and accuracy while moving.\n Decreases ADS speed.",
+   "description_arrows": [
+    "up",
+    "down"
+   ],
+   "trait_name": "Thermal Sight",
+   "trait_description": "This sight highlights hostile heat signatures.",
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1512,6 +1518,9 @@
    "default": false,
    "image": "assets/items/accu-sight-optic-e.DEGWLqzi.webp",
    "description": "Increases zoom. Increases range and accuracy while moving. Decreases ADS spread.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Sniper Optic Mod"
   },
   {
@@ -1531,6 +1540,9 @@
    "default": false,
    "image": "assets/items/clear-eyed-lens-e.B2CEd-7i.webp",
    "description": "Slightly increases zoom, ADS accuracy, range, and accuracy while crouched.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1550,6 +1562,9 @@
    "default": false,
    "image": "assets/items/cold-vigilance-scope-e.Xnc_mVQK.webp",
    "description": "Slightly increases zoom, ADS speed, ADS accuracy, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Optic Mod"
   },
   {
@@ -1569,6 +1584,9 @@
    "default": false,
    "image": "assets/items/far-reach-optic-e.DWgSuJSZ.webp",
    "description": "Greatly increases zoom and slightly increases range, ADS speed, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Optic Mod"
   },
   {
@@ -1588,6 +1606,9 @@
    "default": false,
    "image": "assets/items/hi-zoom-optic-e.CwxpM5N4.webp",
    "description": "Greatly increases zoom and slightly increases range and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Optic Mod"
   },
   {
@@ -1607,6 +1628,9 @@
    "default": false,
    "image": "assets/items/midsight-optic-e.H3Tqcvpl.webp",
    "description": "Increases zoom and slightly increases accuracy while moving, ADS accuracy, and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Optic Mod"
   },
   {
@@ -1626,6 +1650,9 @@
    "default": false,
    "image": "assets/items/neuro-optic-lens-e.MNy5MtN_.webp",
    "description": "Slightly increases zoom, ADS speed, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Sniper Optic Mod"
   },
   {
@@ -1643,6 +1670,9 @@
    "default": false,
    "image": "assets/items/optic-1-4x-i-e.CMZAroZA.webp",
    "description": "Increases zoom and slightly increases ADS accuracy and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1662,6 +1692,9 @@
    "default": false,
    "image": "assets/items/oracle-lens-e.p46-2-Vh.webp",
    "description": "Greatly increases zoom and slightly increases ADS accuracy and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -1681,6 +1714,9 @@
    "default": false,
    "image": "assets/items/rangefinder-lens-e.CSf42xH7.webp",
    "description": "Slightly increases zoom, ADS accuracy, range, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -1700,6 +1736,9 @@
    "default": false,
    "image": "assets/items/rangefinder-optic-e.fWByh7qE.webp",
    "description": "Increases zoom and slightly increases ADS accuracy, accuracy while moving, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Optic Mod"
   },
   {
@@ -1717,6 +1756,9 @@
    "default": false,
    "image": "assets/items/rangefinder-optic-1-3x-i-e.BwY15Szf.webp",
    "description": "Slightly increases zoom, ADS accuracy, range, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1736,6 +1778,9 @@
    "default": false,
    "image": "assets/items/twinscope-optic-e.CnDZ8xUk.webp",
    "description": "Slightly increases zoom, ADS speed, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Optic Mod"
   },
   {
@@ -1755,6 +1800,9 @@
    "default": false,
    "image": "assets/items/vigilant-lens-e.3katzK4g.webp",
    "description": "Slightly increases zoom, ADS speed, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -1773,6 +1821,11 @@
    "default": false,
    "image": "assets/items/darksight-holo-d.By3--Hpk.webp",
    "description": "Increases ADS accuracy and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
+   "trait_name": "Darksight Scope",
+   "trait_description": "[Key] Press: To reveal structures and hostiles.",
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1791,6 +1844,11 @@
    "default": false,
    "image": "assets/items/darksight-lens-d.DQzO4dld.webp",
    "description": "Increases ADS speed and aim assist.",
+   "description_arrows": [
+    "up"
+   ],
+   "trait_name": "Darksight Scope",
+   "trait_description": "[Key] Press: To reveal structures and hostiles.",
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -1809,6 +1867,11 @@
    "default": false,
    "image": "assets/items/darksight-optic-d.BlWywdFY.webp",
    "description": "Increases ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
+   "trait_name": "Darksight Scope",
+   "trait_description": "[Key] Press: To reveal structures and hostiles.",
    "type_text": "Assault Optic Mod"
   },
   {
@@ -1827,6 +1890,11 @@
    "default": false,
    "image": "assets/items/darksight-scope-d.CovT3DWM.webp",
    "description": "Increases ADS accuracy and aim assist.",
+   "description_arrows": [
+    "up"
+   ],
+   "trait_name": "Darksight Scope",
+   "trait_description": "[Key] Press: To reveal structures and hostiles.",
    "type_text": "Precision Optic Mod"
   },
   {
@@ -1845,6 +1913,11 @@
    "default": false,
    "image": "assets/items/darksight-surveyor-d.v0jXgkhw.webp",
    "description": "Increases ADS speed and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
+   "trait_name": "Darksight Scope",
+   "trait_description": "[Key] Press: To reveal structures and hostiles.",
    "type_text": "Sniper Optic Mod"
   },
   {
@@ -1862,6 +1935,9 @@
    "default": false,
    "image": "assets/items/long-scope-ii-d.Dti_tpXH.webp",
    "description": "Greatly increases zoom and increases ADS speed, range, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Sniper Optic Mod"
   },
   {
@@ -1879,6 +1955,9 @@
    "default": false,
    "image": "assets/items/optic-1-4x-ii-d.DEjnPDy7.webp",
    "description": "Increases zoom, ADS accuracy, and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1896,6 +1975,9 @@
    "default": false,
    "image": "assets/items/rangefinder-optic-1-3x-ii-d.BJ59XRQr.webp",
    "description": "Slightly increases zoom and increases ADS accuracy, range, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1913,6 +1995,12 @@
    "default": false,
    "image": "assets/items/duelist-lens-s.D71lc8FJ.webp",
    "description": "Increases zoom and greatly increases range and accuracy while moving.\n Decreases ADS speed.",
+   "description_arrows": [
+    "up",
+    "down"
+   ],
+   "trait_name": "Thermal Sight",
+   "trait_description": "This sight highlights hostile heat signatures.",
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -1930,6 +2018,9 @@
    "default": false,
    "image": "assets/items/long-scope-iii-s.Bz5gaZI6.webp",
    "description": "Greatly increases zoom, ADS speed, range, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Sniper Optic Mod"
   },
   {
@@ -1947,6 +2038,9 @@
    "default": false,
    "image": "assets/items/optic-1-4x-iii-s.DOIEDRvO.webp",
    "description": "Increases zoom and greatly increases ADS accuracy and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1964,6 +2058,9 @@
    "default": false,
    "image": "assets/items/rangefinder-optic-1-3x-iii-s.DBRDQmb4.webp",
    "description": "Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while moving.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "LMG Optic Mod"
   },
   {
@@ -1981,6 +2078,12 @@
    "default": false,
    "image": "assets/items/shortwave-scout-optic-s.BWNvFD9D.webp",
    "description": "Slightly increases zoom and greatly increases accuracy while moving and range.\n Decreases ADS speed.",
+   "description_arrows": [
+    "up",
+    "down"
+   ],
+   "trait_name": "Thermal Sight",
+   "trait_description": "This sight highlights hostile heat signatures.",
    "type_text": "Assault Optic Mod"
   },
   {
@@ -1998,6 +2101,12 @@
    "default": false,
    "image": "assets/items/thermal-optic-s.BwhFQA7E.webp",
    "description": "Slightly increases zoom and greatly increases ADS accuracy and accuracy while moving.\n Decreases ADS speed.",
+   "description_arrows": [
+    "up",
+    "down"
+   ],
+   "trait_name": "Thermal Sight",
+   "trait_description": "This sight highlights hostile heat signatures.",
    "type_text": "Precision Optic Mod"
   },
   {
@@ -2049,6 +2158,10 @@
    "default": false,
    "image": "assets/items/pistol-scope-p.DJLR-jrX.webp",
    "description": "A custom-made mod for Magnum MC. \n Greatly increases zoom and ADS speed.",
+   "description_arrows": [
+    "",
+    "up"
+   ],
    "type_text": "Pistol Optic Mod"
   },
   {
@@ -2102,6 +2215,9 @@
    "default": false,
    "image": "assets/items/air-cooled-chamber-e.DN9LIL5x.webp",
    "description": "Slightly increases magazine size and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Cell Mod"
   },
   {
@@ -2121,6 +2237,9 @@
    "default": false,
    "image": "assets/items/balanced-belt-e.C6Z5JOgw.webp",
    "description": "Slightly increases magazine size, stability, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Belt-Fed Magazine Mod"
   },
   {
@@ -2140,6 +2259,9 @@
    "default": false,
    "image": "assets/items/balanced-mag-e.CwAJ5rLY.webp",
    "description": "Slightly increases magazine size, reload speed, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Magazine Mod"
   },
   {
@@ -2159,6 +2281,9 @@
    "default": false,
    "image": "assets/items/balanced-payload-e.DGmGXWlH.webp",
    "description": "Slightly increases magazine size, stability, and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2178,6 +2303,9 @@
    "default": false,
    "image": "assets/items/bfm-e.DPRU4pcA.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Magazine Mod"
   },
   {
@@ -2197,6 +2325,9 @@
    "default": false,
    "image": "assets/items/cloudfeather-belt-e.CmTTXE8u.webp",
    "description": "Slightly increases magazine size, reload speed, and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Belt-Fed Magazine Mod"
   },
   {
@@ -2216,6 +2347,9 @@
    "default": false,
    "image": "assets/items/cloudfeather-chamber-e.UHHaAMEq.webp",
    "description": "Slightly increases magazine size, reload speed, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Array Mod"
   },
   {
@@ -2235,6 +2369,9 @@
    "default": false,
    "image": "assets/items/combat-mag-e.Z8vtXtCT.webp",
    "description": "Slightly increases magazine size and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Magazine Mod"
   },
   {
@@ -2252,6 +2389,9 @@
    "default": false,
    "image": "assets/items/compartmental-mag-i-e.y5KHwboO.webp",
    "description": "Slightly increases magazine size, range, and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2271,6 +2411,9 @@
    "default": false,
    "image": "assets/items/compression-chamber-e.DAJbmqni.webp",
    "description": "Increases magazine size and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Cell Mod"
   },
   {
@@ -2290,6 +2433,9 @@
    "default": false,
    "image": "assets/items/drum-mag-e.BcwgvTcQ.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Magazine Mod"
   },
   {
@@ -2326,6 +2472,9 @@
    "default": false,
    "image": "assets/items/extra-mag-i-e.B1JZ2lP9.webp",
    "description": "Increase magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2343,6 +2492,9 @@
    "default": false,
    "image": "assets/items/fastload-mag-i-e.KEkIJ_oj.webp",
    "description": "Slightly increases reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2362,6 +2514,9 @@
    "default": false,
    "image": "assets/items/feather-mag-e.B6rRlYV9.webp",
    "description": "Slightly increases magazine size, reload speed, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Magazine Mod"
   },
   {
@@ -2381,6 +2536,9 @@
    "default": false,
    "image": "assets/items/hi-cap-chamber-e.G90f9MbA.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Array Mod"
   },
   {
@@ -2400,6 +2558,9 @@
    "default": false,
    "image": "assets/items/hi-cap-cylinder-e.D3k5eby_.webp",
    "description": "Increases ammo capacity.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2419,6 +2580,9 @@
    "default": false,
    "image": "assets/items/hi-cap-heat-sink-e.MCxCEXp0.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Cell Mod"
   },
   {
@@ -2438,6 +2602,9 @@
    "default": false,
    "image": "assets/items/hi-cap-mag-e.zHReckmv.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Magazine Mod"
   },
   {
@@ -2457,6 +2624,9 @@
    "default": false,
    "image": "assets/items/hi-speed-mag-e.BEpATgGO.webp",
    "description": "Slightly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Magazine Mod"
   },
   {
@@ -2476,6 +2646,9 @@
    "default": false,
    "image": "assets/items/hi-velocity-payload-e.DeuvvXWn.webp",
    "description": "Slightly increases magazine size and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2495,6 +2668,9 @@
    "default": false,
    "image": "assets/items/hollow-case-rounds-e.BaTp89Ur.webp",
    "description": "Slightly increases magazine size, reload speed, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Magazine Mod"
   },
   {
@@ -2514,6 +2690,9 @@
    "default": false,
    "image": "assets/items/mega-belt-e.CqiXXYQE.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Belt-Fed Magazine Mod"
   },
   {
@@ -2533,6 +2712,9 @@
    "default": false,
    "image": "assets/items/mega-drive-e.BbxPkGF6.webp",
    "description": "Increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2552,6 +2734,9 @@
    "default": false,
    "image": "assets/items/null-grav-chamber-e.BznhLz8w.webp",
    "description": "Slightly increases magazine size and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Array Mod"
   },
   {
@@ -2571,6 +2756,9 @@
    "default": false,
    "image": "assets/items/range-cylinder-e.DrloYbLl.webp",
    "description": "Slightly increases ammo capacity, range, and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2590,6 +2778,9 @@
    "default": false,
    "image": "assets/items/reloader-mag-e.D85l2Rc7.webp",
    "description": "Slightly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Magazine Mod"
   },
   {
@@ -2607,6 +2798,9 @@
    "default": false,
    "image": "assets/items/slick-mag-i-e.3ZIGmp8U.webp",
    "description": "Slightly increases magazine size and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2626,6 +2820,9 @@
    "default": false,
    "image": "assets/items/speed-cylinder-e.BSIEFO7A.webp",
    "description": "Slightly increases ammo capacity, reload speed, and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2645,6 +2842,9 @@
    "default": false,
    "image": "assets/items/stability-cylinder-e.BJNOnvmf.webp",
    "description": "Slightly increases ammo capacity, stability, and aim assist.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2664,6 +2864,9 @@
    "default": false,
    "image": "assets/items/stabilizing-mag-e.D9B-fQ4z.webp",
    "description": "Slightly increases magazine size and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Magazine Mod"
   },
   {
@@ -2683,6 +2886,9 @@
    "default": false,
    "image": "assets/items/steady-mag-e.tWmRvXlZ.webp",
    "description": "Slightly increases magazine size, stability, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Pistol Magazine Mod"
   },
   {
@@ -2702,6 +2908,9 @@
    "default": false,
    "image": "assets/items/steady-rounds-e.Dcym0bXv.webp",
    "description": "Slightly increases magazine size, stability, and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Assault Magazine Mod"
   },
   {
@@ -2721,6 +2930,9 @@
    "default": false,
    "image": "assets/items/tapered-heat-sink-e.B2dyYQgB.webp",
    "description": "Slightly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Cell Mod"
   },
   {
@@ -2740,6 +2952,9 @@
    "default": false,
    "image": "assets/items/turbo-belt-e.T9cmZ-Mc.webp",
    "description": "Slightly increases magazine size, reload speed, and movement speed with this weapon.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Belt-Fed Magazine Mod"
   },
   {
@@ -2759,6 +2974,9 @@
    "default": false,
    "image": "assets/items/turbo-chamber-e.M-VGWw_P.webp",
    "description": "Slightly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Array Mod"
   },
   {
@@ -2778,6 +2996,9 @@
    "default": false,
    "image": "assets/items/turbo-drive-e.9u72XIkn.webp",
    "description": "Slightly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2795,6 +3016,9 @@
    "default": false,
    "image": "assets/items/compartmental-mag-ii-d.CL5MwHvU.webp",
    "description": "Increases magazine size, range, and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2812,6 +3036,9 @@
    "default": false,
    "image": "assets/items/extra-mag-ii-d.DxE4I8-U.webp",
    "description": "Significantly increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2829,6 +3056,9 @@
    "default": false,
    "image": "assets/items/fastload-mag-ii-d.BcD9_LzN.webp",
    "description": "Increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2846,6 +3076,9 @@
    "default": false,
    "image": "assets/items/slick-mag-ii-d.DnGU-HCd.webp",
    "description": "Increases magazine size and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2863,6 +3096,9 @@
    "default": false,
    "image": "assets/items/compartmental-mag-iii-s.Y1CXThiM.webp",
    "description": "Greatly increases magazine size, range, and reload speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2880,6 +3116,9 @@
    "default": false,
    "image": "assets/items/extra-mag-iii-s.Cf6bJ6T_.webp",
    "description": "Massively increases magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2897,6 +3136,9 @@
    "default": false,
    "image": "assets/items/fastload-mag-iii-s.Cz3fLg7q.webp",
    "description": "Greatly increases reload speed and magazine size.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -2914,6 +3156,9 @@
    "default": false,
    "image": "assets/items/slick-mag-iii-s.CvbwRaYd.webp",
    "description": "Greatly increases magazine size and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Magazine Mod"
   },
   {
@@ -3154,6 +3399,9 @@
    "default": false,
    "image": "assets/items/accu-point-barrel-e.CX3V3tuG.webp",
    "description": "Slightly increases ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Ion Dampener Mod"
   },
   {
@@ -3173,6 +3421,9 @@
    "default": false,
    "image": "assets/items/accu-point-dampener-e.CRqqBoKt.webp",
    "description": "Slightly increases range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Dampener Mod"
   },
   {
@@ -3192,6 +3443,9 @@
    "default": false,
    "image": "assets/items/hi-focus-dampener-e.C_sCm8Gt.webp",
    "description": "Slightly increases stability and movement speed with this weapon.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Dampener Mod"
   },
   {
@@ -3211,6 +3465,9 @@
    "default": false,
    "image": "assets/items/hipshot-dampener-e.B3RiURPv.webp",
    "description": "Slightly increases accuracy when firing from the hip and movement speed with this weapon.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Dampener Mod"
   },
   {
@@ -3230,6 +3487,9 @@
    "default": false,
    "image": "assets/items/ironhold-barrel-e.CTwdtG86.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "CQC Barrel Mod"
   },
   {
@@ -3249,6 +3509,9 @@
    "default": false,
    "image": "assets/items/ironhold-choke-e.DhMNMDKG.webp",
    "description": "Slightly increases aim assist.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Underbarrel Mod"
   },
   {
@@ -3268,6 +3531,9 @@
    "default": false,
    "image": "assets/items/long-range-barrel-e.AbO9Rjt4.webp",
    "description": "Slightly increases range and accuracy when firing from the hip.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Underbarrel Mod"
   },
   {
@@ -3287,6 +3553,9 @@
    "default": false,
    "image": "assets/items/nano-suppressor-e.DojlRBz6.webp",
    "description": "Slightly increases accuracy when firing from the hip.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "CQC Barrel Mod"
   },
   {
@@ -3306,6 +3575,9 @@
    "default": false,
    "image": "assets/items/pinpoint-barrel-e.DkSDoBm0.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Underbarrel Mod"
   },
   {
@@ -3325,6 +3597,9 @@
    "default": false,
    "image": "assets/items/precision-barrel-e.DlTBcgLK.webp",
    "description": "Slightly increases ADS accuracy and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "CQC Barrel Mod"
   },
   {
@@ -3344,6 +3619,9 @@
    "default": false,
    "image": "assets/items/precision-choke-e.CAIjDgP5.webp",
    "description": "Slightly increases range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Underbarrel Mod"
   },
   {
@@ -3363,6 +3641,9 @@
    "default": false,
    "image": "assets/items/quickfire-barrel-e.C1OMQVMV.webp",
    "description": "Slightly increases accuracy when firing from the hip and movement speed with this weapon.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Ion Dampener Mod"
   },
   {
@@ -3382,6 +3663,9 @@
    "default": false,
    "image": "assets/items/rocksteady-barrel-e.CnPx4fa8.webp",
    "description": "Slightly increases accuracy while crouched and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Ion Dampener Mod"
   },
   {
@@ -3401,6 +3685,9 @@
    "default": false,
    "image": "assets/items/stabilizing-barrel-e.DRL73jpm.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Ion Dampener Mod"
   },
   {
@@ -3420,6 +3707,9 @@
    "default": false,
    "image": "assets/items/suppression-dampener-e.Dz5gyL4C.webp",
    "description": "Slightly increases ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Volt Dampener Mod"
   },
   {
@@ -3439,6 +3729,9 @@
    "default": false,
    "image": "assets/items/weighted-barrel-e.NtZ_bDg2.webp",
    "description": "Slightly increases aim assist.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "CQC Barrel Mod"
   },
   {
@@ -3560,6 +3853,9 @@
    "default": false,
    "image": "assets/items/combat-grip-e.KzHwVzU5.webp",
    "description": "Slightly increases ADS speed and ready speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Rifle Grip Mod"
   },
   {
@@ -3579,6 +3875,9 @@
    "default": false,
    "image": "assets/items/guarded-grip-e.DTqoW4Oy.webp",
    "description": "Slightly increases ready speed and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shotgun Grip Mod"
   },
   {
@@ -3598,6 +3897,9 @@
    "default": false,
    "image": "assets/items/hipshot-grip-e.D3TY5Q3v.webp",
    "description": "Slightly increases accuracy when firing from the hip.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shotgun Grip Mod"
   },
   {
@@ -3617,6 +3919,9 @@
    "default": false,
    "image": "assets/items/quickdraw-grip-e.WgUXd59E.webp",
    "description": "Slightly increases movement speed with this weapon and ready speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shotgun Grip Mod"
   },
   {
@@ -3636,6 +3941,9 @@
    "default": false,
    "image": "assets/items/snapshot-grip-e.BtmmlCpa.webp",
    "description": "Slightly increases accuracy while moving and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shotgun Grip Mod"
   },
   {
@@ -3655,6 +3963,9 @@
    "default": false,
    "image": "assets/items/speed-scout-grip-e.54IwqcEQ.webp",
    "description": "Slightly increases ADS speed and accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Rifle Grip Mod"
   },
   {
@@ -3674,6 +3985,9 @@
    "default": false,
    "image": "assets/items/sturdy-brace-grip-e.BNOZhsI7.webp",
    "description": "Increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Rifle Grip Mod"
   },
   {
@@ -3693,6 +4007,9 @@
    "default": false,
    "image": "assets/items/vigilant-grip-e.DZwWtBWV.webp",
    "description": "Slightly increases ready speed and stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Rifle Grip Mod"
   },
   {
@@ -3729,6 +4046,9 @@
    "default": false,
    "image": "assets/items/balanced-shield-e.DnPeoAuT.webp",
    "description": "Slightly increases ready speed and movement speed with this weapon.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3748,6 +4068,9 @@
    "default": false,
    "image": "assets/items/cantilever-stock-e.CRCNon_-.webp",
    "description": "Improves accuracy while moving and provides a folding option.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3767,6 +4090,9 @@
    "default": false,
    "image": "assets/items/control-shield-e.kJlredGY.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3786,6 +4112,9 @@
    "default": false,
    "image": "assets/items/duelist-shield-e.DTPq9RI9.webp",
    "description": "Slightly increases accuracy while moving and ADS speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3805,6 +4134,9 @@
    "default": false,
    "image": "assets/items/farshot-barrel-e.sobFoOi2.webp",
    "description": "Slightly increases ADS accuracy and range.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Barrel Mod"
   },
   {
@@ -3824,6 +4156,9 @@
    "default": false,
    "image": "assets/items/foundation-shield-e.7d1o6_ad.webp",
    "description": "Slightly increases accuracy while crouched and ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3843,6 +4178,9 @@
    "default": false,
    "image": "assets/items/impulse-brake-e.C0A4Vfpw.webp",
    "description": "Slightly increases ADS accuracy.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Barrel Mod"
   },
   {
@@ -3862,6 +4200,9 @@
    "default": false,
    "image": "assets/items/null-grav-generator-e.BofpeVvL.webp",
    "description": "Slightly increases aim assist and decreases charge time.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Generator Mod"
   },
   {
@@ -3881,6 +4222,9 @@
    "default": false,
    "image": "assets/items/rigidbody-stock-e.Cqm-XmHW.webp",
    "description": "Improves ADS accuracy and provides a folding option.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {
@@ -3900,6 +4244,9 @@
    "default": false,
    "image": "assets/items/stabilizing-generator-e.BiGfBLHe.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Generator Mod"
   },
   {
@@ -3919,6 +4266,9 @@
    "default": false,
    "image": "assets/items/steady-barrel-e.eVBoLC9d.webp",
    "description": "Slightly increases stability.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Barrel Mod"
   },
   {
@@ -3938,6 +4288,9 @@
    "default": false,
    "image": "assets/items/tru-shot-barrel-e.DOMbwKnt.webp",
    "description": "Slightly increases aim assist.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Precision Barrel Mod"
   },
   {
@@ -3957,6 +4310,9 @@
    "default": false,
    "image": "assets/items/tuned-generator-e.prccTZlY.webp",
    "description": "Slightly increases ready speed.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Generator Mod"
   },
   {
@@ -3976,6 +4332,9 @@
    "default": false,
    "image": "assets/items/turbo-generator-e.mGEzdMx9.webp",
    "description": "Slightly increases ADS speed and decreases charge time.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Generator Mod"
   },
   {
@@ -3995,6 +4354,9 @@
    "default": false,
    "image": "assets/items/versatile-stock-e.C1QkR_Az.webp",
    "description": "Improves recoil and provides a folding option.",
+   "description_arrows": [
+    "up"
+   ],
    "type_text": "Shield Mod"
   },
   {

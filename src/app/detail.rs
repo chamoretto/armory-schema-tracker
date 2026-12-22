@@ -501,16 +501,64 @@ impl super::AppView {
                 .text_color(rgb(C_DIM))
                 .child(self.t("detail-description")),
         );
-        view = view.child(
-            div()
-                .mt(px(7.))
-                .w_full()
-                .font_family(FONT_BODY)
-                .text_size(px(12.5))
-                .line_height(px(18.5))
-                .text_color(rgb(0xc4c7cd))
-                .child(desc_text),
-        );
+        let mut description_block = div()
+            .mt(px(7.))
+            .w_full()
+            .flex()
+            .flex_col()
+            .gap(px(4.))
+            .font_family(FONT_BODY)
+            .text_size(px(12.5))
+            .line_height(px(18.5))
+            .text_color(rgb(0xc4c7cd));
+        if item.description_arrows.is_empty() {
+            description_block = description_block.child(desc_text);
+        } else {
+            for (index, line) in desc_text.lines().enumerate() {
+                let arrow = item
+                    .description_arrows
+                    .get(index)
+                    .map(|arrow| arrow.as_str())
+                    .unwrap_or("");
+                let mut row = div().w_full().flex().items_start().gap(px(6.));
+                if matches!(arrow, "up" | "down") {
+                    row = row.child(div().mt(px(1.)).child(self.stat_arrow(arrow == "up")));
+                }
+                row = row.child(div().flex_1().min_w_0().child(line.trim_start().to_string()));
+                description_block = description_block.child(row);
+            }
+        }
+        view = view.child(description_block);
+
+        let trait_name = self.locale.item_trait_name(item);
+        if !trait_name.is_empty() {
+            let trait_description = self.locale.item_trait_description(item);
+            view = view.child(
+                div()
+                    .mt(px(14.))
+                    .w_full()
+                    .flex()
+                    .flex_col()
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .text_size(px(10.5))
+                            .line_height(px(15.))
+                            .text_color(rgb(0xb286ff))
+                            .child(trait_name),
+                    )
+                    .child(
+                        div()
+                            .mt(px(4.))
+                            .w_full()
+                            .font_family(FONT_BODY)
+                            .text_size(px(12.5))
+                            .line_height(px(18.5))
+                            .text_color(rgb(0xc4c7cd))
+                            .child(trait_description),
+                    ),
+            );
+        }
 
         // Stats: numeric values for implants, arrows for mod/chip ratings,
         // and effects with solid values or arrows (data/stats.json).

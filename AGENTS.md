@@ -46,7 +46,7 @@ names, or secrets in repository files or commits.
 
 ```sh
 cargo run                 # desktop dev build
-cargo test                # model/data/i18n tests (20 active + 1 ignored memory test)
+cargo test                # model/data/i18n tests (21 active + 1 ignored memory test)
 cargo build --release     # desktop release binary
 ```
 
@@ -311,7 +311,10 @@ Sorting rules:
   - `SCHEMA TIERS` rows are vertical with prices; unknown price is `-`.
   - `STATS` shows numeric values for implants, rhea up/down arrows for mod/chip
     ratings and bare relative effects, and text for percent/unit effects
-    (`data/stats.json`).
+    (`data/stats.json`). Mod descriptions render per-line rhea arrows from
+    `description_arrows`; special mod traits (`trait_name` /
+    `trait_description`, e.g. Thermal Sight, Darksight Scope) appear between
+    description and stats.
   - `POSSIBLE SPAWNS` rows show lime map chip, orange event chip, rarity tier
     chip, and optional note.
 - Search is accent/case-insensitive (`fold()`), cross-category, grouped as

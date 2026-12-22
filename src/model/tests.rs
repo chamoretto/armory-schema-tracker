@@ -25,7 +25,40 @@ fn dataset_has_expected_shape() {
             item.name,
             item.category
         );
+        if !item.description_arrows.is_empty() {
+            assert_eq!(
+                item.description_arrows.len(),
+                item.description.split('\n').count(),
+                "{} arrow lines do not match description",
+                item.name
+            );
+            assert!(
+                item.description_arrows
+                    .iter()
+                    .all(|arrow| matches!(arrow.as_str(), "" | "up" | "down")),
+                "{} has invalid description arrow",
+                item.name
+            );
+            assert!(
+                item.description_arrows
+                    .iter()
+                    .any(|arrow| matches!(arrow.as_str(), "up" | "down")),
+                "{} has no description arrow",
+                item.name
+            );
+        }
+        if !item.trait_name.is_empty() {
+            assert!(!item.trait_description.is_empty(), "{} has no trait description", item.name);
+        }
     }
+    assert_eq!(
+        data.items
+            .iter()
+            .filter(|item| !item.description_arrows.is_empty())
+            .count(),
+        113
+    );
+    assert_eq!(data.items.iter().filter(|item| !item.trait_name.is_empty()).count(), 9);
     let stats = stats_for(data.items.iter(), &BTreeSet::new());
     assert_eq!(data.items.iter().filter(|item| !item.default).count(), 477);
     assert_eq!(stats.defaults, 29);
@@ -535,6 +568,28 @@ fn russian_data_overlay_covers_catalogue() {
         if !item.slot.is_empty() {
             assert_ne!(Locale::Ru.slot(item.slot.as_str()), item.slot.to_string());
         }
+        if !item.description_arrows.is_empty() {
+            assert_eq!(
+                item.description_arrows.len(),
+                Locale::Ru.item_description(item).split('\n').count(),
+                "{} ru description lines do not match arrows",
+                item.name
+            );
+        }
+        if !item.trait_name.is_empty() {
+            assert_ne!(
+                Locale::Ru.item_trait_name(item),
+                item.trait_name.to_string(),
+                "missing ru trait name for {}",
+                item.id
+            );
+            assert_ne!(
+                Locale::Ru.item_trait_description(item),
+                item.trait_description.to_string(),
+                "missing ru trait description for {}",
+                item.id
+            );
+        }
     }
     for icon in [
         "deimosite-rods",
@@ -629,6 +684,74 @@ fn tracked_for_search_keeps_insertion_order() {
     // Toggling an existing item removes it and keeps the rest in order.
     assert!(!toggle_tracked(&mut tracked, "key-outpost-command-facility"));
     assert_eq!(tracked, vec!["weapon-ares-rg", "implant-head-blindside"]);
+}
+
+#[test]
+fn thermal_and_darksight_traits_and_description_arrows_are_populated() {
+    let data = data();
+    let item = |name: &str| {
+        data.items
+            .iter()
+            .find(|item| item.name.as_str() == name)
+            .unwrap_or_else(|| panic!("missing {name}"))
+    };
+    for name in [
+        "Accu-Sight Lens",
+        "Duelist Lens",
+        "Shortwave Scout Optic",
+        "Thermal Optic",
+    ] {
+        let item = item(name);
+        assert_eq!(item.trait_name.as_str(), "Thermal Sight");
+        assert_eq!(item.trait_description.as_str(), "This sight highlights hostile heat signatures.");
+    }
+    for name in [
+        "Darksight Holo",
+        "Darksight Lens",
+        "Darksight Optic",
+        "Darksight Scope",
+        "Darksight Surveyor",
+    ] {
+        let item = item(name);
+        assert_eq!(item.trait_name.as_str(), "Darksight Scope");
+        assert_eq!(item.trait_description.as_str(), "[Key] Press: To reveal structures and hostiles.");
+    }
+    let thermal = item("Thermal Optic");
+    assert_eq!(
+        thermal
+            .description_arrows
+            .iter()
+            .map(|arrow| arrow.as_str())
+            .collect::<Vec<_>>(),
+        vec!["up", "down"]
+    );
+    let balanced = item("Balanced Payload");
+    assert_eq!(
+        balanced
+            .description_arrows
+            .iter()
+            .map(|arrow| arrow.as_str())
+            .collect::<Vec<_>>(),
+        vec!["up"]
+    );
+    let pistol = item("Pistol Scope");
+    assert_eq!(
+        pistol
+            .description_arrows
+            .iter()
+            .map(|arrow| arrow.as_str())
+            .collect::<Vec<_>>(),
+        vec!["", "up"]
+    );
+    let darksight = item("Darksight Holo");
+    assert_eq!(
+        darksight
+            .description_arrows
+            .iter()
+            .map(|arrow| arrow.as_str())
+            .collect::<Vec<_>>(),
+        vec!["up"]
+    );
 }
 
 #[test]

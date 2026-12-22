@@ -135,6 +135,30 @@ impl Locale {
         }
     }
 
+    pub fn item_trait_name(self, item: &Item) -> String {
+        if item.trait_name.is_empty() {
+            return String::new();
+        }
+        match self {
+            Locale::En => item.trait_name.to_string(),
+            Locale::Ru => self
+                .try_t(&format!("item-{}-trait-name", item.id))
+                .unwrap_or_else(|| item.trait_name.to_string()),
+        }
+    }
+
+    pub fn item_trait_description(self, item: &Item) -> String {
+        if item.trait_description.is_empty() {
+            return String::new();
+        }
+        match self {
+            Locale::En => item.trait_description.to_string(),
+            Locale::Ru => self
+                .try_t(&format!("item-{}-trait-desc", item.id))
+                .unwrap_or_else(|| item.trait_description.to_string()),
+        }
+    }
+
     pub fn salvage(self, icon: &str) -> String {
         self.data_label(format!("salvage-{icon}"), salvage_name(icon))
     }
