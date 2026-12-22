@@ -256,9 +256,9 @@ impl super::AppView {
                     };
                     let mut item = div()
                         .id("settings-do-not-check-updates")
-                        .role(Role::MenuItem)
+                        .role(Role::CheckBox)
                         .aria_label(label_for_aria)
-                        .aria_selected(checked)
+                        .aria_toggled(if checked { Toggled::True } else { Toggled::False })
                         .tab_index(if clickable { 0 } else { -1 })
                         .h(px(28.))
                         .px(px(7.))

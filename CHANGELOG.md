@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Display item stats with values and rhea arrows
 - Add mod description arrows and optic traits
 - Harden state import and offline updates
+- Expose settings checkbox as checkbox and avoid pdb collision
 
 ### Removed
 

@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
-cargo rustc --lib --target wasm32-unknown-unknown --profile wasm-release --locked -- -C link-arg=-zstack-size=8388608
+cargo rustc --lib --target wasm32-unknown-unknown --profile wasm-release --locked --crate-type cdylib -- -C link-arg=-zstack-size=8388608
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 wasm-bindgen target/wasm32-unknown-unknown/wasm-release/armory_schema_tracker.wasm `
   --out-dir web/wasm --target web --no-typescript `

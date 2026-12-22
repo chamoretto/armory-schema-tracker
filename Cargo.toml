@@ -10,7 +10,8 @@ publish = false
 [lib]
 name = "armory_schema_tracker"
 path = "src/lib.rs"
-crate-type = ["cdylib", "rlib"]
+# Desktop builds only need rlib; web/build.* passes --crate-type cdylib for wasm.
+crate-type = ["rlib"]
 
 [dependencies]
 anyhow = "=1.0.105"

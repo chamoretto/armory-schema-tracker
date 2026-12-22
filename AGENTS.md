@@ -318,8 +318,9 @@ Sorting rules:
 - Topbar left: brand, then the settings gear (`ICON_SETTINGS`) on desktop and
   web, then the GitHub button (`cx.open_url(REPO_URL)`, tooltip localized,
   `ICON_GITHUB`), then on desktop the update button when updates are enabled.
-  The settings popover has "Import state" and "Export state" on both platforms
-  (`src/app/state_io.rs`): desktop uses `prompt_for_paths`/`prompt_for_new_path`
+  The settings checkbox uses `Role::CheckBox` with `aria_toggled`, like the
+  sidebar toggles. The popover has "Import state" and "Export state" on both
+  platforms (`src/app/state_io.rs`): desktop uses `prompt_for_paths`/`prompt_for_new_path`
   plus `std::fs`; web uses a hidden `<input type=file>` + `FileReader` and a
   Blob/anchor download. Import/export keeps the popover open and shows a status
   line (imported/exported/failed). On desktop the popover also has "Do not
@@ -435,7 +436,10 @@ Sorting rules:
   --remove-producers-section`, and `wasm-opt -Oz --strip-debug
   --strip-producers`. Keep the wasm-opt feature flags in `web/build.*` aligned
   with the Rust wasm target features; do not use Cargo `strip = true` (it drops
-  the `target_features` section that wasm-bindgen needs).
+  the `target_features` section that wasm-bindgen needs). `Cargo.toml` keeps
+  the lib as `rlib` only; `web/build.*` passes `--crate-type cdylib` to
+  `cargo rustc` for wasm, because building cdylib on desktop collides with the
+  binary `.pdb` name on Windows.
 - `gpui-kit` is configured with `default-features = false` and
   `["gpui-pre", "component", "assets"]` so the web build uses the single-
   threaded web platform and avoids the nightly-only `wasm_thread` dependency.
@@ -462,7 +466,7 @@ Sorting rules:
   The layout still has a 1180 px minimum width, so PWA installs on narrow
   phones clip.
 - Web renderer prefers WebGPU and falls back to WebGL2. The optimized wasm is
-  about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB Brotli; do not commit
+  about 15.7 MB raw, about 7.0 MB gzip and about 5.3 MB Brotli; do not commit
   `web/wasm/`.
 - `.github/workflows/ci.yml` gates desktop on Windows and the wasm build on
   Linux; `pages.yml` deploys the staged web bundle to GitHub Pages on `main`

@@ -31,10 +31,13 @@ bash ./web/build.sh
 This builds the wasm with the size-oriented `wasm-release` Cargo profile
 (`opt-level = "z"`, fat LTO, one codegen unit, `panic = "abort"`), runs
 `wasm-bindgen` with `--remove-name-section --remove-producers-section`, and
-finishes the wasm with `wasm-opt -Oz --strip-debug --strip-producers`. It
-produces `web/wasm/armory_schema_tracker.js` and
+finishes the wasm with `wasm-opt -Oz --strip-debug --strip-producers`. The
+library stays `rlib` in `Cargo.toml`; the web build passes
+`--crate-type cdylib` to `cargo rustc`, which avoids a Windows `.pdb` filename
+collision between the desktop binary and a desktop-built cdylib. It produces
+`web/wasm/armory_schema_tracker.js` and
 `web/wasm/armory_schema_tracker_bg.wasm` (generated output is gitignored).
-The optimized wasm is about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB
+The optimized wasm is about 15.7 MB raw, about 7.0 MB gzip and about 5.3 MB
 Brotli; static hosts (including GitHub Pages) apply gzip on the wire.
 
 The build also stamps `web/sw.js` from `web/sw.template.js` with a 16-hex
@@ -53,7 +56,7 @@ icons). `web/sw.js` is generated and gitignored; keep the shell list in
   revalidate through the HTTP cache, activates immediately, deletes older
   `armory-shell-*` caches, and serves navigations and precached assets
   cache-first for offline launches.
-- Cache storage needs about 17-20 MB per installed version (16.6 MB wasm plus
+- Cache storage needs about 16-19 MB per installed version (15.7 MB wasm plus
   shell files); a deploy temporarily keeps the previous cache until activation
   removes it.
 - A new deploy changes the stamped `sw.js`, so the browser installs the new
@@ -98,7 +101,7 @@ repository subpath such as `https://<owner>.github.io/<repo>/`:
 - The wasm build is single-threaded, so no `SharedArrayBuffer` and no COOP/COEP
   response headers are required (GitHub Pages cannot set custom headers).
 - GitHub Pages serves `.wasm` as `application/wasm`; the optimized binary is
-  about 16.6 MB raw (about 7.2 MB gzip on the wire), within the Pages per-file
+  about 15.7 MB raw (about 7.0 MB gzip on the wire), within the Pages per-file
   limit.
 - Progress is saved in `localStorage` per origin, so it is separate from the
   desktop state file.
