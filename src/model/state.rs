@@ -6,6 +6,11 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use super::Item;
+use super::unlock::{is_multi_tier, unlock_key};
+
+pub const STATE_EXPORT_FILE_NAME: &str = "armory-schema-tracker-state.json";
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TrackerState {
     #[serde(default)]
@@ -18,6 +23,65 @@ pub struct TrackerState {
     pub language: Locale,
     #[serde(default)]
     pub no_update: bool,
+}
+
+#[derive(Serialize)]
+struct PortableState<'a> {
+    unlocked: &'a BTreeSet<String>,
+    tracked: &'a [String],
+    language: Locale,
+}
+
+/// Exports portable progress/tracked/language state (update preferences stay local).
+pub fn export_state_json(state: &TrackerState) -> Result<String, String> {
+    serde_json::to_string_pretty(&PortableState {
+        unlocked: &state.unlocked,
+        tracked: &state.tracked,
+        language: state.language,
+    })
+    .map_err(|error| format!("could not encode state: {error}"))
+}
+
+/// Parses an exported/state-file JSON blob and keeps only entries known to the catalogue.
+pub fn decode_state_json(json: &str, items: &[Item]) -> Result<TrackerState, String> {
+    let value: serde_json::Value = serde_json::from_str(json).map_err(|error| format!("not valid JSON: {error}"))?;
+    let Some(object) = value.as_object() else {
+        return Err("state file must be a JSON object".to_owned());
+    };
+    if !["unlocked", "tracked", "language"]
+        .iter()
+        .any(|key| object.contains_key(*key))
+    {
+        return Err("file does not contain tracker state".to_owned());
+    }
+    let mut state: TrackerState =
+        serde_json::from_value(value).map_err(|error| format!("invalid state data: {error}"))?;
+    let mut unlocked = BTreeSet::new();
+    for item in items {
+        if item.default {
+            continue;
+        }
+        let id = item.id.as_str();
+        if is_multi_tier(item) {
+            let all_tiers = state.unlocked.contains(id);
+            for tier in &item.schema_tiers {
+                let tier = tier.as_str();
+                let key = unlock_key(id, tier);
+                if all_tiers || state.unlocked.contains(&key) {
+                    unlocked.insert(key);
+                }
+            }
+        } else if state.unlocked.contains(id) {
+            unlocked.insert(id.to_owned());
+        }
+    }
+    state.unlocked = unlocked;
+    let mut seen = BTreeSet::new();
+    state
+        .tracked
+        .retain(|id| items.iter().any(|item| item.id.as_str() == id) && seen.insert(id.clone()));
+    state.no_update = false;
+    Ok(state)
 }
 
 /// Adds an item to the tracked-for-search list, or removes it if already there.

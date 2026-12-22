@@ -4,6 +4,7 @@ pub mod detail;
 pub mod featured;
 pub mod layout;
 pub mod sidebar;
+mod state_io;
 #[cfg(not(target_family = "wasm"))]
 mod update_ui;
 
@@ -81,8 +82,8 @@ pub struct AppView {
     hide_missing: bool,
     locale: Locale,
     language_menu_open: bool,
-    #[cfg(not(target_family = "wasm"))]
     settings_menu_open: bool,
+    state_notice: Option<state_io::StateNotice>,
     search_haystacks: Vec<String>,
     #[cfg(not(target_family = "wasm"))]
     update: update_ui::UpdateUi,
@@ -172,8 +173,8 @@ impl AppView {
             hide_missing: false,
             locale,
             language_menu_open: false,
-            #[cfg(not(target_family = "wasm"))]
             settings_menu_open: false,
+            state_notice: None,
             search_haystacks,
             #[cfg(not(target_family = "wasm"))]
             update,

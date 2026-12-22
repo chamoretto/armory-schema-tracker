@@ -513,6 +513,53 @@ fn state_roundtrip() {
 }
 
 #[test]
+fn exported_state_roundtrips_and_filters_unknown_entries() {
+    let data = data();
+    let multi = data
+        .items
+        .iter()
+        .find(|item| !item.default && item.schema_tiers.len() > 1)
+        .expect("dataset has a multi-tier item");
+    let single = data
+        .items
+        .iter()
+        .find(|item| !item.default && item.schema_tiers.len() <= 1)
+        .expect("dataset has a single-tier item");
+    let mut state = TrackerState::default();
+    state.unlocked.insert(single.id.to_string());
+    state.unlocked.insert("missing-item".to_string());
+    state.unlocked.insert(multi.id.to_string());
+    state.tracked = vec![
+        single.id.to_string(),
+        "missing-item".to_string(),
+        "missing-item".to_string(),
+        single.id.to_string(),
+    ];
+    state.language = Locale::Ru;
+    state.no_update = true;
+
+    let json = export_state_json(&state).expect("exports");
+    assert!(!json.contains("no_update"), "update preference stays local: {json}");
+    let decoded = decode_state_json(&json, &data.items).expect("imports");
+    assert_eq!(decoded.language, Locale::Ru);
+    assert!(!decoded.no_update);
+    assert!(decoded.unlocked.contains(single.id.as_str()));
+    assert!(!decoded.unlocked.contains("missing-item"));
+    for tier in &multi.schema_tiers {
+        assert!(
+            decoded.unlocked.contains(&unlock_key(multi.id.as_str(), tier.as_str())),
+            "legacy plain id expands to tier keys"
+        );
+    }
+    assert_eq!(decoded.tracked, vec![single.id.to_string()]);
+
+    assert!(decode_state_json("not json", &data.items).is_err());
+    assert!(decode_state_json("[]", &data.items).is_err());
+    assert!(decode_state_json("{}", &data.items).is_err());
+    assert!(decode_state_json(r#"{"other":1}"#, &data.items).is_err());
+}
+
+#[test]
 fn search_is_language_independent_and_case_insensitive() {
     let data = data();
     let haystacks: Vec<String> = data.items.iter().map(search_haystack).collect();

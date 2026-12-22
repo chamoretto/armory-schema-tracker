@@ -291,6 +291,7 @@ dependencies = [
  "fluent-templates",
  "gpui-kit",
  "ijson",
+ "js-sys",
  "self_update",
  "semver",
  "serde",

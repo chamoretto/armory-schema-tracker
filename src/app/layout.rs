@@ -5,7 +5,6 @@ use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::component::input::Input;
 use gpui_kit::component::tooltip::Tooltip;
-#[cfg(not(target_family = "wasm"))]
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
@@ -148,14 +147,19 @@ impl super::AppView {
             .into_any_element()
     }
 
-    #[cfg(not(target_family = "wasm"))]
     fn settings_menu(&self, cx: &mut Context<Self>) -> AnyElement {
         let open = self.settings_menu_open;
         let tooltip = self.t("topbar-settings-tooltip");
         let tooltip_label = tooltip.clone();
-        let checked = self.update.no_update || self.update.forced_disabled;
-        let clickable = !self.update.forced_disabled;
-        let label = self.t("settings-do-not-check-updates");
+        #[cfg(not(target_family = "wasm"))]
+        let (checked, clickable, label) = (
+            self.update.no_update || self.update.forced_disabled,
+            !self.update.forced_disabled,
+            self.t("settings-do-not-check-updates"),
+        );
+        let import_label = self.t("settings-import-state");
+        let export_label = self.t("settings-export-state");
+        let notice = self.state_notice();
         let view = cx.entity().downgrade();
         let view_for_key = view.clone();
         let trigger = div()
@@ -210,84 +214,186 @@ impl super::AppView {
             })
             .trigger_with(move |_, _, _| trigger.into_any_element())
             .content(move |_: &mut PopoverState, _, _| {
-                let entity = view.clone();
-                let entity_for_key = view.clone();
-                let label_for_aria = label.clone();
-                let select = move |window: &mut Window, cx: &mut App| {
-                    let Some(view) = entity.upgrade() else {
-                        return;
-                    };
-                    view.update(cx, |this, cx| {
-                        this.settings_menu_open = false;
-                        this.set_no_update(!checked, cx);
-                        window.focus(&this.focus_handle, cx);
-                        cx.notify();
-                    });
-                };
-                let select_for_key = move |window: &mut Window, cx: &mut App| {
-                    let Some(view) = entity_for_key.upgrade() else {
-                        return;
-                    };
-                    view.update(cx, |this, cx| {
-                        this.settings_menu_open = false;
-                        this.set_no_update(!checked, cx);
-                        window.focus(&this.focus_handle, cx);
-                        cx.notify();
-                    });
-                };
-                let mut item = div()
-                    .id("settings-do-not-check-updates")
-                    .role(Role::MenuItem)
-                    .aria_label(label_for_aria)
-                    .aria_selected(checked)
-                    .tab_index(if clickable { 0 } else { -1 })
-                    .h(px(28.))
-                    .px(px(7.))
+                let mut menu = div()
+                    .w(px(240.))
+                    .p(px(4.))
                     .flex()
-                    .items_center()
-                    .gap(px(8.))
+                    .flex_col()
+                    .gap(px(2.))
                     .rounded(px(2.))
-                    .font_family(FONT_BODY)
-                    .text_size(px(10.))
-                    .text_color(rgb(if checked { C_TEXT } else { C_TEXT_SOFT }))
-                    .child(
-                        div()
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .size(px(13.))
-                            .rounded(px(1.))
-                            .border_1()
-                            .border_color(if checked { rgb(C_LIME) } else { rgb(0x4a4f5a) })
-                            .bg(if checked { rgb(C_LIME) } else { rgb(0x0e1013) })
-                            .when(checked, |this| {
-                                this.child(Icon::new(IconName::Check).size(px(10.)).text_color(rgb(0x0c0d0f)))
-                            }),
-                    )
-                    .child(label);
-                if clickable {
-                    item = item
+                    .border_1()
+                    .border_color(rgb(0x30343b))
+                    .bg(rgb(0x111317));
+                #[cfg(not(target_family = "wasm"))]
+                {
+                    let entity = view.clone();
+                    let entity_for_key = view.clone();
+                    let label_for_aria = label.clone();
+                    let select = move |window: &mut Window, cx: &mut App| {
+                        let Some(view) = entity.upgrade() else {
+                            return;
+                        };
+                        view.update(cx, |this, cx| {
+                            this.settings_menu_open = false;
+                            this.set_no_update(!checked, cx);
+                            window.focus(&this.focus_handle, cx);
+                            cx.notify();
+                        });
+                    };
+                    let select_for_key = move |window: &mut Window, cx: &mut App| {
+                        let Some(view) = entity_for_key.upgrade() else {
+                            return;
+                        };
+                        view.update(cx, |this, cx| {
+                            this.settings_menu_open = false;
+                            this.set_no_update(!checked, cx);
+                            window.focus(&this.focus_handle, cx);
+                            cx.notify();
+                        });
+                    };
+                    let mut item = div()
+                        .id("settings-do-not-check-updates")
+                        .role(Role::MenuItem)
+                        .aria_label(label_for_aria)
+                        .aria_selected(checked)
+                        .tab_index(if clickable { 0 } else { -1 })
+                        .h(px(28.))
+                        .px(px(7.))
+                        .flex()
+                        .items_center()
+                        .gap(px(8.))
+                        .rounded(px(2.))
+                        .font_family(FONT_BODY)
+                        .text_size(px(10.))
+                        .text_color(rgb(if checked { C_TEXT } else { C_TEXT_SOFT }))
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .size(px(13.))
+                                .rounded(px(1.))
+                                .border_1()
+                                .border_color(if checked { rgb(C_LIME) } else { rgb(0x4a4f5a) })
+                                .bg(if checked { rgb(C_LIME) } else { rgb(0x0e1013) })
+                                .when(checked, |this| {
+                                    this.child(Icon::new(IconName::Check).size(px(10.)).text_color(rgb(0x0c0d0f)))
+                                }),
+                        )
+                        .child(label);
+                    if clickable {
+                        item = item
+                            .cursor_pointer()
+                            .hover(|style| style.bg(rgb(0x1c2026)))
+                            .on_click(move |_, window, cx| select(window, cx))
+                            .on_key_down(move |event, window, cx| {
+                                if !is_activation_key(event) {
+                                    return;
+                                }
+                                cx.stop_propagation();
+                                select_for_key(window, cx);
+                            });
+                    }
+                    menu = menu
+                        .child(item)
+                        .child(div().h(px(1.)).mx(px(4.)).my(px(2.)).bg(rgb(0x30343b)));
+                }
+                let import_entity = view.clone();
+                let import_entity_for_key = view.clone();
+                let import_label_for_aria = import_label.clone();
+                let import = move |cx: &mut App| {
+                    let Some(view) = import_entity.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| this.start_import_state(cx));
+                };
+                let import_for_key = move |cx: &mut App| {
+                    let Some(view) = import_entity_for_key.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| this.start_import_state(cx));
+                };
+                menu = menu.child(
+                    div()
+                        .id("settings-import-state")
+                        .role(Role::MenuItem)
+                        .aria_label(import_label_for_aria)
+                        .tab_index(0)
+                        .h(px(28.))
+                        .px(px(7.))
+                        .flex()
+                        .items_center()
+                        .rounded(px(2.))
+                        .font_family(FONT_BODY)
+                        .text_size(px(10.))
+                        .text_color(rgb(C_TEXT_SOFT))
                         .cursor_pointer()
                         .hover(|style| style.bg(rgb(0x1c2026)))
-                        .on_click(move |_, window, cx| select(window, cx))
-                        .on_key_down(move |event, window, cx| {
+                        .child(import_label)
+                        .on_click(move |_, _, cx| import(cx))
+                        .on_key_down(move |event, _, cx| {
                             if !is_activation_key(event) {
                                 return;
                             }
                             cx.stop_propagation();
-                            select_for_key(window, cx);
-                        });
+                            import_for_key(cx);
+                        }),
+                );
+                let export_entity = view.clone();
+                let export_entity_for_key = view.clone();
+                let export_label_for_aria = export_label.clone();
+                let export = move |cx: &mut App| {
+                    let Some(view) = export_entity.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| this.start_export_state(cx));
+                };
+                let export_for_key = move |cx: &mut App| {
+                    let Some(view) = export_entity_for_key.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| this.start_export_state(cx));
+                };
+                menu = menu.child(
+                    div()
+                        .id("settings-export-state")
+                        .role(Role::MenuItem)
+                        .aria_label(export_label_for_aria)
+                        .tab_index(0)
+                        .h(px(28.))
+                        .px(px(7.))
+                        .flex()
+                        .items_center()
+                        .rounded(px(2.))
+                        .font_family(FONT_BODY)
+                        .text_size(px(10.))
+                        .text_color(rgb(C_TEXT_SOFT))
+                        .cursor_pointer()
+                        .hover(|style| style.bg(rgb(0x1c2026)))
+                        .child(export_label)
+                        .on_click(move |_, _, cx| export(cx))
+                        .on_key_down(move |event, _, cx| {
+                            if !is_activation_key(event) {
+                                return;
+                            }
+                            cx.stop_propagation();
+                            export_for_key(cx);
+                        }),
+                );
+                if let Some((notice_text, color)) = notice {
+                    menu = menu.child(
+                        div()
+                            .w_full()
+                            .px(px(7.))
+                            .pt(px(4.))
+                            .font_family(FONT_BODY)
+                            .text_size(px(9.))
+                            .line_height(px(12.))
+                            .text_color(rgb(color))
+                            .child(notice_text),
+                    );
                 }
-                div()
-                    .w(px(210.))
-                    .p(px(4.))
-                    .flex()
-                    .flex_col()
-                    .rounded(px(2.))
-                    .border_1()
-                    .border_color(rgb(0x30343b))
-                    .bg(rgb(0x111317))
-                    .child(item)
+                menu
             })
             .into_any_element()
     }
@@ -359,10 +465,7 @@ impl super::AppView {
                     .text_color(rgb(C_MUTED))
                     .child(self.t("brand-tracker")),
             );
-        #[cfg(not(target_family = "wasm"))]
-        {
-            left = left.child(self.settings_menu(cx));
-        }
+        left = left.child(self.settings_menu(cx));
         left = left.child(self.github_button(cx));
         #[cfg(not(target_family = "wasm"))]
         if let Some(update_button) = self.update_button(cx) {

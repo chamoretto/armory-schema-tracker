@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Localize Russian UI and add stats panel and language dropdown
 - Add GitHub link and desktop self-update
 - Add offline PWA support
+- Add state import and export
 
 ### Fixed
 

@@ -124,7 +124,8 @@ Run the same commands locally before pushing; checking only one target is not
 enough. There are no automated UI tests: for visual or behavioural changes
 launch the desktop app with an isolated `ARMORY_TRACKER_STATE` file (or the web
 build) and verify the affected category, item, search, badges, tier prices,
-spawns, topbar GitHub/update buttons and `Ctrl+F` / `/` shortcuts. Web/PWA
+spawns, topbar GitHub/update buttons, settings import/export state and
+`Ctrl+F` / `/` shortcuts. Web/PWA
 changes: build the web bundle, load it once over `http://127.0.0.1` or HTTPS,
 wait for the service worker cache, stop the server and confirm a reload still
 opens offline; also check that a new build stamps a new `web/sw.js` version and

@@ -315,15 +315,24 @@ Sorting rules:
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
-- Topbar left: brand, then on desktop a settings gear (`ICON_SETTINGS`, popover
-  with a checkmark item "Do not check updates" persisting `no_update`), then
-  the GitHub button (`cx.open_url(REPO_URL)`, tooltip localized, `ICON_GITHUB`),
-  then on desktop the update button when updates are enabled. Update button
-  states: checking, up to date, update available, cargo-managed, updating,
-  updated/restart, failed/retry. Web shows only the GitHub button; update logic
-  and the settings menu are gated with
-  `#[cfg(not(target_family = "wasm"))]`. `--no-update`/env forces updates off
-  for the session (the settings item shows checked and is not clickable).
+- Topbar left: brand, then the settings gear (`ICON_SETTINGS`) on desktop and
+  web, then the GitHub button (`cx.open_url(REPO_URL)`, tooltip localized,
+  `ICON_GITHUB`), then on desktop the update button when updates are enabled.
+  The settings popover has "Import state" and "Export state" on both platforms
+  (`src/app/state_io.rs`): desktop uses `prompt_for_paths`/`prompt_for_new_path`
+  plus `std::fs`; web uses a hidden `<input type=file>` + `FileReader` and a
+  Blob/anchor download. Import/export keeps the popover open and shows a status
+  line (imported/exported/failed). On desktop the popover also has "Do not
+  check updates" persisting `no_update`; web omits it. Update logic is gated
+  with `#[cfg(not(target_family = "wasm"))]`; `--no-update`/env forces updates
+  off for the session (the setting shows checked and is not clickable).
+- State export/import format lives in `src/model/state.rs`: exports
+  `unlocked`/`tracked`/`language` only (`no_update` stays local), accepts old
+  `state.json` files, filters unknown/default/tier-invalid unlock keys, expands
+  legacy plain multi-tier ids to explicit tier keys, deduplicates and filters
+  tracked ids, and rejects `{}`/non-state JSON before touching live state.
+  Import applies progress, tracked and language, persists, resets content
+  scroll and updates the search placeholder/title via `set_language`.
 - Sidebar `HIDE MISSING` toggle filters the item grid to default items and items
   with at least one unlocked schema tier (`visible_with_hide_missing` in
   `src/ui.rs`, `AppView::hide_missing`, not persisted). Group headers keep
@@ -460,6 +469,11 @@ Sorting rules:
   `["github", "ureq", "rustls"]` to keep the build light and avoid system TLS.
   Do not make `src/update.rs` or `src/app/update_ui.rs` compile on wasm.
   `REPO_URL` in `src/lib.rs` is shared with the web GitHub button.
+- Web state import/export uses pinned `js-sys = "=0.3.107"` and `web-sys`
+  features `Blob`, `BlobPropertyBag`, `Event`, `File`, `FileList`,
+  `FileReader`, `HtmlAnchorElement`, `HtmlElement`, `HtmlInputElement`, `Node`
+  and `Url` (plus the existing console/Document/Element/Storage/Window). Keep
+  features minimal and exact-pinned; check the wasm target after changing them.
 
 ---
 

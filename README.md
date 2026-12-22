@@ -33,7 +33,13 @@ in-game Armory layout, section grouping, typography and item art.
 - **Source and updates** - a GitHub button in the topbar opens the repository.
   The desktop app also checks GitHub releases once after startup and offers a
   one-click in-place update to the newest stable Windows build. A settings gear
-  before the GitHub button has a persisted "Do not check updates" option.
+  before the GitHub button has a persisted "Do not check updates" option on
+  desktop.
+- **State import/export** - the settings gear works on desktop and web and can
+  export portable progress/tracked/language JSON and import a saved state or
+  old `state.json`. Unknown items/tiers are dropped, tracked ids are
+  deduplicated, legacy plain multi-tier ids expand to tiers, and invalid files
+  leave current state untouched. The desktop update preference stays local.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory
   empty states.
 
