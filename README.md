@@ -122,6 +122,7 @@ embedded into the wasm binary by `build.rs` + `src/assets.rs`.
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
+# install Binaryen (`wasm-opt`), or set WASM_OPT to the binary; CI uses 134
 ./web/build.ps1                 # Windows; or bash ./web/build.sh
 python -m http.server 8080 --bind 127.0.0.1 --directory web
 ```

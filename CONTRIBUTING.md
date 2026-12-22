@@ -31,6 +31,7 @@ Web changes also need the wasm build:
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked   # keep in sync with Cargo.lock
 cargo check --lib --target wasm32-unknown-unknown --locked
+# install Binaryen 134 (`wasm-opt`) or set WASM_OPT; CI downloads version_134.a
 ./web/build.ps1                            # Windows; or bash ./web/build.sh
 ```
 

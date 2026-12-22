@@ -93,6 +93,15 @@ jobs:
         if: matrix.name == 'web-bundle'
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
 
+      - name: install binaryen
+        if: matrix.name == 'web-bundle'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --fail https://github.com/WebAssembly/binaryen/releases/download/version_134.a/binaryen-version_134.a-x86_64-linux.tar.gz -o /tmp/binaryen.tar.gz
+          tar -xzf /tmp/binaryen.tar.gz -C /tmp
+          echo "/tmp/binaryen-version_134.a/bin" >> "$GITHUB_PATH"
+
       - name: check wasm
         if: matrix.name == 'web-bundle'
         run: cargo check --lib --target wasm32-unknown-unknown --locked

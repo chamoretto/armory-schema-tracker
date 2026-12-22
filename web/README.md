@@ -11,6 +11,9 @@ browser's `localStorage`.
 - `wasm-bindgen` CLI matching the `wasm-bindgen` crate version in `Cargo.lock`
   (currently 0.2.130): `cargo install wasm-bindgen-cli --version 0.2.130 --locked`
   (or `cargo binstall wasm-bindgen-cli@0.2.130`)
+- Binaryen `wasm-opt` (CI uses release `version_134.a`). Install it from
+  https://github.com/WebAssembly/binaryen/releases, or set `WASM_OPT` to the
+  `wasm-opt` binary path.
 - Node.js/Python only to serve the static files
 
 ## Build
@@ -25,8 +28,14 @@ or on bash:
 bash ./web/build.sh
 ```
 
-This produces `web/wasm/armory_schema_tracker.js` and
+This builds the wasm with the size-oriented `wasm-release` Cargo profile
+(`opt-level = "z"`, fat LTO, one codegen unit, `panic = "abort"`), runs
+`wasm-bindgen` with `--remove-name-section --remove-producers-section`, and
+finishes the wasm with `wasm-opt -Oz --strip-debug --strip-producers`. It
+produces `web/wasm/armory_schema_tracker.js` and
 `web/wasm/armory_schema_tracker_bg.wasm` (generated output is gitignored).
+The optimized wasm is about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB
+Brotli; static hosts (including GitHub Pages) apply gzip on the wire.
 
 ## Run
 
@@ -47,8 +56,9 @@ repository subpath such as `https://<owner>.github.io/<repo>/`:
   the `.wasm` file relative to that module.
 - The wasm build is single-threaded, so no `SharedArrayBuffer` and no COOP/COEP
   response headers are required (GitHub Pages cannot set custom headers).
-- GitHub Pages serves `.wasm` as `application/wasm`; the binary is about 31 MB,
-  which is within the Pages per-file limit.
+- GitHub Pages serves `.wasm` as `application/wasm`; the optimized binary is
+  about 16.6 MB raw (about 7.2 MB gzip on the wire), within the Pages per-file
+  limit.
 - Progress is saved in `localStorage` per origin, so it is separate from the
   desktop state file.
 

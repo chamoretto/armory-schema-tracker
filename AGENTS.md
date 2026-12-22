@@ -410,8 +410,16 @@ Sorting rules:
 
 ### Web build details
 
-- Requires `rustup target add wasm32-unknown-unknown` and a `wasm-bindgen` CLI
-  matching the crate version in `Cargo.lock` (currently `0.2.130`).
+- Requires `rustup target add wasm32-unknown-unknown`, a `wasm-bindgen` CLI
+  matching the crate version in `Cargo.lock` (currently `0.2.130`), and
+  Binaryen `wasm-opt` (CI downloads `version_134.a`; local builds can set
+  `WASM_OPT` to the binary path). The web build uses the `wasm-release` Cargo
+  profile (`opt-level = "z"`, `lto = true`, `codegen-units = 1`,
+  `panic = "abort"`), `wasm-bindgen --remove-name-section
+  --remove-producers-section`, and `wasm-opt -Oz --strip-debug
+  --strip-producers`. Keep the wasm-opt feature flags in `web/build.*` aligned
+  with the Rust wasm target features; do not use Cargo `strip = true` (it drops
+  the `target_features` section that wasm-bindgen needs).
 - `gpui-kit` is configured with `default-features = false` and
   `["gpui-pre", "component", "assets"]` so the web build uses the single-
   threaded web platform and avoids the nightly-only `wasm_thread` dependency.
@@ -422,15 +430,16 @@ Sorting rules:
 - Build: `./web/build.ps1` (or `./web/build.sh`), then serve `web/` with any
   static HTTP server (e.g. `python -m http.server 8080 --bind 127.0.0.1 --directory web`)
   and open `http://127.0.0.1:8080/`. Generated `web/wasm/` is gitignored.
-- Web renderer prefers WebGPU and falls back to WebGL2. The wasm release
-  binary is large (~31 MB); do not commit `web/wasm/`.
+- Web renderer prefers WebGPU and falls back to WebGL2. The optimized wasm is
+  about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB Brotli; do not commit
+  `web/wasm/`.
 - `.github/workflows/ci.yml` gates desktop on Windows and the wasm build on
   Linux; `pages.yml` deploys the staged web bundle to GitHub Pages on `main`
   and `release.yml` publishes the Windows desktop zip, the raw Windows exe for
   self-update and the web zip on `v*` tags. All three pin `wasm-bindgen-cli`
-  0.2.130; update them together with `Cargo.lock` when bumping
-  `wasm-bindgen`. Pages needs no COOP/COEP headers because the web build is
-  single-threaded and uses relative paths.
+  0.2.130 and Binaryen `version_134.a`; update them together with `Cargo.lock`
+  when bumping `wasm-bindgen` or `wasm-opt`. Pages needs no COOP/COEP headers
+  because the web build is single-threaded and uses relative paths.
 - `self_update` and `semver` are desktop-only dependencies under
   `[target.'cfg(not(target_family = "wasm"))'.dependencies]`, pinned to exact
   versions. `self_update` uses `default-features = false` with

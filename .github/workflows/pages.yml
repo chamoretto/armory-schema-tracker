@@ -35,6 +35,14 @@ jobs:
       - name: install wasm-bindgen
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
 
+      - name: install binaryen
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSL --retry 3 --fail https://github.com/WebAssembly/binaryen/releases/download/version_134.a/binaryen-version_134.a-x86_64-linux.tar.gz -o /tmp/binaryen.tar.gz
+          tar -xzf /tmp/binaryen.tar.gz -C /tmp
+          echo "/tmp/binaryen-version_134.a/bin" >> "$GITHUB_PATH"
+
       - name: build web
         run: bash web/build.sh
 
