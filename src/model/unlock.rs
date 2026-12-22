@@ -1,5 +1,6 @@
-use super::Item;
 use std::collections::BTreeSet;
+
+use super::Item;
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Stats {

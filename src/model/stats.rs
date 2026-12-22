@@ -1,6 +1,7 @@
+use std::collections::BTreeMap;
+
 use ijson::{IString, IValue};
 use smallvec::SmallVec;
-use std::collections::BTreeMap;
 
 use super::STATS_JSON;
 

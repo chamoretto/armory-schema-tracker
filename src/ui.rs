@@ -1,9 +1,11 @@
-use crate::model::{Item, any_tier_unlocked};
+use std::collections::BTreeSet;
+
 use gpui_kit::component::theme::{Theme, ThemeMode};
 use gpui_kit::component::{Icon, IconName};
 use gpui_kit::*;
 use smallvec::SmallVec;
-use std::collections::BTreeSet;
+
+use crate::model::{Item, any_tier_unlocked};
 
 // Armory palette (colours lifted from the in-game captures + rhea.sarl tokens).
 pub const C_BG: u32 = 0x0b0c0e;

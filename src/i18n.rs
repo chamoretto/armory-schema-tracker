@@ -1,10 +1,12 @@
-use crate::model::{Category, Item, salvage_name};
-use fluent_bundle::types::FluentValue;
-use fluent_templates::{LanguageIdentifier, Loader, static_loader};
-use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::LazyLock;
+
+use fluent_bundle::types::FluentValue;
+use fluent_templates::{LanguageIdentifier, Loader, static_loader};
+use serde::{Deserialize, Serialize};
+
+use crate::model::{Category, Item, salvage_name};
 
 static_loader! {
     pub static LOCALES = {

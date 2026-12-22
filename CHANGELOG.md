@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Optimize and strip wasm bundle
 
+### Styling
+
+- Group imports by crate order
+
 ### Miscellaneous Tasks
 
 - Add contributing guide and GitHub automation

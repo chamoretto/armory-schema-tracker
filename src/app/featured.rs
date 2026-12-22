@@ -1,10 +1,11 @@
-use super::ScrollArea;
-use crate::model::*;
-use crate::ui::*;
 use gpui_kit::component::Icon;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+
+use super::ScrollArea;
+use crate::model::*;
+use crate::ui::*;
 
 impl super::AppView {
     pub(super) fn render_featured(&self, cx: &mut Context<Self>) -> AnyElement {

@@ -1,11 +1,13 @@
+use std::collections::BTreeSet;
+
+use gpui_kit::component::Icon;
+use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::*;
+
 use super::ScrollArea;
 use super::cards::{CARD_H, CARD_W, COMPACT_WEAPON_W, WEAPON_BIG_W, WEAPON_H};
 use crate::model::*;
 use crate::ui::*;
-use gpui_kit::component::Icon;
-use gpui_kit::component::scroll::ScrollableElement;
-use gpui_kit::*;
-use std::collections::BTreeSet;
 
 const CARD_GAP: f32 = 8.0;
 const WEAPON_GAP: f32 = 10.0;

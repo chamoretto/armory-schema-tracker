@@ -8,17 +8,19 @@ mod state_io;
 #[cfg(not(target_family = "wasm"))]
 mod update_ui;
 
-use crate::i18n::{Locale, search_haystack};
-use crate::model::*;
-use crate::ui::*;
-use gpui_kit::component::input::{InputEvent, InputState};
-use gpui_kit::*;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 #[cfg(not(target_family = "wasm"))]
 use std::time::Instant;
+
+use gpui_kit::component::input::{InputEvent, InputState};
+use gpui_kit::*;
 #[cfg(target_family = "wasm")]
 use web_time::Instant;
+
+use crate::i18n::{Locale, search_haystack};
+use crate::model::*;
+use crate::ui::*;
 
 pub(super) const FEATURED_W: f32 = 316.0;
 pub(super) const DETAIL_INNER_W: f32 = FEATURED_W - 36.0 - 6.0;

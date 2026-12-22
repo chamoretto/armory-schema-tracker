@@ -1,5 +1,3 @@
-use crate::i18n::Locale;
-use crate::ui::*;
 use gpui_kit::base::{Popover, PopoverState};
 use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
@@ -7,6 +5,9 @@ use gpui_kit::component::input::Input;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+
+use crate::i18n::Locale;
+use crate::ui::*;
 
 impl super::AppView {
     fn language_dropdown(&self, cx: &mut Context<Self>) -> AnyElement {

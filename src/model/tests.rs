@@ -1,10 +1,12 @@
-use super::*;
-use crate::i18n::{Locale, search_haystack};
+use std::collections::BTreeSet;
+use std::fs;
+
 use ijson::{IString, IValue};
 use serde::Deserialize;
 use smallvec::SmallVec;
-use std::collections::BTreeSet;
-use std::fs;
+
+use super::*;
+use crate::i18n::{Locale, search_haystack};
 
 fn data() -> DataFile {
     load_data(DATA_JSON).expect("embedded item data is valid")

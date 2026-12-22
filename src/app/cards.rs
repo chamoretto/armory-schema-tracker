@@ -1,8 +1,9 @@
-use crate::model::*;
-use crate::ui::*;
 use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::*;
+
+use crate::model::*;
+use crate::ui::*;
 
 pub(super) const CARD_W: f32 = 118.0;
 pub(super) const CARD_H: f32 = 114.0;

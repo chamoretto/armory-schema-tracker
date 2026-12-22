@@ -1,11 +1,12 @@
-use super::ScrollArea;
-use crate::model::*;
-use crate::ui::*;
 use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+
+use super::ScrollArea;
+use crate::model::*;
+use crate::ui::*;
 
 impl super::AppView {
     pub(super) fn nav_button(&self, category: Category, cx: &mut Context<Self>) -> AnyElement {

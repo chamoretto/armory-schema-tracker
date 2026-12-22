@@ -1,8 +1,9 @@
+use gpui_kit::component::tooltip::Tooltip;
+
 use super::*;
 use crate::update::{
     RepoRef, UpdateOutcome, UpdateTarget, cargo_install_command, cargo_managed_install, current_version,
 };
-use gpui_kit::component::tooltip::Tooltip;
 
 #[derive(Clone, Debug)]
 pub(super) enum UpdateUiState {

@@ -1,9 +1,10 @@
-use crate::model::*;
-use crate::ui::*;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{Icon, IconName};
 use gpui_kit::*;
 use smallvec::SmallVec;
+
+use crate::model::*;
+use crate::ui::*;
 
 impl super::AppView {
     fn stat_arrow(&self, up: bool) -> AnyElement {

@@ -1,11 +1,12 @@
-use super::*;
-#[cfg(not(target_family = "wasm"))]
-use crate::model::write_file_atomic;
-use crate::model::{STATE_EXPORT_FILE_NAME, decode_state_json, export_state_json, state_import_size_error};
 #[cfg(target_family = "wasm")]
 use wasm_bindgen::JsCast;
 #[cfg(target_family = "wasm")]
 use wasm_bindgen::closure::Closure;
+
+use super::*;
+#[cfg(not(target_family = "wasm"))]
+use crate::model::write_file_atomic;
+use crate::model::{STATE_EXPORT_FILE_NAME, decode_state_json, export_state_json, state_import_size_error};
 
 #[derive(Clone, Debug)]
 pub(super) enum StateNotice {
