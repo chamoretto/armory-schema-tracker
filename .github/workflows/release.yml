@@ -117,7 +117,9 @@ jobs:
           set -euo pipefail
           name="armory-schema-tracker-${TAG}-web"
           mkdir -p "dist/${name}/wasm" "dist/${name}/licenses"
-          cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg "dist/${name}/"
+          cp web/index.html web/main.js web/manifest.webmanifest web/sw.js \
+            web/favicon.ico web/favicon.png web/favicon.svg \
+            web/icon-192.png web/icon-512.png web/icon-maskable-512.png web/apple-touch-icon.png "dist/${name}/"
           cp web/wasm/armory_schema_tracker.js web/wasm/armory_schema_tracker_bg.wasm "dist/${name}/wasm/"
           cp README.md LICENSE THIRD_PARTY_NOTICES.md "dist/${name}/"
           cp assets/fonts/OFL-*.txt assets/icons/LICENSE-*.txt "dist/${name}/licenses/"

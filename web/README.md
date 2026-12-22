@@ -37,6 +37,40 @@ produces `web/wasm/armory_schema_tracker.js` and
 The optimized wasm is about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB
 Brotli; static hosts (including GitHub Pages) apply gzip on the wire.
 
+The build also stamps `web/sw.js` from `web/sw.template.js` with a 16-hex
+version hash of the complete offline shell (wasm, JS glue, HTML, manifest,
+icons). `web/sw.js` is generated and gitignored; keep the shell list in
+`sw.template.js`, `build.ps1` and `build.sh` in sync when adding files.
+
+## Offline PWA
+
+- `manifest.webmanifest` declares a standalone app, dark theme colors and
+  192/512/maskable icons; `index.html` links the manifest, Apple touch icon and
+  app meta tags.
+- `main.js` registers `./sw.js` after the app has started (`updateViaCache:
+  "none"`), so the first visit is not slowed by precaching.
+- The service worker installs all shell files with `cache: "no-cache"` to
+  revalidate through the HTTP cache, activates immediately, deletes older
+  `armory-shell-*` caches, and serves navigations and precached assets
+  cache-first for offline launches.
+- Cache storage needs about 17-20 MB per installed version (16.6 MB wasm plus
+  shell files); a deploy temporarily keeps the previous cache until activation
+  removes it.
+- A new deploy changes the stamped `sw.js`, so the browser installs the new
+  worker, fetches the new shell, and uses it on the next reload. Progress stays
+  in `localStorage` across offline/online sessions.
+- Service workers need HTTPS or `localhost`; `file://` and plain HTTP on a
+  remote host will not register one.
+- The layout still has a 1180 px minimum width, so narrow mobile/portrait PWA
+  windows clip; desktop browser windows and desktop installed PWAs work.
+
+Local offline check:
+
+1. Build, then serve `python -m http.server 8080 --bind 127.0.0.1 --directory web`.
+2. Open `http://127.0.0.1:8080/` once and wait until `navigator.serviceWorker.ready`
+   (and the shell is cached in DevTools -> Application -> Cache Storage).
+3. Stop the server, reload the page, and confirm the app still opens from cache.
+
 ## Run
 
 ```bash
@@ -62,8 +96,9 @@ repository subpath such as `https://<owner>.github.io/<repo>/`:
 - Progress is saved in `localStorage` per origin, so it is separate from the
   desktop state file.
 
-The workflow `.github/workflows/pages.yml` builds `web/wasm/`, stages the
-static files (`index.html`, `main.js`, favicons, `wasm/`, `LICENSE`,
-`THIRD_PARTY_NOTICES.md` and `licenses/`) and deploys them with
-`actions/deploy-pages` on every push to `main`. Enable it once in the repository
-settings: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.
+The workflow `.github/workflows/pages.yml` builds `web/wasm/` and `web/sw.js`,
+stages the static files (`index.html`, `main.js`, `manifest.webmanifest`,
+`sw.js`, favicons, PWA icons, `wasm/`, `LICENSE`, `THIRD_PARTY_NOTICES.md` and
+`licenses/`) and deploys them with `actions/deploy-pages` on every push to
+`main`. Enable it once in the repository settings: Settings -> Pages -> Build
+and deployment -> Source: GitHub Actions.

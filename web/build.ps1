@@ -36,4 +36,34 @@ $wasmOptArgs = @(
 & $wasmOpt @wasmOptArgs
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 Move-Item -Force "$wasm.opt" $wasm
-Write-Host 'Built web/wasm. Serve with: python -m http.server 8080 --bind 127.0.0.1 --directory web'
+$shellFiles = @(
+  'web/wasm/armory_schema_tracker_bg.wasm',
+  'web/wasm/armory_schema_tracker.js',
+  'web/index.html',
+  'web/main.js',
+  'web/manifest.webmanifest',
+  'web/favicon.svg',
+  'web/favicon.ico',
+  'web/favicon.png',
+  'web/icon-192.png',
+  'web/icon-512.png',
+  'web/icon-maskable-512.png',
+  'web/apple-touch-icon.png'
+)
+$joinedHashes = ($shellFiles | ForEach-Object {
+  if (-not (Test-Path $_)) {
+    Write-Error "missing web shell file: $_"
+    exit 1
+  }
+  (Get-FileHash $_ -Algorithm SHA256).Hash
+}) -join ''
+$version = [Convert]::ToHexString(
+  [System.Security.Cryptography.SHA256]::HashData([Text.Encoding]::ASCII.GetBytes($joinedHashes))
+).ToLower().Substring(0, 16)
+$template = Get-Content 'web/sw.template.js' -Raw
+[System.IO.File]::WriteAllText(
+  (Join-Path $root 'web/sw.js'),
+  $template.Replace('__BUILD_VERSION__', $version),
+  [System.Text.UTF8Encoding]::new($false)
+)
+Write-Host "Built web/wasm and web/sw.js (version $version). Serve with: python -m http.server 8080 --bind 127.0.0.1 --directory web"

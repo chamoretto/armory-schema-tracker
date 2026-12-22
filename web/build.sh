@@ -24,4 +24,29 @@ wasm="web/wasm/armory_schema_tracker_bg.wasm"
   --strip-producers \
   "$wasm" -o "$wasm.opt"
 mv "$wasm.opt" "$wasm"
-echo "Built web/wasm. Serve with: python -m http.server 8080 --bind 127.0.0.1 --directory web"
+shell_files=(
+  "web/wasm/armory_schema_tracker_bg.wasm"
+  "web/wasm/armory_schema_tracker.js"
+  "web/index.html"
+  "web/main.js"
+  "web/manifest.webmanifest"
+  "web/favicon.svg"
+  "web/favicon.ico"
+  "web/favicon.png"
+  "web/icon-192.png"
+  "web/icon-512.png"
+  "web/icon-maskable-512.png"
+  "web/apple-touch-icon.png"
+)
+joined_hashes=""
+for file in "${shell_files[@]}"; do
+  if [ ! -f "$file" ]; then
+    echo "missing web shell file: $file" >&2
+    exit 1
+  fi
+  hash="$(sha256sum "$file" | cut -d' ' -f1 | tr 'a-f' 'A-F')"
+  joined_hashes+="$hash"
+done
+version="$(printf '%s' "$joined_hashes" | sha256sum | cut -c1-16)"
+sed "s/__BUILD_VERSION__/$version/g" web/sw.template.js > web/sw.js
+echo "Built web/wasm and web/sw.js (version $version). Serve with: python -m http.server 8080 --bind 127.0.0.1 --directory web"

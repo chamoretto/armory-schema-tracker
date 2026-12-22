@@ -124,12 +124,16 @@ Run the same commands locally before pushing; checking only one target is not
 enough. There are no automated UI tests: for visual or behavioural changes
 launch the desktop app with an isolated `ARMORY_TRACKER_STATE` file (or the web
 build) and verify the affected category, item, search, badges, tier prices,
-spawns, topbar GitHub/update buttons and `Ctrl+F` / `/` shortcuts. Desktop
-update logic is covered by `tests/update_mock.rs` against a local mock releases
-API; for manual checks run `python scripts/mock-update-api.py --port 8877` and
-use `--repo-url http://127.0.0.1:8877/testowner/testrepo` with
-`armory-schema-tracker update [--check] --repo-url ...`. The ignored memory
-report test can be run single-threaded:
+spawns, topbar GitHub/update buttons and `Ctrl+F` / `/` shortcuts. Web/PWA
+changes: build the web bundle, load it once over `http://127.0.0.1` or HTTPS,
+wait for the service worker cache, stop the server and confirm a reload still
+opens offline; also check that a new build stamps a new `web/sw.js` version and
+replaces the old `armory-shell-*` cache. Desktop update logic is covered by
+`tests/update_mock.rs` against a local mock releases API; for manual checks run
+`python scripts/mock-update-api.py --port 8877` and use `--repo-url
+http://127.0.0.1:8877/testowner/testrepo` with `armory-schema-tracker update
+[--check] --repo-url ...`. The ignored memory report test can be run
+single-threaded:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
@@ -195,8 +199,9 @@ CI gate before pushing.
    - `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.exe` (raw desktop exe
      used by the in-app self-updater; `self_update` selects this asset and never
      the zip);
-   - `armory-schema-tracker-<tag>-web.zip` (`index.html`, `main.js`, favicons,
-     `wasm/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`);
+   - `armory-schema-tracker-<tag>-web.zip` (`index.html`, `main.js`,
+     `manifest.webmanifest`, generated `sw.js`, favicons, PWA icons, `wasm/`,
+     `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`);
    - `SHA256SUMS` covering the desktop zip, raw exe and web zip;
    - release notes generated from `cliff.toml`.
 

@@ -271,7 +271,9 @@ Sorting rules:
   compiles the `.ico` into Windows executables with `rc.exe` (resource ID 1,
   which GPUI loads as the window/taskbar icon). Web favicon files live in
   `web/favicon.svg`, `web/favicon.ico` and `web/favicon.png`; the topbar uses
-  the fill SVG via `ICON_APP` in `src/ui.rs`. The GitHub topbar link uses the
+  the fill SVG via `ICON_APP` in `src/ui.rs`. PWA icons `web/icon-192.png`,
+  `web/icon-512.png`, `web/icon-maskable-512.png` and
+  `web/apple-touch-icon.png` are derived from `assets/icons/app-icon.svg`. The GitHub topbar link uses the
   GitHub Octicons `mark-github-16.svg` under `assets/icons/github-mark.svg`
   (via `ICON_GITHUB`), MIT license in `assets/icons/LICENSE-octicons.txt`; keep
   the license file shipped in release/web bundles when adding icon licenses
@@ -429,7 +431,19 @@ Sorting rules:
   `web/index.html` + `web/main.js` are the static shell.
 - Build: `./web/build.ps1` (or `./web/build.sh`), then serve `web/` with any
   static HTTP server (e.g. `python -m http.server 8080 --bind 127.0.0.1 --directory web`)
-  and open `http://127.0.0.1:8080/`. Generated `web/wasm/` is gitignored.
+  and open `http://127.0.0.1:8080/`. Generated `web/wasm/` and `web/sw.js` are
+  gitignored.
+- PWA/offline: `web/manifest.webmanifest`, icons (`icon-192.png`,
+  `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`),
+  `web/sw.template.js`, and registration in `web/main.js`. Build scripts stamp
+  `web/sw.js` with a 16-hex hash of the whole shell; the shell file list must
+  stay in sync across `sw.template.js`, `build.ps1` and `build.sh`. The service
+  worker precaches the shell with `cache: "no-cache"`, serves cache-first,
+  deletes old `armory-shell-*` caches on activate, and uses relative scope paths
+  so GitHub Pages subpaths work. Service workers require HTTPS or localhost.
+  Manual verification: load once, wait for the cache, stop the server, reload
+  offline; then build again and confirm the cache version changes. The layout
+  still has a 1180 px minimum width, so PWA installs on narrow phones clip.
 - Web renderer prefers WebGPU and falls back to WebGL2. The optimized wasm is
   about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB Brotli; do not commit
   `web/wasm/`.

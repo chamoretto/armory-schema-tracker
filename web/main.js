@@ -11,6 +11,13 @@ function savedLanguage() {
   }
 }
 
+function registerOfflineCache() {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker
+    .register('./sw.js', { updateViaCache: 'none' })
+    .catch((error) => console.warn('Offline cache registration failed:', error));
+}
+
 async function main() {
   const loading = document.getElementById('loading');
   const ru = savedLanguage() === 'ru';
@@ -18,6 +25,7 @@ async function main() {
     await init();
     await run();
     loading?.remove();
+    registerOfflineCache();
   } catch (error) {
     console.error(ru ? 'Не удалось инициализировать Арсенал:' : 'Failed to initialize The Armory:', error);
     if (loading) loading.textContent = `${ru ? 'ОШИБКА ЗАГРУЗКИ' : 'FAILED TO LOAD'}: ${error?.message || error}`;

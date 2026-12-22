@@ -27,7 +27,9 @@ in-game Armory layout, section grouping, typography and item art.
 - **Search across all categories** - case- and accent-insensitive, grouped by
   category and section. Press `Ctrl+F` or `/` to focus, `Esc` to clear.
 - **Desktop and web** - the same UI runs natively or in the browser via
-  WebAssembly; web progress is saved in `localStorage`.
+  WebAssembly; web progress is saved in `localStorage`. The web build is an
+  installable PWA with a versioned service worker that precaches the app shell
+  for offline launches after the first visit.
 - **Source and updates** - a GitHub button in the topbar opens the repository.
   The desktop app also checks GitHub releases once after startup and offers a
   one-click in-place update to the newest stable Windows build. A settings gear
@@ -132,9 +134,14 @@ available, WebGL2 is the automatic fallback). Generated `web/wasm/` output is
 ignored by git; see [web/README.md](web/README.md) for details.
 
 The web bundle is static and works on GitHub Pages under a repository subpath.
-The included `pages` workflow builds `web/wasm/` and deploys the site on every
-push to `main` once Pages is enabled with the GitHub Actions source in the
-repository settings.
+The included `pages` workflow builds `web/wasm/` and `web/sw.js`, stages the
+PWA manifest/icons, and deploys the site on every push to `main` once Pages is
+enabled with the GitHub Actions source in the repository settings. Service
+workers require HTTPS or localhost. The first visit loads the app normally and
+then precaches the shell in the background; later visits work offline, and a
+new deploy gets a new cache version derived from the built shell files. The
+PWA layout still targets desktop widths (1180 px minimum), so narrow mobile
+installations may clip.
 
 ## Development and verification
 
@@ -183,9 +190,9 @@ item ordering may be off.
 - **Item stats and effects:** rhea.sarl item cards, including mod ratings and
   chip/mod effect values.
 - **App icon and settings gear:** Phosphor Icons `blueprint` and `gear-six`
-  (MIT License, see `assets/icons/LICENSE-phosphor.txt`). The GitHub link uses
-  the GitHub mark from GitHub Octicons (MIT License, see
-  `assets/icons/LICENSE-octicons.txt`).
+  (MIT License, see `assets/icons/LICENSE-phosphor.txt`); the PWA home-screen
+  icons are derived from `blueprint`. The GitHub link uses the GitHub mark from
+  GitHub Octicons (MIT License, see `assets/icons/LICENSE-octicons.txt`).
 - **Equipment grouping and spawn reports:** community equipment indexes and
   player reports (see `data/README.md` and `data/spawns.json`).
 - **Spoiler/accuracy note:** data is a static community snapshot with no live
