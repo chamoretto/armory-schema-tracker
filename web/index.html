@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Armory Schema Tracker</title>
+<title>The Armory - Schema Tracker</title>
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="alternate icon" href="./favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
@@ -17,6 +17,7 @@
 <body>
 <div id="loading">LOADING THE ARMORY...</div>
 <script>
+  // Keep in sync with STATE_STORAGE_KEY in src/model/state.rs and window-title in locales/ru/app.ftl.
   try {
     const saved = JSON.parse(localStorage.getItem('armory-schema-tracker-state') || '{}');
     if (saved.language === 'ru') {

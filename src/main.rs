@@ -1,4 +1,5 @@
 use armory_schema_tracker::app::{AppView, Cli};
+use armory_schema_tracker::i18n::Locale;
 use armory_schema_tracker::model::Category;
 use armory_schema_tracker::ui::{configure_theme, load_fonts};
 use gpui_kit::*;
@@ -39,7 +40,7 @@ fn main() {
                 window_bounds: Some(WindowBounds::centered(None, window_size, cx)),
                 window_min_size: Some(size(px(1180.), px(700.))),
                 titlebar: Some(TitlebarOptions {
-                    title: Some("The Armory - Schema Tracker".into()),
+                    title: Some(Locale::En.t("window-title").into()),
                     ..Default::default()
                 }),
                 app_id: Some("armory-schema-tracker".into()),

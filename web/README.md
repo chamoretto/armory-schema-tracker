@@ -9,7 +9,8 @@ browser's `localStorage`.
 
 - Rust target: `rustup target add wasm32-unknown-unknown`
 - `wasm-bindgen` CLI matching the `wasm-bindgen` crate version in `Cargo.lock`
-  (currently 0.2.130), e.g. `cargo binstall wasm-bindgen-cli@0.2.130`
+  (currently 0.2.130): `cargo install wasm-bindgen-cli --version 0.2.130 --locked`
+  (or `cargo binstall wasm-bindgen-cli@0.2.130`)
 - Node.js/Python only to serve the static files
 
 ## Build
@@ -21,7 +22,7 @@ browser's `localStorage`.
 or on bash:
 
 ```bash
-./web/build.sh
+bash ./web/build.sh
 ```
 
 This produces `web/wasm/armory_schema_tracker.js` and
@@ -30,10 +31,10 @@ This produces `web/wasm/armory_schema_tracker.js` and
 ## Run
 
 ```bash
-python -m http.server 8080 --directory web
+python -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-Open http://localhost:8080. Use a browser with WebGL2 (or WebGPU); the app
+Open http://127.0.0.1:8080/. Use a browser with WebGL2 (or WebGPU); the app
 falls back to WebGL2 automatically when WebGPU is unavailable.
 
 ## Hosting on GitHub Pages
@@ -51,7 +52,8 @@ repository subpath such as `https://<owner>.github.io/<repo>/`:
 - Progress is saved in `localStorage` per origin, so it is separate from the
   desktop state file.
 
-The workflow `.github/workflows/pages.yml` builds `web/wasm/`, stages only the
-static files (`index.html`, `main.js`, favicons, `wasm/`) and deploys them with
+The workflow `.github/workflows/pages.yml` builds `web/wasm/`, stages the
+static files (`index.html`, `main.js`, favicons, `wasm/`, `LICENSE`,
+`THIRD_PARTY_NOTICES.md` and `licenses/`) and deploys them with
 `actions/deploy-pages` on every push to `main`. Enable it once in the repository
 settings: Settings -> Pages -> Build and deployment -> Source: GitHub Actions.

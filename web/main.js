@@ -1,22 +1,11 @@
 import init, { run } from './wasm/armory_schema_tracker.js';
 
-// gpui_web reads keyboard/IME input through a 1x1 transparent <input> it
-// appends to the body. On touch-only devices keep the OS keyboard closed.
-const touchOnly = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
-function keepKeyboardClosed(node) {
-  if (node.tagName !== 'INPUT') return;
-  if (touchOnly) {
-    node.readOnly = true;
-    node.setAttribute('inputmode', 'none');
-  }
-}
-new MutationObserver((records) => {
-  for (const record of records) record.addedNodes.forEach(keepKeyboardClosed);
-}).observe(document.body, { childList: true });
+// Keep in sync with STATE_STORAGE_KEY in src/model/state.rs.
+const STATE_STORAGE_KEY = 'armory-schema-tracker-state';
 
 function savedLanguage() {
   try {
-    return JSON.parse(localStorage.getItem('armory-schema-tracker-state') || '{}').language;
+    return JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || '{}').language;
   } catch {
     return undefined;
   }

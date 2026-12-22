@@ -3,7 +3,7 @@
 - `items.json` contains 506 unique items extracted from **Bem's Schema Checklist V1.3** (sheet tab `Schemas V1.3`, dated 2026-12-16); the 5 "Inferior" variants were removed because their schemas are inaccessible in game. The original spreadsheet is kept at `source/BemSchemas.ods`.
 - The sheet repeats several implant and weapon-mod rows (copied dropdown ranges); `items.json` de-duplicates them per category and section.
 - Images, rarities, descriptions and schema-tier information come from [rhea.sarl](https://rhea.sarl) (items + schemas indexes, retrieved 2026-12-17). Weapon renders were composed from rhea's layered weapon images.
-- `stats.json` contains per-rarity numeric ratings for weapon mods and chips plus per-rarity stat values for implants, also from rhea.sarl item cards.
+- `stats.json` contains per-rarity numeric ratings for weapon mods and chips plus per-rarity stat values for implants, also from rhea.sarl item cards. Chips and mod tiers without numeric ratings on the source cards are intentionally omitted; those items show no stats panel.
 - Equipment is split into **Grenades** and **Gadgets** using the community equipment indexes (MarathonMeta / TauCeti.GG), because rhea.sarl exposes Equipment as a single type:
   - Grenades: Flechette, Frag, Hack, Heat, Throwing Knife, Vector, Chem, EMP (and Smoke, which is standard stock).
   - Gadgets: Ammo Crates, Medical Crates, Bubble Shield, Frost Mine, Proximity Sensor, Trap Pack (and standard Ammo Crate / Claymore Mine).

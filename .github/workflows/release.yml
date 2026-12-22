@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
@@ -36,6 +36,8 @@ jobs:
           ref: ${{ github.event.inputs.tag || github.ref }}
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
 
       - name: add wasm target
         if: matrix.name == 'web-bundle'
@@ -44,6 +46,27 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.name }}
+
+      - name: verify tag matches package version
+        shell: bash
+        run: |
+          version=$(awk -F'"' '/^\[package\]/{p=1} p && /^version =/{print $2; exit}' Cargo.toml)
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "tag $TAG does not match Cargo.toml version $version" >&2
+            exit 1
+          fi
+
+      - name: fmt
+        if: matrix.name == 'windows-desktop'
+        run: cargo fmt --all --check
+
+      - name: clippy
+        if: matrix.name == 'windows-desktop'
+        run: cargo clippy --all-targets --all-features --locked -- -D warnings
+
+      - name: test
+        if: matrix.name == 'windows-desktop'
+        run: cargo test --all-targets --locked
 
       - name: build desktop
         if: matrix.name == 'windows-desktop'
@@ -57,7 +80,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
           Copy-Item target/release/armory-schema-tracker.exe "dist/$name/"
           Copy-Item assets "dist/$name/assets" -Recurse
-          Copy-Item README.md, LICENSE "dist/$name/"
+          Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md "dist/$name/"
           Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           [System.IO.File]::WriteAllText("$PWD/dist/SHA256SUMS-windows", "$hash  $name.zip`n")
@@ -67,9 +90,13 @@ jobs:
         if: matrix.name == 'web-bundle'
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
 
+      - name: check wasm
+        if: matrix.name == 'web-bundle'
+        run: cargo check --lib --target wasm32-unknown-unknown --locked
+
       - name: build web
         if: matrix.name == 'web-bundle'
-        run: ./web/build.sh
+        run: bash web/build.sh
 
       - name: package web
         if: matrix.name == 'web-bundle'
@@ -77,10 +104,11 @@ jobs:
         run: |
           set -euo pipefail
           name="armory-schema-tracker-${TAG}-web"
-          mkdir -p "dist/${name}/wasm"
+          mkdir -p "dist/${name}/wasm" "dist/${name}/licenses"
           cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg "dist/${name}/"
           cp web/wasm/armory_schema_tracker.js web/wasm/armory_schema_tracker_bg.wasm "dist/${name}/wasm/"
-          cp README.md LICENSE "dist/${name}/"
+          cp README.md LICENSE THIRD_PARTY_NOTICES.md "dist/${name}/"
+          cp assets/fonts/OFL-*.txt assets/icons/LICENSE-phosphor.txt "dist/${name}/licenses/"
           (cd dist && zip -qr "${name}.zip" "${name}")
           rm -rf "dist/${name}"
           (cd dist && sha256sum "${name}.zip" > SHA256SUMS-web)
@@ -96,12 +124,15 @@ jobs:
     name: publish github release
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v8
         with:
@@ -123,11 +154,22 @@ jobs:
           (cd artifacts && sha256sum -c SHA256SUMS)
           cat artifacts/SHA256SUMS
 
+      - name: generate release notes
+        id: cliff
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --latest --strip all
+        env:
+          OUTPUT: release-notes.md
+          GITHUB_REPO: ${{ github.repository }}
+
       - name: create release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           files: artifacts/*
-          generate_release_notes: true
+          body_path: release-notes.md
+          generate_release_notes: false
           make_latest: true
           fail_on_unmatched_files: true

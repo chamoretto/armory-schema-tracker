@@ -52,13 +52,17 @@ pub fn toggle_unlock(unlocked: &mut BTreeSet<String>, item: &Item, tier: Option<
         return;
     }
     if is_multi_tier(item) {
+        let tier = match tier {
+            Some(tier) if item.schema_tiers.iter().any(|existing| existing.as_str() == tier) => tier,
+            Some(_) => return,
+            None => item.schema_tiers[0].as_str(),
+        };
         let legacy = item.id.as_str().to_owned();
         if unlocked.remove(&legacy) {
             for existing in &item.schema_tiers {
                 unlocked.insert(unlock_key(item.id.as_str(), existing.as_str()));
             }
         }
-        let tier = tier.unwrap_or(item.rarity.as_str());
         let key = unlock_key(item.id.as_str(), tier);
         if !unlocked.remove(&key) {
             unlocked.insert(key);

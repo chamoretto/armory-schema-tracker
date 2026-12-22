@@ -31,34 +31,70 @@ pub fn toggle_tracked(tracked: &mut Vec<String>, id: &str) -> bool {
 }
 
 #[cfg(not(target_family = "wasm"))]
+fn backup_path(path: &Path) -> PathBuf {
+    let mut backup = path.as_os_str().to_owned();
+    backup.push(".bak");
+    PathBuf::from(backup)
+}
+
+#[cfg(not(target_family = "wasm"))]
 pub fn load_state(path: &Path) -> TrackerState {
-    fs::read(path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
-        .unwrap_or_default()
+    let Ok(bytes) = fs::read(path) else {
+        return TrackerState::default();
+    };
+    match serde_json::from_slice(&bytes) {
+        Ok(state) => state,
+        Err(_) => {
+            let _ = fs::rename(path, backup_path(path));
+            TrackerState::default()
+        },
+    }
 }
 
 #[cfg(target_family = "wasm")]
 pub fn load_state(_path: &Path) -> TrackerState {
-    web_sys::window()
-        .and_then(|window| window.local_storage().ok().flatten())
-        .and_then(|storage| storage.get_item(STATE_STORAGE_KEY).ok().flatten())
-        .and_then(|text| serde_json::from_str(&text).ok())
-        .unwrap_or_default()
+    let Some(storage) = web_sys::window().and_then(|window| window.local_storage().ok().flatten()) else {
+        return TrackerState::default();
+    };
+    let Ok(Some(text)) = storage.get_item(STATE_STORAGE_KEY) else {
+        return TrackerState::default();
+    };
+    match serde_json::from_str(&text) {
+        Ok(state) => state,
+        Err(_) => {
+            let _ = storage.set_item(STATE_STORAGE_BACKUP_KEY, &text);
+            TrackerState::default()
+        },
+    }
 }
 
 #[cfg(target_family = "wasm")]
 const STATE_STORAGE_KEY: &str = "armory-schema-tracker-state";
+#[cfg(target_family = "wasm")]
+const STATE_STORAGE_BACKUP_KEY: &str = "armory-schema-tracker-state.bak";
 
 #[cfg(not(target_family = "wasm"))]
 pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
+    use std::io::Write;
+
     if let Some(parent) = path.parent()
         && !parent.as_os_str().is_empty()
     {
         fs::create_dir_all(parent)?;
     }
     let bytes = serde_json::to_vec_pretty(state).map_err(io::Error::other)?;
-    fs::write(path, bytes)
+    let mut tmp = path.as_os_str().to_owned();
+    tmp.push(".tmp");
+    let tmp = PathBuf::from(tmp);
+    let mut file = fs::File::create(&tmp)?;
+    file.write_all(&bytes)?;
+    file.sync_all()?;
+    drop(file);
+    if let Err(error) = fs::rename(&tmp, path) {
+        let _ = fs::remove_file(&tmp);
+        return Err(error);
+    }
+    Ok(())
 }
 
 #[cfg(target_family = "wasm")]

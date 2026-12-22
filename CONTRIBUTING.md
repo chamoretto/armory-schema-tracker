@@ -29,13 +29,15 @@ Web changes also need the wasm build:
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo binstall wasm-bindgen-cli@0.2.130   # keep in sync with Cargo.lock
-cargo check --lib --target wasm32-unknown-unknown
-./web/build.ps1                            # or ./web/build.sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked   # keep in sync with Cargo.lock
+cargo check --lib --target wasm32-unknown-unknown --locked
+./web/build.ps1                            # Windows; or bash ./web/build.sh
 ```
 
-Then serve `web/` with `python -m http.server 8080 --directory web` and
-smoke-test the page in a browser (WebGL2 or WebGPU) when UI code changed.
+`cargo binstall wasm-bindgen-cli@0.2.130` is an optional faster alternative
+when `cargo-binstall` is installed. Then serve `web/` with
+`python -m http.server 8080 --bind 127.0.0.1 --directory web` and smoke-test
+the page in a browser (WebGL2 or WebGPU) when UI code changed.
 Desktop-visible changes should also pass `cargo build --release`.
 
 ## Project rules that matter
@@ -63,8 +65,9 @@ Desktop-visible changes should also pass `cargo build --release`.
   complex, and in one line where possible. Do not use en/em dashes in comments
   or docs; use `-`.
 - Keep the legal and fair-use notes accurate: Bungie ownership notice in
-  `README.md`, the app footer and `data/README.md`; no official Marathon or
-  Bungie logo; the app icon is Phosphor `blueprint` (MIT License, see
+  `README.md`, the app footer and `data/README.md`; third-party asset licenses
+  in `THIRD_PARTY_NOTICES.md`; no official Marathon or Bungie logo; the app
+  icon is Phosphor `blueprint` (MIT License, see
   `assets/icons/LICENSE-phosphor.txt`); do not put a Bungie game name in the
   visible title. The project stays non-commercial: no ads, sales,
   subscriptions or donation solicitation.
@@ -80,19 +83,46 @@ code and verify it yourself. AI-assisted informational reports are fine too;
 check that the data claim is plausible and say how it was verified when you
 can.
 
+## Changelog automation (git-cliff)
+
+The `Unreleased` section of `CHANGELOG.md` is kept in step with history
+automatically:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+`.githooks/post-commit` runs `git-cliff` after every commit and folds the
+refreshed file into that commit by amending. The hook skips rebase, cherry-pick
+and merge sequences, never re-enters its own amend (guarded by
+`ARMORY_CHANGELOG_HOOK`), and does nothing on machines without `git-cliff`
+(`cargo install --locked git-cliff`, `winget`, or GitHub release binaries).
+The changelog is commit-based: each entry is one commit subject line, and
+released sections link the commit SHA; `Unreleased` entries stay plain because
+their SHAs are not final yet.
+
+A squash merge takes the PR title as the commit subject, so write PR titles as
+Conventional Commits subjects (`fix(state): ...`, `feat(ui): ...`). `cliff.toml`
+groups entries by type; a title that is not conventional lands in `Other`
+instead of being dropped (`filter_unconventional = false`).
+
 ## Local CI gate
 
 CI runs the same gates in `.github/workflows/ci.yml`:
 
 - `desktop (windows)`: fmt, clippy, build and test with stable Rust.
-- `web (wasm)`: builds `web/wasm/` with `wasm-bindgen` 0.2.130 on Linux.
+- `web (wasm)`: builds `web/wasm/` with `wasm-bindgen` 0.2.130 on a Linux
+  runner. Web is cross-platform; prebuilt desktop binaries are Windows-only.
+  Linux and macOS desktop builds are not supported and no prebuilt binaries are
+  provided for them, though the desktop app can technically be built from
+  source.
 
 Run the same commands locally before pushing; checking only one target is not
 enough. There are no automated UI tests: for visual or behavioural changes
 launch the desktop app with an isolated `ARMORY_TRACKER_STATE` file (or the web
 build) and verify the affected category, item, search, badges, tier prices,
-spawns and `Ctrl+F` / `/` shortcuts. The ignored memory report test is
-optional:
+spawns and `Ctrl+F` / `/` shortcuts. The ignored memory report test can be run
+single-threaded:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
@@ -128,25 +158,37 @@ CI gate before pushing.
    cargo fmt --all --check
    cargo clippy --all-targets --all-features -- -D warnings
    cargo test --all-targets
-   ./web/build.ps1   # or ./web/build.sh
+   ./web/build.ps1   # Windows; or bash ./web/build.sh
    ```
 
-3. Commit the release, tag it with an annotated tag, push:
+3. Regenerate the changelog from history, naming the tag that is about to be
+   created:
 
    ```sh
-   git add Cargo.toml Cargo.lock
+   git-cliff --tag v0.1.1 -o CHANGELOG.md
+   ```
+
+   Check that `## [Unreleased]` comes first, sections use Keep a Changelog
+   group names, and the header marker `<!-- git-cliff: end of header -->`
+   appears once. Commit the release with `Cargo.toml`, `Cargo.lock` and
+   `CHANGELOG.md`, tag it with an annotated tag, and push:
+
+   ```sh
+   git add Cargo.toml Cargo.lock CHANGELOG.md
    git commit -m "chore(release): prepare for v0.1.1"
    git tag -a v0.1.1 -m "v0.1.1"
    git push origin main --follow-tags
    ```
 
+   The tag must match `Cargo.toml`'s version (the workflow checks `v<version>`).
    Pushing the tag starts the release workflow. It publishes:
 
    - `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.zip` (desktop exe,
-     `assets/`, `README.md`, `LICENSE`);
+     `assets/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`);
    - `armory-schema-tracker-<tag>-web.zip` (`index.html`, `main.js`, favicons,
-     `wasm/`, `README.md`, `LICENSE`);
-   - `SHA256SUMS` covering both archives.
+     `wasm/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`);
+   - `SHA256SUMS` covering both archives;
+   - release notes generated from `cliff.toml`.
 
 4. Verify what GitHub published: download the assets, run
    `sha256sum -c SHA256SUMS`, smoke-run the desktop exe and serve the web

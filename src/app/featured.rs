@@ -49,7 +49,7 @@ impl super::AppView {
             .vertical_scrollbar(&scroll_handle);
 
         div()
-            .w(px(316.))
+            .w(px(super::FEATURED_W))
             .h_full()
             .flex_shrink_0()
             .rounded(px(2.))

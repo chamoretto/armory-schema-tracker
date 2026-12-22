@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 use std::fs;
 
 fn data() -> DataFile {
-    load_data(DATA_JSON)
+    load_data(DATA_JSON).expect("embedded item data is valid")
 }
 
 #[test]
@@ -19,12 +19,26 @@ fn dataset_has_expected_shape() {
     for item in &data.items {
         assert!(ids.insert(item.id.as_str().to_owned()), "duplicate id {}", item.id);
         assert!(!item.image.is_empty(), "{} has no image", item.name);
+        assert!(
+            Category::from_slug(item.category.as_str()).is_some(),
+            "{} has unknown category {}",
+            item.name,
+            item.category
+        );
     }
     let stats = stats_for(data.items.iter(), &BTreeSet::new());
     assert_eq!(data.items.iter().filter(|item| !item.default).count(), 477);
     assert_eq!(stats.defaults, 29);
     assert_eq!(stats.trackable, 740);
     assert_eq!(stats.unlocked, 0);
+}
+
+#[test]
+fn malformed_item_data_returns_error() {
+    assert!(load_data("{}").is_err());
+    assert!(load_data("[]").is_err());
+    assert!(load_data(r#"{"items":[1]}"#).is_err());
+    assert!(load_data("not json").is_err());
 }
 
 #[test]
@@ -335,26 +349,29 @@ fn weapon_mod_rarities_follow_armory_rules() {
 #[test]
 fn search_is_cross_category_and_accent_insensitive() {
     let data = data();
+    let haystacks: Vec<String> = data.items.iter().map(search_haystack).collect();
+    let search = |query: &str| filter_haystacks(&haystacks, query);
     // Same query hits items in different Armory tabs.
-    let hits = filter_items(&data.items, "pinata");
+    let hits = search("pinata");
     assert!(hits.iter().any(|&i| data.items[i].name.as_str() == "Piñata"));
-    let hits = filter_items(&data.items, "kinetic");
-    assert!(hits.is_empty() || hits.iter().all(|&i| matches_query(&data.items[i], "kinetic")));
-    let hits = filter_items(&data.items, "overrun");
+    let hits = search("kinetic");
+    assert!(hits.iter().all(|&i| matches_haystack(&haystacks[i], "kinetic")));
+    let hits = search("overrun");
     assert!(hits.iter().any(|&i| data.items[i].name.as_str() == "Overrun AR"));
-    let hits = filter_items(&data.items, "key perimeter");
+    let hits = search("key perimeter");
     assert!(!hits.is_empty());
     assert!(
         hits.iter()
             .all(|&i| category_of(&data.items[i]) == Category::Consumables)
     );
-    let hits = filter_items(&data.items, "enhanced head");
+    let hits = search("enhanced head");
     assert!(hits.iter().any(|&i| data.items[i].section.as_str() == "HEAD IMPLANTS"));
     // Multi-word search spans categories.
-    let hits = filter_items(&data.items, "breathing");
+    let hits = search("breathing");
     let breathing: Vec<_> = hits.iter().map(|&i| data.items[i].name.as_str()).collect();
     assert!(breathing.contains(&"Breathing Space"));
-    assert!(filter_items(&data.items, "   ").is_empty());
+    assert!(search("   ").is_empty());
+    assert!(!matches_haystack("anything", "   "));
 }
 
 #[test]
@@ -407,13 +424,22 @@ fn multi_tier_unlocks_are_tracked_per_tier() {
     assert!(!tier_unlocked(item, "Deluxe", &legacy));
     assert!(tier_unlocked(item, "Superior", &legacy));
     assert!(!legacy.contains(item.id.as_str()));
+
+    // A tier outside schema_tiers must not create a phantom key.
+    let before = unlocked.clone();
+    toggle_unlock(&mut unlocked, item, Some("Standard"));
+    assert_eq!(unlocked, before);
+    let mut from_none = BTreeSet::new();
+    toggle_unlock(&mut from_none, item, None);
+    assert_eq!(from_none.len(), 1);
+    assert!(tier_unlocked(item, item.schema_tiers[0].as_str(), &from_none));
 }
 
 #[test]
 fn state_roundtrip() {
     let dir = std::env::temp_dir().join(format!("armory-tracker-test-{}", std::process::id()));
     let path = dir.join("state.json");
-    let _ = fs::remove_file(&path);
+    let _ = fs::remove_dir_all(&dir);
     let mut state = TrackerState::default();
     state.unlocked.insert("weapon-ares-rg".to_string());
     state.tracked.push("weapon-ares-rg".to_string());
@@ -422,6 +448,7 @@ fn state_roundtrip() {
         .tracked
         .push("implant-leg-explosive-and-melee-resistance".to_string());
     save_state(&path, &state).unwrap();
+    assert!(!dir.join("state.json.tmp").exists());
     let loaded = load_state(&path);
     assert_eq!(loaded.unlocked, state.unlocked);
     assert_eq!(loaded.tracked, state.tracked);
@@ -432,12 +459,20 @@ fn state_roundtrip() {
     assert_eq!(legacy.unlocked.len(), 1);
     assert!(legacy.tracked.is_empty());
     assert_eq!(legacy.language, Locale::En);
-    // Corrupt state never crashes startup.
+    // Unknown language codes fall back to English without dropping progress.
+    fs::write(&path, br#"{"unlocked":["weapon-ares-rg"],"tracked":["weapon-ares-rg"],"language":"de"}"#).unwrap();
+    let unknown_language = load_state(&path);
+    assert_eq!(unknown_language.unlocked.len(), 1);
+    assert_eq!(unknown_language.tracked, vec!["weapon-ares-rg"]);
+    assert_eq!(unknown_language.language, Locale::En);
+    // Corrupt state is preserved as a backup and never crashes startup.
     fs::write(&path, b"not json").unwrap();
     let corrupt = load_state(&path);
     assert!(corrupt.unlocked.is_empty());
     assert!(corrupt.tracked.is_empty());
     assert_eq!(corrupt.language, Locale::En);
+    assert!(!path.exists());
+    assert_eq!(fs::read(dir.join("state.json.bak")).unwrap(), b"not json");
     let _ = fs::remove_dir_all(&dir);
 }
 
@@ -522,7 +557,6 @@ fn russian_data_overlay_covers_catalogue() {
         "uesc-obedience-matrix",
         "shell-id",
         "unstable-gel",
-        "biomata-node",
         "drone-resin",
         "biomata-resin",
         "fractal-circuit",
@@ -646,6 +680,8 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(price("AI Uplink Servers", "Prestige"), s(10, "shell-id"));
     assert_eq!(format_credits(500), "500");
     assert_eq!(format_credits(1200), "1.2k");
+    assert_eq!(format_credits(1250), "1.3k");
+    assert_eq!(format_credits(1999), "2k");
     assert_eq!(format_credits(4000), "4k");
     assert_eq!(format_credits(8200), "8.2k");
     assert_eq!(salvage_name("dynamic-compounds"), "Dynamic Compounds");
@@ -653,6 +689,31 @@ fn tier_prices_match_armory_economy() {
     assert_eq!(salvage_name("shell-id"), "Shell ID");
     assert_eq!(salvage_name("unstable-gel"), "Unstable Gel");
     assert_eq!(salvage_name("fractal-circuit"), "Fractal Circuit");
+}
+
+#[test]
+fn all_prices_use_known_salvage_icons() {
+    let data = data();
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("assets")
+        .join("salvage");
+    for item in &data.items {
+        let mut tiers: BTreeSet<&str> = BTreeSet::new();
+        tiers.insert(item.rarity.as_str());
+        for tier in &item.schema_tiers {
+            tiers.insert(tier.as_str());
+        }
+        for tier in tiers {
+            if let Some(Price::Salvage { icon, .. }) = tier_price(item, tier) {
+                assert_ne!(salvage_name(icon), "Salvage", "{} tier {tier} uses unknown icon {icon}", item.name);
+                assert!(
+                    root.join(format!("{icon}.webp")).is_file(),
+                    "missing salvage icon {icon}.webp for {} tier {tier}",
+                    item.name
+                );
+            }
+        }
+    }
 }
 
 #[test]
@@ -816,8 +877,6 @@ struct LegacyItem {
     #[serde(default)]
     schema_tiers: Vec<String>,
     #[serde(default)]
-    schema_slugs: Vec<String>,
-    #[serde(default)]
     schema_indexed: bool,
     #[serde(default)]
     default: bool,
@@ -826,8 +885,6 @@ struct LegacyItem {
     description: String,
     #[serde(default)]
     type_text: String,
-    #[serde(default)]
-    price: Option<f64>,
 }
 
 #[derive(Deserialize)]
@@ -856,7 +913,7 @@ fn memory_report() {
     drop(legacy);
 
     let after_legacy = alloc_counter::snapshot();
-    let catalog = load_data(DATA_JSON);
+    let catalog = load_data(DATA_JSON).expect("embedded item data is valid");
     let new_snap = alloc_counter::snapshot();
     let new_live = new_snap.live.saturating_sub(after_legacy.live);
     let new_blocks = new_snap.blocks.saturating_sub(after_legacy.blocks);
@@ -870,11 +927,18 @@ fn memory_report() {
         catalog.items.len(),
         new_live / catalog.items.len().max(1)
     );
+    let reduction = |new: usize, legacy: usize| {
+        if legacy == 0 {
+            0.0
+        } else {
+            100.0 * (1.0 - new as f64 / legacy as f64)
+        }
+    };
     println!(
         "reduction: {:.1}% live bytes, {:.1}% live blocks, {:.1}% cumulative allocations",
-        100.0 * (1.0 - new_live as f64 / legacy_live as f64),
-        100.0 * (1.0 - new_blocks as f64 / legacy_blocks as f64),
-        100.0 * (1.0 - new_allocs as f64 / legacy_allocs as f64)
+        reduction(new_live, legacy_live),
+        reduction(new_blocks, legacy_blocks),
+        reduction(new_allocs, legacy_allocs)
     );
     assert!(new_live * 100 < legacy_live * 70, "resident catalog should shrink by at least 30%");
     assert!(new_blocks * 3 < legacy_blocks, "live allocation blocks should drop by at least two thirds");

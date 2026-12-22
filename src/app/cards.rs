@@ -4,6 +4,12 @@ use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::*;
 
+pub(super) const CARD_W: f32 = 118.0;
+pub(super) const CARD_H: f32 = 114.0;
+pub(super) const WEAPON_BIG_W: f32 = 300.0;
+pub(super) const COMPACT_WEAPON_W: f32 = 145.0;
+pub(super) const WEAPON_H: f32 = 154.0;
+
 impl super::AppView {
     pub(super) fn card(
         &self,
@@ -20,13 +26,13 @@ impl super::AppView {
         let selected = self.selected == Some(index);
         let weapon_card = full_weapon || compact_weapon;
         let w = if full_weapon {
-            300.0
+            WEAPON_BIG_W
         } else if compact_weapon {
-            145.0
+            COMPACT_WEAPON_W
         } else {
-            118.0
+            CARD_W
         };
-        let h = if weapon_card { 154.0 } else { 114.0 };
+        let h = if weapon_card { WEAPON_H } else { CARD_H };
         let image_opacity = if is_default {
             0.38
         } else if unlocked {
@@ -67,6 +73,10 @@ impl super::AppView {
 
         let mut card = div()
             .id(format!("item-card-{}", item.id))
+            .role(Role::Button)
+            .aria_label(name.clone())
+            .aria_selected(selected)
+            .tab_index(0)
             .relative()
             .w(px(w))
             .h(px(h))
@@ -161,7 +171,10 @@ impl super::AppView {
             };
             for tier in checkbox_tiers.iter() {
                 let badge_id = item.id.clone();
+                let badge_id_key = item.id.clone();
                 let tier_owned = tier.to_string();
+                let tier_owned_key = tier.to_string();
+                let tier_label = format!("{} {}", name, self.locale.rarity(tier));
                 let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
                 let badge_size = if multi {
                     if weapon_card { 20. } else { 18. }
@@ -172,6 +185,14 @@ impl super::AppView {
                 };
                 let badge = div()
                     .id(format!("status-toggle-{}-{}", item.id, tier))
+                    .role(Role::CheckBox)
+                    .aria_label(tier_label)
+                    .aria_toggled(if tier_is_unlocked {
+                        Toggled::True
+                    } else {
+                        Toggled::False
+                    })
+                    .tab_index(0)
                     .p(px(if multi { 2. } else { 4. }))
                     .rounded(px(3.))
                     .cursor_pointer()
@@ -180,6 +201,15 @@ impl super::AppView {
                         cx.stop_propagation();
                         let tier = multi.then_some(tier_owned.as_str());
                         this.toggle_item_tier(&badge_id, tier, cx);
+                        window.focus(&this.focus_handle, cx);
+                    }))
+                    .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                        if !is_activation_key(event) {
+                            return;
+                        }
+                        cx.stop_propagation();
+                        let tier = multi.then_some(tier_owned_key.as_str());
+                        this.toggle_item_tier(&badge_id_key, tier, cx);
                         window.focus(&this.focus_handle, cx);
                     }))
                     .child(status_badge(tier_is_unlocked, tier, badge_size));
@@ -311,9 +341,17 @@ impl super::AppView {
         }
 
         let id = item.id.clone();
+        let id_key = item.id.clone();
         card.on_click(cx.listener(move |this, _, window, cx| {
             window.focus(&this.focus_handle, cx);
             this.select_item(&id, cx);
+        }))
+        .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+            if is_activation_key(event) {
+                cx.stop_propagation();
+                window.focus(&this.focus_handle, cx);
+                this.select_item(&id_key, cx);
+            }
         }))
         .into_any_element()
     }

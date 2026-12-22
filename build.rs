@@ -3,17 +3,20 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 fn collect(dir: &Path, prefix: &str, out: &mut Vec<(String, PathBuf)>) {
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
-    };
-    let mut entries: Vec<_> = entries.filter_map(Result::ok).collect();
+    let entries =
+        fs::read_dir(dir).unwrap_or_else(|error| panic!("failed to read asset directory {}: {error}", dir.display()));
+    let mut entries: Vec<_> = entries
+        .map(|entry| entry.unwrap_or_else(|error| panic!("failed to read entry in {}: {error}", dir.display())))
+        .collect();
     entries.sort_by_key(|entry| entry.path());
     for entry in entries {
         let path = entry.path();
         if path.is_dir() {
+            println!("cargo:warning=skipping asset subdirectory {}", path.display());
             continue;
         }
         let Some(name) = path.file_name().and_then(|name| name.to_str()) else {
+            println!("cargo:warning=skipping non-UTF-8 asset file {}", path.display());
             continue;
         };
         out.push((format!("{prefix}/{name}"), path));

@@ -46,7 +46,7 @@ names, or secrets in repository files or commits.
 
 ```sh
 cargo run                 # desktop dev build
-cargo test                # model/data/i18n tests (16 active + 1 ignored memory test)
+cargo test                # model/data/i18n tests (20 active + 1 ignored memory test)
 cargo build --release     # desktop release binary
 ```
 
@@ -112,6 +112,7 @@ src/model/prices.rs  Credits/salvage price rules, formatting, salvage names
 src/model/spawns.rs  Spawn types + spawns.json parser
 src/model/stats.rs   Mod/implant stat types + stats.json parser + per-rarity rows
 src/model/state.rs   TrackerState load/save (desktop JSON / web localStorage)
+src/model/alloc_counter.rs  Counting allocator for the ignored memory test
 src/model/tests.rs   Data/model regression tests
 src/assets.rs        Web AssetSource (embedded images + kit icons)
 src/web.rs           wasm-bindgen `run()` entrypoint
@@ -220,8 +221,8 @@ Sorting rules:
 - `data/spawns.json` is keyed by item id with arrays of
   `{ map, event?, tier?, note? }`.
 - Currently populated for weapons, mods, chips, backpacks, consumables,
-  implants, cores, and the Deluxe shield note; items without reports show
-  `NO SPAWN DATA YET`.
+  implants, cores, equipment, keys, and shield notes; items without reports
+  show `NO SPAWN DATA YET`.
 - `spawn_data_is_valid_and_uses_known_items` validates known ids, non-empty
   maps, and key rule assertions. Update both data and assertions when rules
   change.
@@ -246,8 +247,8 @@ Sorting rules:
 - Adding image/pattern/salvage files needs no manual list edit: `build.rs`
   scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`.
   Then rebuild wasm so the embedded table refreshes.
-- App icon: Phosphor Icons `blueprint` (regular and fill) under
-  `assets/icons/phosphor-blueprint*.svg`, MIT license in
+- App icon: Phosphor Icons `blueprint` (fill) under
+  `assets/icons/phosphor-blueprint-fill.svg`, MIT license in
   `assets/icons/LICENSE-phosphor.txt`. `assets/icons/app-icon.svg` and
   `app-icon.ico` (multi-size) are the branded dark-tile version; `build.rs`
   compiles the `.ico` into Windows executables with `rc.exe` (resource ID 1,

@@ -17,6 +17,9 @@ use std::time::Instant;
 #[cfg(target_family = "wasm")]
 use web_time::Instant;
 
+pub(super) const FEATURED_W: f32 = 316.0;
+pub(super) const DETAIL_INNER_W: f32 = FEATURED_W - 36.0 - 6.0;
+
 #[derive(Clone, Default)]
 pub struct Cli {
     pub category: Option<Category>,
@@ -78,15 +81,16 @@ pub struct AppView {
 
 impl AppView {
     pub fn new(window: &mut Window, cx: &mut Context<Self>, cli: Cli) -> Self {
-        let data = load_data(DATA_JSON);
+        let data = load_data(DATA_JSON).expect("embedded item data is valid");
         let state_file = state_path();
         let saved = load_state(&state_file);
         let locale = saved.language;
         let unlocked = saved.unlocked;
+        let mut seen_tracked = BTreeSet::new();
         let tracked = saved
             .tracked
             .into_iter()
-            .filter(|id| data.items.iter().any(|item| item.id.as_str() == id))
+            .filter(|id| data.items.iter().any(|item| item.id.as_str() == id) && seen_tracked.insert(id.clone()))
             .collect();
         let search_haystacks = data.items.iter().map(search_haystack).collect();
         let selected = cli
@@ -113,11 +117,12 @@ impl AppView {
                 if matches!(event, InputEvent::Change) {
                     let mut value = state.read(cx).value().to_string();
                     // The shortcut that focused search must not become the first
-                    // character of the query (F -> "f...", / -> "/...").
+                    // character of an empty query.
                     if let Some(shortcut) = this.strip_shortcut_char.take()
-                        && value.starts_with(shortcut)
+                        && this.query.is_empty()
+                        && value == shortcut.to_string()
                     {
-                        value = value[shortcut.len_utf8()..].to_string();
+                        value.clear();
                         state.update(cx, |input, cx| {
                             input.set_value(value.clone(), window, cx);
                         });
@@ -179,6 +184,7 @@ impl AppView {
         if self.locale == locale {
             return;
         }
+        self.strip_shortcut_char = None;
         self.locale = locale;
         self.persist();
         let placeholder = self.locale.t("search-placeholder");
@@ -327,6 +333,7 @@ impl AppView {
     /// Clicking the card body only selects the item. Schema state is toggled
     /// by the check / X badge on the card or the button in the Featured panel.
     pub(super) fn select_item(&mut self, id: &str, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         if let Some(index) = self.item_index(id) {
             if self.selected != Some(index) {
                 self.selected = Some(index);
@@ -337,6 +344,7 @@ impl AppView {
     }
 
     pub(super) fn toggle_item_tier(&mut self, id: &str, tier: Option<&str>, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         let Some(index) = self.item_index(id) else {
             return;
         };
@@ -356,6 +364,7 @@ impl AppView {
     }
 
     pub(super) fn toggle_tracked(&mut self, id: &str, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         if self.item_index(id).is_none() {
             return;
         }
@@ -374,6 +383,7 @@ impl AppView {
 
     /// Jumping from the tracked list opens the item's Armory tab and selects it.
     pub(super) fn open_tracked(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         let Some(index) = self.item_index(id) else {
             return;
         };
@@ -389,6 +399,7 @@ impl AppView {
     }
 
     pub(super) fn select_category(&mut self, category: Category, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         self.active_category = category;
         self.selected = None;
         self.query.clear();
@@ -401,6 +412,7 @@ impl AppView {
     }
 
     pub(super) fn clear_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         self.query.clear();
         self.search.update(cx, |state, cx| state.set_value("", window, cx));
         self.scroll_generation += 1;
@@ -410,6 +422,7 @@ impl AppView {
     }
 
     pub(super) fn focus_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         self.search.update(cx, |state, cx| state.focus(window, cx));
         cx.notify();
     }
@@ -419,6 +432,7 @@ impl AppView {
     }
 
     pub(super) fn toggle_hide_missing(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
         self.hide_missing = !self.hide_missing;
         self.scroll_generation += 1;
         self.reset_scroll(ScrollArea::Content);
@@ -450,10 +464,10 @@ impl Render for AppView {
                 let search_shortcut =
                     (key == "f" && with_command) || (key == "/" && !with_command && !event.keystroke.modifiers.alt);
                 if search_shortcut {
-                    if key == "/" {
+                    this.focus_search(window, cx);
+                    if key == "/" && this.query.is_empty() {
                         this.strip_shortcut_char = Some('/');
                     }
-                    this.focus_search(window, cx);
                     cx.stop_propagation();
                 } else if key == "escape" {
                     if this.searching() {

@@ -105,7 +105,6 @@ salvage-altered-wire = Искаженные провода
 salvage-anomalous-wire = Аномальные провода
 salvage-ballistic-turbine = Баллистическая турбина
 salvage-biolens-seed = Зародыш биолинзы
-salvage-biomata-node = Скопление биотического материала
 salvage-biomata-resin = Биотическая смола
 salvage-cetinite-rods = Цетинитовые стержни
 salvage-deimosite-rods = Деймоситовые стержни

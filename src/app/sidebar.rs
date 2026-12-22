@@ -18,8 +18,14 @@ impl super::AppView {
         };
         let fg = if active { rgb(0x0c0d0f) } else { rgb(C_TEXT_SOFT) };
         let count_fg = if active { rgb(0x4b4c4a) } else { rgb(C_DIM) };
+        let label = self.locale.category(category);
+        let aria_label = format!("{label} {count}");
         let mut button = div()
             .id(format!("category-nav-{}", category.slug()))
+            .role(Role::Button)
+            .aria_label(aria_label)
+            .aria_selected(active)
+            .tab_index(0)
             .h(px(46.))
             .w_full()
             .px(px(12.))
@@ -37,6 +43,12 @@ impl super::AppView {
         button
             .on_click(cx.listener(move |this, _, window, cx| {
                 this.select_category(category, window, cx);
+            }))
+            .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                if is_activation_key(event) {
+                    cx.stop_propagation();
+                    this.select_category(category, window, cx);
+                }
             }))
             .child(
                 div()
@@ -68,6 +80,10 @@ impl super::AppView {
         let active = self.hide_missing;
         let mut button = div()
             .id("hide-missing-toggle")
+            .role(Role::CheckBox)
+            .aria_label(self.t("content-hide-missing"))
+            .aria_toggled(if active { Toggled::True } else { Toggled::False })
+            .tab_index(0)
             .mt(px(8.))
             .h(px(32.))
             .w_full()
@@ -86,6 +102,12 @@ impl super::AppView {
         button
             .on_click(cx.listener(|this, _, window, cx| {
                 this.toggle_hide_missing(window, cx);
+            }))
+            .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
+                if is_activation_key(event) {
+                    cx.stop_propagation();
+                    this.toggle_hide_missing(window, cx);
+                }
             }))
             .child(
                 div()
@@ -119,7 +141,11 @@ impl super::AppView {
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let selected = self.selected == Some(index);
         let row_id = item.id.clone();
+        let row_id_key = item.id.clone();
         let remove_id = item.id.clone();
+        let remove_id_key = item.id.clone();
+        let item_label = self.locale.item_name(item);
+        let remove_label = format!("{} {}", self.t("track-button-tracked"), item_label);
         let indicator = if is_default {
             div()
                 .w(px(16.))
@@ -140,6 +166,10 @@ impl super::AppView {
         Some(
             div()
                 .id(format!("tracked-row-{}", item.id))
+                .role(Role::Button)
+                .aria_label(item_label.clone())
+                .aria_selected(selected)
+                .tab_index(0)
                 .h(px(42.))
                 .w_full()
                 .px(px(6.))
@@ -154,6 +184,12 @@ impl super::AppView {
                 .hover(|style| style.bg(rgb(0x1b1e23)).border_color(rgb(0x3a3f47)))
                 .on_click(cx.listener(move |this, _, window, cx| {
                     this.open_tracked(&row_id, window, cx);
+                }))
+                .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                    if is_activation_key(event) {
+                        cx.stop_propagation();
+                        this.open_tracked(&row_id_key, window, cx);
+                    }
                 }))
                 .child(
                     div()
@@ -185,7 +221,7 @@ impl super::AppView {
                                 .line_height(px(11.))
                                 .text_color(if selected { rgb(C_TEXT) } else { rgb(C_TEXT_SOFT) })
                                 .truncate()
-                                .child(self.locale.item_name(item).to_uppercase()),
+                                .child(item_label.to_uppercase()),
                         )
                         .child(
                             div()
@@ -205,6 +241,9 @@ impl super::AppView {
                 .child(
                     div()
                         .id(format!("tracked-remove-{}", item.id))
+                        .role(Role::Button)
+                        .aria_label(remove_label)
+                        .tab_index(0)
                         .size(px(20.))
                         .flex_shrink_0()
                         .flex()
@@ -217,6 +256,13 @@ impl super::AppView {
                             cx.stop_propagation();
                             this.remove_tracked(&remove_id, cx);
                             window.focus(&this.focus_handle, cx);
+                        }))
+                        .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                            if is_activation_key(event) {
+                                cx.stop_propagation();
+                                this.remove_tracked(&remove_id_key, cx);
+                                window.focus(&this.focus_handle, cx);
+                            }
                         }))
                         .child(Icon::new(IconName::Close).size(px(11.)).text_color(rgb(C_MUTED))),
                 )
@@ -414,13 +460,19 @@ impl super::AppView {
         let item = &self.items[index];
         let tracked = self.tracked.iter().any(|id| id.as_str() == item.id.as_str());
         let id = item.id.clone();
+        let id_key = item.id.clone();
         let (label, icon, bg, border, fg, hover_bg) = if tracked {
             (self.t("track-button-tracked"), IconName::Check, 0x121a0c, 0x3d5a16, C_LIME, 0x1a270e)
         } else {
             (self.t("track-button"), IconName::Plus, 0x17191d, 0x343842, C_TEXT, 0x202329)
         };
+        let label_for_accessibility = label.clone();
         div()
             .id("tracked-toggle")
+            .role(Role::Button)
+            .aria_label(label_for_accessibility)
+            .aria_toggled(if tracked { Toggled::True } else { Toggled::False })
+            .tab_index(0)
             .mt(px(10.))
             .w_full()
             .h(px(32.))
@@ -445,6 +497,13 @@ impl super::AppView {
             .on_click(cx.listener(move |this, _, window, cx| {
                 window.focus(&this.focus_handle, cx);
                 this.toggle_tracked(&id, cx);
+            }))
+            .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                if is_activation_key(event) {
+                    cx.stop_propagation();
+                    window.focus(&this.focus_handle, cx);
+                    this.toggle_tracked(&id_key, cx);
+                }
             }))
             .child(Icon::new(icon).size(px(13.)).text_color(rgb(fg)))
             .child(label)

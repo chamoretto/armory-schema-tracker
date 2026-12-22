@@ -36,15 +36,17 @@ jobs:
         run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
 
       - name: build web
-        run: ./web/build.sh
+        run: bash web/build.sh
 
       - name: stage static site
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p _site
+          mkdir -p _site/licenses
           cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg _site/
           cp -r web/wasm _site/wasm
+          cp LICENSE THIRD_PARTY_NOTICES.md _site/
+          cp assets/fonts/OFL-*.txt assets/icons/LICENSE-phosphor.txt _site/licenses/
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

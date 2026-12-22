@@ -19,5 +19,13 @@ target/
 # Environment and logs
 .env
 *.log
+*.pid
 Cargo.lock.bak
 logs/*.log
+
+# Local state files and OS metadata
+/state*.json
+/armory-schema-state.json
+Thumbs.db
+Desktop.ini
+.DS_Store

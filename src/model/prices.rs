@@ -9,8 +9,9 @@ pub enum Price {
 
 pub fn format_credits(amount: u32) -> String {
     if amount >= 1000 {
-        let whole = amount / 1000;
-        let frac = (amount % 1000) / 100;
+        let rounded = ((u64::from(amount) + 50) / 100) * 100;
+        let whole = rounded / 1000;
+        let frac = (rounded % 1000) / 100;
         if frac == 0 {
             format!("{whole}k")
         } else {
@@ -43,7 +44,6 @@ pub fn salvage_name(icon: &str) -> &'static str {
         "uesc-obedience-matrix" => "UESC Obedience Matrix",
         "shell-id" => "Shell ID",
         "unstable-gel" => "Unstable Gel",
-        "biomata-node" => "Biomata Node",
         "drone-resin" => "Drone Resin",
         "biomata-resin" => "Biomata Resin",
         "fractal-circuit" => "Fractal Circuit",

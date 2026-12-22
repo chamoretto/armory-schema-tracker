@@ -24,6 +24,10 @@ pub const FONT_LABEL: &str = "Unbounded";
 pub const FONT_BODY: &str = "JetBrains Mono";
 pub const FONT_NUM: &str = "Play";
 
+pub fn is_activation_key(event: &KeyDownEvent) -> bool {
+    matches!(event.keystroke.key.to_ascii_lowercase().as_str(), "enter" | "space")
+}
+
 pub const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
 pub const CREDIT_ICON: &[u8] = include_bytes!("../assets/icons/credits.svg");
 pub const ICON_APP: &[u8] = include_bytes!("../assets/icons/phosphor-blueprint-fill.svg");

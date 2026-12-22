@@ -74,8 +74,7 @@ impl super::AppView {
             // GPUI has 2-stop gradients, so layer two: a 5% -> 0 tail over
             // 30-100%, and a head over 0-30% that compositing over the 5% tail
             // turns into rarity/15 at the start.
-            // 274 = panel width 316 - 36 padding - 6 scrollbar gutter.
-            let (angle, stop) = css_linear_gradient(274., 152., 125.);
+            let (angle, stop) = css_linear_gradient(super::DETAIL_INNER_W, 152., 125.);
             let surface_dark = rgb(0x08080a);
             let tail = linear_gradient(
                 angle,
@@ -323,7 +322,9 @@ impl super::AppView {
                 let mut buttons = div().mt(px(10.)).w_full().flex().flex_col().gap(px(6.));
                 for tier in checkbox_tiers.iter() {
                     let id = item.id.clone();
+                    let id_key = item.id.clone();
                     let tier_owned = tier.to_string();
+                    let tier_owned_key = tier.to_string();
                     let tier_is_unlocked = tier_unlocked(item, tier, &self.unlocked);
                     let rcolor = rarity_color(tier);
                     let tier_label = self.locale.rarity(tier).to_uppercase();
@@ -332,6 +333,7 @@ impl super::AppView {
                     } else {
                         self.t_args("detail-mark-unlocked-tier", vec![("tier", tier_label.into())])
                     };
+                    let accessible_label = label.clone();
                     let icon = if tier_is_unlocked {
                         IconName::Close
                     } else {
@@ -339,6 +341,14 @@ impl super::AppView {
                     };
                     let mut button = div()
                         .id(format!("featured-toggle-{}-{tier}", item.id))
+                        .role(Role::Button)
+                        .aria_label(accessible_label)
+                        .aria_toggled(if tier_is_unlocked {
+                            Toggled::True
+                        } else {
+                            Toggled::False
+                        })
+                        .tab_index(0)
                         .w_full()
                         .h(px(36.))
                         .flex()
@@ -374,20 +384,34 @@ impl super::AppView {
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 window.focus(&this.focus_handle, cx);
                                 this.toggle_selected(&id, Some(&tier_owned), cx);
+                            }))
+                            .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                                if !is_activation_key(event) {
+                                    return;
+                                }
+                                cx.stop_propagation();
+                                window.focus(&this.focus_handle, cx);
+                                this.toggle_selected(&id_key, Some(&tier_owned_key), cx);
                             })),
                     );
                 }
                 view = view.child(buttons);
             } else {
                 let id = item.id.clone();
+                let id_key = item.id.clone();
                 let label = if unlocked {
                     self.t("detail-mark-missing")
                 } else {
                     self.t("detail-mark-unlocked")
                 };
+                let accessible_label = label.clone();
                 let icon = if unlocked { IconName::Close } else { IconName::Check };
                 let mut button = div()
                     .id("featured-toggle")
+                    .role(Role::Button)
+                    .aria_label(accessible_label)
+                    .aria_toggled(if unlocked { Toggled::True } else { Toggled::False })
+                    .tab_index(0)
                     .mt(px(10.))
                     .w_full()
                     .h(px(40.))
@@ -424,6 +448,13 @@ impl super::AppView {
                         .on_click(cx.listener(move |this, _, window, cx| {
                             window.focus(&this.focus_handle, cx);
                             this.toggle_selected(&id, None, cx);
+                        }))
+                        .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                            if is_activation_key(event) {
+                                cx.stop_propagation();
+                                window.focus(&this.focus_handle, cx);
+                                this.toggle_selected(&id_key, None, cx);
+                            }
                         })),
                 );
             }

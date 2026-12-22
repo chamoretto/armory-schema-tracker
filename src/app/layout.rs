@@ -16,8 +16,15 @@ impl super::AppView {
             Locale::Ru => "RU",
         };
         let tooltip = self.t("language-toggle-tooltip");
+        let tooltip_label = tooltip.clone();
+        let view = cx.entity().downgrade();
+        let view_for_key = view.clone();
         let trigger = div()
             .id("language-select")
+            .role(Role::Button)
+            .aria_label(tooltip_label)
+            .aria_expanded(open)
+            .tab_index(0)
             .h(px(22.))
             .w(px(52.))
             .px(px(7.))
@@ -34,9 +41,21 @@ impl super::AppView {
             .text_size(px(9.5))
             .text_color(rgb(if open { C_LIME } else { C_TEXT }))
             .tooltip(move |window, cx| Tooltip::new(tooltip.clone()).build(window, cx))
+            .on_key_down(move |event, _, cx| {
+                if !is_activation_key(event) {
+                    return;
+                }
+                let Some(view) = view_for_key.upgrade() else {
+                    return;
+                };
+                view.update(cx, |this, cx| {
+                    this.language_menu_open = !this.language_menu_open;
+                    cx.notify();
+                });
+                cx.stop_propagation();
+            })
             .child(current_label)
             .child(Icon::new(IconName::ChevronDown).size(px(12.)).text_color(rgb(C_DIM)));
-        let view = cx.entity().downgrade();
         let view_for_open = view.clone();
         Popover::new("language-menu")
             .anchor(Anchor::TopRight)
@@ -66,13 +85,40 @@ impl super::AppView {
                 for locale in Locale::ALL {
                     let active = locale == current_locale;
                     let entity = view.clone();
+                    let entity_for_key = entity.clone();
                     let label = match locale {
                         Locale::En => "EN - English",
                         Locale::Ru => "RU - Русский",
                     };
+                    let select = move |window: &mut Window, cx: &mut App| {
+                        let Some(view) = entity.upgrade() else {
+                            return;
+                        };
+                        view.update(cx, |this, cx| {
+                            this.language_menu_open = false;
+                            this.set_language(locale, window, cx);
+                            window.focus(&this.focus_handle, cx);
+                            cx.notify();
+                        });
+                    };
+                    let select_for_key = move |window: &mut Window, cx: &mut App| {
+                        let Some(view) = entity_for_key.upgrade() else {
+                            return;
+                        };
+                        view.update(cx, |this, cx| {
+                            this.language_menu_open = false;
+                            this.set_language(locale, window, cx);
+                            window.focus(&this.focus_handle, cx);
+                            cx.notify();
+                        });
+                    };
                     menu = menu.child(
                         div()
                             .id(format!("language-option-{}", locale.code()))
+                            .role(Role::MenuItem)
+                            .aria_label(label)
+                            .aria_selected(active)
+                            .tab_index(0)
                             .h(px(26.))
                             .px(px(7.))
                             .flex()
@@ -85,16 +131,13 @@ impl super::AppView {
                             .text_size(px(10.))
                             .text_color(rgb(if active { C_LIME } else { C_TEXT }))
                             .child(label)
-                            .on_click(move |_, window, cx| {
-                                let Some(view) = entity.upgrade() else {
+                            .on_click(move |_, window, cx| select(window, cx))
+                            .on_key_down(move |event, window, cx| {
+                                if !is_activation_key(event) {
                                     return;
-                                };
-                                view.update(cx, |this, cx| {
-                                    this.language_menu_open = false;
-                                    this.set_language(locale, window, cx);
-                                    window.focus(&this.focus_handle, cx);
-                                    cx.notify();
-                                });
+                                }
+                                cx.stop_propagation();
+                                select_for_key(window, cx);
                             }),
                     );
                 }
@@ -304,6 +347,10 @@ impl super::AppView {
                     )
                     .child(
                         div()
+                            .id("search-shortcut")
+                            .role(Role::Button)
+                            .aria_label(self.t("search-shortcut"))
+                            .tab_index(0)
                             .mr(px(8.))
                             .px(px(6.))
                             .py(px(2.))
@@ -315,6 +362,16 @@ impl super::AppView {
                             .text_color(rgb(C_DIM))
                             .cursor_pointer()
                             .hover(|style| style.bg(rgba(0xffffff1a)))
+                            .on_click(cx.listener(|this, _, window, cx| {
+                                cx.stop_propagation();
+                                this.focus_search(window, cx);
+                            }))
+                            .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
+                                if is_activation_key(event) {
+                                    cx.stop_propagation();
+                                    this.focus_search(window, cx);
+                                }
+                            }))
                             .child(self.t("search-shortcut")),
                     ),
             )

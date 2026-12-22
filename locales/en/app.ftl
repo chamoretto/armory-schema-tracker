@@ -100,7 +100,7 @@ featured-legend-default-copy = Dark card with diagonal lines. Always in stock �
 featured-summary = { $trackable } trackable schemas · { $defaults } default items · progress saved on this device
 
 detail-fallback-indexed = No field description is indexed for this item yet.
-detail-fallback-not-indexed = Not listed in the rhea.sarl schema index yet. You can still track this item manually — click the card whenever you confirm the unlock in-game.
+detail-fallback-not-indexed = Not listed in the rhea.sarl schema index yet. You can still track this item manually - use its check / X badge or the Featured buttons whenever you confirm the unlock in-game.
 detail-status-default-title = AVAILABLE BY DEFAULT
 detail-status-default-copy = Always in stock — no schema is required to buy this item.
 detail-status-all-unlocked-title = ALL SCHEMAS UNLOCKED

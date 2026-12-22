@@ -60,6 +60,11 @@ For a standalone desktop executable:
 cargo build --release
 ```
 
+Prebuilt releases provide the Windows desktop executable and the static web
+bundle only. The desktop app can technically be built from source on Linux or
+macOS, but those platforms are not supported and no prebuilt binaries are
+provided for them.
+
 A fresh launch starts at `0 / 740` unlocked. Progress and tracked items are
 saved after every change:
 
@@ -90,8 +95,8 @@ embedded into the wasm binary by `build.rs` + `src/assets.rs`.
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo binstall wasm-bindgen-cli@0.2.130
-./web/build.ps1                 # or ./web/build.sh
+cargo install wasm-bindgen-cli --version 0.2.130 --locked
+./web/build.ps1                 # Windows; or bash ./web/build.sh
 python -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
@@ -118,7 +123,8 @@ cargo test --all-targets
 
 The tests validate dataset shape and ordering, schema tracking, prices,
 spawn data, search, state round-trips, spawn references and gradient math. The
-ignored `memory_report` test can be run with:
+`memory_report` test is ignored by default because it measures the
+process-wide allocator; run it single-threaded with:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
@@ -152,7 +158,7 @@ item ordering may be off.
 
 **Ownership and legal notice:** © Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.
 
-Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms. The app icon uses the Phosphor Icons `blueprint` icon (MIT License, see `assets/icons/LICENSE-phosphor.txt`); it is not an official Marathon logo.
+Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files shipped with release and web bundles. The app icon uses the Phosphor Icons `blueprint` icon (MIT License, see `assets/icons/LICENSE-phosphor.txt`); it is not an official Marathon logo.
 
 **Bungie fan-content policy:** Bungie's official
 [Intellectual Property and Trademarks](https://help.bungie.net/hc/en-us/articles/360049201911-Intellectual-Property-and-Trademarks)

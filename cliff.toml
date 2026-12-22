@@ -1,0 +1,94 @@
+# git-cliff ~ configuration file
+# https://git-cliff.org/docs/configuration
+# Output notation: Keep a Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/)
+
+[changelog]
+header_marker = "<!-- git-cliff: end of header -->"
+header = """
+# Changelog\n\
+\n\
+All notable changes to this project will be documented in this file.\n\
+\n\
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),\n\
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\
+\n\
+<!-- git-cliff: end of header -->\n\n"""
+body = """
+{% if version %}\
+    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+    ## [Unreleased]
+{% endif %}\
+{% for entry in commits | commit_groups(groups=commit_parsers_groups) %}
+    ### {{ entry.group | striptags | trim | upper_first }}
+    {% for commit in entry.commits %}
+        - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
+            {% if commit.breaking %}[**breaking**] {% endif %}\
+            {{ commit.message | split(pat="\n") | first | upper_first }}\
+            {% if version %} ([{{ commit.id | truncate(length=7, end="") }}](<REPO>/commit/{{ commit.id }})){% endif %}\
+    {% endfor %}
+{% endfor %}
+
+"""
+footer = """
+
+{% if releases | length > 0 -%}
+    {% if releases[0].version -%}
+        [Unreleased]: <REPO>/compare/{{ releases[0].version }}...HEAD
+    {% elif releases | length > 1 -%}
+        [Unreleased]: <REPO>/compare/{{ releases[1].version }}...HEAD
+    {% endif -%}
+{% endif -%}
+{% for release in releases -%}
+    {% if release.version -%}
+        {% if release.previous.version -%}
+            [{{ release.version | trim_start_matches(pat="v") }}]: <REPO>/compare/{{ release.previous.version }}...{{ release.version }}
+        {% else -%}
+            [{{ release.version | trim_start_matches(pat="v") }}]: <REPO>/releases/tag/{{ release.version }}
+        {% endif -%}
+    {% endif -%}
+{% endfor -%}
+"""
+trim = true
+render_always = true
+postprocessors = [
+    { pattern = '<REPO>', replace = "https://github.com/chamoretto/armory-schema-tracker" },
+]
+
+[git]
+conventional_commits = true
+filter_unconventional = false
+require_conventional = false
+split_commits = false
+commit_preprocessors = [
+    { pattern = '\((\w+\s)?#([0-9]+)\)', replace = "([#${2}](<REPO>/issues/${2}))" },
+]
+protect_breaking_commits = false
+commit_parsers = [
+    { message = "^feat", group = "Added" },
+    { message = "^fix", group = "Fixed" },
+    { message = "^[Rr]emove", group = "Removed" },
+    { message = "^deprecat", group = "Deprecated" },
+    { message = "^[Cc]hang(e)? ", group = "Changed" },
+    { message = "^refactor", group = "Changed" },
+    { body = ".*security", group = "Security" },
+    { message = "^docs", group = "Documentation" },
+    { message = "^test", group = "Testing" },
+    { message = "^perf", group = "Performance" },
+    { message = "^style", group = "Styling" },
+    { message = "^revert", group = "Reverted" },
+    { message = "^chore\\(release\\): prepare for", skip = true },
+    { message = "^chore\\(deps.*\\)", skip = true },
+    { message = "^chore\\(pr\\)", skip = true },
+    { message = "^chore\\(pull\\)", skip = true },
+    { message = "^chore|^ci", group = "Miscellaneous Tasks" },
+    { message = ".*", group = "Other" },
+]
+filter_commits = false
+fail_on_unmatched_commit = false
+link_parsers = []
+use_branch_tags = false
+topo_order = false
+topo_order_commits = true
+sort_commits = "oldest"
+recurse_submodules = false

@@ -61,15 +61,20 @@ fn field_strings(object: &IObject, key: &str) -> StringList {
 
 /// Parses the embedded catalogue through an `ijson::IValue` DOM. The DOM is
 /// dropped right away; the compact `Item` values keep the interned strings.
-pub fn load_data(json: &str) -> DataFile {
-    let root: IValue = serde_json::from_str(json).expect("embedded item data is valid JSON");
+pub fn load_data(json: &str) -> Result<DataFile, String> {
+    let root: IValue = serde_json::from_str(json).map_err(|error| format!("item data is not valid JSON: {error}"))?;
+    let root = root
+        .as_object()
+        .ok_or_else(|| "item data root is not an object".to_string())?;
     let values = root
         .get("items")
         .and_then(|value| value.as_array())
-        .expect("item data has an items array");
+        .ok_or_else(|| "item data has no items array".to_string())?;
     let mut items = Vec::with_capacity(values.len());
-    for value in values.iter() {
-        let object = value.as_object().expect("item entry is an object");
+    for (index, value) in values.iter().enumerate() {
+        let object = value
+            .as_object()
+            .ok_or_else(|| format!("item entry {index} is not an object"))?;
         items.push(Item {
             id: field_compact(object, "id"),
             name: field_compact(object, "name"),
@@ -86,7 +91,7 @@ pub fn load_data(json: &str) -> DataFile {
             default: field_bool(object, "default"),
         });
     }
-    DataFile { items }
+    Ok(DataFile { items })
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -204,39 +209,14 @@ pub fn fold(s: &str) -> String {
     out
 }
 
-pub fn item_haystack(item: &Item) -> String {
-    format!(
-        "{} {} {} {} {} {} {}",
-        item.name,
-        item.section,
-        category_of(item).label(),
-        item.type_text,
-        item.rarity,
-        item.slot,
-        item.kind
-    )
-}
-
 pub fn matches_haystack(haystack: &str, query: &str) -> bool {
     let haystack = fold(haystack);
-    fold(query).split_whitespace().all(|token| haystack.contains(token))
-}
-
-pub fn matches_query(item: &Item, query: &str) -> bool {
-    matches_haystack(&item_haystack(item), query)
-}
-
-/// Cross-category search: searches every item regardless of the active Armory tab.
-pub fn filter_items(items: &[Item], query: &str) -> Vec<usize> {
-    if query.trim().is_empty() {
-        return Vec::new();
+    let query = fold(query);
+    let mut tokens = query.split_whitespace().peekable();
+    if tokens.peek().is_none() {
+        return false;
     }
-    items
-        .iter()
-        .enumerate()
-        .filter(|(_, item)| matches_query(item, query))
-        .map(|(index, _)| index)
-        .collect()
+    tokens.all(|token| haystack.contains(token))
 }
 
 pub fn filter_haystacks(haystacks: &[String], query: &str) -> Vec<usize> {

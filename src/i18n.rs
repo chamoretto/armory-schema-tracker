@@ -17,12 +17,25 @@ static_loader! {
 static LANG_EN: LazyLock<LanguageIdentifier> = LazyLock::new(|| "en".parse().expect("valid en locale"));
 static LANG_RU: LazyLock<LanguageIdentifier> = LazyLock::new(|| "ru".parse().expect("valid ru locale"));
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Locale {
     #[default]
     En,
     Ru,
+}
+
+impl<'de> Deserialize<'de> for Locale {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = serde_json::Value::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            Some("ru") => Locale::Ru,
+            _ => Locale::En,
+        })
+    }
 }
 
 impl Locale {

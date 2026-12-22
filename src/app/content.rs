@@ -1,4 +1,5 @@
 use super::ScrollArea;
+use super::cards::{CARD_H, CARD_W, COMPACT_WEAPON_W, WEAPON_BIG_W, WEAPON_H};
 use crate::model::*;
 use crate::ui::*;
 use gpui_kit::component::Icon;
@@ -6,20 +7,17 @@ use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::*;
 use std::collections::BTreeSet;
 
-const CARD_W: f32 = 118.0;
-const CARD_H: f32 = 114.0;
 const CARD_GAP: f32 = 8.0;
-const WEAPON_BIG_W: f32 = 300.0;
-const COMPACT_WEAPON_W: f32 = 145.0;
-const WEAPON_H: f32 = 154.0;
 const WEAPON_GAP: f32 = 10.0;
 const GROUP_HEADER_H: f32 = 18.0;
 const GROUP_HEADER_GAP: f32 = 10.0;
 const GROUP_GAP: f32 = 22.0;
 const VIRTUAL_OVERSCAN: f32 = 160.0;
+/// Topbar 40, header 102, footer 46, root bottom padding 16, content heading 36.
+const CONTENT_CHROME_H: f32 = 40.0 + 102.0 + 46.0 + 16.0 + 36.0;
 /// Fixed horizontal chrome around the content column: root px(28) twice,
-/// sidebar 252, featured 316, two 24 px gaps, and the scroll body's right padding.
-const CONTENT_CHROME_W: f32 = 28.0 * 2.0 + 24.0 * 2.0 + 252.0 + 316.0 + 10.0;
+/// sidebar 252, featured panel, two 24 px gaps, and the scroll body's right padding.
+const CONTENT_CHROME_W: f32 = 28.0 * 2.0 + 24.0 * 2.0 + 252.0 + super::FEATURED_W + 10.0;
 
 #[derive(Clone, Copy)]
 enum Tile {
@@ -221,7 +219,8 @@ impl super::AppView {
         let grid_width = (f32::from(viewport.width) - CONTENT_CHROME_W).max(1.0);
         let scroll_top = -f32::from(scroll_handle.offset().y);
         let visible_top = scroll_top - VIRTUAL_OVERSCAN;
-        let visible_bottom = scroll_top + f32::from(viewport.height) + VIRTUAL_OVERSCAN;
+        let viewport_height = (f32::from(viewport.height) - CONTENT_CHROME_H).max(1.0);
+        let visible_bottom = scroll_top + viewport_height + VIRTUAL_OVERSCAN;
         let mut cursor = 0.0_f32;
         let mut scroll_body = div().w_full().flex().flex_col().flex_none().pr(px(10.)).pb(px(18.));
 
@@ -251,7 +250,7 @@ impl super::AppView {
             for (group_index, group) in groups.iter().enumerate() {
                 let label = group_label(group);
                 let indices = &group.indices;
-                let show_header = !(!searching && group_index == 0 && label == title);
+                let show_header = !(!searching && group_index == 0 && group.section == active_category.label());
                 let weapon_group =
                     !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
                 let sections: Vec<PlannedSection> = if group.section == "STANDARD IMPLANTS" && indices.is_empty() {
@@ -508,6 +507,9 @@ impl super::AppView {
             panel = panel.child(
                 div()
                     .id("empty-action")
+                    .role(Role::Button)
+                    .aria_label(label.to_string())
+                    .tab_index(0)
                     .mt(px(18.))
                     .px(px(16.))
                     .h(px(36.))
@@ -523,6 +525,12 @@ impl super::AppView {
                     .hover(|style| style.bg(rgb(0xd4ff3f)))
                     .on_click(cx.listener(|this, _, window, cx| {
                         this.clear_search(window, cx);
+                    }))
+                    .on_key_down(cx.listener(|this, event: &KeyDownEvent, window, cx| {
+                        if is_activation_key(event) {
+                            cx.stop_propagation();
+                            this.clear_search(window, cx);
+                        }
                     }))
                     .child(label.to_string()),
             );
