@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove inaccessible Inferior items and fix F search shortcut/button
 
+### Documentation
+
+- Document import order and generalize AGENTS.md
+
 ### Performance
 
 - Optimize and strip wasm bundle

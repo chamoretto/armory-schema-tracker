@@ -13,15 +13,28 @@ names, or secrets in repository files or commits.
 - Use technical English. Do not use emoji.
 - Use comments only for complex or non-obvious code. Prefer clear code over commentary.
 - Do not use en/em dashes in code comments or docs; use `-`.
-- Use `.ai/` for agent-related files (ignored by git): `.ai/tmp` for temporary
-  scripts/output/screenshots, `.ai/worklogs/task-date.md` for task notes, and
-  `.ai/plan/filename-date-task.md` for longer plans.
+- Keep scratch scripts, screenshots and temporary state files out of tracked
+  files and the repository root; `.ai/` is ignored and can be used for temporary
+  scratch files.
 - Read economically: locate definitions with `rg`/grep and read only the lines
   you need; read whole files only when you must understand them as a whole.
 - Make the smallest complete change that fully solves the task, including
   callers, tests, fixtures, data and docs it affects.
 - Do not introduce `panic!`/new unchecked `unwrap()` in fallible library code.
   Keep trust-boundary validation and error handling.
+- Group Rust imports in this order, with a blank line between groups:
+
+  ```rust
+  use std::...;
+
+  use external_crate::...;
+
+  use super::...;
+  use crate::...;
+  ```
+
+  Keep `super` before `crate`. Run `cargo fmt --all` after editing; rustfmt sorts
+  imports within each group and preserves the blank-line groups.
 
 ### Dependency rules
 
@@ -34,11 +47,11 @@ names, or secrets in repository files or commits.
 
 - Isolate risky or exploratory work in a branch or worktree; keep the main line
   stable.
-- Use Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`)
-  for new commits.
-- Never commit generated output (`target/`, `web/wasm/`), `.ai/` scratch files,
-  temporary state files, personal names, secrets, machine names or absolute
-  local paths. Use relative paths in repository files.
+- Use Conventional Commits (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`,
+  `perf:`, `chore:`) for new commits.
+- Never commit generated output (`target/`, `web/wasm/`, `web/sw.js`), scratch
+  files, temporary state files, personal names, secrets, machine names or
+  absolute local paths. Use relative paths in repository files.
 
 ---
 
@@ -103,7 +116,7 @@ cargo run -- --search optic
 
 ```
 src/main.rs          Desktop entrypoint: CLI parsing, window bootstrap, fonts
-src/lib.rs           Shared library root (desktop + wasm) and test allocator
+src/lib.rs           Shared library root (desktop + wasm)
 src/ui.rs            Palette, font names/loading, theme, rarity + badge helpers
 src/i18n.rs          Fluent loader, locale enum, data label/item translation helpers, bilingual search haystacks
 locales/en/app.ftl   English UI copy
@@ -117,6 +130,7 @@ src/app/cards.rs     Item card: art, gradient, checkboxes, eye badge, label
 src/app/featured.rs  Featured panel shell + idle/legend view
 src/app/detail.rs    Item detail: preview, status, action buttons, prices, spawns
 src/app/update_ui.rs Desktop topbar update button state and async checks (desktop only)
+src/app/state_io.rs  Desktop/web state import/export (file dialogs, Blob/FileReader)
 src/update.rs        Desktop release check, self-update, update CLI (desktop only)
 scripts/mock-update-api.py  Local mock GitHub releases API for manual update testing
 tests/update_mock.rs End-to-end desktop update CLI tests against a mock API
@@ -126,20 +140,21 @@ src/model/unlock.rs  Per-tier unlock keys, toggle logic, stats
 src/model/prices.rs  Credits/salvage price rules, formatting, salvage names
 src/model/spawns.rs  Spawn types + spawns.json parser
 src/model/stats.rs   Mod/chip/implant stats + effects + stats.json parser + rows
-src/model/state.rs   TrackerState load/save (desktop JSON / web localStorage)
+src/model/state.rs   TrackerState load/save, import/export validation (desktop/web)
 src/model/alloc_counter.rs  Counting allocator for the ignored memory test
 src/model/tests.rs   Data/model regression tests
 src/assets.rs        Web AssetSource (embedded images + kit icons)
 src/web.rs           wasm-bindgen `run()` entrypoint
 build.rs             Generates embedded asset table for wasm builds
-web/                 Static web shell, build scripts, web README
+web/                 Static web shell, PWA assets/templates, build scripts, README
 data/                items.json, spawns.json, stats.json, provenance README, source .ods
 assets/              item/weapon images, salvage price icons, fonts, patterns
 docs/screenshots/    UI captures
 ```
 
 The crate is both a library (`armory_schema_tracker`) and a desktop binary.
-The library is shared by the desktop binary and the wasm (`cdylib`) build.
+`Cargo.toml` builds the library as an `rlib`; the web build compiles it as a
+`cdylib` for wasm-bindgen.
 
 ---
 
@@ -154,8 +169,8 @@ Current dataset invariants (asserted in `src/model/tests.rs`):
 - Every item has a unique `id` and an image path.
 - `data/items.json` is stored in display/section/sort order. The UI groups
   contiguous rows by `category` + `section`.
-- `data/items.json` and `data/spawns.json` are embedded at compile time
-  (`include_str!`). Editing them requires rebuilding.
+- `data/items.json`, `data/spawns.json` and `data/stats.json` are embedded at
+  compile time (`include_str!`). Editing them requires rebuilding.
 
 If you add/remove items, update all of these together:
 
@@ -273,12 +288,13 @@ Sorting rules:
   `web/favicon.svg`, `web/favicon.ico` and `web/favicon.png`; the topbar uses
   the fill SVG via `ICON_APP` in `src/ui.rs`. PWA icons `web/icon-192.png`,
   `web/icon-512.png`, `web/icon-maskable-512.png` and
-  `web/apple-touch-icon.png` are derived from `assets/icons/app-icon.svg`. The GitHub topbar link uses the
-  GitHub Octicons `mark-github-16.svg` under `assets/icons/github-mark.svg`
-  (via `ICON_GITHUB`), MIT license in `assets/icons/LICENSE-octicons.txt`; keep
-  the license file shipped in release/web bundles when adding icon licenses
-  (the workflows copy `assets/icons/LICENSE-*.txt`). Do not use an official
-  Marathon or Bungie logo.
+  `web/apple-touch-icon.png` are derived from `assets/icons/app-icon.svg`. The
+  GitHub topbar link uses the GitHub Octicons `mark-github-16.svg` under
+  `assets/icons/github-mark.svg` (via `ICON_GITHUB`), MIT license in
+  `assets/icons/LICENSE-octicons.txt`; keep the license file shipped in
+  release/web bundles when adding icon licenses (the workflows copy
+  `assets/icons/LICENSE-*.txt`). Do not use an official Marathon or Bungie
+  logo.
 - Fonts are bundled via `include_bytes!` in `src/ui.rs` and must cover Latin
   and Cyrillic (all four original Latin-only faces were replaced). The current
   provisional OFL set is `Playfair Display` (display), `Unbounded` (label),
@@ -320,10 +336,11 @@ Sorting rules:
   `ICON_GITHUB`), then on desktop the update button when updates are enabled.
   The settings checkbox uses `Role::CheckBox` with `aria_toggled`, like the
   sidebar toggles. The popover has "Import state" and "Export state" on both
-  platforms (`src/app/state_io.rs`): desktop uses `prompt_for_paths`/`prompt_for_new_path`
-  plus `std::fs`; web uses a hidden `<input type=file>` + `FileReader` and a
-  Blob/anchor download. Import/export keeps the popover open and shows a status
-  line (imported/exported/failed). On desktop the popover also has "Do not
+  platforms (`src/app/state_io.rs`): desktop uses
+  `prompt_for_paths`/`prompt_for_new_path` plus `std::fs`; web uses a hidden
+  `<input type=file>` + `FileReader` and a Blob/anchor download. Import/export
+  keeps the popover open and shows a status line
+  (imported/exported/failed). On desktop the popover also has "Do not
   check updates" persisting `no_update`; web omits it. Update logic is gated
   with `#[cfg(not(target_family = "wasm"))]`; `--no-update`/env forces updates
   off for the session (the setting shows checked and is not clickable).
@@ -429,10 +446,10 @@ Sorting rules:
 
 - Requires `rustup target add wasm32-unknown-unknown`, a `wasm-bindgen` CLI
   matching the crate version in `Cargo.lock` (currently `0.2.130`), and
-  Binaryen `wasm-opt` (CI downloads `version_134.a`; local builds can set
-  `WASM_OPT` to the binary path). The web build uses the `wasm-release` Cargo
-  profile (`opt-level = "z"`, `lto = true`, `codegen-units = 1`,
-  `panic = "abort"`), `wasm-bindgen --remove-name-section
+  Binaryen `wasm-opt` (CI downloads `version_134.a`; put `wasm-opt` on `PATH`
+  or set `WASM_OPT` to the binary path). The web build uses the
+  `wasm-release` Cargo profile (`opt-level = "z"`, `lto = true`,
+  `codegen-units = 1`, `panic = "abort"`), `wasm-bindgen --remove-name-section
   --remove-producers-section`, and `wasm-opt -Oz --strip-debug
   --strip-producers`. Keep the wasm-opt feature flags in `web/build.*` aligned
   with the Rust wasm target features; do not use Cargo `strip = true` (it drops
@@ -502,7 +519,8 @@ Sorting rules:
    unavoidable.
 5. Never commit:
    - absolute local paths, personal names, machine-specific details, secrets;
-   - generated `target/`, `web/wasm/`, scratch scripts, temp state files;
+   - generated `target/`, `web/wasm/`, `web/sw.js`, scratch scripts, temp state
+     files;
    - large unused assets.
 6. Commit messages should describe the behavior change (not internal prompt
    chatter). Leave the working tree clean after committing.
