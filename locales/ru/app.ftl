@@ -11,6 +11,23 @@ topbar-contracts = КОНТРАКТЫ
 topbar-local-save = СОХРАНЕНО ЛОКАЛЬНО
 topbar-save-error = ОШИБКА СОХРАНЕНИЯ
 topbar-season = СЕЗОН 4 // СИМБИОЗ
+topbar-settings-tooltip = Настройки
+settings-do-not-check-updates = Не проверять обновления
+topbar-github-tooltip = Открыть исходный код и поставить звезду, если понравилось приложение
+topbar-update = ОБНОВИТЬ
+topbar-update-checking = ПРОВЕРКА...
+topbar-update-up-to-date = АКТУАЛЬНО
+topbar-update-updating = ОБНОВЛЕНИЕ...
+topbar-update-restart = ПЕРЕЗАПУСТИТЕ
+topbar-update-cargo = ЧЕРЕЗ CARGO
+topbar-update-retry = ПОВТОРИТЬ
+topbar-update-checking-tooltip = Проверка обновлений...
+topbar-update-up-to-date-tooltip = Установлена актуальная версия (v{ $version }) - нажмите, чтобы проверить снова
+topbar-update-available-tooltip = Доступно обновление: { $current } -> { $latest } - нажмите, чтобы установить
+topbar-update-updating-tooltip = Загрузка и установка обновления...
+topbar-update-updated-tooltip = Обновлено до { $version }; перезапустите приложение
+topbar-update-cargo-tooltip = Бинарник установлен через cargo; обновите командой: { $command }
+topbar-update-failed-tooltip = Не удалось проверить обновления: { $reason }; нажмите, чтобы повторить
 
 language-toggle-tooltip = Язык
 

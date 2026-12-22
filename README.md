@@ -28,6 +28,10 @@ in-game Armory layout, section grouping, typography and item art.
   category and section. Press `Ctrl+F` or `/` to focus, `Esc` to clear.
 - **Desktop and web** - the same UI runs natively or in the browser via
   WebAssembly; web progress is saved in `localStorage`.
+- **Source and updates** - a GitHub button in the topbar opens the repository.
+  The desktop app also checks GitHub releases once after startup and offers a
+  one-click in-place update to the newest stable Windows build. A settings gear
+  before the GitHub button has a persisted "Do not check updates" option.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory
   empty states.
 
@@ -90,6 +94,25 @@ cargo run -- --search "explosive"
 `--category` accepts `weapons`, `shields_backpacks`, `consumables`, `implants`,
 `cores`, `salvage` or `carri`.
 
+Desktop update options:
+
+```sh
+cargo run -- --no-update                  # skip the background release check
+cargo run -- --repo-url owner/repo        # check a fork or moved repository
+cargo run -- update --check               # CLI check: exit 0 up to date, 1 update, 2 trouble
+cargo run -- update                       # install the newest stable Windows exe in place
+cargo run -- update --repo-url http://127.0.0.1:8877/testowner/testrepo
+```
+
+Set `ARMORY_TRACKER_NO_UPDATE=1` to disable the startup check for that run, or
+use the settings gear before the GitHub button to persist "Do not check
+updates" in `state.json`; the check runs once at startup (and again when you
+click retry or re-enable updates), not on a timer. The desktop updater installs
+the raw Windows `.exe` release asset (`self_update`), ignores prereleases, and
+refuses to replace cargo-installed binaries unless `--force` is passed. The
+update button sits next to the GitHub button in the topbar and shows checking,
+up-to-date, available, cargo-managed, updating, restart and retry states.
+
 ### Web build
 
 The same library compiles to WebAssembly with the official GPUI web platform.
@@ -125,9 +148,14 @@ cargo test --all-targets
 ```
 
 The tests validate dataset shape and ordering, schema tracking, prices,
-spawn data, search, state round-trips, spawn references and gradient math. The
-`memory_report` test is ignored by default because it measures the
-process-wide allocator; run it single-threaded with:
+spawn data, search, state round-trips, spawn references, gradient math and
+desktop update behavior against a local mock GitHub releases API (including
+prerelease filtering, raw exe selection over the zip decoy, cargo-managed
+refusal, token isolation and in-place replacement of a temp copy). For manual
+testing run `python scripts/mock-update-api.py --port 8877` and point the app
+or `update` CLI at `http://127.0.0.1:8877/testowner/testrepo` with
+`--repo-url`. The `memory_report` test is ignored by default because it
+measures the process-wide allocator; run it single-threaded with:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
@@ -153,8 +181,10 @@ item ordering may be off.
 - **Salvage price icons and stat arrows:** rhea.sarl salvage index and item cards.
 - **Item stats and effects:** rhea.sarl item cards, including mod ratings and
   chip/mod effect values.
-- **App icon:** Phosphor Icons `blueprint` (MIT License, see
-  `assets/icons/LICENSE-phosphor.txt`).
+- **App icon and settings gear:** Phosphor Icons `blueprint` and `gear-six`
+  (MIT License, see `assets/icons/LICENSE-phosphor.txt`). The GitHub link uses
+  the GitHub mark from GitHub Octicons (MIT License, see
+  `assets/icons/LICENSE-octicons.txt`).
 - **Equipment grouping and spawn reports:** community equipment indexes and
   player reports (see `data/README.md` and `data/spawns.json`).
 - **Spoiler/accuracy note:** data is a static community snapshot with no live
@@ -163,7 +193,7 @@ item ordering may be off.
 
 **Ownership and legal notice:** © Bungie, Inc. All rights reserved. Marathon, the Marathon logo, Bungie and the Bungie logo are among the trademarks of Bungie, Inc. This is an unofficial, non-commercial community tool and is not affiliated with or endorsed by Bungie.
 
-Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files shipped with release and web bundles. The app icon uses the Phosphor Icons `blueprint` icon (MIT License, see `assets/icons/LICENSE-phosphor.txt`); it is not an official Marathon logo.
+Marathon-related data, item names, images, icons, fonts, artwork and other game content belong to their respective owners - including Bungie, Inc. and the community sources credited above. Bundled fonts and third-party data remain subject to their original licenses and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the license files shipped with release and web bundles. The app icon uses the Phosphor Icons `blueprint` icon (MIT License, see `assets/icons/LICENSE-phosphor.txt`); the settings gear uses Phosphor Icons `gear-six` under the same license. Neither is an official Marathon logo.
 
 **Bungie fan-content policy:** Bungie's official
 [Intellectual Property and Trademarks](https://help.bungie.net/hc/en-us/articles/360049201911-Intellectual-Property-and-Trademarks)

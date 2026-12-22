@@ -82,8 +82,11 @@ jobs:
           Copy-Item assets "dist/$name/assets" -Recurse
           Copy-Item README.md, LICENSE, THIRD_PARTY_NOTICES.md "dist/$name/"
           Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
-          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
-          [System.IO.File]::WriteAllText("$PWD/dist/SHA256SUMS-windows", "$hash  $name.zip`n")
+          $zipHash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          Remove-Item -Recurse -Force "dist/$name"
+          Copy-Item target/release/armory-schema-tracker.exe "dist/$name.exe"
+          $exeHash = (Get-FileHash "dist/$name.exe" -Algorithm SHA256).Hash.ToLower()
+          [System.IO.File]::WriteAllText("$PWD/dist/SHA256SUMS-windows", "$zipHash  $name.zip`n$exeHash  $name.exe`n")
           Get-Content "dist/SHA256SUMS-windows"
 
       - name: install wasm-bindgen
@@ -108,7 +111,7 @@ jobs:
           cp web/index.html web/main.js web/favicon.ico web/favicon.png web/favicon.svg "dist/${name}/"
           cp web/wasm/armory_schema_tracker.js web/wasm/armory_schema_tracker_bg.wasm "dist/${name}/wasm/"
           cp README.md LICENSE THIRD_PARTY_NOTICES.md "dist/${name}/"
-          cp assets/fonts/OFL-*.txt assets/icons/LICENSE-phosphor.txt "dist/${name}/licenses/"
+          cp assets/fonts/OFL-*.txt assets/icons/LICENSE-*.txt "dist/${name}/licenses/"
           (cd dist && zip -qr "${name}.zip" "${name}")
           rm -rf "dist/${name}"
           (cd dist && sha256sum "${name}.zip" > SHA256SUMS-web)

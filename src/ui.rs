@@ -33,6 +33,8 @@ pub fn is_activation_key(event: &KeyDownEvent) -> bool {
 pub const ICON_MARK: &[u8] = include_bytes!("../assets/icons/armory_mark.svg");
 pub const CREDIT_ICON: &[u8] = include_bytes!("../assets/icons/credits.svg");
 pub const ICON_APP: &[u8] = include_bytes!("../assets/icons/phosphor-blueprint-fill.svg");
+pub const ICON_GITHUB: &[u8] = include_bytes!("../assets/icons/github-mark.svg");
+pub const ICON_SETTINGS: &[u8] = include_bytes!("../assets/icons/phosphor-gear-six-fill.svg");
 
 pub fn archive_code(id: &str) -> String {
     use std::hash::{Hash, Hasher};

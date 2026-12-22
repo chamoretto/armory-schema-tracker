@@ -67,8 +67,10 @@ Desktop-visible changes should also pass `cargo build --release`.
 - Keep the legal and fair-use notes accurate: Bungie ownership notice in
   `README.md`, the app footer and `data/README.md`; third-party asset licenses
   in `THIRD_PARTY_NOTICES.md`; no official Marathon or Bungie logo; the app
-  icon is Phosphor `blueprint` (MIT License, see
-  `assets/icons/LICENSE-phosphor.txt`); do not put a Bungie game name in the
+  icon is Phosphor `blueprint` and the settings gear is Phosphor `gear-six`
+  (MIT License, see `assets/icons/LICENSE-phosphor.txt`); the GitHub link uses
+  the GitHub Octicons mark (MIT License, see
+  `assets/icons/LICENSE-octicons.txt`); do not put a Bungie game name in the
   visible title. The project stays non-commercial: no ads, sales,
   subscriptions or donation solicitation.
 - Do not commit personal details, usernames, secrets, machine names, temp
@@ -121,8 +123,12 @@ Run the same commands locally before pushing; checking only one target is not
 enough. There are no automated UI tests: for visual or behavioural changes
 launch the desktop app with an isolated `ARMORY_TRACKER_STATE` file (or the web
 build) and verify the affected category, item, search, badges, tier prices,
-spawns and `Ctrl+F` / `/` shortcuts. The ignored memory report test can be run
-single-threaded:
+spawns, topbar GitHub/update buttons and `Ctrl+F` / `/` shortcuts. Desktop
+update logic is covered by `tests/update_mock.rs` against a local mock releases
+API; for manual checks run `python scripts/mock-update-api.py --port 8877` and
+use `--repo-url http://127.0.0.1:8877/testowner/testrepo` with
+`armory-schema-tracker update [--check] --repo-url ...`. The ignored memory
+report test can be run single-threaded:
 
 ```sh
 cargo test memory_report -- --ignored --test-threads=1 --nocapture
@@ -185,9 +191,12 @@ CI gate before pushing.
 
    - `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.zip` (desktop exe,
      `assets/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`);
+   - `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.exe` (raw desktop exe
+     used by the in-app self-updater; `self_update` selects this asset and never
+     the zip);
    - `armory-schema-tracker-<tag>-web.zip` (`index.html`, `main.js`, favicons,
      `wasm/`, `README.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`);
-   - `SHA256SUMS` covering both archives;
+   - `SHA256SUMS` covering the desktop zip, raw exe and web zip;
    - release notes generated from `cliff.toml`.
 
 4. Verify what GitHub published: download the assets, run

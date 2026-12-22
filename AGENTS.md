@@ -46,7 +46,7 @@ names, or secrets in repository files or commits.
 
 ```sh
 cargo run                 # desktop dev build
-cargo test                # model/data/i18n tests (21 active + 1 ignored memory test)
+cargo test --all-targets  # model/data/i18n + update mock tests
 cargo build --release     # desktop release binary
 ```
 
@@ -64,6 +64,17 @@ cargo run -- --search optic
   `cores`, `salvage`, or `carri`.
 - `--select`: item id (opens the Featured/detail panel for that item).
 - `--search`: initial cross-category search query.
+- `--no-update`: skip the desktop background release check.
+- `--repo-url <owner/repo | URL>`: point the desktop updater at a fork, moved
+  repository or mock API.
+- `update [--check] [--force] [--repo-url <URL>]`: desktop self-update CLI.
+  Exit codes: `0` up to date / installed, `1` update available with `--check`,
+  `2` trouble. Cargo-managed installs are refused unless `--force`.
+- `ARMORY_TRACKER_NO_UPDATE=1` (or `true`/`yes`/`on`) disables the startup
+  check for that run. The settings gear "Do not check updates" checkbox
+  persists `no_update` in `TrackerState` and hides the update button. Checking
+  runs once after startup (and on manual retry or re-enabling updates), not on
+  a timer.
 
 ### State / assets overrides
 
@@ -105,6 +116,10 @@ src/app/content.rs   Section grouping, scrollable card grid, empty state
 src/app/cards.rs     Item card: art, gradient, checkboxes, eye badge, label
 src/app/featured.rs  Featured panel shell + idle/legend view
 src/app/detail.rs    Item detail: preview, status, action buttons, prices, spawns
+src/app/update_ui.rs Desktop topbar update button state and async checks (desktop only)
+src/update.rs        Desktop release check, self-update, update CLI (desktop only)
+scripts/mock-update-api.py  Local mock GitHub releases API for manual update testing
+tests/update_mock.rs End-to-end desktop update CLI tests against a mock API
 src/model/mod.rs     Shared catalogue constants + module re-exports
 src/model/item.rs    Item/DataFile, ijson loader, categories, search/fold
 src/model/unlock.rs  Per-tier unlock keys, toggle logic, stats
@@ -248,14 +263,20 @@ Sorting rules:
   scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`,
   `assets/arrows`. Then rebuild wasm so the embedded table refreshes.
 - App icon: Phosphor Icons `blueprint` (fill) under
-  `assets/icons/phosphor-blueprint-fill.svg`, MIT license in
+  `assets/icons/phosphor-blueprint-fill.svg`; settings gear: Phosphor Icons
+  `gear-six` (fill) under `assets/icons/phosphor-gear-six-fill.svg` via
+  `ICON_SETTINGS`; both share the MIT license in
   `assets/icons/LICENSE-phosphor.txt`. `assets/icons/app-icon.svg` and
   `app-icon.ico` (multi-size) are the branded dark-tile version; `build.rs`
   compiles the `.ico` into Windows executables with `rc.exe` (resource ID 1,
   which GPUI loads as the window/taskbar icon). Web favicon files live in
   `web/favicon.svg`, `web/favicon.ico` and `web/favicon.png`; the topbar uses
-  the fill SVG via `ICON_APP` in `src/ui.rs`. Do not use an official Marathon
-  or Bungie logo.
+  the fill SVG via `ICON_APP` in `src/ui.rs`. The GitHub topbar link uses the
+  GitHub Octicons `mark-github-16.svg` under `assets/icons/github-mark.svg`
+  (via `ICON_GITHUB`), MIT license in `assets/icons/LICENSE-octicons.txt`; keep
+  the license file shipped in release/web bundles when adding icon licenses
+  (the workflows copy `assets/icons/LICENSE-*.txt`). Do not use an official
+  Marathon or Bungie logo.
 - Fonts are bundled via `include_bytes!` in `src/ui.rs` and must cover Latin
   and Cyrillic (all four original Latin-only faces were replaced). The current
   provisional OFL set is `Playfair Display` (display), `Unbounded` (label),
@@ -292,6 +313,15 @@ Sorting rules:
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
+- Topbar left: brand, then on desktop a settings gear (`ICON_SETTINGS`, popover
+  with a checkmark item "Do not check updates" persisting `no_update`), then
+  the GitHub button (`cx.open_url(REPO_URL)`, tooltip localized, `ICON_GITHUB`),
+  then on desktop the update button when updates are enabled. Update button
+  states: checking, up to date, update available, cargo-managed, updating,
+  updated/restart, failed/retry. Web shows only the GitHub button; update logic
+  and the settings menu are gated with
+  `#[cfg(not(target_family = "wasm"))]`. `--no-update`/env forces updates off
+  for the session (the settings item shows checked and is not clickable).
 - Sidebar `HIDE MISSING` toggle filters the item grid to default items and items
   with at least one unlocked schema tier (`visible_with_hide_missing` in
   `src/ui.rs`, `AppView::hide_missing`, not persisted). Group headers keep
@@ -340,8 +370,22 @@ Sorting rules:
 
 ## Testing and verification
 
-- `cargo test` runs the model/data tests in `src/model/tests.rs` (tests live
-  there because `main.rs`/GPUI glob imports shadow Rust's `#[test]`).
+- `cargo test --all-targets` runs the model/data tests in `src/model/tests.rs`,
+  unit tests in `src/update.rs`, and desktop update integration tests in
+  `tests/update_mock.rs` (model tests live in `src/model/tests.rs` because
+  `main.rs`/GPUI glob imports shadow Rust's `#[test]`).
+- `tests/update_mock.rs` starts an in-process mock GitHub releases API and
+  exercises `update --check`/install on temp copies of the binary: prerelease
+  filtering, semver ordering, raw exe selection over a zip decoy, asset-less
+  releases, tag fallback, custom `--repo-url` token isolation, cargo-managed
+  refusal, and error exit codes. `scripts/mock-update-api.py` is the manual
+  equivalent (`python scripts/mock-update-api.py --port 8877`).
+- Release workflow: `.github/workflows/release.yml` publishes the desktop ZIP,
+  a raw `armory-schema-tracker-<tag>-x86_64-pc-windows-msvc.exe` for
+  `self_update` (selected by `update_asset_name_matches`; never the zip), and
+  the web zip. Keep the raw exe asset name matching
+  `armory-schema-tracker-<tag>-<target-triple>.exe`; `target_triple()` only
+  supports Windows x86_64 prebuilt desktop updates.
 - `cargo test memory_report -- --ignored --test-threads=1 --nocapture`
   measures the catalogue allocator report (single-threaded because of the
   counting global allocator).
@@ -349,6 +393,8 @@ Sorting rules:
   desktop app with an isolated `ARMORY_TRACKER_STATE` file and CLI flags,
   exercise the relevant category/item/search, and verify:
   - card badges/tracked eye/price rows/spawns/featured buttons;
+  - topbar GitHub button tooltip and update button states (use
+    `--repo-url` with the mock API and `--no-update` to skip checks);
   - focus still works after clicks (`Ctrl+F`/`/`, `Esc`);
   - state round-trips after reload.
 - Keep helper scripts, screenshots, and temporary states out of tracked files
@@ -380,10 +426,17 @@ Sorting rules:
   binary is large (~31 MB); do not commit `web/wasm/`.
 - `.github/workflows/ci.yml` gates desktop on Windows and the wasm build on
   Linux; `pages.yml` deploys the staged web bundle to GitHub Pages on `main`
-  and `release.yml` publishes the Windows desktop zip plus the web zip on `v*`
-  tags. All three pin `wasm-bindgen-cli` 0.2.130; update them together with
-  `Cargo.lock` when bumping `wasm-bindgen`. Pages needs no COOP/COEP headers
-  because the web build is single-threaded and uses relative paths.
+  and `release.yml` publishes the Windows desktop zip, the raw Windows exe for
+  self-update and the web zip on `v*` tags. All three pin `wasm-bindgen-cli`
+  0.2.130; update them together with `Cargo.lock` when bumping
+  `wasm-bindgen`. Pages needs no COOP/COEP headers because the web build is
+  single-threaded and uses relative paths.
+- `self_update` and `semver` are desktop-only dependencies under
+  `[target.'cfg(not(target_family = "wasm"))'.dependencies]`, pinned to exact
+  versions. `self_update` uses `default-features = false` with
+  `["github", "ureq", "rustls"]` to keep the build light and avoid system TLS.
+  Do not make `src/update.rs` or `src/app/update_ui.rs` compile on wasm.
+  `REPO_URL` in `src/lib.rs` is shared with the web GitHub button.
 
 ---
 

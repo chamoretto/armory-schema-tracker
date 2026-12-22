@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Add smooth scrolling and virtualize the item grid
 - Localize Russian UI and add stats panel and language dropdown
+- Add GitHub link and desktop self-update
 
 ### Fixed
 

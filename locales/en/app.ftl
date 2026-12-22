@@ -11,6 +11,23 @@ topbar-contracts = CONTRACTS
 topbar-local-save = LOCAL SAVE
 topbar-save-error = SAVE ERROR
 topbar-season = SEASON 4 // SYMBIOSIS
+topbar-settings-tooltip = Settings
+settings-do-not-check-updates = Do not check updates
+topbar-github-tooltip = Check source code, give a star if you like app
+topbar-update = UPDATE
+topbar-update-checking = CHECKING...
+topbar-update-up-to-date = UP TO DATE
+topbar-update-updating = UPDATING...
+topbar-update-restart = RESTART TO UPDATE
+topbar-update-cargo = USE CARGO
+topbar-update-retry = RETRY UPDATE
+topbar-update-checking-tooltip = Checking for updates...
+topbar-update-up-to-date-tooltip = Up to date (v{ $version }) - click to check again
+topbar-update-available-tooltip = Update available: { $current } -> { $latest } - click to install
+topbar-update-updating-tooltip = Downloading and installing the update...
+topbar-update-updated-tooltip = Updated to { $version }; restart the app to use it
+topbar-update-cargo-tooltip = This binary is a cargo install; update with: { $command }
+topbar-update-failed-tooltip = Update check failed: { $reason }; click to retry
 
 language-toggle-tooltip = Language
 

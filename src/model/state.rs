@@ -16,6 +16,8 @@ pub struct TrackerState {
     pub tracked: Vec<String>,
     #[serde(default)]
     pub language: Locale,
+    #[serde(default)]
+    pub no_update: bool,
 }
 
 /// Adds an item to the tracked-for-search list, or removes it if already there.

@@ -477,6 +477,7 @@ fn state_roundtrip() {
     state.unlocked.insert("weapon-ares-rg".to_string());
     state.tracked.push("weapon-ares-rg".to_string());
     state.language = Locale::Ru;
+    state.no_update = true;
     state
         .tracked
         .push("implant-leg-explosive-and-melee-resistance".to_string());
@@ -486,12 +487,14 @@ fn state_roundtrip() {
     assert_eq!(loaded.unlocked, state.unlocked);
     assert_eq!(loaded.tracked, state.tracked);
     assert_eq!(loaded.language, Locale::Ru);
-    // Old state files without the tracked or language fields still load.
+    assert!(loaded.no_update);
+    // Old state files without the tracked, language or no_update fields still load.
     fs::write(&path, br#"{"unlocked":["weapon-ares-rg"]}"#).unwrap();
     let legacy = load_state(&path);
     assert_eq!(legacy.unlocked.len(), 1);
     assert!(legacy.tracked.is_empty());
     assert_eq!(legacy.language, Locale::En);
+    assert!(!legacy.no_update);
     // Unknown language codes fall back to English without dropping progress.
     fs::write(&path, br#"{"unlocked":["weapon-ares-rg"],"tracked":["weapon-ares-rg"],"language":"de"}"#).unwrap();
     let unknown_language = load_state(&path);

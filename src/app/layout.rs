@@ -5,6 +5,8 @@ use gpui_kit::component::Icon;
 use gpui_kit::component::IconName;
 use gpui_kit::component::input::Input;
 use gpui_kit::component::tooltip::Tooltip;
+#[cfg(not(target_family = "wasm"))]
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
 impl super::AppView {
@@ -146,6 +148,182 @@ impl super::AppView {
             .into_any_element()
     }
 
+    #[cfg(not(target_family = "wasm"))]
+    fn settings_menu(&self, cx: &mut Context<Self>) -> AnyElement {
+        let open = self.settings_menu_open;
+        let tooltip = self.t("topbar-settings-tooltip");
+        let tooltip_label = tooltip.clone();
+        let checked = self.update.no_update || self.update.forced_disabled;
+        let clickable = !self.update.forced_disabled;
+        let label = self.t("settings-do-not-check-updates");
+        let view = cx.entity().downgrade();
+        let view_for_key = view.clone();
+        let trigger = div()
+            .id("settings-menu-trigger")
+            .role(Role::Button)
+            .aria_label(tooltip_label)
+            .aria_expanded(open)
+            .tab_index(0)
+            .size(px(22.))
+            .flex()
+            .items_center()
+            .justify_center()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(if open { 0x4b5a1c } else { 0x22252b }))
+            .bg(rgb(if open { 0x1a240d } else { 0x0d0e11 }))
+            .cursor_pointer()
+            .hover(|style| style.border_color(rgb(0x5b6433)))
+            .when(!open, |this| this.tooltip(move |window, cx| Tooltip::new(tooltip.clone()).build(window, cx)))
+            .on_key_down(move |event, _, cx| {
+                if !is_activation_key(event) {
+                    return;
+                }
+                let Some(view) = view_for_key.upgrade() else {
+                    return;
+                };
+                view.update(cx, |this, cx| {
+                    this.settings_menu_open = !this.settings_menu_open;
+                    cx.notify();
+                });
+                cx.stop_propagation();
+            })
+            .child(
+                Icon::default()
+                    .data(ICON_SETTINGS)
+                    .size(px(13.))
+                    .text_color(rgb(if open { C_LIME } else { C_MUTED })),
+            );
+        let view_for_open = view.clone();
+        Popover::new("settings-menu")
+            .anchor(Anchor::TopLeft)
+            .offset(px(6.))
+            .open(open)
+            .on_open_change(move |open, _, cx| {
+                let Some(view) = view_for_open.upgrade() else {
+                    return;
+                };
+                view.update(cx, |this, cx| {
+                    this.settings_menu_open = *open;
+                    cx.notify();
+                });
+            })
+            .trigger_with(move |_, _, _| trigger.into_any_element())
+            .content(move |_: &mut PopoverState, _, _| {
+                let entity = view.clone();
+                let entity_for_key = view.clone();
+                let label_for_aria = label.clone();
+                let select = move |window: &mut Window, cx: &mut App| {
+                    let Some(view) = entity.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| {
+                        this.settings_menu_open = false;
+                        this.set_no_update(!checked, cx);
+                        window.focus(&this.focus_handle, cx);
+                        cx.notify();
+                    });
+                };
+                let select_for_key = move |window: &mut Window, cx: &mut App| {
+                    let Some(view) = entity_for_key.upgrade() else {
+                        return;
+                    };
+                    view.update(cx, |this, cx| {
+                        this.settings_menu_open = false;
+                        this.set_no_update(!checked, cx);
+                        window.focus(&this.focus_handle, cx);
+                        cx.notify();
+                    });
+                };
+                let mut item = div()
+                    .id("settings-do-not-check-updates")
+                    .role(Role::MenuItem)
+                    .aria_label(label_for_aria)
+                    .aria_selected(checked)
+                    .tab_index(if clickable { 0 } else { -1 })
+                    .h(px(28.))
+                    .px(px(7.))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.))
+                    .rounded(px(2.))
+                    .font_family(FONT_BODY)
+                    .text_size(px(10.))
+                    .text_color(rgb(if checked { C_TEXT } else { C_TEXT_SOFT }))
+                    .child(
+                        div()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .size(px(13.))
+                            .rounded(px(1.))
+                            .border_1()
+                            .border_color(if checked { rgb(C_LIME) } else { rgb(0x4a4f5a) })
+                            .bg(if checked { rgb(C_LIME) } else { rgb(0x0e1013) })
+                            .when(checked, |this| {
+                                this.child(Icon::new(IconName::Check).size(px(10.)).text_color(rgb(0x0c0d0f)))
+                            }),
+                    )
+                    .child(label);
+                if clickable {
+                    item = item
+                        .cursor_pointer()
+                        .hover(|style| style.bg(rgb(0x1c2026)))
+                        .on_click(move |_, window, cx| select(window, cx))
+                        .on_key_down(move |event, window, cx| {
+                            if !is_activation_key(event) {
+                                return;
+                            }
+                            cx.stop_propagation();
+                            select_for_key(window, cx);
+                        });
+                }
+                div()
+                    .w(px(210.))
+                    .p(px(4.))
+                    .flex()
+                    .flex_col()
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x30343b))
+                    .bg(rgb(0x111317))
+                    .child(item)
+            })
+            .into_any_element()
+    }
+
+    fn github_button(&self, cx: &mut Context<Self>) -> AnyElement {
+        let tooltip = self.t("topbar-github-tooltip");
+        let label = tooltip.clone();
+        div()
+            .id("github-link")
+            .role(Role::Button)
+            .aria_label(label)
+            .tab_index(0)
+            .size(px(22.))
+            .flex()
+            .items_center()
+            .justify_center()
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(0x22252b))
+            .bg(rgb(0x0d0e11))
+            .cursor_pointer()
+            .hover(|style| style.bg(rgb(0x1b1e23)).border_color(rgb(0x5b6433)))
+            .tooltip(move |window, cx| Tooltip::new(tooltip.clone()).build(window, cx))
+            .on_click(cx.listener(|_, _, _, cx| {
+                cx.open_url(crate::REPO_URL);
+            }))
+            .on_key_down(cx.listener(|_, event: &KeyDownEvent, _, cx| {
+                if is_activation_key(event) {
+                    cx.stop_propagation();
+                    cx.open_url(crate::REPO_URL);
+                }
+            }))
+            .child(Icon::default().data(ICON_GITHUB).size(px(13.)).text_color(rgb(C_MUTED)))
+            .into_any_element()
+    }
+
     pub(super) fn render_topbar(&self, cx: &mut Context<Self>) -> AnyElement {
         let tab = |label: &str, active: bool| -> AnyElement {
             div()
@@ -161,6 +339,35 @@ impl super::AppView {
                 .child(label.to_string())
                 .into_any_element()
         };
+        let mut left = div()
+            .flex()
+            .items_center()
+            .gap(px(10.))
+            .child(Icon::default().data(ICON_APP).size(px(16.)).text_color(rgb(C_LIME)))
+            .child(
+                div()
+                    .font_family(FONT_LABEL)
+                    .text_size(px(11.5))
+                    .text_color(rgb(C_TEXT))
+                    .child(self.t("brand-armory")),
+            )
+            .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
+            .child(
+                div()
+                    .font_family(FONT_BODY)
+                    .text_size(px(11.5))
+                    .text_color(rgb(C_MUTED))
+                    .child(self.t("brand-tracker")),
+            );
+        #[cfg(not(target_family = "wasm"))]
+        {
+            left = left.child(self.settings_menu(cx));
+        }
+        left = left.child(self.github_button(cx));
+        #[cfg(not(target_family = "wasm"))]
+        if let Some(update_button) = self.update_button(cx) {
+            left = left.child(update_button);
+        }
         div()
             .h(px(40.))
             .w_full()
@@ -170,28 +377,7 @@ impl super::AppView {
             .flex()
             .items_center()
             .justify_between()
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(10.))
-                    .child(Icon::default().data(ICON_APP).size(px(16.)).text_color(rgb(C_LIME)))
-                    .child(
-                        div()
-                            .font_family(FONT_LABEL)
-                            .text_size(px(11.5))
-                            .text_color(rgb(C_TEXT))
-                            .child(self.t("brand-armory")),
-                    )
-                    .child(div().w(px(1.)).h(px(14.)).bg(rgb(0x2a2d33)))
-                    .child(
-                        div()
-                            .font_family(FONT_BODY)
-                            .text_size(px(11.5))
-                            .text_color(rgb(C_MUTED))
-                            .child(self.t("brand-tracker")),
-                    ),
-            )
+            .child(left)
             .child(
                 div()
                     .flex()

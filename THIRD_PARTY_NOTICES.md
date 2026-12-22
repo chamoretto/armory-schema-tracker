@@ -34,9 +34,12 @@ copied into release and web bundles under `licenses/`:
 
 ## Icons
 
-- Phosphor Icons `blueprint` (fill): MIT License, see
+- Phosphor Icons `blueprint` and `gear-six` (fill): MIT License, see
   `assets/icons/LICENSE-phosphor.txt`. The app icon and favicons are derived
-  from this icon.
+  from `blueprint`; the topbar settings button uses `gear-six`.
+- GitHub mark (`mark-github-16.svg`): GitHub Octicons, MIT License, see
+  `assets/icons/LICENSE-octicons.txt`. GitHub and the GitHub logo are
+  trademarks of GitHub, Inc.
 - Other UI marks and category icons are part of this project's visual assets;
   Marathon-related imagery remains Bungie's or its owners' property.
 

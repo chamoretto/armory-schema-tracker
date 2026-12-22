@@ -4,6 +4,8 @@ pub mod detail;
 pub mod featured;
 pub mod layout;
 pub mod sidebar;
+#[cfg(not(target_family = "wasm"))]
+mod update_ui;
 
 use crate::i18n::{Locale, search_haystack};
 use crate::model::*;
@@ -25,6 +27,10 @@ pub struct Cli {
     pub category: Option<Category>,
     pub select: Option<String>,
     pub query: String,
+    #[cfg(not(target_family = "wasm"))]
+    pub update_repo: Option<crate::update::RepoRef>,
+    #[cfg(not(target_family = "wasm"))]
+    pub no_update: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -75,7 +81,11 @@ pub struct AppView {
     hide_missing: bool,
     locale: Locale,
     language_menu_open: bool,
+    #[cfg(not(target_family = "wasm"))]
+    settings_menu_open: bool,
     search_haystacks: Vec<String>,
+    #[cfg(not(target_family = "wasm"))]
+    update: update_ui::UpdateUi,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -84,6 +94,8 @@ impl AppView {
         let data = load_data(DATA_JSON).expect("embedded item data is valid");
         let state_file = state_path();
         let saved = load_state(&state_file);
+        #[cfg(not(target_family = "wasm"))]
+        let update = update_ui::UpdateUi::new(cli.update_repo, cli.no_update, saved.no_update);
         let locale = saved.language;
         let unlocked = saved.unlocked;
         let mut seen_tracked = BTreeSet::new();
@@ -139,7 +151,8 @@ impl AppView {
 
         let focus_handle = cx.focus_handle();
         window.focus(&focus_handle, cx);
-        let view = Self {
+        #[cfg_attr(target_family = "wasm", allow(unused_mut))]
+        let mut view = Self {
             items: data.items,
             assets: asset_root(),
             unlocked,
@@ -159,12 +172,18 @@ impl AppView {
             hide_missing: false,
             locale,
             language_menu_open: false,
+            #[cfg(not(target_family = "wasm"))]
+            settings_menu_open: false,
             search_haystacks,
+            #[cfg(not(target_family = "wasm"))]
+            update,
             _subscriptions: subscriptions,
         };
         window.set_window_title(&view.window_title());
         #[cfg(target_family = "wasm")]
         crate::i18n::sync_web_language(locale);
+        #[cfg(not(target_family = "wasm"))]
+        view.start_update_check(cx);
         view
     }
 
@@ -322,6 +341,10 @@ impl AppView {
             unlocked: self.unlocked.clone(),
             tracked: self.tracked.clone(),
             language: self.locale,
+            #[cfg(not(target_family = "wasm"))]
+            no_update: self.update.no_update,
+            #[cfg(target_family = "wasm")]
+            no_update: false,
         };
         self.save_failed = save_state(&self.state_file, &state).is_err();
     }
