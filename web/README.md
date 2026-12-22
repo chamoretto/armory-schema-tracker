@@ -57,14 +57,17 @@ icons). `web/sw.js` is generated and gitignored; keep the shell list in
   shell files); a deploy temporarily keeps the previous cache until activation
   removes it.
 - A new deploy changes the stamped `sw.js`, so the browser installs the new
-  worker, fetches the new shell, and uses it on the next reload. Progress stays
-  in `localStorage` across offline/online sessions.
+  worker, fetches the new shell, and reloads the page once when the new worker
+  takes control (only when a previous worker was already controlling; the
+  first install never reloads). Progress stays in `localStorage` across
+  offline/online sessions.
 - Service workers need HTTPS or `localhost`; `file://` and plain HTTP on a
   remote host will not register one.
 - The settings gear is available on web and desktop. "Export state" downloads
   `armory-schema-tracker-state.json` via a Blob/anchor, and "Import state" uses
-  a hidden file input + FileReader; both work offline and share the same
-  portable format as desktop (`unlocked`, `tracked`, `language`).
+  a hidden file input + FileReader (with cancel cleanup and a 2 MB cap); both
+  work offline and share the same portable format as desktop (`unlocked`,
+  `tracked`, `language`).
 - The layout still has a 1180 px minimum width, so narrow mobile/portrait PWA
   windows clip; desktop browser windows and desktop installed PWAs work.
 

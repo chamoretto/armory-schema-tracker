@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Harden state, search, accessibility and release packaging
 - Display item stats with values and rhea arrows
 - Add mod description arrows and optic traits
+- Harden state import and offline updates
 
 ### Removed
 

@@ -1,5 +1,7 @@
 use super::*;
-use crate::model::{STATE_EXPORT_FILE_NAME, decode_state_json, export_state_json};
+#[cfg(not(target_family = "wasm"))]
+use crate::model::write_file_atomic;
+use crate::model::{STATE_EXPORT_FILE_NAME, decode_state_json, export_state_json, state_import_size_error};
 #[cfg(target_family = "wasm")]
 use wasm_bindgen::JsCast;
 #[cfg(target_family = "wasm")]
@@ -77,9 +79,17 @@ impl AppView {
             let _ = this.update_in(cx, |view, window, cx| match outcome {
                 Ok(Ok(Some(paths))) => {
                     if let Some(path) = paths.into_iter().next() {
-                        match std::fs::read_to_string(&path) {
+                        let result = std::fs::metadata(&path)
+                            .map_err(|error| error.to_string())
+                            .and_then(|metadata| {
+                                if let Some(reason) = state_import_size_error(metadata.len()) {
+                                    return Err(reason);
+                                }
+                                std::fs::read_to_string(&path).map_err(|error| error.to_string())
+                            });
+                        match result {
                             Ok(text) => view.apply_imported_state(&text, window, cx),
-                            Err(error) => view.set_state_notice(StateNotice::ImportFailed(error.to_string()), cx),
+                            Err(reason) => view.set_state_notice(StateNotice::ImportFailed(reason), cx),
                         }
                     }
                 },
@@ -109,7 +119,7 @@ impl AppView {
         cx.spawn(async move |this, cx| {
             let outcome = receiver.await;
             let _ = this.update(cx, |view, cx| match outcome {
-                Ok(Ok(Some(path))) => match std::fs::write(&path, json.as_bytes()) {
+                Ok(Ok(Some(path))) => match write_file_atomic(&path, json.as_bytes()) {
                     Ok(()) => view.set_state_notice(StateNotice::Exported, cx),
                     Err(error) => view.set_state_notice(StateNotice::ExportFailed(error.to_string()), cx),
                 },
@@ -154,6 +164,13 @@ impl AppView {
                     return;
                 };
                 let mut async_cx = async_cx;
+                let blob: &web_sys::Blob = file.unchecked_ref();
+                if let Some(reason) = state_import_size_error(blob.size() as u64) {
+                    let _ = view.update_in(&mut async_cx, |this, _window, cx| {
+                        this.set_state_notice(StateNotice::ImportFailed(reason), cx);
+                    });
+                    return;
+                }
                 let fail = |async_cx: &mut AsyncApp, view: &WeakEntity<AppView>, reason: String| {
                     let _ = view.update_in(async_cx, |this, _window, cx| {
                         this.set_state_notice(StateNotice::ImportFailed(reason), cx);
@@ -181,8 +198,14 @@ impl AppView {
                     fail(&mut fail_cx, &fail_view, "could not read file".to_owned());
                 }
             });
+            let input_for_cancel = input.clone();
+            let on_cancel = Closure::once_into_js(move || {
+                let picker_element: &web_sys::Element = input_for_cancel.unchecked_ref();
+                picker_element.remove();
+            });
             let input_html: &web_sys::HtmlElement = input.unchecked_ref();
             input_html.set_onchange(Some(on_change.unchecked_ref::<js_sys::Function>()));
+            input_html.set_oncancel(Some(on_cancel.unchecked_ref::<js_sys::Function>()));
             input_html.click();
             Ok(())
         })();

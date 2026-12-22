@@ -10,6 +10,12 @@ use super::Item;
 use super::unlock::{is_multi_tier, unlock_key};
 
 pub const STATE_EXPORT_FILE_NAME: &str = "armory-schema-tracker-state.json";
+pub const STATE_IMPORT_MAX_BYTES: u64 = 2 * 1024 * 1024;
+
+pub fn state_import_size_error(size: u64) -> Option<String> {
+    (size > STATE_IMPORT_MAX_BYTES)
+        .then(|| format!("file is too large (limit {} MB)", STATE_IMPORT_MAX_BYTES / (1024 * 1024)))
+}
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct TrackerState {
@@ -48,11 +54,11 @@ pub fn decode_state_json(json: &str, items: &[Item]) -> Result<TrackerState, Str
     let Some(object) = value.as_object() else {
         return Err("state file must be a JSON object".to_owned());
     };
-    if !["unlocked", "tracked", "language"]
-        .iter()
-        .any(|key| object.contains_key(*key))
-    {
-        return Err("file does not contain tracker state".to_owned());
+    let Some(unlocked_value) = object.get("unlocked") else {
+        return Err("file does not contain unlocked tracker state".to_owned());
+    };
+    if !unlocked_value.is_array() {
+        return Err("state unlocked field must be an array".to_owned());
     }
     let mut state: TrackerState =
         serde_json::from_value(value).map_err(|error| format!("invalid state data: {error}"))?;
@@ -140,7 +146,7 @@ const STATE_STORAGE_KEY: &str = "armory-schema-tracker-state";
 const STATE_STORAGE_BACKUP_KEY: &str = "armory-schema-tracker-state.bak";
 
 #[cfg(not(target_family = "wasm"))]
-pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
+pub fn write_file_atomic(path: &Path, bytes: &[u8]) -> io::Result<()> {
     use std::io::Write;
 
     if let Some(parent) = path.parent()
@@ -148,12 +154,11 @@ pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
     {
         fs::create_dir_all(parent)?;
     }
-    let bytes = serde_json::to_vec_pretty(state).map_err(io::Error::other)?;
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(".tmp");
     let tmp = PathBuf::from(tmp);
     let mut file = fs::File::create(&tmp)?;
-    file.write_all(&bytes)?;
+    file.write_all(bytes)?;
     file.sync_all()?;
     drop(file);
     if let Err(error) = fs::rename(&tmp, path) {
@@ -161,6 +166,12 @@ pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
         return Err(error);
     }
     Ok(())
+}
+
+#[cfg(not(target_family = "wasm"))]
+pub fn save_state(path: &Path, state: &TrackerState) -> io::Result<()> {
+    let bytes = serde_json::to_vec_pretty(state).map_err(io::Error::other)?;
+    write_file_atomic(path, &bytes)
 }
 
 #[cfg(target_family = "wasm")]

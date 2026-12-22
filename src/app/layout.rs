@@ -209,6 +209,9 @@ impl super::AppView {
                 };
                 view.update(cx, |this, cx| {
                     this.settings_menu_open = *open;
+                    if !*open {
+                        this.state_notice = None;
+                    }
                     cx.notify();
                 });
             })

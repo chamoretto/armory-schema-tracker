@@ -37,9 +37,10 @@ in-game Armory layout, section grouping, typography and item art.
   desktop.
 - **State import/export** - the settings gear works on desktop and web and can
   export portable progress/tracked/language JSON and import a saved state or
-  old `state.json`. Unknown items/tiers are dropped, tracked ids are
-  deduplicated, legacy plain multi-tier ids expand to tiers, and invalid files
-  leave current state untouched. The desktop update preference stays local.
+  old `state.json`. Imports require an `unlocked` array, are capped at 2 MB,
+  unknown items/tiers are dropped, tracked ids are deduplicated, legacy plain
+  multi-tier ids expand to tiers, and invalid files leave current state
+  untouched. The desktop update preference stays local.
 - **Salvage** and **C.A.R.R.I.** mirror the Armory sidebar and show explanatory
   empty states.
 

@@ -483,6 +483,11 @@ fn state_roundtrip() {
         .push("implant-leg-explosive-and-melee-resistance".to_string());
     save_state(&path, &state).unwrap();
     assert!(!dir.join("state.json.tmp").exists());
+    let export = dir.join("export.json");
+    fs::write(&export, b"old export").unwrap();
+    write_file_atomic(&export, b"new export").unwrap();
+    assert_eq!(fs::read(&export).unwrap(), b"new export");
+    assert!(!dir.join("export.json.tmp").exists());
     let loaded = load_state(&path);
     assert_eq!(loaded.unlocked, state.unlocked);
     assert_eq!(loaded.tracked, state.tracked);
@@ -557,6 +562,11 @@ fn exported_state_roundtrips_and_filters_unknown_entries() {
     assert!(decode_state_json("[]", &data.items).is_err());
     assert!(decode_state_json("{}", &data.items).is_err());
     assert!(decode_state_json(r#"{"other":1}"#, &data.items).is_err());
+    assert!(decode_state_json(r#"{"language":"ru"}"#, &data.items).is_err());
+    assert!(decode_state_json(r#"{"unlocked":"nope"}"#, &data.items).is_err());
+    assert!(decode_state_json(r#"{"unlocked":[]}"#, &data.items).is_ok());
+    assert!(state_import_size_error(STATE_IMPORT_MAX_BYTES).is_none());
+    assert!(state_import_size_error(STATE_IMPORT_MAX_BYTES + 1).is_some());
 }
 
 #[test]

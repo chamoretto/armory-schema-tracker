@@ -328,11 +328,16 @@ Sorting rules:
   off for the session (the setting shows checked and is not clickable).
 - State export/import format lives in `src/model/state.rs`: exports
   `unlocked`/`tracked`/`language` only (`no_update` stays local), accepts old
-  `state.json` files, filters unknown/default/tier-invalid unlock keys, expands
-  legacy plain multi-tier ids to explicit tier keys, deduplicates and filters
-  tracked ids, and rejects `{}`/non-state JSON before touching live state.
-  Import applies progress, tracked and language, persists, resets content
-  scroll and updates the search placeholder/title via `set_language`.
+  `state.json` files, requires an `unlocked` array (so partial JSON such as
+  `{"language":"ru"}` is rejected), caps import files at 2 MB
+  (`STATE_IMPORT_MAX_BYTES`/`state_import_size_error`), filters
+  unknown/default/tier-invalid unlock keys, expands legacy plain multi-tier ids
+  to explicit tier keys, deduplicates and filters tracked ids, and rejects
+  `{}`/non-state JSON before touching live state. Import applies progress,
+  tracked and language, persists, resets content scroll and updates the search
+  placeholder/title via `set_language`. Desktop export writes atomically via
+  `write_file_atomic`; web file input removes itself on both change and cancel.
+  The settings status notice clears when the popover closes.
 - Sidebar `HIDE MISSING` toggle filters the item grid to default items and items
   with at least one unlocked schema tier (`visible_with_hide_missing` in
   `src/ui.rs`, `AppView::hide_missing`, not persisted). Group headers keep
@@ -449,10 +454,13 @@ Sorting rules:
   stay in sync across `sw.template.js`, `build.ps1` and `build.sh`. The service
   worker precaches the shell with `cache: "no-cache"`, serves cache-first,
   deletes old `armory-shell-*` caches on activate, and uses relative scope paths
-  so GitHub Pages subpaths work. Service workers require HTTPS or localhost.
-  Manual verification: load once, wait for the cache, stop the server, reload
-  offline; then build again and confirm the cache version changes. The layout
-  still has a 1180 px minimum width, so PWA installs on narrow phones clip.
+  so GitHub Pages subpaths work. `main.js` reloads once on `controllerchange`
+  only when an existing controller is replaced; first install does not reload.
+  Service workers require HTTPS or localhost. Manual verification: load once,
+  wait for the cache, stop the server, reload offline; then build again and
+  confirm the cache version changes and the page auto-reloads to the new shell.
+  The layout still has a 1180 px minimum width, so PWA installs on narrow
+  phones clip.
 - Web renderer prefers WebGPU and falls back to WebGL2. The optimized wasm is
   about 16.6 MB raw, about 7.2 MB gzip and about 5.5 MB Brotli; do not commit
   `web/wasm/`.

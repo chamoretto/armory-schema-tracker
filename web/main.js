@@ -11,8 +11,21 @@ function savedLanguage() {
   }
 }
 
+let offlineRefreshScheduled = false;
+
 function registerOfflineCache() {
   if (!('serviceWorker' in navigator)) return;
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener(
+      'controllerchange',
+      () => {
+        if (offlineRefreshScheduled) return;
+        offlineRefreshScheduled = true;
+        window.location.reload();
+      },
+      { once: true },
+    );
+  }
   navigator.serviceWorker
     .register('./sw.js', { updateViaCache: 'none' })
     .catch((error) => console.warn('Offline cache registration failed:', error));
