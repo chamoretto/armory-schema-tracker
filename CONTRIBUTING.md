@@ -43,8 +43,9 @@ Desktop-visible changes should also pass `cargo build --release`.
 
 ## Project rules that matter
 
-- Keep the catalogue invariants in sync: 506 items, 29 defaults, 477 trackable
-  items, 740 schema tiers. Adding or removing items means updating
+- Keep the catalogue invariants in sync: 566 items (506 schema items + 60
+  unique weapons), 29 defaults, 477 trackable items, 740 schema tiers. Adding
+  or removing items means updating
   `data/items.json` (display/section/sort order), `src/model/tests.rs`,
   `data/spawns.json`, `README.md` and `data/README.md` together.
 - Spawn reports belong in `data/spawns.json` keyed by item id; use `Any Map` /

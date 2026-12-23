@@ -77,6 +77,7 @@ track-button = TRACK FOR SEARCH
 track-button-tracked = TRACKED FOR SEARCH · CLICK TO REMOVE
 
 group-in-rotation = IN ARMOURY ROTATION
+group-unique-meta = { $count } ITEMS // NO SCHEMAS
 group-all-default = { $count } { $count ->
     [one] ITEM
    *[other] ITEMS
@@ -142,6 +143,10 @@ detail-mark-missing = MARK AS MISSING
 detail-mark-unlocked = MARK AS UNLOCKED
 detail-no-schema-required = NO SCHEMA REQUIRED
 detail-description = DESCRIPTION
+detail-base-weapon = BASE WEAPON
+detail-installed-mods = INSTALLED MODS
+detail-stat-diff = STAT DIFF FROM BASE
+detail-stat-same = SAME STATS AS BASE
 detail-stats = STATS
 detail-tiers-none-default = NO SCHEMA VARIANTS INDEXED
 detail-tiers-indexed-default = SCHEMA VARIANTS INDEXED

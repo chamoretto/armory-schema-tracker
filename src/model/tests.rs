@@ -15,8 +15,34 @@ fn data() -> DataFile {
 #[test]
 fn dataset_has_expected_shape() {
     let data = data();
-    assert_eq!(data.items.len(), 506);
+    assert_eq!(data.items.len(), 566);
     assert_eq!(data.items.iter().filter(|i| i.default).count(), 29);
+    let uniques: Vec<_> = data.items.iter().filter(|i| i.unique_weapon).collect();
+    assert_eq!(uniques.len(), 60);
+    for item in &uniques {
+        assert_eq!(item.section.as_str(), "UNIQUE WEAPONS");
+        assert!(!item.default);
+        assert!(item.schema_tiers.is_empty(), "{} must have no schema tiers", item.name);
+        assert!(
+            data.items
+                .iter()
+                .any(|other| !other.unique_weapon && other.name == item.base_weapon),
+            "{} has unknown base weapon {}",
+            item.name,
+            item.base_weapon
+        );
+        assert!(!item.image.is_empty(), "{} has no image", item.name);
+        assert!(!item.description.is_empty(), "{} has no description", item.name);
+    }
+    assert_eq!(
+        uniques
+            .iter()
+            .find(|i| i.name.as_str() == "Final Inferno")
+            .unwrap()
+            .rarity
+            .as_str(),
+        "Superior"
+    );
     let mut ids = BTreeSet::new();
     for item in &data.items {
         assert!(ids.insert(item.id.as_str().to_owned()), "duplicate id {}", item.id);
@@ -62,7 +88,8 @@ fn dataset_has_expected_shape() {
     );
     assert_eq!(data.items.iter().filter(|item| !item.trait_name.is_empty()).count(), 9);
     let stats = stats_for(data.items.iter(), &BTreeSet::new());
-    assert_eq!(data.items.iter().filter(|item| !item.default).count(), 477);
+    assert_eq!(data.items.iter().filter(|item| !item.default).count(), 537);
+    assert_eq!(stats.total, 566);
     assert_eq!(stats.defaults, 29);
     assert_eq!(stats.trackable, 740);
     assert_eq!(stats.unlocked, 0);
@@ -149,6 +176,7 @@ fn armory_sections_and_sorting_follow_game_order() {
         let mut out: Vec<&'static str> = Vec::new();
         for item in data.items.iter().filter(|i| category_of(i) == cat) {
             let interned = match item.section.as_str() {
+                "UNIQUE WEAPONS" => "UNIQUE WEAPONS",
                 "STANDARD WEAPONS" => "STANDARD WEAPONS",
                 "WEAPONS" => "WEAPONS",
                 "WEAPON CHIP MODS" => "WEAPON CHIP MODS",
@@ -190,6 +218,7 @@ fn armory_sections_and_sorting_follow_game_order() {
     assert_eq!(
         sections(Category::Weapons),
         vec![
+            "UNIQUE WEAPONS",
             "STANDARD WEAPONS",
             "WEAPONS",
             "WEAPON CHIP MODS",
@@ -269,8 +298,10 @@ fn armory_sections_and_sorting_follow_game_order() {
             current_section = section;
             prev = None;
         }
-        let fixed_order =
-            matches!(section, "STANDARD WEAPONS" | "STANDARD CONSUMABLES" | "STANDARD EQUIPMENT" | "CONSUMABLES");
+        let fixed_order = matches!(
+            section,
+            "UNIQUE WEAPONS" | "STANDARD WEAPONS" | "STANDARD CONSUMABLES" | "STANDARD EQUIPMENT" | "CONSUMABLES"
+        );
         if fixed_order || section == "STANDARD CORES" {
             prev = None;
             continue;
@@ -421,7 +452,7 @@ fn stats_ignore_default_items_for_tracking() {
     assert_eq!(stats.unlocked, 1);
     assert_eq!(stats.trackable, 402);
     assert_eq!(stats.defaults, 10);
-    assert_eq!(stats.total, 237);
+    assert_eq!(stats.total, 297);
 }
 
 #[test]
@@ -530,14 +561,21 @@ fn exported_state_roundtrips_and_filters_unknown_entries() {
     let single = data
         .items
         .iter()
-        .find(|item| !item.default && item.schema_tiers.len() <= 1)
+        .find(|item| !item.default && !item.unique_weapon && item.schema_tiers.len() <= 1)
         .expect("dataset has a single-tier item");
+    let unique = data
+        .items
+        .iter()
+        .find(|item| item.unique_weapon)
+        .expect("dataset has a unique weapon");
     let mut state = TrackerState::default();
     state.unlocked.insert(single.id.to_string());
+    state.unlocked.insert(unique.id.to_string());
     state.unlocked.insert("missing-item".to_string());
     state.unlocked.insert(multi.id.to_string());
     state.tracked = vec![
         single.id.to_string(),
+        unique.id.to_string(),
         "missing-item".to_string(),
         "missing-item".to_string(),
         single.id.to_string(),
@@ -551,6 +589,7 @@ fn exported_state_roundtrips_and_filters_unknown_entries() {
     assert_eq!(decoded.language, Locale::Ru);
     assert!(!decoded.no_update);
     assert!(decoded.unlocked.contains(single.id.as_str()));
+    assert!(!decoded.unlocked.contains(unique.id.as_str()));
     assert!(!decoded.unlocked.contains("missing-item"));
     for tier in &multi.schema_tiers {
         assert!(
@@ -1004,6 +1043,12 @@ fn spawn_data_is_valid_and_uses_known_items() {
         loc("shield-protector-v3"),
         [("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"), None)]
     );
+    for id in ["shield-reinforced-shields-v2", "shield-spectre-armor"] {
+        assert_eq!(
+            loc(id),
+            [("Night Dire March", Some("Upper Complex Challenge"), Some("Prestige"), Some("Boss loot room."))]
+        );
+    }
     assert_eq!(
         loc("key-outpost-drone-wing"),
         [
@@ -1047,6 +1092,23 @@ fn spawn_data_is_valid_and_uses_known_items() {
     );
     // Faction contract mapping for cores, and rare upgrade comment for No Good Deed.
     assert_eq!(loc("core-triage-no-good-deed")[1], ("Any Map", Some("Sekiguchi Contracts"), Some("Superior"), upgrade));
+    // Unique weapon spawn reports.
+    assert_eq!(loc("unique-pestilent"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
+    assert_eq!(loc("unique-3d-printer"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
+    for id in ["unique-agony-disciple", "unique-d54-raptor", "unique-misery-surge"] {
+        assert_eq!(loc(id), [("Night Dire March", Some("Upper Complex Challenge"), None, Some("Boss loot room."))]);
+    }
+    assert_eq!(loc("unique-brass-knuckle"), [("Any Map", Some("Anomalous Rift"), None, Some("Boss drop."))]);
+    for id in ["unique-tilt-shift-ls", "unique-quicksight", "unique-the-boss"] {
+        assert_eq!(loc(id), [("Perimeter", Some("Red Room"), None, Some("Red room."))]);
+    }
+    assert_eq!(
+        loc("unique-final-inferno"),
+        [
+            ("Perimeter", Some("Tick Queen"), None, Some("Boss drop.")),
+            ("Perimeter", Some("Reservoir"), None, Some("Puzzle room.")),
+        ]
+    );
 }
 #[derive(Deserialize)]
 #[allow(dead_code)]
@@ -1164,10 +1226,15 @@ fn css_linear_gradient_compensates_gpui_shader() {
 fn hide_missing_filter_keeps_defaults_and_checked_items() {
     let data = data();
     let default = data.items.iter().find(|item| item.default).expect("default item");
+    let unique = data
+        .items
+        .iter()
+        .find(|item| item.unique_weapon)
+        .expect("unique weapon");
     let single = data
         .items
         .iter()
-        .find(|item| !item.default && !is_multi_tier(item))
+        .find(|item| !item.default && !item.unique_weapon && !is_multi_tier(item))
         .expect("single-tier item");
     let multi = data
         .items
@@ -1176,6 +1243,7 @@ fn hide_missing_filter_keeps_defaults_and_checked_items() {
         .expect("multi-tier item");
     let mut unlocked = BTreeSet::new();
     assert!(crate::ui::visible_with_hide_missing(default, &unlocked, true));
+    assert!(crate::ui::visible_with_hide_missing(unique, &unlocked, true));
     assert!(!crate::ui::visible_with_hide_missing(single, &unlocked, true));
     assert!(crate::ui::visible_with_hide_missing(single, &unlocked, false));
     unlocked.insert(single.id.to_string());

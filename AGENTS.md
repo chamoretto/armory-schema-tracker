@@ -164,8 +164,9 @@ The crate is both a library (`armory_schema_tracker`) and a desktop binary.
 
 Current dataset invariants (asserted in `src/model/tests.rs`):
 
-- **506 items**, **29 defaults**, **477 trackable items**, **740 schema tiers**
-  (stats count schema tiers, not base items).
+- **566 items** (506 schema items + 60 unique weapons), **29 defaults**,
+  **477 trackable items**, **740 schema tiers** (stats count schema tiers, not
+  base items; unique weapons have no schemas and are not trackable).
 - Every item has a unique `id` and an image path.
 - `data/items.json` is stored in display/section/sort order. The UI groups
   contiguous rows by `category` + `section`.
@@ -185,7 +186,7 @@ If you add/remove items, update all of these together:
 Sections and their order are exact game order (see
 `armory_sections_and_sorting_follow_game_order`):
 
-- **Weapons:** `STANDARD WEAPONS` -> `WEAPONS` -> `WEAPON CHIP MODS` ->
+- **Weapons:** `UNIQUE WEAPONS` -> `STANDARD WEAPONS` -> `WEAPONS` -> `WEAPON CHIP MODS` ->
   `WEAPON OPTIC MODS` -> `WEAPON MAGAZINE MODS` -> `WEAPON MUZZLE MODS` ->
   `WEAPON FOREGRIP MODS` -> `SPECIALIZED WEAPON MODS`.
 - **Shields/Backpacks:** `BACKPACKS` -> `SHIELDS`.
@@ -198,9 +199,10 @@ Sections and their order are exact game order (see
 
 Sorting rules:
 
-- Fixed-order sections: `STANDARD WEAPONS`, `STANDARD CONSUMABLES`,
-  `STANDARD EQUIPMENT`, `STANDARD IMPLANTS`, `STANDARD CORES`, plus
-  `CONSUMABLES` (explicit list below).
+- Fixed-order sections: `UNIQUE WEAPONS`, `STANDARD WEAPONS`,
+  `STANDARD CONSUMABLES`, `STANDARD EQUIPMENT`, `STANDARD IMPLANTS`,
+  `STANDARD CORES`, plus `CONSUMABLES` (explicit list below). `UNIQUE WEAPONS`
+  keeps rhea grouping order and starts folded via `collapsed_sections`.
 - `CONSUMABLES` exact order: Panacea Kit, Self-Revive, Cardio Kick, Energy Amp,
   Advanced Patch Kit, Advanced Shield Charge, Advanced OS Debug,
   Advanced Mechanic's Kit, Signal Jammer, Anti-Virus Pack.

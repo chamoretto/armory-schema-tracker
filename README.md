@@ -10,10 +10,15 @@ in-game Armory layout, section grouping, typography and item art.
 
 ## Features
 
-- **506 items** from Bem's Schema Checklist V1.3 (2026-12-16), grouped into
-  the Armory tabs.
+- **566 items**, including 506 schema items from Bem's Schema Checklist V1.3
+  (2026-12-16) and 60 unique weapons from rhea.sarl, grouped into the Armory
+  tabs. Content section headers fold and unfold; `UNIQUE WEAPONS` starts
+  folded.
 - **477 trackable items (740 schema tiers)** and **29 items available by
   default**. Multi-tier items track every tier independently.
+- **Unique weapons** have no schemas or tracking controls. Their detail view
+  shows the base weapon, description, locked installed mods, stat differences
+  from the base weapon and spawns.
 - **Tracked for Search** - keep a persistent target list in the sidebar; tracked
   cards show an eye badge and clicking a row jumps to the item.
 - **Tier prices** - every schema tier row shows its Armory price on the right:

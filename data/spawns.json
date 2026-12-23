@@ -4937,6 +4937,22 @@
     "tier": "Superior"
    }
   ],
+  "shield-reinforced-shields-v2": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Prestige",
+    "note": "Boss loot room."
+   }
+  ],
+  "shield-spectre-armor": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "tier": "Prestige",
+    "note": "Boss loot room."
+   }
+  ],
   "implant-head-energy-reservoir": [
    {
     "map": "Any Map",
@@ -7252,6 +7268,81 @@
     "event": "Sekiguchi Contracts",
     "tier": "Superior",
     "note": "Rare one-tier upgrade from a Deluxe contract reward."
+   }
+  ],
+  "unique-pestilent": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "unique-3d-printer": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Tick Queen room only."
+   }
+  ],
+  "unique-agony-disciple": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "note": "Boss loot room."
+   }
+  ],
+  "unique-d54-raptor": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "note": "Boss loot room."
+   }
+  ],
+  "unique-misery-surge": [
+   {
+    "map": "Night Dire March",
+    "event": "Upper Complex Challenge",
+    "note": "Boss loot room."
+   }
+  ],
+  "unique-brass-knuckle": [
+   {
+    "map": "Any Map",
+    "event": "Anomalous Rift",
+    "note": "Boss drop."
+   }
+  ],
+  "unique-tilt-shift-ls": [
+   {
+    "map": "Perimeter",
+    "event": "Red Room",
+    "note": "Red room."
+   }
+  ],
+  "unique-quicksight": [
+   {
+    "map": "Perimeter",
+    "event": "Red Room",
+    "note": "Red room."
+   }
+  ],
+  "unique-the-boss": [
+   {
+    "map": "Perimeter",
+    "event": "Red Room",
+    "note": "Red room."
+   }
+  ],
+  "unique-final-inferno": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Boss drop."
+   },
+   {
+    "map": "Perimeter",
+    "event": "Reservoir",
+    "note": "Puzzle room."
    }
   ]
  }

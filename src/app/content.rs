@@ -86,6 +86,8 @@ impl super::AppView {
         let stats = stats_for(indices.iter().map(|&i| &self.items[i]), &self.unlocked);
         let count_text = if section == "STANDARD IMPLANTS" && indices.is_empty() {
             self.t("group-in-rotation")
+        } else if section == "UNIQUE WEAPONS" {
+            self.t_args("group-unique-meta", vec![("count", stats.total.into())])
         } else if stats.trackable == 0 {
             self.t_args("group-all-default", vec![("count", stats.total.into())])
         } else {
@@ -296,7 +298,12 @@ impl super::AppView {
                 let label = group_label(group);
                 let indices = &group.indices;
                 let show_header = !(!searching && group_index == 0 && group.section == active_category.label());
-                let group_key = format!("{}::{}", group.category.unwrap_or(active_category).slug(), group.section);
+                let base_key = format!("{}::{}", group.category.unwrap_or(active_category).slug(), group.section);
+                let group_key = if searching {
+                    format!("search::{base_key}")
+                } else {
+                    base_key
+                };
                 let collapsed = show_header && self.collapsed_sections.contains(&group_key);
                 if collapsed {
                     scroll_body = scroll_body.child(div().w_full().mb(px(GROUP_GAP)).child(self.group_header(
@@ -310,8 +317,10 @@ impl super::AppView {
                     cursor += GROUP_HEADER_H + GROUP_HEADER_GAP + GROUP_GAP;
                     continue;
                 }
-                let weapon_group =
-                    !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
+                let weapon_group = !searching
+                    && indices
+                        .iter()
+                        .any(|&index| matches!(self.items[index].kind.as_str(), "weapon" | "unique_weapon"));
                 let sections: Vec<PlannedSection> = if group.section == "STANDARD IMPLANTS" && indices.is_empty() {
                     vec![plan_rows(vec![Tile::Placeholder; 3], grid_width, CARD_GAP)]
                 } else if weapon_group {
@@ -321,8 +330,8 @@ impl super::AppView {
                     let mut small = Vec::new();
                     for &index in indices {
                         let item = &self.items[index];
-                        let is_weapon = item.kind.as_str() == "weapon";
-                        let compact = is_weapon && is_compact_weapon(&item.name);
+                        let is_weapon = matches!(item.kind.as_str(), "weapon" | "unique_weapon");
+                        let compact = is_weapon && is_compact_item(item);
                         if is_weapon && !compact {
                             big.push(Tile::Card {
                                 index,

@@ -65,7 +65,7 @@ pub fn decode_state_json(json: &str, items: &[Item]) -> Result<TrackerState, Str
         serde_json::from_value(value).map_err(|error| format!("invalid state data: {error}"))?;
     let mut unlocked = BTreeSet::new();
     for item in items {
-        if item.default {
+        if item.default || item.unique_weapon {
             continue;
         }
         let id = item.id.as_str();
@@ -86,7 +86,7 @@ pub fn decode_state_json(json: &str, items: &[Item]) -> Result<TrackerState, Str
     let mut seen = BTreeSet::new();
     state
         .tracked
-        .retain(|id| items.iter().any(|item| item.id.as_str() == id) && seen.insert(id.clone()));
+        .retain(|id| items.iter().any(|item| item.id.as_str() == id && !item.unique_weapon) && seen.insert(id.clone()));
     state.no_update = false;
     Ok(state)
 }

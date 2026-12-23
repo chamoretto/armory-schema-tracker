@@ -21,7 +21,7 @@ pub fn unlock_key(id: &str, tier: &str) -> String {
 }
 
 pub fn tier_unlocked(item: &Item, tier: &str, unlocked: &BTreeSet<String>) -> bool {
-    if item.default {
+    if item.default || item.unique_weapon {
         return false;
     }
     if is_multi_tier(item) {
@@ -34,7 +34,7 @@ pub fn tier_unlocked(item: &Item, tier: &str, unlocked: &BTreeSet<String>) -> bo
 }
 
 pub fn any_tier_unlocked(item: &Item, unlocked: &BTreeSet<String>) -> bool {
-    if item.default {
+    if item.default || item.unique_weapon {
         return false;
     }
     if is_multi_tier(item) {
@@ -49,7 +49,7 @@ pub fn any_tier_unlocked(item: &Item, unlocked: &BTreeSet<String>) -> bool {
 }
 
 pub fn toggle_unlock(unlocked: &mut BTreeSet<String>, item: &Item, tier: Option<&str>) {
-    if item.default {
+    if item.default || item.unique_weapon {
         return;
     }
     if is_multi_tier(item) {
@@ -82,6 +82,8 @@ pub fn stats_for<'a>(items: impl Iterator<Item = &'a Item>, unlocked: &BTreeSet<
         stats.total += 1;
         if item.default {
             stats.defaults += 1;
+        } else if item.unique_weapon {
+            continue;
         } else if is_multi_tier(item) {
             stats.trackable += item.schema_tiers.len();
             stats.unlocked += item

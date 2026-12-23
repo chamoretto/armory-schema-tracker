@@ -6,6 +6,4487 @@
  },
  "items": [
   {
+   "id": "unique-private-instigator",
+   "name": "Private Instigator",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/private-instigator.webp",
+   "description": "A modified Impact H-AR tuned for ranged engagements in low-light environments.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Impact H-AR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Bounty Hunter",
+     "rarity": "Enhanced",
+     "description": "Eliminating UESC pays you a generous amount of credits."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Steady Rounds",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, stability, and range."
+    },
+    {
+     "slot": "Grip",
+     "name": "Sturdy Brace Grip",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases stability and accuracy while moving."
+    },
+    {
+     "slot": "Optic",
+     "name": "Darksight Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Private Instigator)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "48.5",
+     "value": "53.9",
+     "diff": "+5.4",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "41",
+     "value": "59",
+     "diff": "+18",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "60",
+     "value": "135",
+     "diff": "+75",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "18",
+     "value": "26",
+     "diff": "+8",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.4X",
+     "diff": "+0.15X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-pestilent",
+   "name": "Pestilent",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/pestilent.webp",
+   "description": "A modified Impact H-AR tuned to spread damage across multiple opponents.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Impact H-AR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Swarm Directive",
+     "rarity": "Superior",
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Steady Rounds",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases magazine size, stability, and range."
+    },
+    {
+     "slot": "Grip",
+     "name": "Speed Scout Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS speed and accuracy."
+    },
+    {
+     "slot": "Optic",
+     "name": "TwinScope Optic",
+     "rarity": "Superior",
+     "description": "↑ Slightly increases zoom and greatly increases ADS speed and ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Pestilent)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "48.5",
+     "value": "50.5",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "41",
+     "value": "54",
+     "diff": "+13",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "60",
+     "value": "80",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "18",
+     "value": "30",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.4X",
+     "diff": "+0.15X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-m77-riotrunner",
+   "name": "M77 Riotrunner",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/m77-riotrunner.webp",
+   "description": "A modified M77 Assault Rifle tuned for maximum mobility.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "M77 Assault Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Battle Runner",
+     "rarity": "Enhanced",
+     "description": "Eliminations with this weapon grant increased sprint speed for a long duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Reloader Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases reload speed and magazine size."
+    },
+    {
+     "slot": "Grip",
+     "name": "Sturdy Brace Grip",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases stability and accuracy while moving."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (M77 Riotrunner)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.3",
+     "value": "61.2",
+     "diff": "+1.9",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "38",
+     "value": "57",
+     "diff": "+19",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "24",
+     "value": "33",
+     "diff": "+9",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-m77-omnipositor",
+   "name": "M77 Omnipositor",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/m77-omnipositor.webp",
+   "description": "Modified M77 Assault Rifle.\nFast rate of fire, deeper mag.\n[Key] Press: Toggle the built-in flip scope for high precision.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "M77 Assault Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Swarm Directive",
+     "rarity": "Enhanced",
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Interval Mag",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the M77 Assault Rifle. Increases range, magazine size, reload speed, aim assist, and accuracy when firing while ADS."
+    },
+    {
+     "slot": "Grip",
+     "name": "Speed Scout Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS speed and accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "War Machine",
+     "rarity": "Prestige",
+     "description": "Special Mod for Unique Weapon"
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.3",
+     "value": "62.1",
+     "diff": "+2.8",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "38",
+     "value": "44",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "46",
+     "value": "51",
+     "diff": "+5",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "24",
+     "value": "48",
+     "diff": "+24",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-full-throttle-ar",
+   "name": "Full Throttle AR",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/full-throttle-ar.webp",
+   "description": "A modified Overrun, better in every way.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Overrun AR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Trigger Discipline",
+     "rarity": "Deluxe",
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Reloader Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases reload speed and magazine size."
+    },
+    {
+     "slot": "Grip",
+     "name": "Combat Grip",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ADS speed and ready speed."
+    },
+    {
+     "slot": "Optic",
+     "name": "TwinScope Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Slightly increases zoom and increases ADS speed and ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Full Throttle AR)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "50.3",
+     "value": "51.9",
+     "diff": "+1.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "48",
+     "value": "54",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "28",
+     "value": "53",
+     "diff": "+25",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.4X",
+     "diff": "+0.15X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-exitus",
+   "name": "Exitus",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/exitus.webp",
+   "description": "A tricked-out AR specialized for extended engagements.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Overrun AR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Self-Sharpening",
+     "rarity": "Deluxe",
+     "description": "This weapon gains increased stability as you deal damage."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Drum Mag",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Grip",
+     "name": "Vigilant Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ready speed and stability."
+    },
+    {
+     "slot": "Optic",
+     "name": "Far Reach Optic",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Exitus)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "50.3",
+     "value": "61",
+     "diff": "+10.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "48",
+     "value": "59",
+     "diff": "+11",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "40",
+     "value": "52",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "28",
+     "value": "70",
+     "diff": "+42",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.8X",
+     "diff": "+0.55X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-mark-of-the-beast",
+   "name": "Mark of the Beast",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/mark-of-the-beast.webp",
+   "description": "A modified v75 SCAR with improved range and aiming.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "V75 SCAR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Eyes on Fire",
+     "rarity": "Enhanced",
+     "description": "Quickly after deactivation of a tactical or trait ability, eliminating a hostile grants a significant amount of tactical and trait ability energy."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Far Reach Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases zoom and increases range, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Suppression Dampener",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ADS accuracy and stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Mark of the Beast)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.3",
+     "value": "60.4",
+     "diff": "+1.1",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "44",
+     "value": "50",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "46",
+     "value": "68",
+     "diff": "+22",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.8X",
+     "diff": "+0.55X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-torment-disciple",
+   "name": "Torment Disciple",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/torment-disciple.webp",
+   "description": "A modified V75 SCAR optimized for eliminating UESC forces.",
+   "type_text": "Assault Rifle",
+   "unique_weapon": true,
+   "base_weapon": "V75 SCAR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Insurrection",
+     "rarity": "Enhanced",
+     "description": "This weapon deals significantly increased damage against UESC forces."
+    },
+    {
+     "slot": "Magazine",
+     "name": "RAM-page Mag",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the V75 SCAR. Increases rate of fire, magazine size, and reload speed."
+    },
+    {
+     "slot": "Optic",
+     "name": "MidSight Optic",
+     "rarity": "Superior",
+     "description": "↑ Increases zoom and greatly increases accuracy while moving, ADS accuracy, and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Hi-Focus Dampener",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability and movement speed with this weapon."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Torment Disciple)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.3",
+     "value": "60.6",
+     "diff": "+1.3",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "44",
+     "value": "69",
+     "diff": "+25",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.6X",
+     "diff": "+0.35X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-siege-engine-lmg",
+   "name": "Siege Engine LMG",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/siege-engine-lmg.webp",
+   "description": "A modified Conquest LMG, outfitted as a mobile turret. Large magazine with a higher rate of fire.",
+   "type_text": "Machine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Conquest LMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Circuit Tracers",
+     "rarity": "Deluxe",
+     "description": "Eliminations with this weapon reload the magazine by a significant amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Mega Belt",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Rangefinder Optic 1.3x II",
+     "rarity": "Deluxe",
+     "description": "↑ Slightly increases zoom and increases ADS accuracy, range, and accuracy while moving."
+    },
+    {
+     "slot": "Shield",
+     "name": "Foundation Shield",
+     "rarity": "Deluxe",
+     "description": "↑ Increases accuracy while crouched and ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Pike Formation",
+     "rarity": "Standard",
+     "description": "Specialized mod for the Siege Engine LMG."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.9",
+     "value": "60.5",
+     "diff": "+10.6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "60",
+     "value": "80",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "36",
+     "value": "86",
+     "diff": "+50",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.5X",
+     "diff": "+0.25X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-salt-wages",
+   "name": "Salt Wages",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/salt-wages.webp",
+   "description": "A modified Conquest LMG, tempered for faster minimum and maximum fire rates.",
+   "type_text": "Machine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Conquest LMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Five Finger Discount",
+     "rarity": "Standard",
+     "description": "Eliminating UESC or downing Runners with a melee or knife attack partially reloads this weapon by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Infinity Belt",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the Conquest LMG. Increases reload speed and magazine capacity."
+    },
+    {
+     "slot": "Optic",
+     "name": "Accu-Sight Lens",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, range, and accuracy while moving.\n↓ Decreases ADS speed."
+    },
+    {
+     "slot": "Shield",
+     "name": "Duelist Shield",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases accuracy while moving and ADS speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Kickstarter",
+     "rarity": "Prestige",
+     "description": "Prestige mod that pairs with Kickstarter."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.9",
+     "value": "63.9",
+     "diff": "+14",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "22",
+     "value": "31",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "60",
+     "value": "130",
+     "diff": "+70",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "36",
+     "value": "126",
+     "diff": "+90",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "2.5X",
+     "diff": "+1.25X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-3d-printer",
+   "name": "3D Printer",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/3d-printer.webp",
+   "description": "A modified Demolition HMG specifically tuned for solo scavenging.",
+   "type_text": "Machine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Demolition HMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Chaos Theory",
+     "rarity": "Superior",
+     "description": "Dealing a small amount of sustained damage causes hostiles to drop random ammo."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Mega Belt",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Rangefinder Optic 1.3x III",
+     "rarity": "Superior",
+     "description": "↑ Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while moving."
+    },
+    {
+     "slot": "Shield",
+     "name": "Control Shield",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (3D Printer)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "63.8",
+     "value": "65",
+     "diff": "+1.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "31",
+     "value": "40",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "65",
+     "value": "105",
+     "diff": "+40",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "20",
+     "value": "80",
+     "diff": "+60",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.5X",
+     "diff": "+0.25X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-vigilante-lmg",
+   "name": "Vigilante LMG",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/vigilante-lmg.webp",
+   "description": "A modified Retaliator with enhanced movement, reload speed and ADS accuracy.",
+   "type_text": "Machine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Retaliator LMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Scrapyard",
+     "rarity": "Deluxe",
+     "description": "Eliminating hostiles with this weapon has a chance to drop inferior items or standard materials."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Mega Belt",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Darksight Holo",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ADS accuracy and ADS speed."
+    },
+    {
+     "slot": "Shield",
+     "name": "Control Shield",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Vigilante LMG)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.8",
+     "value": "51",
+     "diff": "+1.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "25",
+     "value": "45",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "44",
+     "value": "100",
+     "diff": "+56",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.4X",
+     "diff": "+0.15X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-nemesis-siphon",
+   "name": "Nemesis Siphon",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/nemesis-siphon.webp",
+   "description": "A modified Retaliator optimized to generate ammo.",
+   "type_text": "Machine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Retaliator LMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Circuit Tracers",
+     "rarity": "Superior",
+     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Mega Belt",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Clear-Eyed Lens",
+     "rarity": "Superior",
+     "description": "↑ Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while crouched."
+    },
+    {
+     "slot": "Shield",
+     "name": "Circuit Shield",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the Retaliator LMG. Increases stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Nemesis Siphon)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.8",
+     "value": "54",
+     "diff": "+4.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "25",
+     "value": "27",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "51",
+     "value": "61",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "44",
+     "value": "133",
+     "diff": "+89",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.25X",
+     "value": "1.4X",
+     "diff": "+0.15X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-fool-s-gold",
+   "name": "Fool's Gold",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/fool-s-gold.webp",
+   "description": "A modified CE Tactical Sidearm tuned for hit-and-run tactics.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "CE Tactical Sidearm",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "See Ya",
+     "rarity": "Superior",
+     "description": "Reloading this weapon when the magazine is empty causes you to become briefly invisible."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Speed Mag",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases reload speed and magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Rangefinder Lens",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases zoom, ADS accuracy, range, and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Fool's Gold)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "46.6",
+     "value": "48.3",
+     "diff": "+1.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "59",
+     "value": "60",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "26",
+     "value": "27",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "18",
+     "value": "20",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.6X",
+     "diff": "+0.5X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-conjuration",
+   "name": "Conjuration",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/conjuration.webp",
+   "description": "A modified CE Tactical Sidearm tuned to pull ammunition out of thin air.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "CE Tactical Sidearm",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Secret Compartment",
+     "rarity": "Superior",
+     "description": "Opening a container grants this weapon a small amount of ammo."
+    },
+    {
+     "slot": "Magazine",
+     "name": "BFM",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Darksight Lens",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS speed and aim assist."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Conjuration)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "46.6",
+     "value": "55",
+     "diff": "+8.4",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "59",
+     "value": "60",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "26",
+     "value": "30",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "18",
+     "value": "26",
+     "diff": "+8",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.3X",
+     "diff": "+0.2X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-d54-raptor",
+   "name": "D54 Raptor",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/d54-raptor.webp",
+   "description": "A modified D54 Battle Pistol tuned for shooting on the move. A duelist's dream.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "D54 Battle Pistol",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Hurricane",
+     "rarity": "Superior",
+     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Steady Mag",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases magazine size, stability, and range."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Precision Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases ADS accuracy and range."
+    },
+    {
+     "slot": "Stock",
+     "name": "Rigidbody Stock",
+     "rarity": "Deluxe",
+     "description": "↑ Improves ADS accuracy and provides a folding option."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (D54 Raptor)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "60.5",
+     "value": "64.1",
+     "diff": "+3.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "45",
+     "value": "54",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "26",
+     "value": "29",
+     "diff": "+3",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "21",
+     "value": "24",
+     "diff": "+3",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-agony-disciple",
+   "name": "Agony Disciple",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/agony-disciple.webp",
+   "description": "A modified D54 Battle Pistol tuned for maximum punching power.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "D54 Battle Pistol",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Common Enemy",
+     "rarity": "Superior",
+     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Steady Mag",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases magazine size, stability, and range."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Ironhold Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+    },
+    {
+     "slot": "Stock",
+     "name": "Versatile Stock",
+     "rarity": "Superior",
+     "description": "↑ Improves recoil and provides a folding option."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Agony Disciple)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "60.5",
+     "value": "62.4",
+     "diff": "+1.9",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "45",
+     "value": "60",
+     "diff": "+15",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "26",
+     "value": "28",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "21",
+     "value": "30",
+     "diff": "+9",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-hand-of-fate",
+   "name": "Hand of Fate",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/hand-of-fate.webp",
+   "description": "A modified D54 Battle Pistol optimized for delivering an extra punch.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "D54 Battle Pistol",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Testament",
+     "rarity": "Superior",
+     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "BFM",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Weighted Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases aim assist and accuracy while moving."
+    },
+    {
+     "slot": "Stock",
+     "name": "Daredevil Stock",
+     "rarity": "Prestige",
+     "description": "A custom-tuned folding stock for the D54 Battle Pistol."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Hand of Fate)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "60.5",
+     "value": "64.6",
+     "diff": "+4.1",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "21",
+     "value": "45",
+     "diff": "+24",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-infiltrator-mc",
+   "name": "Infiltrator MC",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/infiltrator-mc.webp",
+   "description": "A silenced Magnum MC with thermal imaging and signal jamming capability.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "Magnum MC",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Mini Jammer",
+     "rarity": "Superior",
+     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect."
+    },
+    {
+     "slot": "Optic",
+     "name": "Duelist Lens",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases zoom and range."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Infiltrator MC)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "56.2",
+     "value": "60.8",
+     "diff": "+4.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "40",
+     "value": "41",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "30",
+     "value": "33",
+     "diff": "+3",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "3.3X",
+     "diff": "+1.9X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-ranger-mc",
+   "name": "Ranger MC",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/ranger-mc.webp",
+   "description": "A modified Magnum MC with added effective range.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "Magnum MC",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Blue Blood",
+     "rarity": "Superior",
+     "description": "Downing a hostile Runner restores health."
+    },
+    {
+     "slot": "Optic",
+     "name": "Rangefinder Lens",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases zoom, ADS accuracy, range, and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Precision Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases ADS accuracy and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Ranger MC)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "56.2",
+     "value": "58.8",
+     "diff": "+2.6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "30",
+     "value": "43",
+     "diff": "+13",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "1.6X",
+     "diff": "+0.2X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-pfhorrunner",
+   "name": "Pfhorrunner",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/pfhorrunner.webp",
+   "description": "A customized Magnum MC, with faster fire rate and reminescent of something long lost.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "Magnum MC",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Reverse Card",
+     "rarity": "Superior",
+     "description": "Breaking the shield of a hostile Runner restores your shields."
+    },
+    {
+     "slot": "Optic",
+     "name": "Pistol Scope",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for Magnum MC. \n↑ Greatly increases zoom and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Ironhold Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Pfhorrunner)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Firepower",
+     "base": "77.4",
+     "value": "54",
+     "diff": "-23.4",
+     "up": false
+    },
+    {
+     "name": "Accuracy",
+     "base": "56.2",
+     "value": "73.4",
+     "diff": "+17.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "40",
+     "value": "65",
+     "diff": "+25",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "30",
+     "value": "31",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "2.5X",
+     "diff": "+1.1X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-unforgiven",
+   "name": "Unforgiven",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/unforgiven.webp",
+   "description": "\"Arm yourself.\"",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "Maverick",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Circuit Tracers",
+     "rarity": "Superior",
+     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Outlaw Legacy",
+     "rarity": "Prestige",
+     "description": "\"Down here there's always a faster draw.\""
+    },
+    {
+     "slot": "Barrel",
+     "name": "Ironhold Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Unforgiven)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "71",
+     "value": "76.5",
+     "diff": "+5.5",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "45",
+     "value": "65",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "25",
+     "value": "33",
+     "diff": "+8",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "6",
+     "value": "8",
+     "diff": "+2",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v11-quick-charge",
+   "name": "V11 Quick Charge",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v11-quick-charge.webp",
+   "description": "A modified V11 Punch with an enhanced charge-up time.",
+   "type_text": "Pistol",
+   "unique_weapon": true,
+   "base_weapon": "V11 Punch",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Torch Bug",
+     "rarity": "Deluxe",
+     "description": "Eliminating a hostile causes them to explode."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Oracle Lens",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases zoom and increases ADS accuracy and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Hipshot Dampener",
+     "rarity": "Deluxe",
+     "description": "↑ Increases accuracy when firing from the hip, movement speed with this weapon, and accuracy while moving."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (V11 Quick Charge)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "36",
+     "value": "47",
+     "diff": "+11",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "49",
+     "value": "52",
+     "diff": "+3",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.07X",
+     "diff": "-0.03X",
+     "up": false
+    }
+   ]
+  },
+  {
+   "id": "unique-br33-victory-lap",
+   "name": "BR33 Victory Lap",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/br33-victory-lap.webp",
+   "description": "A modified BR33 Volley Rifle optimized for performance under pressure.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "BR33 Volley Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Trigger Discipline",
+     "rarity": "Deluxe",
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Feather Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "Hi-Zoom Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases zoom and increases range and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Tru-Shot Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases aim assist."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (BR33 Victory Lap)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "61.2",
+     "value": "63",
+     "diff": "+1.8",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "45",
+     "value": "53",
+     "diff": "+8",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "49",
+     "value": "80",
+     "diff": "+31",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "27",
+     "value": "39",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "3X",
+     "diff": "+1.6X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-competitive-integrity",
+   "name": "Competitive Integrity",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/competitive-integrity.webp",
+   "description": "Semiautomatic precision rifle with three-round burst fire.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "BR33 Volley Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Hurricane",
+     "rarity": "Superior",
+     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Combat Mag",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases magazine size and reload speed."
+    },
+    {
+     "slot": "Optic",
+     "name": "Cold Vigilance Scope",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Lockout Muzzle Brake",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the BR33 Volley Rifle. Suppresses fire. Increases movement speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Competitive Integrity)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "61.2",
+     "value": "76.3",
+     "diff": "+15.1",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "45",
+     "value": "59",
+     "diff": "+14",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "27",
+     "value": "45",
+     "diff": "+18",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "1.6X",
+     "diff": "+0.2X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-flexline-hpr",
+   "name": "Flexline HPR",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/flexline-hpr.webp",
+   "description": "A modified Hardline PR with significantly reduced weight.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Hardline PR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Keyboard Warrior",
+     "rarity": "Enhanced",
+     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Stabilizing Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and stability."
+    },
+    {
+     "slot": "Optic",
+     "name": "Cold Vigilance Scope",
+     "rarity": "Deluxe",
+     "description": "↑ Slightly increases zoom and increases ADS speed, ADS accuracy, and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability and ready speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Flexline HPR)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "67.9",
+     "value": "69.5",
+     "diff": "+1.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "44",
+     "value": "64",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "39",
+     "value": "43",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "14",
+     "value": "18",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.2X",
+     "value": "1.6X",
+     "diff": "+0.4X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-underdog-mentality",
+   "name": "Underdog Mentality",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/underdog-mentality.webp",
+   "description": "Lever-action heavy precision rifle. Reloads two rounds at a time.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Repeater HPR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Testament",
+     "rarity": "Superior",
+     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount."
+    },
+    {
+     "slot": "Optic",
+     "name": "Hi-Zoom Optic",
+     "rarity": "Enhanced",
+     "description": "↑ Greatly increases zoom and slightly increases range and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Underdog Mentality)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "68.5",
+     "value": "70",
+     "diff": "+1.5",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "52",
+     "value": "58",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "53",
+     "value": "67",
+     "diff": "+14",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.2X",
+     "value": "3X",
+     "diff": "+1.8X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-say-it-again",
+   "name": "Say It Again",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/say-it-again.webp",
+   "description": "Lever-action heavy precision rifle. Reloads two rounds at a time.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Repeater HPR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Circuit Tracers",
+     "rarity": "Superior",
+     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+    },
+    {
+     "slot": "Optic",
+     "name": "Darksight Scope",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS accuracy and aim assist."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability, ready speed, and accuracy while moving."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Say It Again)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "68.5",
+     "value": "73.6",
+     "diff": "+5.1",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "52",
+     "value": "62",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.2X",
+     "value": "7.1X",
+     "diff": "+5.9X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-stellar-sextant",
+   "name": "Stellar Sextant",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/stellar-sextant.webp",
+   "description": "Fine-tuned semiautomatic precision rifle.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Stryder M1T",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "The Hourglass",
+     "rarity": "Superior",
+     "description": "This weapon has massively increased stability and aim assist until you take damage."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Feather Mag",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "Hi-Zoom Optic",
+     "rarity": "Enhanced",
+     "description": "↑ Greatly increases zoom and slightly increases range and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Farshot Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases ADS accuracy and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Stellar Sextant)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.4",
+     "value": "63",
+     "diff": "+3.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "39",
+     "value": "49",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "84",
+     "value": "102",
+     "diff": "+18",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "12",
+     "value": "14",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "3X",
+     "diff": "+1.6X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-fist-of-phobos",
+   "name": "Fist of Phobos",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/fist-of-phobos.webp",
+   "description": "A modified Stryder M1T, with greatly enhanced proximity sensor range.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Stryder M1T",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Afterburner",
+     "rarity": "Deluxe",
+     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Mag",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Vital Intel",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the Stryder M1T. Greatly increases handling and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Farshot Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS accuracy and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Alert Extender",
+     "rarity": "Prestige",
+     "description": "Extends range of warning indicator system."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59.4",
+     "value": "64.7",
+     "diff": "+5.3",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "39",
+     "value": "48",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "84",
+     "value": "105",
+     "diff": "+21",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "12",
+     "value": "28",
+     "diff": "+16",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-two-pair",
+   "name": "Two Pair",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/two-pair.webp",
+   "description": "Burst-fire heavy ballistic precision rifle with dual-round delivery system.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Twin Tap HBR",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Trigger Discipline",
+     "rarity": "Deluxe",
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Stabilizing Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and stability."
+    },
+    {
+     "slot": "Optic",
+     "name": "Darksight Scope",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ADS accuracy and aim assist."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability and ready speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Two Pair)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "50",
+     "value": "60.3",
+     "diff": "+10.3",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "51",
+     "value": "57",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "24",
+     "value": "36",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "1.6X",
+     "diff": "+0.2X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v66-shepherd",
+   "name": "V66 Shepherd",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v66-shepherd.webp",
+   "description": "A modified V66 Lookout precision rifle optimized for increased charge shot performance.",
+   "type_text": "Precision Rifle",
+   "unique_weapon": true,
+   "base_weapon": "V66 Lookout",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Swarm Directive",
+     "rarity": "Superior",
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Chamber",
+     "rarity": "Enhanced",
+     "description": "↑ Increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Rangefinder Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Increases zoom, ADS accuracy, accuracy while moving, and range."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Accu-Point Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases ADS accuracy."
+    },
+    {
+     "slot": "Unique",
+     "name": "Gestalt Complex",
+     "rarity": "Standard",
+     "description": "Specialized mod for the V66 Shepherd precision rifle."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "66",
+     "value": "67.9",
+     "diff": "+1.9",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "46",
+     "value": "51",
+     "diff": "+5",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "88",
+     "value": "104",
+     "diff": "+16",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.4X",
+     "value": "2X",
+     "diff": "+0.6X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-warmonger-rg",
+   "name": "Warmonger RG",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/warmonger-rg.webp",
+   "description": "A modified ARES RG with increased hipfire accuracy.",
+   "type_text": "Railgun",
+   "unique_weapon": true,
+   "base_weapon": "ARES RG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Battle Runner",
+     "rarity": "Enhanced",
+     "description": "Eliminations with this weapon grant increased sprint speed for a long duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Balanced Payload",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, stability, and reload speed."
+    },
+    {
+     "slot": "Generator",
+     "name": "Tuned Generator",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ready speed and movement speed with this weapon."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Warmonger RG)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "49",
+     "value": "57",
+     "diff": "+8",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "55",
+     "value": "60",
+     "diff": "+5",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "6",
+     "value": "8",
+     "diff": "+2",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v00-lineage",
+   "name": "V00 Lineage",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v00-lineage.webp",
+   "description": "A modified V00 ZEUS RG with enhanced charge time.",
+   "type_text": "Railgun",
+   "unique_weapon": true,
+   "base_weapon": "V00 ZEUS RG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Common Enemy",
+     "rarity": "Deluxe",
+     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Air-Cooled Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and stability."
+    },
+    {
+     "slot": "Generator",
+     "name": "Null-Grav Generator",
+     "rarity": "Deluxe",
+     "description": "↑ Increases aim assist and decreases charge time."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (V00 Lineage)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "40",
+     "value": "49",
+     "diff": "+9",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v00-fulmina",
+   "name": "V00 Fulmina",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v00-fulmina.webp",
+   "description": "A modified V00 ZEUS RG specifically tuned for combat against security forces.",
+   "type_text": "Railgun",
+   "unique_weapon": true,
+   "base_weapon": "V00 ZEUS RG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Bounty Hunter",
+     "rarity": "Superior",
+     "description": "Eliminating UESC pays you a generous amount of credits."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Heat Sink",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Generator",
+     "name": "Turbo Generator",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS speed and decreases charge time."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (V00 Fulmina)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "40",
+     "value": "47",
+     "diff": "+7",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v00-deicide-machine",
+   "name": "V00 DEICIDE MACHINE",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v00-deicide-machine.webp",
+   "description": "Modified V00 Zeus RG, hyper-tuned for a faster charge rate and explosive eliminations.",
+   "type_text": "Railgun",
+   "unique_weapon": true,
+   "base_weapon": "V00 ZEUS RG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Torch Bug",
+     "rarity": "Deluxe",
+     "description": "Eliminating a hostile causes them to explode."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Heat Sink",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Generator",
+     "name": "Overclocked Generator",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the V00 Zeus RG. Increases stability, accuracy when firing from the hip, and reduces charge time."
+    },
+    {
+     "slot": "Unique",
+     "name": "FS Optimization",
+     "rarity": "Prestige",
+     "description": "Increases stability, range, accuracy, reload speed, ammo reserves, move speed, handling, recoil direction and charge-up time."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "40",
+     "value": "71",
+     "diff": "+31",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "55",
+     "value": "100",
+     "diff": "+45",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-misery-disciple",
+   "name": "Misery Disciple",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/misery-disciple.webp",
+   "description": "A modified Misriah 2442 shotgun optimized for close quarters combat.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "Misriah 2442",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Sucker Punch",
+     "rarity": "Deluxe",
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Compartmental Mag I",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases magazine size, range, and reload speed."
+    },
+    {
+     "slot": "Grip",
+     "name": "Snapshot Grip",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases accuracy while moving and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Pinpoint Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Misery Disciple)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "54",
+     "value": "66",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "8",
+     "value": "9",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "4",
+     "value": "5",
+     "diff": "+1",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-misery-surge",
+   "name": "Misery Surge",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/misery-surge.webp",
+   "description": "A modified Misriah 2442 tuned to provide a steady kick of adrenaline.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "Misriah 2442",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Rocket Start",
+     "rarity": "Superior",
+     "description": "Eliminating a hostile shortly after sprinting grants you the effects of Cardio Kick for a long duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Fastload Mag III",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases reload speed and magazine size."
+    },
+    {
+     "slot": "Grip",
+     "name": "Quickdraw Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Ironhold Choke",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases aim assist and stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Misery Surge)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "54",
+     "value": "69",
+     "diff": "+15",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "4",
+     "value": "6",
+     "diff": "+2",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-circuit-overload",
+   "name": "Circuit Overload",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/circuit-overload.webp",
+   "description": "A modified V85 Circuit Breaker tuned for mobility and accuracy.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "V85 Circuit Breaker",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Last Resort",
+     "rarity": "Deluxe",
+     "description": "While you are  Overheated, non-precision damage is increased by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Compression Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and range."
+    },
+    {
+     "slot": "Grip",
+     "name": "Guarded Grip",
+     "rarity": "Deluxe",
+     "description": "↑ Increases ready speed and stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Circuit Overload)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "42",
+     "value": "52",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "14",
+     "value": "21",
+     "diff": "+7",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v85-free-tail",
+   "name": "V85 Free-Tail",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v85-free-tail.webp",
+   "description": "A modified V85 Circuit Breaker, adjusted for increased charge and fire rates.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "V85 Circuit Breaker",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Blue Blood",
+     "rarity": "Superior",
+     "description": "Downing a hostile Runner restores health."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Overclocked Delimiter",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the V85 Circuit Breaker. Increases magazine size and reload speed."
+    },
+    {
+     "slot": "Grip",
+     "name": "Quickdraw Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+    },
+    {
+     "slot": "Unique",
+     "name": "Plus Charger",
+     "rarity": "Prestige",
+     "description": "Special Mod for Unique Weapon"
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "42",
+     "value": "54",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "14",
+     "value": "15",
+     "diff": "+1",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-two-for-one",
+   "name": "Two for One",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/two-for-one.webp",
+   "description": "A modified WSTR Combat Shotgun with greater accuracy at any range.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "WSTR Combat Shotgun",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Exit Buddy",
+     "rarity": "Deluxe",
+     "description": "Downing or eliminating a hostile grants you and nearby allies increased movement speed with their equipped weapons for a long duration."
+    },
+    {
+     "slot": "Grip",
+     "name": "Quickdraw Grip",
+     "rarity": "Deluxe",
+     "description": "↑ Increases movement speed with this weapon and ready speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Precision Choke",
+     "rarity": "Deluxe",
+     "description": "↑ Increases range and aim assist."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Two for One)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "49",
+     "value": "54",
+     "diff": "+5",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "3",
+     "value": "5",
+     "diff": "+2",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-brass-knuckle",
+   "name": "Brass Knuckle",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/brass-knuckle.webp",
+   "description": "A modified WSTR Combat Shotgun geared to close distance and finish the job.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "WSTR Combat Shotgun",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Sucker Punch",
+     "rarity": "Superior",
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+    },
+    {
+     "slot": "Grip",
+     "name": "Quickdraw Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Precision Choke",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases range and aim assist."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Brass Knuckle)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "49",
+     "value": "61",
+     "diff": "+12",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "3",
+     "value": "5",
+     "diff": "+2",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-magic-bullet",
+   "name": "Magic Bullet",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/magic-bullet.webp",
+   "description": "A modified WSTR Combat Shotgun with a magical surprise inside.",
+   "type_text": "Shotgun",
+   "unique_weapon": true,
+   "base_weapon": "WSTR Combat Shotgun",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Stack Overflow",
+     "rarity": "Superior",
+     "description": "Reloading this weapon when the magazine is empty overflows the magazine by a massive amount.\n\nBallistic weapons overflow from reserves. Volt weapons generate a smaller portion of overflow."
+    },
+    {
+     "slot": "Grip",
+     "name": "Snapshot Grip",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases accuracy while moving and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "MIPS Slug Converter",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the WSTR Combat Shotgun. Increases rate of fire, stability, aim assist, range, and reduces pellet spread."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Magic Bullet)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "49",
+     "value": "56",
+     "diff": "+7",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "3",
+     "value": "4",
+     "diff": "+1",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-macro-ls",
+   "name": "Macro LS",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/macro-ls.webp",
+   "description": "A more nimble, precision rifle variant of the Longshot sniper.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Longshot",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Afterburner",
+     "rarity": "Deluxe",
+     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Feather Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "Neuro-Optic Lens",
+     "rarity": "Deluxe",
+     "description": "↑ Slightly increases zoom and increases ADS speed and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability and ready speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Short-Throw Projector",
+     "rarity": "Standard",
+     "description": "Specialized mod for the Macro LS sniper rifle."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "80.4",
+     "value": "82.7",
+     "diff": "+2.3",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "53",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "175",
+     "value": "185",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "4",
+     "value": "6",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "4X",
+     "value": "2.5X",
+     "diff": "-1.5X",
+     "up": false
+    }
+   ]
+  },
+  {
+   "id": "unique-shot-in-the-dark",
+   "name": "Shot in the Dark",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/shot-in-the-dark.webp",
+   "description": "A modified Longshot tuned for high-accuracy explosive damage.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Longshot",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Torch Bug",
+     "rarity": "Deluxe",
+     "description": "Eliminating a hostile causes them to explode."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Combat Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and reload speed."
+    },
+    {
+     "slot": "Optic",
+     "name": "Accu-Sight Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases stability and ready speed."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Shot in the Dark)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "80.4",
+     "value": "82",
+     "diff": "+1.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "59",
+     "diff": "+16",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "175",
+     "value": "185",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "4",
+     "value": "6",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "4X",
+     "value": "5X",
+     "diff": "+1X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-tilt-shift-ls",
+   "name": "Tilt-Shift LS",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/tilt-shift-ls.webp",
+   "description": "A custom, scout rifle variant of the Longshot sniper.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Longshot",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Brain Freeze",
+     "rarity": "Superior",
+     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads  Frost to nearby hostiles."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Feather Mag",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "Cold Vigilance Scope",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Steady Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases stability, ready speed, and accuracy while moving."
+    },
+    {
+     "slot": "Unique",
+     "name": "Tilt-Shift LS",
+     "rarity": "Standard",
+     "description": "Specialized mod for the Tilt-Shift LS sniper rifle."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "80.4",
+     "value": "88.1",
+     "diff": "+7.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "64",
+     "diff": "+21",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "175",
+     "value": "190",
+     "diff": "+15",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "4",
+     "value": "7",
+     "diff": "+3",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "4X",
+     "value": "2X",
+     "diff": "-2X",
+     "up": false
+    }
+   ]
+  },
+  {
+   "id": "unique-quicksight",
+   "name": "Quicksight",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/quicksight.webp",
+   "description": "A modified Outland tuned for quick ADS access.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "Outland",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Mini Jammer",
+     "rarity": "Superior",
+     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect."
+    },
+    {
+     "slot": "Optic",
+     "name": "Accu-Sight Optic",
+     "rarity": "Superior",
+     "description": "↑ Increases zoom. Greatly increases range and accuracy while moving. Greatly decreases ADS spread."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Tru-Shot Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases aim assist and stability."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Quicksight)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "76.9",
+     "value": "81.6",
+     "diff": "+4.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "31",
+     "value": "36",
+     "diff": "+5",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "175",
+     "value": "195",
+     "diff": "+20",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "4X",
+     "value": "5X",
+     "diff": "+1X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v99-deep-cover",
+   "name": "V99 Deep Cover",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v99-deep-cover.webp",
+   "description": "A modified V99 Channel Rifle tuned to deal massive damage from a position of stability.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "V99 Channel Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Ghillie Suit",
+     "rarity": "Enhanced",
+     "description": "After crouching for a short duration, this weapon gains a massive increase to stability, range, and accuracy."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Air-Cooled Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size and stability."
+    },
+    {
+     "slot": "Optic",
+     "name": "Accu-Sight Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Rocksteady Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases accuracy while crouched, ADS accuracy, and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (V99 Deep Cover)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "71.2",
+     "value": "79.4",
+     "diff": "+8.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "29",
+     "value": "39",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "175",
+     "value": "210",
+     "diff": "+35",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "4X",
+     "value": "5X",
+     "diff": "+1X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-v99-watchtower",
+   "name": "V99 Watchtower",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v99-watchtower.webp",
+   "description": "A modified V99 Channel Rifle, with greatly increased equip and scope speed.",
+   "type_text": "Sniper Rifle",
+   "unique_weapon": true,
+   "base_weapon": "V99 Channel Rifle",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Keyboard Warrior",
+     "rarity": "Enhanced",
+     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Heat Sink",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Charge-Coupled Optic",
+     "rarity": "Prestige",
+     "description": "A unique mod for the V99 Channel Rifle. Increases ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Accu-Point Barrel",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases ADS accuracy and aim assist."
+    },
+    {
+     "slot": "Unique",
+     "name": "Pressurized Coolant",
+     "rarity": "Prestige",
+     "description": "Special Mod for Unique Weapon"
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "71.2",
+     "value": "73.7",
+     "diff": "+2.5",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "29",
+     "value": "36",
+     "diff": "+7",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-brrrrrt-smg",
+   "name": "BRRRRRT SMG",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/brrrrrt-smg.webp",
+   "description": "A modified BRRT SMG with all-around upgrades and added crowd control.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "BRRT SMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Brain Freeze",
+     "rarity": "Superior",
+     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads  Frost to nearby hostiles."
+    },
+    {
+     "slot": "Optic",
+     "name": "TwinScope Optic",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases zoom, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (BRRRRRT SMG)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "60.5",
+     "value": "63.8",
+     "diff": "+3.3",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "35",
+     "value": "36",
+     "diff": "+1",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "27",
+     "value": "34",
+     "diff": "+7",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.4X",
+     "diff": "+0.3X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-drrvish",
+   "name": "DRRVISH",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/drrvish.webp",
+   "description": "A modified BRRT SMG, featuring an extended magazine.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "BRRT SMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Endless Runner",
+     "rarity": "Standard",
+     "description": "While under the effects of Cardio Kick, eliminating hostiles with this weapon extends its duration by a massive amount."
+    },
+    {
+     "slot": "Optic",
+     "name": "Shortwave Scout Optic",
+     "rarity": "Superior",
+     "description": "↑ Slightly increases zoom and greatly increases accuracy while moving and range.\n↓ Decreases ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Flechette Split Action",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the BRRT SMG. Increases stability, handling, and accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Compact Rounds",
+     "rarity": "Prestige",
+     "description": "Special Mod for unique Weapon"
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "60.5",
+     "value": "62.4",
+     "diff": "+1.9",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "35",
+     "value": "45",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "45",
+     "value": "55",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.4X",
+     "diff": "+0.3X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-try-me",
+   "name": "Try Me",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/try-me.webp",
+   "description": "A modified Bully SMG tuned for accuracy on the move.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Bully SMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Ego Challenge",
+     "rarity": "Superior",
+     "description": "Improves range, accuracy, and ADS speed as the magazine empties."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Reloader Mag",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases reload speed and magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Far Reach Optic",
+     "rarity": "Enhanced",
+     "description": "↑ Greatly increases zoom and slightly increases range, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Precision Barrel",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases ADS accuracy and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Try Me)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "61.1",
+     "value": "62.7",
+     "diff": "+1.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "47",
+     "value": "51",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "18",
+     "value": "22",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "23",
+     "value": "34",
+     "diff": "+11",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.8X",
+     "diff": "+0.7X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-the-boss",
+   "name": "The Boss",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/the-boss.webp",
+   "description": "A modified Bully SMG with added reload speed and stability.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Bully SMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Tactical Scrape",
+     "rarity": "Superior",
+     "description": "Eliminating or downing a hostile grants you tactical energy."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Drum Mag",
+     "rarity": "Superior",
+     "description": "↑ Massively increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Far Reach Optic",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (The Boss)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "61.1",
+     "value": "67.8",
+     "diff": "+6.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "47",
+     "value": "56",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "18",
+     "value": "27",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "23",
+     "value": "58",
+     "diff": "+35",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.8X",
+     "diff": "+0.7X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-the-tyrant",
+   "name": "The Tyrant",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/the-tyrant.webp",
+   "description": "A heavily modified Bully SMG with added stability and range.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Bully SMG",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Tactical Scrape II",
+     "rarity": "Prestige",
+     "description": "Eliminating or downing a hostile grants you an increased amount of tactical energy."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Rodeo Mag",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the Bully SMG. Increases rate of fire, stability, and magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Far Reach Optic",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (The Tyrant)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "61.1",
+     "value": "66.8",
+     "diff": "+5.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "47",
+     "value": "56",
+     "diff": "+9",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "18",
+     "value": "32",
+     "diff": "+14",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "23",
+     "value": "61",
+     "diff": "+38",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.8X",
+     "diff": "+0.7X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-sidewinder-rf",
+   "name": "Sidewinder RF",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/sidewinder-rf.webp",
+   "description": "A modified, ultra-light Copperhead RF designed for run-and-gun combat.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Copperhead RF",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Sucker Punch",
+     "rarity": "Deluxe",
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hollow-Case Rounds",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "MidSight Optic",
+     "rarity": "Deluxe",
+     "description": "↑ Increases zoom, accuracy while moving, ADS accuracy, and ADS speed."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Weighted Barrel",
+     "rarity": "Deluxe",
+     "description": "↑ Increases aim assist and accuracy while moving."
+    },
+    {
+     "slot": "Unique",
+     "name": "Serpentine!",
+     "rarity": "Standard",
+     "description": "Specialized mod for the Sidewinder RF submachine gun."
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.3",
+     "value": "57.9",
+     "diff": "+8.6",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "46",
+     "value": "52",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "16",
+     "value": "19",
+     "diff": "+3",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "30",
+     "value": "36",
+     "diff": "+6",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.6X",
+     "diff": "+0.5X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-snake-bite",
+   "name": "Snake Bite",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/snake-bite.webp",
+   "description": "A modified Copperhead RF tuned for maximum damage over extended engagements.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "Copperhead RF",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Toxic Replicator",
+     "rarity": "Superior",
+     "description": "Eliminating hostiles afflicted by  Toxin creates a burst of  Toxin at their location."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Drum Mag",
+     "rarity": "Enhanced",
+     "description": "↑ Increases magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "TwinScope Optic",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases zoom, ADS speed, and ADS accuracy."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Nano-Suppressor",
+     "rarity": "Enhanced",
+     "description": "↑ Slightly increases accuracy when firing from the hip."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Snake Bite)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "49.3",
+     "value": "61.5",
+     "diff": "+12.2",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "30",
+     "value": "45",
+     "diff": "+15",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.4X",
+     "diff": "+0.3X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-lost-sight",
+   "name": "Lost Sight",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/lost-sight.webp",
+   "description": "A modified KKV-9SD tuned to deal maximum damage from out of sight.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "KKV-9SD",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Cloudborn",
+     "rarity": "Enhanced",
+     "description": "While in smoke, this weapon has a massive increase to stability, accuracy, handling, and movement speed."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Balanced Mag",
+     "rarity": "Deluxe",
+     "description": "↑ Increases magazine size, reload speed, and range."
+    },
+    {
+     "slot": "Optic",
+     "name": "Vigilant Lens",
+     "rarity": "Deluxe",
+     "description": "↑ Slightly increases zoom and increases ADS speed and accuracy while moving."
+    },
+    {
+     "slot": "Stock",
+     "name": "Cantilever Stock",
+     "rarity": "Deluxe",
+     "description": "↑ Improves accuracy while moving and provides a folding option."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (Lost Sight)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59",
+     "value": "69.2",
+     "diff": "+10.2",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "47",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "17",
+     "value": "19",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "28",
+     "value": "38",
+     "diff": "+10",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.8X",
+     "diff": "+0.7X",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-ems-operator",
+   "name": "EMS Operator",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Prestige",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/ems-operator.webp",
+   "description": "A modified KKV-9SD optimized to keep the user in the fight.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "KKV-9SD",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Swarm Directive",
+     "rarity": "Enhanced",
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Flechette Drum",
+     "rarity": "Prestige",
+     "description": "A custom-made mod for the KKV-9SD with vastly increased magazine size."
+    },
+    {
+     "slot": "Optic",
+     "name": "Oracle Lens",
+     "rarity": "Superior",
+     "description": "↑ Greatly increases zoom, ADS accuracy, and accuracy while moving."
+    },
+    {
+     "slot": "Stock",
+     "name": "Versatile Stock",
+     "rarity": "Superior",
+     "description": "↑ Improves recoil and provides a folding option."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (EMS Operator)",
+     "rarity": "Prestige",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Accuracy",
+     "base": "59",
+     "value": "66.7",
+     "diff": "+7.7",
+     "up": true
+    },
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "47",
+     "diff": "+4",
+     "up": true
+    },
+    {
+     "name": "Magazine",
+     "base": "28",
+     "value": "87",
+     "diff": "+59",
+     "up": true
+    },
+    {
+     "name": "Zoom",
+     "base": "1.1X",
+     "value": "1.07X",
+     "diff": "-0.03X",
+     "up": false
+    }
+   ]
+  },
+  {
+   "id": "unique-v22-cascade",
+   "name": "V22 Cascade",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Deluxe",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/v22-cascade.webp",
+   "description": "A modified V22 Volt Thrower, with increased battery regeneration.",
+   "type_text": "Submachine Gun",
+   "unique_weapon": true,
+   "base_weapon": "V22 Volt Thrower",
+   "installed_mods": [
+    {
+     "slot": "Chip",
+     "name": "Heat Sink",
+     "rarity": "Standard",
+     "description": "Dealing sustained damage with this weapon reduces your generated heat by a massive amount."
+    },
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Chamber",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Barrel",
+     "name": "Accu-Point Dampener",
+     "rarity": "Deluxe",
+     "description": "↑ Increases aim assist and range."
+    },
+    {
+     "slot": "Unique",
+     "name": "Unique Mod (V22 Cascade)",
+     "rarity": "Standard",
+     "description": ""
+    }
+   ],
+   "stat_diff": [
+    {
+     "name": "Handling",
+     "base": "43",
+     "value": "45",
+     "diff": "+2",
+     "up": true
+    },
+    {
+     "name": "Range",
+     "base": "21",
+     "value": "30",
+     "diff": "+9",
+     "up": true
+    }
+   ]
+  },
+  {
+   "id": "unique-final-inferno",
+   "name": "Final Inferno",
+   "category": "weapons",
+   "section": "UNIQUE WEAPONS",
+   "kind": "unique_weapon",
+   "slot": "",
+   "rarity": "Superior",
+   "schema_tiers": [],
+   "schema_indexed": false,
+   "default": false,
+   "image": "assets/weapons/final-inferno.webp",
+   "description": "A V17 Flamethrower modified with triple chip technology for enhanced effectiveness against all combatant types.",
+   "type_text": "Thrower",
+   "unique_weapon": true,
+   "base_weapon": "V17 Flamethrower",
+   "installed_mods": [
+    {
+     "slot": "Magazine",
+     "name": "Hi-Cap Heat Sink",
+     "rarity": "Deluxe",
+     "description": "↑ Greatly increases magazine size."
+    },
+    {
+     "slot": "Chip",
+     "name": "Insurrection",
+     "rarity": "Enhanced",
+     "description": "This weapon deals significantly increased damage against UESC forces."
+    },
+    {
+     "slot": "Chip 2",
+     "name": "Punishment",
+     "rarity": "Superior",
+     "description": "This weapon deals significantly increased damage against S'pht combatants."
+    },
+    {
+     "slot": "Chip 3",
+     "name": "Exterminator",
+     "rarity": "Enhanced",
+     "description": "This weapon deals massively increased damage against Anomalous forces."
+    }
+   ],
+   "stat_diff": []
+  },
+  {
    "id": "weapon-hardline-pr",
    "name": "Hardline PR",
    "category": "weapons",

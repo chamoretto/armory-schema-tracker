@@ -99,6 +99,9 @@ pub fn display_tiers(item: &Item) -> SmallVec<[&str; 4]> {
 /// Rarity labels that get their own checkbox/button: one per schema tier for
 /// multi-tier items, otherwise the single display rarity.
 pub fn unlock_tiers(item: &Item) -> SmallVec<[&str; 4]> {
+    if item.unique_weapon {
+        return SmallVec::new();
+    }
     if item.schema_tiers.len() > 1 {
         item.schema_tiers.iter().map(|tier| tier.as_str()).collect()
     } else {
@@ -118,7 +121,7 @@ pub fn primary_rarity(item: &Item) -> &str {
 
 /// "Hide missing" keeps default items and items with at least one unlocked tier.
 pub fn visible_with_hide_missing(item: &Item, unlocked: &BTreeSet<String>, hide_missing: bool) -> bool {
-    !hide_missing || item.default || any_tier_unlocked(item, unlocked)
+    !hide_missing || item.default || item.unique_weapon || any_tier_unlocked(item, unlocked)
 }
 
 pub fn status_badge(unlocked: bool, rarity: &str, size: f32) -> AnyElement {

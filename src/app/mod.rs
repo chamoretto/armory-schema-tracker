@@ -102,11 +102,18 @@ impl AppView {
         let update = update_ui::UpdateUi::new(cli.update_repo, cli.no_update, saved.no_update);
         let locale = saved.language;
         let unlocked = saved.unlocked;
+        let mut collapsed_sections = BTreeSet::new();
+        collapsed_sections.insert("weapons::UNIQUE WEAPONS".to_owned());
         let mut seen_tracked = BTreeSet::new();
         let tracked = saved
             .tracked
             .into_iter()
-            .filter(|id| data.items.iter().any(|item| item.id.as_str() == id) && seen_tracked.insert(id.clone()))
+            .filter(|id| {
+                data.items
+                    .iter()
+                    .any(|item| item.id.as_str() == id && !item.unique_weapon)
+                    && seen_tracked.insert(id.clone())
+            })
             .collect();
         let search_haystacks = data.items.iter().map(search_haystack).collect();
         let selected = cli
@@ -174,7 +181,7 @@ impl AppView {
             scrolls: [SmoothScroll::new(), SmoothScroll::new(), SmoothScroll::new()],
             strip_shortcut_char: None,
             hide_missing: false,
-            collapsed_sections: BTreeSet::new(),
+            collapsed_sections,
             locale,
             language_menu_open: false,
             settings_menu_open: false,
@@ -393,7 +400,7 @@ impl AppView {
 
     pub(super) fn toggle_tracked(&mut self, id: &str, cx: &mut Context<Self>) {
         self.strip_shortcut_char = None;
-        if self.item_index(id).is_none() {
+        if self.item_index(id).is_none_or(|index| self.items[index].unique_weapon) {
             return;
         }
         toggle_tracked(&mut self.tracked, id);

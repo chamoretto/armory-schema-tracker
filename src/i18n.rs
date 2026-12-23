@@ -208,7 +208,10 @@ pub fn slugify(text: &str) -> String {
 fn spawn_note_key(note: &str) -> Option<&'static str> {
     match note {
         "Almost guaranteed from one of the strongboxes at challenge end." => Some("spawn-note-almost-guaranteed"),
+        "Boss drop." => Some("spawn-note-boss-drop"),
         "Boss loot room." => Some("spawn-note-boss-loot-room"),
+        "Puzzle room." => Some("spawn-note-puzzle-room"),
+        "Red room." => Some("spawn-note-red-room"),
         "Random Folio near Data Wall." => Some("spawn-note-folio-data-wall"),
         "Rare one-tier upgrade from a Deluxe contract reward." => Some("spawn-note-contract-upgrade"),
         "Red Room strongboxes and high-end strongboxes at Pinwheel." => Some("spawn-note-red-room-pinwheel"),
@@ -252,7 +255,16 @@ pub fn search_haystack(item: &Item) -> String {
         item.rarity.to_string(),
         item.slot.to_string(),
         item.kind.to_string(),
+        item.base_weapon.to_string(),
     ];
+    for installed in &item.installed_mods {
+        parts.push(installed.slot.to_string());
+        parts.push(installed.name.to_string());
+        parts.push(installed.description.to_string());
+    }
+    for stat in &item.stat_diff {
+        parts.push(stat.name.to_string());
+    }
     for tier in &item.schema_tiers {
         parts.push(tier.to_string());
     }

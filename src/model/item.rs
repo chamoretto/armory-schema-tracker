@@ -1,7 +1,29 @@
 use compact_str::CompactString;
 use ijson::{IObject, IString, IValue};
+use smallvec::SmallVec;
 
 use super::StringList;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UniqueMod {
+    pub slot: IString,
+    pub name: CompactString,
+    pub rarity: IString,
+    pub description: CompactString,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UniqueStatDiff {
+    pub name: IString,
+    pub base: CompactString,
+    pub value: CompactString,
+    pub diff: CompactString,
+    pub up: bool,
+}
+
+pub type UniqueModList = SmallVec<[UniqueMod; 5]>;
+pub type UniqueStatDiffList = SmallVec<[UniqueStatDiff; 6]>;
+
 #[derive(Debug, Clone)]
 pub struct Item {
     // Unique per-item text stays inline in CompactString (<= 24 B) instead of
@@ -23,6 +45,10 @@ pub struct Item {
     pub schema_tiers: StringList,
     pub schema_indexed: bool,
     pub default: bool,
+    pub unique_weapon: bool,
+    pub base_weapon: CompactString,
+    pub installed_mods: UniqueModList,
+    pub stat_diff: UniqueStatDiffList,
 }
 
 #[derive(Debug, Clone)]
@@ -62,6 +88,43 @@ fn field_strings(object: &IObject, key: &str) -> StringList {
     out
 }
 
+fn field_unique_mods(object: &IObject, key: &str) -> UniqueModList {
+    let mut out = UniqueModList::new();
+    if let Some(values) = object.get(key).and_then(|value| value.as_array()) {
+        for value in values.iter() {
+            let Some(mod_object) = value.as_object() else {
+                continue;
+            };
+            out.push(UniqueMod {
+                slot: field_string(mod_object, "slot"),
+                name: field_compact(mod_object, "name"),
+                rarity: field_string(mod_object, "rarity"),
+                description: field_compact(mod_object, "description"),
+            });
+        }
+    }
+    out
+}
+
+fn field_stat_diff(object: &IObject, key: &str) -> UniqueStatDiffList {
+    let mut out = UniqueStatDiffList::new();
+    if let Some(values) = object.get(key).and_then(|value| value.as_array()) {
+        for value in values.iter() {
+            let Some(stat_object) = value.as_object() else {
+                continue;
+            };
+            out.push(UniqueStatDiff {
+                name: field_string(stat_object, "name"),
+                base: field_compact(stat_object, "base"),
+                value: field_compact(stat_object, "value"),
+                diff: field_compact(stat_object, "diff"),
+                up: field_bool(stat_object, "up"),
+            });
+        }
+    }
+    out
+}
+
 /// Parses the embedded catalogue through an `ijson::IValue` DOM. The DOM is
 /// dropped right away; the compact `Item` values keep the interned strings.
 pub fn load_data(json: &str) -> Result<DataFile, String> {
@@ -95,6 +158,10 @@ pub fn load_data(json: &str) -> Result<DataFile, String> {
             schema_tiers: field_strings(object, "schema_tiers"),
             schema_indexed: field_bool(object, "schema_indexed"),
             default: field_bool(object, "default"),
+            unique_weapon: field_bool(object, "unique_weapon"),
+            base_weapon: field_compact(object, "base_weapon"),
+            installed_mods: field_unique_mods(object, "installed_mods"),
+            stat_diff: field_stat_diff(object, "stat_diff"),
         });
     }
     Ok(DataFile { items })
@@ -175,6 +242,10 @@ pub fn category_of(item: &Item) -> Category {
 
 /// Weapon cards that use the half-width Armory tile (sidearms, SMGs and
 /// similar compact weapons). Everything else keeps the full-width weapon tile.
+pub fn is_compact_item(item: &Item) -> bool {
+    is_compact_weapon(item.name.as_str()) || (item.unique_weapon && is_compact_weapon(item.base_weapon.as_str()))
+}
+
 pub fn is_compact_weapon(name: &str) -> bool {
     matches!(
         name,

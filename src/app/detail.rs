@@ -19,7 +19,429 @@ impl super::AppView {
         .into_any_element()
     }
 
+    fn spawns_section(&self, item: &Item) -> AnyElement {
+        let spawns: &[Spawn] = self.spawns.get(item.id.as_str()).map(SmallVec::as_slice).unwrap_or(&[]);
+        let spawns_heading = if spawns.is_empty() {
+            self.t("detail-spawns-heading")
+        } else {
+            self.t_args("detail-spawns-heading-count", vec![("count", spawns.len().into())])
+        };
+        let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
+            div()
+                .font_family(FONT_LABEL)
+                .text_size(px(10.))
+                .line_height(px(14.))
+                .text_color(rgb(C_DIM))
+                .child(spawns_heading),
+        );
+        if spawns.is_empty() {
+            spawns_block = spawns_block.child(
+                div()
+                    .mt(px(8.))
+                    .w_full()
+                    .px(px(10.))
+                    .py(px(8.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x24272d))
+                    .bg(rgb(0x111317))
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .text_size(px(8.6))
+                            .line_height(px(12.))
+                            .text_color(rgb(C_MUTED))
+                            .child(self.t("detail-no-spawn-data")),
+                    )
+                    .child(
+                        div()
+                            .mt(px(4.))
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.))
+                            .line_height(px(16.5))
+                            .text_color(rgb(C_DIM))
+                            .child(self.t("detail-no-spawn-copy")),
+                    ),
+            );
+        } else {
+            let rows = spawns.iter().map(|spawn| {
+                let mut chips = div().flex().items_center().flex_wrap().gap(px(5.)).child(
+                    div()
+                        .px(px(6.))
+                        .py(px(3.))
+                        .rounded(px(2.))
+                        .border_1()
+                        .border_color(rgb(0x3d5a16))
+                        .bg(rgb(0x18220d))
+                        .font_family(FONT_LABEL)
+                        .text_size(px(8.))
+                        .line_height(px(11.))
+                        .text_color(rgb(C_LIME))
+                        .child(self.locale.spawn_map(spawn.map.as_str()).to_uppercase()),
+                );
+                if let Some(event) = &spawn.event {
+                    chips = chips.child(
+                        div()
+                            .px(px(6.))
+                            .py(px(3.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x5a3222))
+                            .bg(rgb(0x241611))
+                            .font_family(FONT_LABEL)
+                            .text_size(px(8.))
+                            .line_height(px(11.))
+                            .text_color(rgb(C_ORANGE))
+                            .child(self.locale.spawn_event(event.as_str()).to_uppercase()),
+                    );
+                }
+                if let Some(tier) = &spawn.tier {
+                    let color = rarity_color(tier);
+                    chips = chips.child(
+                        div()
+                            .px(px(6.))
+                            .py(px(3.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(color.opacity(0.5))
+                            .bg(color.opacity(0.13))
+                            .font_family(FONT_LABEL)
+                            .text_size(px(8.))
+                            .line_height(px(11.))
+                            .text_color(color)
+                            .child(self.locale.rarity(tier.as_str()).to_uppercase()),
+                    );
+                }
+                let mut row = div()
+                    .w_full()
+                    .px(px(8.))
+                    .py(px(7.))
+                    .rounded(px(2.))
+                    .border_1()
+                    .border_color(rgb(0x24272d))
+                    .bg(rgb(0x111317))
+                    .flex()
+                    .flex_col()
+                    .gap(px(5.))
+                    .child(chips);
+                if let Some(note) = spawn.note.as_ref().filter(|note| !note.trim().is_empty()) {
+                    row = row.child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.5))
+                            .line_height(px(15.5))
+                            .text_color(rgb(C_MUTED))
+                            .child(self.locale.spawn_note(note.as_str())),
+                    );
+                }
+                row.into_any_element()
+            });
+            spawns_block = spawns_block.child(div().mt(px(8.)).w_full().flex().flex_col().gap(px(6.)).children(rows));
+        }
+        spawns_block.into_any_element()
+    }
+
+    fn unique_weapon_detail(&self, item: &Item) -> AnyElement {
+        let rcolor = rarity_color(item.rarity.as_str());
+        let display_name = self.locale.item_name(item);
+        let display_description = self.locale.item_description(item);
+        let display_type = self.locale.item_type(item);
+        let rarity_label = self.locale.rarity(item.rarity.as_str()).to_uppercase();
+        let type_line = if display_type.is_empty() {
+            rarity_label
+        } else {
+            format!("{}  -  {}", display_type.to_uppercase(), rarity_label)
+        };
+        let description = display_description.trim();
+        let desc_text = if description.is_empty() {
+            self.t("detail-fallback-not-indexed")
+        } else {
+            description.to_owned()
+        };
+        let (angle, stop) = css_linear_gradient(super::DETAIL_INNER_W, 152., 125.);
+        let surface_dark = rgb(0x08080a);
+        let tail = linear_gradient(
+            angle,
+            linear_color_stop(rcolor.opacity(0.05), stop(0.30)),
+            linear_color_stop(rcolor.opacity(0.0), stop(1.0)),
+        )
+        .color_space(ColorSpace::Oklab);
+        let head = linear_gradient(
+            angle,
+            linear_color_stop(rcolor.opacity(0.10 / 0.95), stop(0.0)),
+            linear_color_stop(rcolor.opacity(0.0), stop(0.30)),
+        )
+        .color_space(ColorSpace::Oklab);
+        let preview = div()
+            .relative()
+            .w_full()
+            .h(px(152.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rcolor.opacity(0.45))
+            .overflow_hidden()
+            .bg(surface_dark)
+            .flex()
+            .items_center()
+            .justify_center()
+            .child(div().absolute().inset_0().bg(tail))
+            .child(div().absolute().inset_0().bg(head))
+            .child(
+                div().w(px(220.)).h(px(92.)).child(
+                    img(self.asset_image(&item.image))
+                        .size_full()
+                        .aspect_ratio(220. / 92.)
+                        .object_fit(ObjectFit::Contain),
+                ),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .top(px(10.))
+                    .left(px(10.))
+                    .flex()
+                    .items_center()
+                    .gap(px(6.))
+                    .px(px(7.))
+                    .py(px(4.))
+                    .rounded(px(2.))
+                    .bg(rgba(0x0b0c0ee6))
+                    .border_1()
+                    .border_color(rcolor.opacity(0.45))
+                    .child(div().size(px(7.)).rounded_full().bg(rcolor))
+                    .child(
+                        div()
+                            .font_family(FONT_LABEL)
+                            .text_size(px(9.))
+                            .line_height(px(11.))
+                            .text_color(rcolor)
+                            .child(self.locale.rarity(item.rarity.as_str()).to_uppercase()),
+                    ),
+            );
+        let mut view = div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .child(preview)
+            .child(
+                div()
+                    .mt(px(12.))
+                    .font_family(FONT_LABEL)
+                    .text_size(px(18.))
+                    .line_height(px(23.))
+                    .text_color(rgb(C_TEXT))
+                    .child(display_name.to_uppercase()),
+            )
+            .child(
+                div()
+                    .mt(px(6.))
+                    .font_family(FONT_BODY)
+                    .text_size(px(11.5))
+                    .line_height(px(17.))
+                    .text_color(rgb(C_MUTED))
+                    .child(type_line),
+            )
+            .child(
+                div()
+                    .mt(px(4.))
+                    .font_family(FONT_BODY)
+                    .text_size(px(11.))
+                    .line_height(px(16.))
+                    .text_color(rgb(C_DIM))
+                    .child(format!("{}: {}", self.t("detail-base-weapon"), item.base_weapon)),
+            )
+            .child(
+                div()
+                    .mt(px(15.))
+                    .font_family(FONT_LABEL)
+                    .text_size(px(10.))
+                    .line_height(px(14.))
+                    .text_color(rgb(C_DIM))
+                    .child(self.t("detail-description")),
+            )
+            .child(
+                div()
+                    .mt(px(7.))
+                    .w_full()
+                    .font_family(FONT_BODY)
+                    .text_size(px(12.5))
+                    .line_height(px(18.5))
+                    .text_color(rgb(0xc4c7cd))
+                    .child(desc_text),
+            );
+        if !item.installed_mods.is_empty() {
+            view = view.child(
+                div()
+                    .mt(px(15.))
+                    .font_family(FONT_LABEL)
+                    .text_size(px(10.))
+                    .line_height(px(14.))
+                    .text_color(rgb(C_DIM))
+                    .child(self.t("detail-installed-mods")),
+            );
+            let mut panel = div()
+                .mt(px(7.))
+                .w_full()
+                .px(px(8.))
+                .py(px(8.))
+                .rounded(px(2.))
+                .border_1()
+                .border_color(rgb(0x24272d))
+                .bg(rgb(0x111317))
+                .flex()
+                .flex_col()
+                .gap(px(8.));
+            for installed in &item.installed_mods {
+                let mod_color = rarity_color(installed.rarity.as_str());
+                let slot = self.locale.slot(installed.slot.as_str());
+                let mut row = div().w_full().flex().flex_col().gap(px(3.)).child(
+                    div()
+                        .w_full()
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(8.))
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .font_family(FONT_BODY)
+                                .text_size(px(11.))
+                                .line_height(px(15.))
+                                .text_color(rgb(0xc4c7cd))
+                                .child(installed.name.to_string()),
+                        )
+                        .child(
+                            div()
+                                .flex_shrink_0()
+                                .px(px(5.))
+                                .py(px(2.))
+                                .rounded(px(2.))
+                                .border_1()
+                                .border_color(mod_color.opacity(0.4))
+                                .bg(mod_color.opacity(0.12))
+                                .font_family(FONT_LABEL)
+                                .text_size(px(8.))
+                                .line_height(px(10.))
+                                .text_color(mod_color)
+                                .child(format!(
+                                    "{} // {}",
+                                    slot.to_uppercase(),
+                                    self.locale.rarity(installed.rarity.as_str()).to_uppercase()
+                                )),
+                        ),
+                );
+                if !installed.description.trim().is_empty() {
+                    row = row.child(
+                        div()
+                            .font_family(FONT_BODY)
+                            .text_size(px(10.5))
+                            .line_height(px(15.))
+                            .text_color(rgb(C_MUTED))
+                            .child(installed.description.to_string()),
+                    );
+                }
+                panel = panel.child(row);
+            }
+            view = view.child(panel);
+        }
+        view = view.child(
+            div()
+                .mt(px(15.))
+                .font_family(FONT_LABEL)
+                .text_size(px(10.))
+                .line_height(px(14.))
+                .text_color(rgb(C_DIM))
+                .child(self.t("detail-stat-diff")),
+        );
+        let mut stat_panel = div()
+            .mt(px(7.))
+            .w_full()
+            .px(px(8.))
+            .py(px(8.))
+            .rounded(px(2.))
+            .border_1()
+            .border_color(rgb(0x24272d))
+            .bg(rgb(0x111317))
+            .flex()
+            .flex_col()
+            .gap(px(6.));
+        if item.stat_diff.is_empty() {
+            stat_panel = stat_panel.child(
+                div()
+                    .font_family(FONT_BODY)
+                    .text_size(px(11.))
+                    .line_height(px(15.))
+                    .text_color(rgb(C_MUTED))
+                    .child(self.t("detail-stat-same")),
+            );
+        } else {
+            for stat in &item.stat_diff {
+                let diff_color = if stat.up { C_STAT_UP } else { C_STAT_DOWN };
+                stat_panel = stat_panel.child(
+                    div()
+                        .w_full()
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(8.))
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .font_family(FONT_BODY)
+                                .text_size(px(11.))
+                                .line_height(px(15.))
+                                .text_color(rgb(0xc4c7cd))
+                                .child(self.locale.stat(stat.name.as_str())),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap(px(4.))
+                                .child(
+                                    div()
+                                        .font_family(FONT_NUM)
+                                        .text_size(px(11.))
+                                        .text_color(rgb(C_DIM))
+                                        .child(stat.base.to_string()),
+                                )
+                                .child(
+                                    div()
+                                        .font_family(FONT_BODY)
+                                        .text_size(px(10.))
+                                        .text_color(rgb(C_DIM))
+                                        .child("→"),
+                                )
+                                .child(
+                                    div()
+                                        .font_family(FONT_NUM)
+                                        .text_size(px(12.))
+                                        .text_color(rgb(C_TEXT))
+                                        .child(stat.value.to_string()),
+                                )
+                                .child(self.stat_arrow(stat.up))
+                                .child(
+                                    div()
+                                        .font_family(FONT_NUM)
+                                        .text_size(px(11.))
+                                        .text_color(rgb(diff_color))
+                                        .child(stat.diff.to_string()),
+                                ),
+                        ),
+                );
+            }
+        }
+        view = view.child(stat_panel);
+        view = view.child(self.spawns_section(item));
+        view.into_any_element()
+    }
+
     pub(super) fn detail_view(&self, item: &Item, cx: &mut Context<Self>) -> AnyElement {
+        if item.unique_weapon {
+            return self.unique_weapon_detail(item);
+        }
         let is_default = item.default;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let checkbox_tiers = unlock_tiers(item);
@@ -828,126 +1250,7 @@ impl super::AppView {
                 ),
         );
 
-        // Possible spawns (maps + events), populated from data/spawns.json.
-        let spawns: &[Spawn] = self.spawns.get(item.id.as_str()).map(SmallVec::as_slice).unwrap_or(&[]);
-        let spawns_heading = if spawns.is_empty() {
-            self.t("detail-spawns-heading")
-        } else {
-            self.t_args("detail-spawns-heading-count", vec![("count", spawns.len().into())])
-        };
-        let mut spawns_block = div().mt(px(15.)).pt(px(12.)).w_full().child(
-            div()
-                .font_family(FONT_LABEL)
-                .text_size(px(10.))
-                .line_height(px(14.))
-                .text_color(rgb(C_DIM))
-                .child(spawns_heading),
-        );
-        if spawns.is_empty() {
-            spawns_block = spawns_block.child(
-                div()
-                    .mt(px(8.))
-                    .w_full()
-                    .px(px(10.))
-                    .py(px(8.))
-                    .rounded(px(2.))
-                    .border_1()
-                    .border_color(rgb(0x24272d))
-                    .bg(rgb(0x111317))
-                    .child(
-                        div()
-                            .font_family(FONT_LABEL)
-                            .text_size(px(8.6))
-                            .line_height(px(12.))
-                            .text_color(rgb(C_MUTED))
-                            .child(self.t("detail-no-spawn-data")),
-                    )
-                    .child(
-                        div()
-                            .mt(px(4.))
-                            .font_family(FONT_BODY)
-                            .text_size(px(11.))
-                            .line_height(px(16.5))
-                            .text_color(rgb(C_DIM))
-                            .child(self.t("detail-no-spawn-copy")),
-                    ),
-            );
-        } else {
-            let rows = spawns.iter().map(|spawn| {
-                let mut chips = div().flex().items_center().flex_wrap().gap(px(5.)).child(
-                    div()
-                        .px(px(6.))
-                        .py(px(3.))
-                        .rounded(px(2.))
-                        .border_1()
-                        .border_color(rgb(0x3d5a16))
-                        .bg(rgb(0x18220d))
-                        .font_family(FONT_LABEL)
-                        .text_size(px(8.))
-                        .line_height(px(11.))
-                        .text_color(rgb(C_LIME))
-                        .child(self.locale.spawn_map(spawn.map.as_str()).to_uppercase()),
-                );
-                if let Some(event) = &spawn.event {
-                    chips = chips.child(
-                        div()
-                            .px(px(6.))
-                            .py(px(3.))
-                            .rounded(px(2.))
-                            .border_1()
-                            .border_color(rgb(0x5a3222))
-                            .bg(rgb(0x241611))
-                            .font_family(FONT_LABEL)
-                            .text_size(px(8.))
-                            .line_height(px(11.))
-                            .text_color(rgb(C_ORANGE))
-                            .child(self.locale.spawn_event(event.as_str()).to_uppercase()),
-                    );
-                }
-                if let Some(tier) = &spawn.tier {
-                    let color = rarity_color(tier);
-                    chips = chips.child(
-                        div()
-                            .px(px(6.))
-                            .py(px(3.))
-                            .rounded(px(2.))
-                            .border_1()
-                            .border_color(color.opacity(0.5))
-                            .bg(color.opacity(0.13))
-                            .font_family(FONT_LABEL)
-                            .text_size(px(8.))
-                            .line_height(px(11.))
-                            .text_color(color)
-                            .child(self.locale.rarity(tier.as_str()).to_uppercase()),
-                    );
-                }
-                let mut row = div()
-                    .w_full()
-                    .px(px(8.))
-                    .py(px(7.))
-                    .rounded(px(2.))
-                    .border_1()
-                    .border_color(rgb(0x24272d))
-                    .bg(rgb(0x111317))
-                    .flex()
-                    .flex_col()
-                    .gap(px(5.))
-                    .child(chips);
-                if let Some(note) = spawn.note.as_ref().filter(|note| !note.trim().is_empty()) {
-                    row = row.child(
-                        div()
-                            .font_family(FONT_BODY)
-                            .text_size(px(10.5))
-                            .line_height(px(15.5))
-                            .text_color(rgb(C_MUTED))
-                            .child(self.locale.spawn_note(note.as_str())),
-                    );
-                }
-                row.into_any_element()
-            });
-            spawns_block = spawns_block.child(div().mt(px(8.)).w_full().flex().flex_col().gap(px(6.)).children(rows));
-        }
-        view = view.child(spawns_block);
+        view = view.child(self.spawns_section(item));
 
         view.into_any_element()
     }

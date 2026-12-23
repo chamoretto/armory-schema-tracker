@@ -22,6 +22,7 @@ impl super::AppView {
         let item = &self.items[index];
         let name = self.locale.item_name(item);
         let is_default = item.default;
+        let is_unique = item.unique_weapon;
         let unlocked = any_tier_unlocked(item, &self.unlocked);
         let is_tracked = self.tracked.iter().any(|id| id == item.id.as_str());
         let selected = self.selected == Some(index);
@@ -36,7 +37,7 @@ impl super::AppView {
         let h = if weapon_card { WEAPON_H } else { CARD_H };
         let image_opacity = if is_default {
             0.38
-        } else if unlocked {
+        } else if unlocked || is_unique {
             1.0
         } else {
             0.70
@@ -47,7 +48,7 @@ impl super::AppView {
             if is_default { C_BEIGE } else { C_LIME }
         } else if is_default {
             0x23262b
-        } else if unlocked {
+        } else if unlocked || is_unique {
             0x2c3037
         } else {
             0x21242a
@@ -104,7 +105,7 @@ impl super::AppView {
             // premultiplied alpha while GPUI interpolates straight alpha, so
             // precompose the translucent start onto the page backdrop to avoid
             // a much stronger mid-gradient tint.
-            let alpha = if unlocked { 0.20 } else { 0.15 };
+            let alpha = if unlocked || is_unique { 0.20 } else { 0.15 };
             let (angle, stop) = css_linear_gradient(w, h, 150.);
             card.bg(linear_gradient(
                 angle,
@@ -262,7 +263,7 @@ impl super::AppView {
         };
         let name_color = if is_default {
             0xa8a294
-        } else if unlocked {
+        } else if unlocked || is_unique {
             0xefeee9
         } else {
             0xa9adb6

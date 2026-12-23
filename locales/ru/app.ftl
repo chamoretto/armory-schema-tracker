@@ -79,6 +79,7 @@ track-button = ОТСЛЕЖИВАТЬ ДЛЯ ПОИСКА
 track-button-tracked = ОТСЛЕЖИВАЕТСЯ · УБРАТЬ
 
 group-in-rotation = В РОТАЦИИ АРСЕНАЛА
+group-unique-meta = { $count } ПРЕДМЕТОВ // БЕЗ СХЕМ
 group-all-default = ПРЕДМЕТОВ: { $count } · ВСЕ ПО УМОЛЧАНИЮ
 group-unlocked-meta = ОТКРЫТО { $unlocked } / { $trackable } · { $total } { $total ->
     [one] ПРЕДМЕТ
@@ -137,6 +138,10 @@ detail-mark-missing = ОТМЕТИТЬ КАК ОТСУТСТВУЮЩУЮ
 detail-mark-unlocked = ОТМЕТИТЬ КАК ОТКРЫТУЮ
 detail-no-schema-required = СХЕМА НЕ ТРЕБУЕТСЯ
 detail-description = ОПИСАНИЕ
+detail-base-weapon = БАЗОВОЕ ОРУЖИЕ
+detail-installed-mods = УСТАНОВЛЕННЫЕ МОДЫ
+detail-stat-diff = РАЗНИЦА ХАРАКТЕРИСТИК С БАЗОЙ
+detail-stat-same = ХАРАКТЕРИСТИКИ СОВПАДАЮТ С БАЗОЙ
 detail-stats = ХАРАКТЕРИСТИКИ
 detail-tiers-none-default = ВАРИАНТЫ СХЕМ НЕ ПРОИНДЕКСИРОВАНЫ
 detail-tiers-indexed-default = ВАРИАНТЫ СХЕМ ПРОИНДЕКСИРОВАНЫ

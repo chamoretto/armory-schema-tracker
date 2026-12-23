@@ -16,6 +16,7 @@ impl super::AppView {
             total.unlocked as f32 / total.trackable as f32
         };
 
+        let selected_unique = self.selected.is_some_and(|index| self.items[index].unique_weapon);
         let scroll_handle = self.scrolls[ScrollArea::Featured as usize].handle.clone();
         let scroll_id = self
             .selected
@@ -101,7 +102,7 @@ impl super::AppView {
                     ))
                     .child(self.t_args("featured-defaults", vec![("count", total.defaults.into())])),
             )
-            .child(self.track_button(cx))
+            .when(!selected_unique, |this| this.child(self.track_button(cx)))
             .child(div().mt(px(12.)).h(px(1.)).w_full().bg(rgb(0x1e2126)).mb(px(12.)))
             .child(body)
             .when_some(self.selected, |this, index| {
