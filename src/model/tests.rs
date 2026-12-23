@@ -19,6 +19,7 @@ fn dataset_has_expected_shape() {
     assert_eq!(data.items.iter().filter(|i| i.default).count(), 29);
     let uniques: Vec<_> = data.items.iter().filter(|i| i.unique_weapon).collect();
     assert_eq!(uniques.len(), 60);
+    let mut unique_traits = 0;
     for item in &uniques {
         assert_eq!(item.section.as_str(), "UNIQUE WEAPONS");
         assert!(!item.default);
@@ -33,7 +34,24 @@ fn dataset_has_expected_shape() {
         );
         assert!(!item.image.is_empty(), "{} has no image", item.name);
         assert!(!item.description.is_empty(), "{} has no description", item.name);
+        for installed in &item.installed_mods {
+            assert!(!installed.name.is_empty(), "{} has an unnamed installed mod", item.name);
+            if !installed.trait_name.is_empty() {
+                assert!(!installed.trait_description.is_empty(), "{} trait has no description", installed.name);
+                unique_traits += 1;
+            }
+            if !installed.image.is_empty() {
+                assert!(installed.image.starts_with("assets/items/"));
+            }
+        }
     }
+    assert_eq!(unique_traits, 123);
+    let pestilent = uniques.iter().find(|i| i.name.as_str() == "Pestilent").unwrap();
+    let swarm = &pestilent.installed_mods[0];
+    assert_eq!(swarm.name.as_str(), "Swarm Directive");
+    assert_eq!(swarm.trait_name.as_str(), "Toxic Replicator");
+    assert!(swarm.trait_description.contains("{status_toxin}"));
+    assert!(swarm.image.ends_with("alarmist.CMkJfWjX.webp"));
     assert_eq!(
         uniques
             .iter()
@@ -692,6 +710,26 @@ fn russian_data_overlay_covers_catalogue() {
             );
         }
     }
+    for item in data.items.iter().filter(|item| item.unique_weapon) {
+        for (index, installed) in item.installed_mods.iter().enumerate() {
+            if !installed.description.is_empty() {
+                assert_ne!(
+                    Locale::Ru.unique_mod_description(item.id.as_str(), index, installed),
+                    installed.description.to_string(),
+                    "missing ru unique mod description for {} mod {index}",
+                    item.id
+                );
+            }
+            if !installed.trait_description.is_empty() {
+                assert_ne!(
+                    Locale::Ru.unique_mod_trait_description(item.id.as_str(), index, installed),
+                    installed.trait_description.to_string(),
+                    "missing ru unique mod trait description for {} mod {index}",
+                    item.id
+                );
+            }
+        }
+    }
     for icon in [
         "deimosite-rods",
         "cetinite-rods",
@@ -1018,17 +1056,17 @@ fn spawn_data_is_valid_and_uses_known_items() {
             ("Any Map", Some("NuCaloric Contracts"), Some("Superior"), upgrade)
         ]
     );
-    // Implants and cores: Enhanced containers, Deluxe/Superior Night Dire March challenge.
+    // Implants and cores: Enhanced containers, Deluxe/Superior Dire Marsh (Night) challenge.
     let pinata = loc("implant-head-pinata");
     assert_eq!(pinata.len(), 6);
     assert_eq!(pinata[0].0, "Any Map");
     assert_eq!(
         (pinata[1].0, pinata[1].1, pinata[1].2),
-        ("Night Dire March", Some("Upper Complex Challenge"), Some("Deluxe"))
+        ("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Deluxe"))
     );
     assert_eq!(
         (pinata[2].0, pinata[2].1, pinata[2].2),
-        ("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"))
+        ("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Superior"))
     );
     assert_eq!(pinata[3], ("Any Map", Some("Arachne Contracts"), Some("Enhanced"), rank20));
     assert_eq!(pinata[4], ("Any Map", Some("Arachne Contracts"), Some("Deluxe"), vip10));
@@ -1041,12 +1079,12 @@ fn spawn_data_is_valid_and_uses_known_items() {
     // tool carts on all maps, Perimeter Folio and Outpost Pinwheel tool cart.
     assert_eq!(
         loc("shield-protector-v3"),
-        [("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"), None)]
+        [("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Superior"), None)]
     );
     for id in ["shield-reinforced-shields-v2", "shield-spectre-armor"] {
         assert_eq!(
             loc(id),
-            [("Night Dire March", Some("Upper Complex Challenge"), Some("Prestige"), Some("Boss loot room."))]
+            [("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Prestige"), Some("Boss loot room."))]
         );
     }
     assert_eq!(
@@ -1058,7 +1096,7 @@ fn spawn_data_is_valid_and_uses_known_items() {
                 Some("Superior"),
                 Some("Strongboxes only (Red Room / high-end strongboxes at Pinwheel).")
             ),
-            ("Night Dire March", Some("Upper Complex Challenge"), Some("Superior"), Some("Boss loot room."))
+            ("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Superior"), Some("Boss loot room."))
         ]
     );
     for item in data
@@ -1096,9 +1134,9 @@ fn spawn_data_is_valid_and_uses_known_items() {
     assert_eq!(loc("unique-pestilent"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
     assert_eq!(loc("unique-3d-printer"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
     for id in ["unique-agony-disciple", "unique-d54-raptor", "unique-misery-surge"] {
-        assert_eq!(loc(id), [("Night Dire March", Some("Upper Complex Challenge"), None, Some("Boss loot room."))]);
+        assert_eq!(loc(id), [("Dire Marsh (Night)", Some("Upper Complex Challenge"), None, Some("Boss loot room."))]);
     }
-    assert_eq!(loc("unique-brass-knuckle"), [("Any Map", Some("Anomalous Rift"), None, Some("Boss drop."))]);
+    assert_eq!(loc("unique-brass-knuckle"), [("Dire Marsh (Night)", Some("Anomalous Rift"), None, Some("Boss drop."))]);
     for id in ["unique-tilt-shift-ls", "unique-quicksight", "unique-the-boss"] {
         assert_eq!(loc(id), [("Perimeter", Some("Red Room"), None, Some("Red room."))]);
     }

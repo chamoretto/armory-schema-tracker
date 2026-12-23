@@ -80,6 +80,7 @@ track-button-tracked = ОТСЛЕЖИВАЕТСЯ · УБРАТЬ
 
 group-in-rotation = В РОТАЦИИ АРСЕНАЛА
 group-unique-meta = { $count } ПРЕДМЕТОВ // БЕЗ СХЕМ
+unique-watermark = УНИКАЛЬНЫЕ
 group-all-default = ПРЕДМЕТОВ: { $count } · ВСЕ ПО УМОЛЧАНИЮ
 group-unlocked-meta = ОТКРЫТО { $unlocked } / { $trackable } · { $total } { $total ->
     [one] ПРЕДМЕТ

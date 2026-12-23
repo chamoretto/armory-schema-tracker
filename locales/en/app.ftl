@@ -78,6 +78,7 @@ track-button-tracked = TRACKED FOR SEARCH · CLICK TO REMOVE
 
 group-in-rotation = IN ARMOURY ROTATION
 group-unique-meta = { $count } ITEMS // NO SCHEMAS
+unique-watermark = UNIQUE
 group-all-default = { $count } { $count ->
     [one] ITEM
    *[other] ITEMS

@@ -29,6 +29,7 @@ fn main() {
     println!("cargo:rerun-if-changed=assets/salvage");
     println!("cargo:rerun-if-changed=assets/patterns");
     println!("cargo:rerun-if-changed=assets/arrows");
+    println!("cargo:rerun-if-changed=assets/icons");
     println!("cargo:rerun-if-changed=build.rs");
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
@@ -39,6 +40,7 @@ fn main() {
         ("salvage", "salvage"),
         ("patterns", "patterns"),
         ("arrows", "arrows"),
+        ("icons", "icons"),
     ] {
         collect(&manifest.join("assets").join(dir), prefix, &mut files);
     }

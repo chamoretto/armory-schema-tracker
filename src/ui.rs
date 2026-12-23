@@ -22,6 +22,7 @@ pub const C_RED: u32 = 0xff4a4d;
 pub const C_BEIGE: u32 = 0xd8cfb8;
 pub const C_STAT_UP: u32 = 0x00e3b9;
 pub const C_STAT_DOWN: u32 = 0xe00254;
+pub const C_UNIQUE_WATERMARK: u32 = 0xe6c84a;
 
 pub const FONT_DISPLAY: &str = "Playfair Display";
 pub const FONT_LABEL: &str = "Unbounded";
@@ -197,6 +198,48 @@ pub fn section_title(text: &str, size: f32) -> AnyElement {
         .line_height(px(size * 1.35))
         .text_color(rgb(C_TEXT_SOFT))
         .child(text.to_string())
+        .into_any_element()
+}
+
+pub fn unique_watermark(word: &str, color: Rgba, size: f32, line_height: f32, height: f32) -> AnyElement {
+    let word = word.to_uppercase();
+    let chars: Vec<char> = word.chars().collect();
+    let cyrillic = chars.iter().any(|ch| !ch.is_ascii() && ch.is_alphabetic());
+    // The localized Russian word is wider; match the game's staggered row clipping.
+    let row_starts: &[usize] = if cyrillic { &[1, 4, 8] } else { &[0] };
+    let font = if cyrillic { FONT_NUM } else { FONT_LABEL };
+    let line_height = if cyrillic {
+        size + (line_height - size) * 0.7
+    } else {
+        line_height
+    };
+    let rows = ((height / line_height).floor() as usize).max(1);
+    let top = ((height - rows as f32 * line_height) / 2.0).max(0.0);
+    let full = [word.as_str(); 6].join("   ");
+    let mut lines = div().flex().flex_col().mt(px(top));
+    for row_index in 0..rows {
+        let start = row_starts[row_index % row_starts.len()].min(chars.len().saturating_sub(1));
+        let row = if start == 0 {
+            full.clone()
+        } else {
+            let prefix: String = chars[start..].iter().collect();
+            format!("{prefix} {full}")
+        };
+        lines = lines.child(
+            div()
+                .whitespace_nowrap()
+                .font_family(font)
+                .text_size(px(size))
+                .line_height(px(line_height))
+                .text_color(color)
+                .child(row),
+        );
+    }
+    div()
+        .absolute()
+        .inset_0()
+        .overflow_hidden()
+        .child(lines)
         .into_any_element()
 }
 

@@ -26,31 +26,46 @@
      "slot": "Chip",
      "name": "Bounty Hunter",
      "rarity": "Enhanced",
-     "description": "Eliminating UESC pays you a generous amount of credits."
+     "description": "Eliminating UESC pays you a generous amount of credits.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Steady Rounds",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, stability, and range."
+     "description": "{arrow_up} Increases magazine size, stability, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-rounds-d.CLrsIwH_.webp"
     },
     {
      "slot": "Grip",
      "name": "Sturdy Brace Grip",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases stability and accuracy while moving."
+     "description": "{arrow_up} Greatly increases stability and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/sturdy-brace-grip-d.bcVAcg9k.webp"
     },
     {
      "slot": "Optic",
      "name": "Darksight Optic",
      "rarity": "Deluxe",
-     "description": "↑ Increases ADS accuracy."
+     "description": "{arrow_up} Increases ADS accuracy.",
+     "trait_name": "Darksight Scope",
+     "trait_description": "[Key] Press: To reveal structures and hostiles.",
+     "image": "assets/items/darksight-optic-d.BlWywdFY.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Private Instigator)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -112,31 +127,46 @@
      "slot": "Chip",
      "name": "Swarm Directive",
      "rarity": "Superior",
-     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles.",
+     "trait_name": "Toxic Replicator",
+     "trait_description": "Eliminating hostiles afflicted by {status_toxin} Toxin creates a burst of {status_toxin} Toxin at their location.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Magazine",
      "name": "Steady Rounds",
      "rarity": "Superior",
-     "description": "↑ Greatly increases magazine size, stability, and range."
+     "description": "{arrow_up} Greatly increases magazine size, stability, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-rounds-s.BIvorBs-.webp"
     },
     {
      "slot": "Grip",
      "name": "Speed Scout Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS speed and accuracy."
+     "description": "{arrow_up} Greatly increases ADS speed and accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/speed-scout-grip-s.ICj1N3M4.webp"
     },
     {
      "slot": "Optic",
      "name": "TwinScope Optic",
      "rarity": "Superior",
-     "description": "↑ Slightly increases zoom and greatly increases ADS speed and ADS accuracy."
+     "description": "{arrow_up} Slightly increases zoom and greatly increases ADS speed and ADS accuracy.",
+     "trait_name": "Toggle Zoom",
+     "trait_description": "[Key] Press: Toggle zoom level while aimed down sights.",
+     "image": "assets/items/twinscope-optic-s.ByxRFA_M.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Pestilent)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -198,25 +228,37 @@
      "slot": "Chip",
      "name": "Battle Runner",
      "rarity": "Enhanced",
-     "description": "Eliminations with this weapon grant increased sprint speed for a long duration."
+     "description": "Eliminations with this weapon grant increased sprint speed for a long duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Reloader Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases reload speed and magazine size."
+     "description": "{arrow_up} Increases reload speed and magazine size.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/reloader-mag-d.CzO1erAM.webp"
     },
     {
      "slot": "Grip",
      "name": "Sturdy Brace Grip",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases stability and accuracy while moving."
+     "description": "{arrow_up} Greatly increases stability and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/sturdy-brace-grip-d.bcVAcg9k.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (M77 Riotrunner)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -264,25 +306,37 @@
      "slot": "Chip",
      "name": "Swarm Directive",
      "rarity": "Enhanced",
-     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Magazine",
      "name": "Interval Mag",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the M77 Assault Rifle. Increases range, magazine size, reload speed, aim assist, and accuracy when firing while ADS."
+     "description": "A custom-made mod for the M77 Assault Rifle. Increases range, magazine size, reload speed, aim assist, and accuracy when firing while ADS.",
+     "trait_name": "Interval Link",
+     "trait_description": "Land precision hits with iron sights to build stacks.\n\n[Key] Press: Equip a midrange scope, slowing rate of fire but increasing stability, range, and precision damage, draining stacks over time.",
+     "image": "assets/items/interval-mag-p.BPjpfKSo.webp"
     },
     {
      "slot": "Grip",
      "name": "Speed Scout Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS speed and accuracy."
+     "description": "{arrow_up} Greatly increases ADS speed and accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/speed-scout-grip-s.ICj1N3M4.webp"
     },
     {
      "slot": "Unique",
      "name": "War Machine",
      "rarity": "Prestige",
-     "description": "Special Mod for Unique Weapon"
+     "description": "Special Mod for Unique Weapon",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -337,31 +391,46 @@
      "slot": "Chip",
      "name": "Trigger Discipline",
      "rarity": "Deluxe",
-     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Reloader Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases reload speed and magazine size."
+     "description": "{arrow_up} Increases reload speed and magazine size.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/reloader-mag-d.CzO1erAM.webp"
     },
     {
      "slot": "Grip",
      "name": "Combat Grip",
      "rarity": "Deluxe",
-     "description": "↑ Increases ADS speed and ready speed."
+     "description": "{arrow_up} Increases ADS speed and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/combat-grip-d.Cgta-UDr.webp"
     },
     {
      "slot": "Optic",
      "name": "TwinScope Optic",
      "rarity": "Deluxe",
-     "description": "↑ Slightly increases zoom and increases ADS speed and ADS accuracy."
+     "description": "{arrow_up} Slightly increases zoom and increases ADS speed and ADS accuracy.",
+     "trait_name": "Toggle Zoom",
+     "trait_description": "[Key] Press: Toggle zoom level while aimed down sights.",
+     "image": "assets/items/twinscope-optic-d.j545o1Fq.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Full Throttle AR)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -416,31 +485,46 @@
      "slot": "Chip",
      "name": "Self-Sharpening",
      "rarity": "Deluxe",
-     "description": "This weapon gains increased stability as you deal damage."
+     "description": "This weapon gains increased stability as you deal damage.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Drum Mag",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/drum-mag-s.VS-A4zYB.webp"
     },
     {
      "slot": "Grip",
      "name": "Vigilant Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ready speed and stability."
+     "description": "{arrow_up} Greatly increases ready speed and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/vigilant-grip-s.ANHlDgWF.webp"
     },
     {
      "slot": "Optic",
      "name": "Far Reach Optic",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom, range, ADS speed, and ADS accuracy.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/far-reach-optic-s.B1IgHIwc.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Exitus)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -502,31 +586,46 @@
      "slot": "Chip",
      "name": "Eyes on Fire",
      "rarity": "Enhanced",
-     "description": "Quickly after deactivation of a tactical or trait ability, eliminating a hostile grants a significant amount of tactical and trait ability energy."
+     "description": "Quickly after deactivation of a tactical or trait ability, eliminating a hostile grants a significant amount of tactical and trait ability energy.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-chamber-d.DUfdfi1Y.webp"
     },
     {
      "slot": "Optic",
      "name": "Far Reach Optic",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases zoom and increases range, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom and increases range, ADS speed, and ADS accuracy.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/far-reach-optic-d.DFfnWzkR.webp"
     },
     {
      "slot": "Barrel",
      "name": "Suppression Dampener",
      "rarity": "Deluxe",
-     "description": "↑ Increases ADS accuracy and stability."
+     "description": "{arrow_up} Increases ADS accuracy and stability.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/suppression-dampener-d.BDIn7Psd.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Mark of the Beast)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -581,31 +680,46 @@
      "slot": "Chip",
      "name": "Insurrection",
      "rarity": "Enhanced",
-     "description": "This weapon deals significantly increased damage against UESC forces."
+     "description": "This weapon deals significantly increased damage against UESC forces.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "RAM-page Mag",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the V75 SCAR. Increases rate of fire, magazine size, and reload speed."
+     "description": "A custom-made mod for the V75 SCAR. Increases rate of fire, magazine size, and reload speed.",
+     "trait_name": "SM-5 Ragnarok",
+     "trait_description": "Rate of fire no longer decreases as heat builds and projectiles ricochet off surfaces, tracking nearby targets.",
+     "image": "assets/items/ram-page-mag-p.DMGyNYuU.webp"
     },
     {
      "slot": "Optic",
      "name": "MidSight Optic",
      "rarity": "Superior",
-     "description": "↑ Increases zoom and greatly increases accuracy while moving, ADS accuracy, and ADS speed."
+     "description": "{arrow_up} Increases zoom and greatly increases accuracy while moving, ADS accuracy, and ADS speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/midsight-optic-s.4zUmHaBr.webp"
     },
     {
      "slot": "Barrel",
      "name": "Hi-Focus Dampener",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability and movement speed with this weapon."
+     "description": "{arrow_up} Greatly increases stability and movement speed with this weapon.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-focus-dampener-s.B45jSKCG.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Torment Disciple)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -653,31 +767,46 @@
      "slot": "Chip",
      "name": "Circuit Tracers",
      "rarity": "Deluxe",
-     "description": "Eliminations with this weapon reload the magazine by a significant amount."
+     "description": "Eliminations with this weapon reload the magazine by a significant amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Mega Belt",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/mega-belt-d.BBuXQhwt.webp"
     },
     {
      "slot": "Optic",
      "name": "Rangefinder Optic 1.3x II",
      "rarity": "Deluxe",
-     "description": "↑ Slightly increases zoom and increases ADS accuracy, range, and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom and increases ADS accuracy, range, and accuracy while moving.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/rangefinder-optic-1-3x-ii-d.BJ59XRQr.webp"
     },
     {
      "slot": "Shield",
      "name": "Foundation Shield",
      "rarity": "Deluxe",
-     "description": "↑ Increases accuracy while crouched and ADS accuracy."
+     "description": "{arrow_up} Increases accuracy while crouched and ADS accuracy.",
+     "trait_name": "Assault Shield",
+     "trait_description": "[Key] Press: Activate an energy shield that absorbs incoming damage.",
+     "image": "assets/items/foundation-shield-d.BsP6LFPx.webp"
     },
     {
      "slot": "Unique",
      "name": "Pike Formation",
      "rarity": "Standard",
-     "description": "Specialized mod for the Siege Engine LMG."
+     "description": "Specialized mod for the Siege Engine LMG.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -732,31 +861,46 @@
      "slot": "Chip",
      "name": "Five Finger Discount",
      "rarity": "Standard",
-     "description": "Eliminating UESC or downing Runners with a melee or knife attack partially reloads this weapon by a massive amount."
+     "description": "Eliminating UESC or downing Runners with a melee or knife attack partially reloads this weapon by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Infinity Belt",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the Conquest LMG. Increases reload speed and magazine capacity."
+     "description": "A custom-made mod for the Conquest LMG. Increases reload speed and magazine capacity.",
+     "trait_name": "Infinity Mag",
+     "trait_description": "Eliminations grant ammo directly into the magazine and increase rate of fire for a short duration.",
+     "image": "assets/items/infinity-belt-p.fsGW1Gwa.webp"
     },
     {
      "slot": "Optic",
      "name": "Accu-Sight Lens",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, range, and accuracy while moving.\n↓ Decreases ADS speed."
+     "description": "{arrow_up} Greatly increases zoom, range, and accuracy while moving.\n{arrow_down} Decreases ADS speed.",
+     "trait_name": "Thermal Sight",
+     "trait_description": "This sight highlights hostile heat signatures.",
+     "image": "assets/items/accu-sight-lens-s.BDf-8Ly8.webp"
     },
     {
      "slot": "Shield",
      "name": "Duelist Shield",
      "rarity": "Superior",
-     "description": "↑ Greatly increases accuracy while moving and ADS speed."
+     "description": "{arrow_up} Greatly increases accuracy while moving and ADS speed.",
+     "trait_name": "Assault Shield",
+     "trait_description": "[Key] Press: Activate an energy shield that absorbs incoming damage.",
+     "image": "assets/items/duelist-shield-s.BMnh2NdV.webp"
     },
     {
      "slot": "Unique",
      "name": "Kickstarter",
      "rarity": "Prestige",
-     "description": "Prestige mod that pairs with Kickstarter."
+     "description": "Prestige mod that pairs with Kickstarter.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -818,31 +962,46 @@
      "slot": "Chip",
      "name": "Chaos Theory",
      "rarity": "Superior",
-     "description": "Dealing a small amount of sustained damage causes hostiles to drop random ammo."
+     "description": "Dealing a small amount of sustained damage causes hostiles to drop random ammo.",
+     "trait_name": "Scrapyard",
+     "trait_description": "Eliminating hostiles with this weapon has a chance to drop inferior items or standard materials.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Mega Belt",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/mega-belt-s.B_v5MDP5.webp"
     },
     {
      "slot": "Optic",
      "name": "Rangefinder Optic 1.3x III",
      "rarity": "Superior",
-     "description": "↑ Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while moving.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/rangefinder-optic-1-3x-iii-s.DBRDQmb4.webp"
     },
     {
      "slot": "Shield",
      "name": "Control Shield",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability."
+     "description": "{arrow_up} Greatly increases stability.",
+     "trait_name": "Assault Shield",
+     "trait_description": "[Key] Press: Activate an energy shield that absorbs incoming damage.",
+     "image": "assets/items/control-shield-s.C4EeyS50.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (3D Printer)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -904,31 +1063,46 @@
      "slot": "Chip",
      "name": "Scrapyard",
      "rarity": "Deluxe",
-     "description": "Eliminating hostiles with this weapon has a chance to drop inferior items or standard materials."
+     "description": "Eliminating hostiles with this weapon has a chance to drop inferior items or standard materials.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Mega Belt",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/mega-belt-d.BBuXQhwt.webp"
     },
     {
      "slot": "Optic",
      "name": "Darksight Holo",
      "rarity": "Deluxe",
-     "description": "↑ Increases ADS accuracy and ADS speed."
+     "description": "{arrow_up} Increases ADS accuracy and ADS speed.",
+     "trait_name": "Darksight Scope",
+     "trait_description": "[Key] Press: To reveal structures and hostiles.",
+     "image": "assets/items/darksight-holo-d.By3--Hpk.webp"
     },
     {
      "slot": "Shield",
      "name": "Control Shield",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability."
+     "description": "{arrow_up} Increases stability.",
+     "trait_name": "Assault Shield",
+     "trait_description": "[Key] Press: Activate an energy shield that absorbs incoming damage.",
+     "image": "assets/items/control-shield-d.BZtkMBb1.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Vigilante LMG)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -983,31 +1157,46 @@
      "slot": "Chip",
      "name": "Circuit Tracers",
      "rarity": "Superior",
-     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+     "description": "Eliminations with this weapon reload the magazine by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Mega Belt",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/mega-belt-s.B_v5MDP5.webp"
     },
     {
      "slot": "Optic",
      "name": "Clear-Eyed Lens",
      "rarity": "Superior",
-     "description": "↑ Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while crouched."
+     "description": "{arrow_up} Slightly increases zoom and greatly increases ADS accuracy, range, and accuracy while crouched.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/clear-eyed-lens-s.CcWb_Vbu.webp"
     },
     {
      "slot": "Shield",
      "name": "Circuit Shield",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the Retaliator LMG. Increases stability."
+     "description": "A custom-made mod for the Retaliator LMG. Increases stability.",
+     "trait_name": "Circuit Shield",
+     "trait_description": "[Key] Press: Activate an energy shield that absorbs incoming damage.\n\nDamage absorbed by this shield refunds ammo back to the magazine.",
+     "image": "assets/items/circuit-shield-p.DW_j00pk.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Nemesis Siphon)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1069,31 +1258,46 @@
      "slot": "Chip",
      "name": "See Ya",
      "rarity": "Superior",
-     "description": "Reloading this weapon when the magazine is empty causes you to become briefly invisible."
+     "description": "Reloading this weapon when the magazine is empty causes you to become briefly invisible.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/see-ya.KLA_vxyW.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Speed Mag",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases reload speed and magazine size."
+     "description": "{arrow_up} Slightly increases reload speed and magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-speed-mag-e.BEpATgGO.webp"
     },
     {
      "slot": "Optic",
      "name": "Rangefinder Lens",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases zoom, ADS accuracy, range, and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom, ADS accuracy, range, and accuracy while moving.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/rangefinder-lens-e.CSf42xH7.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Slightly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-e.DojlRBz6.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Fool's Gold)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1155,31 +1359,46 @@
      "slot": "Chip",
      "name": "Secret Compartment",
      "rarity": "Superior",
-     "description": "Opening a container grants this weapon a small amount of ammo."
+     "description": "Opening a container grants this weapon a small amount of ammo.",
+     "trait_name": "Trick Reload",
+     "trait_description": "Using a piece of equipment partially reloads this weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "BFM",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/bfm-s.CS-TrUBg.webp"
     },
     {
      "slot": "Optic",
      "name": "Darksight Lens",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS speed and aim assist."
+     "description": "{arrow_up} Greatly increases ADS speed and aim assist.",
+     "trait_name": "Darksight Scope",
+     "trait_description": "[Key] Press: To reveal structures and hostiles.",
+     "image": "assets/items/darksight-lens-s.D1JvzYqq.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Superior",
-     "description": "↑ Greatly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Greatly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-s.BUygLLdn.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Conjuration)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1241,31 +1460,46 @@
      "slot": "Chip",
      "name": "Hurricane",
      "rarity": "Superior",
-     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties."
+     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Steady Mag",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases magazine size, stability, and range."
+     "description": "{arrow_up} Slightly increases magazine size, stability, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-mag-e.tWmRvXlZ.webp"
     },
     {
      "slot": "Barrel",
      "name": "Precision Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases ADS accuracy and range."
+     "description": "{arrow_up} Slightly increases ADS accuracy and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/precision-barrel-e.DlTBcgLK.webp"
     },
     {
      "slot": "Stock",
      "name": "Rigidbody Stock",
      "rarity": "Deluxe",
-     "description": "↑ Improves ADS accuracy and provides a folding option."
+     "description": "{arrow_up} Improves ADS accuracy and provides a folding option.",
+     "trait_name": "Folding Stock",
+     "trait_description": "[Key] Press: Toggle stock.\n\nFolded slightly improves hipfire recoil, accuracy, and ready speed.\n\nUnfolded greatly improves ADS speed, recoil, and accuracy.",
+     "image": "assets/items/rigidbody-stock-d.CJ7fzC0N.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (D54 Raptor)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1320,31 +1554,46 @@
      "slot": "Chip",
      "name": "Common Enemy",
      "rarity": "Superior",
-     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration."
+     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration.",
+     "trait_name": "Last Resort",
+     "trait_description": "While you are {status_overheat} Overheated, non-precision damage is increased by a massive amount.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Steady Mag",
      "rarity": "Superior",
-     "description": "↑ Greatly increases magazine size, stability, and range."
+     "description": "{arrow_up} Greatly increases magazine size, stability, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-mag-s.CBrOMqQS.webp"
     },
     {
      "slot": "Barrel",
      "name": "Ironhold Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+     "description": "{arrow_up} Greatly increases stability, ready speed, and accuracy while crouched.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/ironhold-barrel-s.JYb5w2BP.webp"
     },
     {
      "slot": "Stock",
      "name": "Versatile Stock",
      "rarity": "Superior",
-     "description": "↑ Improves recoil and provides a folding option."
+     "description": "{arrow_up} Improves recoil and provides a folding option.",
+     "trait_name": "Folding Stock",
+     "trait_description": "[Key] Press: Toggle stock.\n\nFolded slightly improves hipfire recoil, accuracy, and ready speed.\n\nUnfolded slightly improves ADS speed, recoil, and accuracy.",
+     "image": "assets/items/versatile-stock-s.xqz_T6Sl.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Agony Disciple)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1399,31 +1648,46 @@
      "slot": "Chip",
      "name": "Testament",
      "rarity": "Superior",
-     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount."
+     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Magazine",
      "name": "BFM",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/bfm-s.CS-TrUBg.webp"
     },
     {
      "slot": "Barrel",
      "name": "Weighted Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases aim assist and accuracy while moving."
+     "description": "{arrow_up} Greatly increases aim assist and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/weighted-barrel-s.CkMeR0fQ.webp"
     },
     {
      "slot": "Stock",
      "name": "Daredevil Stock",
      "rarity": "Prestige",
-     "description": "A custom-tuned folding stock for the D54 Battle Pistol."
+     "description": "A custom-tuned folding stock for the D54 Battle Pistol.",
+     "trait_name": "Prize Fighter",
+     "trait_description": "[Key] Press: Toggle stock.\n\nWhile the stock is folded, eliminating hostiles builds stacks and improves firing from the hip.\n\nWhile the stock is unfolded, stacks are converted to a super burst upon firing and improves ADS speed and ADS accuracy.",
+     "image": "assets/items/daredevil-stock-p.BoQgl_mT.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Hand of Fate)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1464,25 +1728,37 @@
      "slot": "Chip",
      "name": "Mini Jammer",
      "rarity": "Superior",
-     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect."
+     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Optic",
      "name": "Duelist Lens",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases zoom and range."
+     "description": "{arrow_up} Slightly increases zoom and range.",
+     "trait_name": "Thermal Sight",
+     "trait_description": "This sight highlights hostile heat signatures.",
+     "image": "assets/items/duelist-lens-e.CfmXwxjY.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Slightly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-e.DojlRBz6.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Infiltrator MC)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1537,25 +1813,37 @@
      "slot": "Chip",
      "name": "Blue Blood",
      "rarity": "Superior",
-     "description": "Downing a hostile Runner restores health."
+     "description": "Downing a hostile Runner restores health.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Optic",
      "name": "Rangefinder Lens",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases zoom, ADS accuracy, range, and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom, ADS accuracy, range, and accuracy while moving.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/rangefinder-lens-e.CSf42xH7.webp"
     },
     {
      "slot": "Barrel",
      "name": "Precision Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases ADS accuracy and range."
+     "description": "{arrow_up} Slightly increases ADS accuracy and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/precision-barrel-e.DlTBcgLK.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Ranger MC)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1603,25 +1891,37 @@
      "slot": "Chip",
      "name": "Reverse Card",
      "rarity": "Superior",
-     "description": "Breaking the shield of a hostile Runner restores your shields."
+     "description": "Breaking the shield of a hostile Runner restores your shields.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Optic",
      "name": "Pistol Scope",
      "rarity": "Prestige",
-     "description": "A custom-made mod for Magnum MC. \n↑ Greatly increases zoom and ADS speed."
+     "description": "A custom-made mod for Magnum MC. \n{arrow_up} Greatly increases zoom and ADS speed.",
+     "trait_name": "Shield Surge Optic",
+     "trait_description": "Activates a specialized high zoom optic. Precision hits with this weapon restore a small amount of shields.",
+     "image": "assets/items/pistol-scope-p.DJLR-jrX.webp"
     },
     {
      "slot": "Barrel",
      "name": "Ironhold Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+     "description": "{arrow_up} Greatly increases stability, ready speed, and accuracy while crouched.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/ironhold-barrel-s.JYb5w2BP.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Pfhorrunner)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1683,25 +1983,37 @@
      "slot": "Chip",
      "name": "Circuit Tracers",
      "rarity": "Superior",
-     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+     "description": "Eliminations with this weapon reload the magazine by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Outlaw Legacy",
      "rarity": "Prestige",
-     "description": "\"Down here there's always a faster draw.\""
+     "description": "\"Down here there's always a faster draw.\"",
+     "trait_name": "Space Cowboy",
+     "trait_description": "Activates fanfire mode that massively increases rate of fire and accuracy and range when firing from the hip.",
+     "image": "assets/items/outlaw-legacy-p.BIP0fMk0.webp"
     },
     {
      "slot": "Barrel",
      "name": "Ironhold Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability, ready speed, and accuracy while crouched."
+     "description": "{arrow_up} Greatly increases stability, ready speed, and accuracy while crouched.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/ironhold-barrel-s.JYb5w2BP.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Unforgiven)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1756,31 +2068,46 @@
      "slot": "Chip",
      "name": "Torch Bug",
      "rarity": "Deluxe",
-     "description": "Eliminating a hostile causes them to explode."
+     "description": "Eliminating a hostile causes them to explode.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-chamber-d.DUfdfi1Y.webp"
     },
     {
      "slot": "Optic",
      "name": "Oracle Lens",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases zoom and increases ADS accuracy and accuracy while moving."
+     "description": "{arrow_up} Greatly increases zoom and increases ADS accuracy and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/oracle-lens-d.YZQ5GOUz.webp"
     },
     {
      "slot": "Barrel",
      "name": "Hipshot Dampener",
      "rarity": "Deluxe",
-     "description": "↑ Increases accuracy when firing from the hip, movement speed with this weapon, and accuracy while moving."
+     "description": "{arrow_up} Increases accuracy when firing from the hip, movement speed with this weapon, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hipshot-dampener-d.Dkp8NOma.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (V11 Quick Charge)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1828,31 +2155,46 @@
      "slot": "Chip",
      "name": "Trigger Discipline",
      "rarity": "Deluxe",
-     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Feather Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/feather-mag-d.CDLDmAFM.webp"
     },
     {
      "slot": "Optic",
      "name": "Hi-Zoom Optic",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases zoom and increases range and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom and increases range and ADS accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-zoom-optic-d.BjY4VJAH.webp"
     },
     {
      "slot": "Barrel",
      "name": "Tru-Shot Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases aim assist."
+     "description": "{arrow_up} Slightly increases aim assist.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/tru-shot-barrel-e.DOMbwKnt.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (BR33 Victory Lap)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1914,31 +2256,46 @@
      "slot": "Chip",
      "name": "Hurricane",
      "rarity": "Superior",
-     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties."
+     "description": "While airborne, this weapon has increased stability and greatly reduced accuracy penalties.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Combat Mag",
      "rarity": "Superior",
-     "description": "↑ Greatly increases magazine size and reload speed."
+     "description": "{arrow_up} Greatly increases magazine size and reload speed.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/combat-mag-s.DLDgn8je.webp"
     },
     {
      "slot": "Optic",
      "name": "Cold Vigilance Scope",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving."
+     "description": "{arrow_up} Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/cold-vigilance-scope-s.Dj_83O-9.webp"
     },
     {
      "slot": "Barrel",
      "name": "Lockout Muzzle Brake",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the BR33 Volley Rifle. Suppresses fire. Increases movement speed."
+     "description": "A custom-made mod for the BR33 Volley Rifle. Suppresses fire. Increases movement speed.",
+     "trait_name": "Lockout Muzzle Brake",
+     "trait_description": "While firing from the hip, this weapon has greatly increased accuracy, stability, and range.",
+     "image": "assets/items/lockout-muzzle-brake-p.BI10qCaC.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Competitive Integrity)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -1993,31 +2350,46 @@
      "slot": "Chip",
      "name": "Keyboard Warrior",
      "rarity": "Enhanced",
-     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration."
+     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/see-ya.KLA_vxyW.webp"
     },
     {
      "slot": "Magazine",
      "name": "Stabilizing Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and stability."
+     "description": "{arrow_up} Increases magazine size and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/stabilizing-mag-d.DaMRxAy0.webp"
     },
     {
      "slot": "Optic",
      "name": "Cold Vigilance Scope",
      "rarity": "Deluxe",
-     "description": "↑ Slightly increases zoom and increases ADS speed, ADS accuracy, and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom and increases ADS speed, ADS accuracy, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/cold-vigilance-scope-d.OyyqEkVH.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability and ready speed."
+     "description": "{arrow_up} Increases stability and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-d.2cCgE8Eo.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Flexline HPR)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2079,25 +2451,37 @@
      "slot": "Chip",
      "name": "Testament",
      "rarity": "Superior",
-     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount."
+     "description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Optic",
      "name": "Hi-Zoom Optic",
      "rarity": "Enhanced",
-     "description": "↑ Greatly increases zoom and slightly increases range and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom and slightly increases range and ADS accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-zoom-optic-e.CwxpM5N4.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases stability."
+     "description": "{arrow_up} Slightly increases stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-e.eVBoLC9d.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Underdog Mentality)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2152,25 +2536,37 @@
      "slot": "Chip",
      "name": "Circuit Tracers",
      "rarity": "Superior",
-     "description": "Eliminations with this weapon reload the magazine by a massive amount."
+     "description": "Eliminations with this weapon reload the magazine by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Optic",
      "name": "Darksight Scope",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS accuracy and aim assist."
+     "description": "{arrow_up} Greatly increases ADS accuracy and aim assist.",
+     "trait_name": "Darksight Scope",
+     "trait_description": "[Key] Press: To reveal structures and hostiles.",
+     "image": "assets/items/darksight-scope-s.C0iLpgGG.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability, ready speed, and accuracy while moving."
+     "description": "{arrow_up} Greatly increases stability, ready speed, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-s.DnnGageb.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Say It Again)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2218,31 +2614,46 @@
      "slot": "Chip",
      "name": "The Hourglass",
      "rarity": "Superior",
-     "description": "This weapon has massively increased stability and aim assist until you take damage."
+     "description": "This weapon has massively increased stability and aim assist until you take damage.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Feather Mag",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Slightly increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/feather-mag-e.B6rRlYV9.webp"
     },
     {
      "slot": "Optic",
      "name": "Hi-Zoom Optic",
      "rarity": "Enhanced",
-     "description": "↑ Greatly increases zoom and slightly increases range and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom and slightly increases range and ADS accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-zoom-optic-e.CwxpM5N4.webp"
     },
     {
      "slot": "Barrel",
      "name": "Farshot Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases ADS accuracy and range."
+     "description": "{arrow_up} Slightly increases ADS accuracy and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/farshot-barrel-e.sobFoOi2.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Stellar Sextant)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2304,31 +2715,46 @@
      "slot": "Chip",
      "name": "Afterburner",
      "rarity": "Deluxe",
-     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion."
+     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Mag",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-mag-s.Bo7ipdAd.webp"
     },
     {
      "slot": "Optic",
      "name": "Vital Intel",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the Stryder M1T. Greatly increases handling and ADS speed."
+     "description": "A custom-made mod for the Stryder M1T. Greatly increases handling and ADS speed.",
+     "trait_name": "Threat Detector",
+     "trait_description": "Enables Proximity Sensor on radar.\n\nWhen hostiles are nearby, this weapon has increased handling, aim assist, and equip speed.",
+     "image": "assets/items/vital-intel-p.ChRTxVZ8.webp"
     },
     {
      "slot": "Barrel",
      "name": "Farshot Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS accuracy and range."
+     "description": "{arrow_up} Greatly increases ADS accuracy and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/farshot-barrel-s.BMlP99nF.webp"
     },
     {
      "slot": "Unique",
      "name": "Alert Extender",
      "rarity": "Prestige",
-     "description": "Extends range of warning indicator system."
+     "description": "Extends range of warning indicator system.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2383,31 +2809,46 @@
      "slot": "Chip",
      "name": "Trigger Discipline",
      "rarity": "Deluxe",
-     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull."
+     "description": "Grants a significant amount of increased accuracy for the first few rounds of a trigger pull.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Stabilizing Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and stability."
+     "description": "{arrow_up} Increases magazine size and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/stabilizing-mag-d.DaMRxAy0.webp"
     },
     {
      "slot": "Optic",
      "name": "Darksight Scope",
      "rarity": "Deluxe",
-     "description": "↑ Increases ADS accuracy and aim assist."
+     "description": "{arrow_up} Increases ADS accuracy and aim assist.",
+     "trait_name": "Darksight Scope",
+     "trait_description": "[Key] Press: To reveal structures and hostiles.",
+     "image": "assets/items/darksight-scope-d.CovT3DWM.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability and ready speed."
+     "description": "{arrow_up} Increases stability and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-d.2cCgE8Eo.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Two Pair)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2462,31 +2903,46 @@
      "slot": "Chip",
      "name": "Swarm Directive",
      "rarity": "Superior",
-     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Chamber",
      "rarity": "Enhanced",
-     "description": "↑ Increases magazine size."
+     "description": "{arrow_up} Increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-chamber-e.G90f9MbA.webp"
     },
     {
      "slot": "Optic",
      "name": "Rangefinder Optic",
      "rarity": "Deluxe",
-     "description": "↑ Increases zoom, ADS accuracy, accuracy while moving, and range."
+     "description": "{arrow_up} Increases zoom, ADS accuracy, accuracy while moving, and range.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/rangefinder-optic-d.BvV6jPsw.webp"
     },
     {
      "slot": "Barrel",
      "name": "Accu-Point Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases ADS accuracy."
+     "description": "{arrow_up} Slightly increases ADS accuracy.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-point-barrel-e.CX3V3tuG.webp"
     },
     {
      "slot": "Unique",
      "name": "Gestalt Complex",
      "rarity": "Standard",
-     "description": "Specialized mod for the V66 Shepherd precision rifle."
+     "description": "Specialized mod for the V66 Shepherd precision rifle.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2541,25 +2997,37 @@
      "slot": "Chip",
      "name": "Battle Runner",
      "rarity": "Enhanced",
-     "description": "Eliminations with this weapon grant increased sprint speed for a long duration."
+     "description": "Eliminations with this weapon grant increased sprint speed for a long duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Balanced Payload",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, stability, and reload speed."
+     "description": "{arrow_up} Increases magazine size, stability, and reload speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/balanced-payload-d.D0ehYxUc.webp"
     },
     {
      "slot": "Generator",
      "name": "Tuned Generator",
      "rarity": "Deluxe",
-     "description": "↑ Increases ready speed and movement speed with this weapon."
+     "description": "{arrow_up} Increases ready speed and movement speed with this weapon.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/tuned-generator-d.CXwGJak-.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Warmonger RG)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2607,25 +3075,37 @@
      "slot": "Chip",
      "name": "Common Enemy",
      "rarity": "Deluxe",
-     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration."
+     "description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Air-Cooled Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and stability."
+     "description": "{arrow_up} Increases magazine size and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/air-cooled-chamber-d.kSzWjJkN.webp"
     },
     {
      "slot": "Generator",
      "name": "Null-Grav Generator",
      "rarity": "Deluxe",
-     "description": "↑ Increases aim assist and decreases charge time."
+     "description": "{arrow_up} Increases aim assist and decreases charge time.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/null-grav-generator-d.BQJ_BGd2.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (V00 Lineage)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2659,25 +3139,37 @@
      "slot": "Chip",
      "name": "Bounty Hunter",
      "rarity": "Superior",
-     "description": "Eliminating UESC pays you a generous amount of credits."
+     "description": "Eliminating UESC pays you a generous amount of credits.",
+     "trait_name": "Insurrection",
+     "trait_description": "This weapon deals significantly increased damage against UESC forces.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Heat Sink",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-heat-sink-s.B1pI2O6J.webp"
     },
     {
      "slot": "Generator",
      "name": "Turbo Generator",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS speed and decreases charge time."
+     "description": "{arrow_up} Greatly increases ADS speed and decreases charge time.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/turbo-generator-s.BqIVrmZt.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (V00 Fulmina)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2711,25 +3203,37 @@
      "slot": "Chip",
      "name": "Torch Bug",
      "rarity": "Deluxe",
-     "description": "Eliminating a hostile causes them to explode."
+     "description": "Eliminating a hostile causes them to explode.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Heat Sink",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-heat-sink-s.B1pI2O6J.webp"
     },
     {
      "slot": "Generator",
      "name": "Overclocked Generator",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the V00 Zeus RG. Increases stability, accuracy when firing from the hip, and reduces charge time."
+     "description": "A custom-made mod for the V00 Zeus RG. Increases stability, accuracy when firing from the hip, and reduces charge time.",
+     "trait_name": "Spartan Laser",
+     "trait_description": "This weapon fires two projectiles per trigger pull.",
+     "image": "assets/items/overclocked-generator-p.DEhe4jAh.webp"
     },
     {
      "slot": "Unique",
      "name": "FS Optimization",
      "rarity": "Prestige",
-     "description": "Increases stability, range, accuracy, reload speed, ammo reserves, move speed, handling, recoil direction and charge-up time."
+     "description": "Increases stability, range, accuracy, reload speed, ammo reserves, move speed, handling, recoil direction and charge-up time.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2770,31 +3274,46 @@
      "slot": "Chip",
      "name": "Sucker Punch",
      "rarity": "Deluxe",
-     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Compartmental Mag I",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases magazine size, range, and reload speed."
+     "description": "{arrow_up} Slightly increases magazine size, range, and reload speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/compartmental-mag-i-e.y5KHwboO.webp"
     },
     {
      "slot": "Grip",
      "name": "Snapshot Grip",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases accuracy while moving and ADS speed."
+     "description": "{arrow_up} Slightly increases accuracy while moving and ADS speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/snapshot-grip-e.BtmmlCpa.webp"
     },
     {
      "slot": "Barrel",
      "name": "Pinpoint Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability and range."
+     "description": "{arrow_up} Increases stability and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/pinpoint-barrel-d.Cvq-OLmO.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Misery Disciple)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2842,31 +3361,46 @@
      "slot": "Chip",
      "name": "Rocket Start",
      "rarity": "Superior",
-     "description": "Eliminating a hostile shortly after sprinting grants you the effects of Cardio Kick for a long duration."
+     "description": "Eliminating a hostile shortly after sprinting grants you the effects of Cardio Kick for a long duration.",
+     "trait_name": "Endless Runner",
+     "trait_description": "While under the effects of Cardio Kick, eliminating hostiles with this weapon extends its duration by a massive amount.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Fastload Mag III",
      "rarity": "Superior",
-     "description": "↑ Greatly increases reload speed and magazine size."
+     "description": "{arrow_up} Greatly increases reload speed and magazine size.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/fastload-mag-iii-s.Cz3fLg7q.webp"
     },
     {
      "slot": "Grip",
      "name": "Quickdraw Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+     "description": "{arrow_up} Greatly increases movement and ready speeds with this weapon.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/quickdraw-grip-s.BwQoJisJ.webp"
     },
     {
      "slot": "Barrel",
      "name": "Ironhold Choke",
      "rarity": "Superior",
-     "description": "↑ Greatly increases aim assist and stability."
+     "description": "{arrow_up} Greatly increases aim assist and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/ironhold-choke-s.N_BMPyuG.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Misery Surge)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2907,25 +3441,37 @@
      "slot": "Chip",
      "name": "Last Resort",
      "rarity": "Deluxe",
-     "description": "While you are  Overheated, non-precision damage is increased by a massive amount."
+     "description": "While you are {status_overheat} Overheated, non-precision damage is increased by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Compression Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and range."
+     "description": "{arrow_up} Increases magazine size and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/compression-chamber-d.CmvhewCr.webp"
     },
     {
      "slot": "Grip",
      "name": "Guarded Grip",
      "rarity": "Deluxe",
-     "description": "↑ Increases ready speed and stability."
+     "description": "{arrow_up} Increases ready speed and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/guarded-grip-d.2pBViqAv.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Circuit Overload)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -2966,25 +3512,37 @@
      "slot": "Chip",
      "name": "Blue Blood",
      "rarity": "Superior",
-     "description": "Downing a hostile Runner restores health."
+     "description": "Downing a hostile Runner restores health.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Magazine",
      "name": "Overclocked Delimiter",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the V85 Circuit Breaker. Increases magazine size and reload speed."
+     "description": "A custom-made mod for the V85 Circuit Breaker. Increases magazine size and reload speed.",
+     "trait_name": "Delimited Charge",
+     "trait_description": "Adds a third level of charge. When fully charged, this weapon has greatly reduced spread, increased damage, and its projectiles ricochet and pierce hostiles.",
+     "image": "assets/items/overclocked-delimiter-p.DNoUweBF.webp"
     },
     {
      "slot": "Grip",
      "name": "Quickdraw Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+     "description": "{arrow_up} Greatly increases movement and ready speeds with this weapon.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/quickdraw-grip-s.BwQoJisJ.webp"
     },
     {
      "slot": "Unique",
      "name": "Plus Charger",
      "rarity": "Prestige",
-     "description": "Special Mod for Unique Weapon"
+     "description": "Special Mod for Unique Weapon",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3025,25 +3583,37 @@
      "slot": "Chip",
      "name": "Exit Buddy",
      "rarity": "Deluxe",
-     "description": "Downing or eliminating a hostile grants you and nearby allies increased movement speed with their equipped weapons for a long duration."
+     "description": "Downing or eliminating a hostile grants you and nearby allies increased movement speed with their equipped weapons for a long duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Grip",
      "name": "Quickdraw Grip",
      "rarity": "Deluxe",
-     "description": "↑ Increases movement speed with this weapon and ready speed."
+     "description": "{arrow_up} Increases movement speed with this weapon and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/quickdraw-grip-d.CjD9RI2b.webp"
     },
     {
      "slot": "Barrel",
      "name": "Precision Choke",
      "rarity": "Deluxe",
-     "description": "↑ Increases range and aim assist."
+     "description": "{arrow_up} Increases range and aim assist.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/precision-choke-d.CGhacooz.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Two for One)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3084,25 +3654,37 @@
      "slot": "Chip",
      "name": "Sucker Punch",
      "rarity": "Superior",
-     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon.",
+     "trait_name": "Five Finger Discount",
+     "trait_description": "Eliminating UESC or downing Runners with a melee or knife attack partially reloads this weapon by a massive amount.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Grip",
      "name": "Quickdraw Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases movement and ready speeds with this weapon."
+     "description": "{arrow_up} Greatly increases movement and ready speeds with this weapon.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/quickdraw-grip-s.BwQoJisJ.webp"
     },
     {
      "slot": "Barrel",
      "name": "Precision Choke",
      "rarity": "Superior",
-     "description": "↑ Greatly increases range and aim assist."
+     "description": "{arrow_up} Greatly increases range and aim assist.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/precision-choke-s.PrfWPVtj.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Brass Knuckle)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3143,25 +3725,37 @@
      "slot": "Chip",
      "name": "Stack Overflow",
      "rarity": "Superior",
-     "description": "Reloading this weapon when the magazine is empty overflows the magazine by a massive amount.\n\nBallistic weapons overflow from reserves. Volt weapons generate a smaller portion of overflow."
+     "description": "Reloading this weapon when the magazine is empty overflows the magazine by a massive amount.\n\nBallistic weapons overflow from reserves. Volt weapons generate a smaller portion of overflow.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/bushwhack.DIe-V3JI.webp"
     },
     {
      "slot": "Grip",
      "name": "Snapshot Grip",
      "rarity": "Superior",
-     "description": "↑ Greatly increases accuracy while moving and ADS speed."
+     "description": "{arrow_up} Greatly increases accuracy while moving and ADS speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/snapshot-grip-s.Br_a8kz0.webp"
     },
     {
      "slot": "Barrel",
      "name": "MIPS Slug Converter",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the WSTR Combat Shotgun. Increases rate of fire, stability, aim assist, range, and reduces pellet spread."
+     "description": "A custom-made mod for the WSTR Combat Shotgun. Increases rate of fire, stability, aim assist, range, and reduces pellet spread.",
+     "trait_name": "MIPS Slug Converter",
+     "trait_description": "[Key] Press: Convert shells to a high-powered slug projectile.",
+     "image": "assets/items/mips-slug-converter-p.BHOuznim.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Magic Bullet)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3202,31 +3796,46 @@
      "slot": "Chip",
      "name": "Afterburner",
      "rarity": "Deluxe",
-     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion."
+     "description": "Sliding with this weapon reloads a portion of your magazine and increases stability and accuracy by a massive amount.\n\nBallistic weapons reload from reserves. Volt weapons reload a smaller portion.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Feather Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/feather-mag-d.CDLDmAFM.webp"
     },
     {
      "slot": "Optic",
      "name": "Neuro-Optic Lens",
      "rarity": "Deluxe",
-     "description": "↑ Slightly increases zoom and increases ADS speed and ADS accuracy."
+     "description": "{arrow_up} Slightly increases zoom and increases ADS speed and ADS accuracy.",
+     "trait_name": "Toggle Zoom",
+     "trait_description": "[Key] Press: Toggle zoom level while aimed down sights.",
+     "image": "assets/items/neuro-optic-lens-d.O7XtVS6L.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability and ready speed."
+     "description": "{arrow_up} Increases stability and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-d.2cCgE8Eo.webp"
     },
     {
      "slot": "Unique",
      "name": "Short-Throw Projector",
      "rarity": "Standard",
-     "description": "Specialized mod for the Macro LS sniper rifle."
+     "description": "Specialized mod for the Macro LS sniper rifle.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3288,31 +3897,46 @@
      "slot": "Chip",
      "name": "Torch Bug",
      "rarity": "Deluxe",
-     "description": "Eliminating a hostile causes them to explode."
+     "description": "Eliminating a hostile causes them to explode.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Combat Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and reload speed."
+     "description": "{arrow_up} Increases magazine size and reload speed.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/combat-mag-d.Dfz5l24P.webp"
     },
     {
      "slot": "Optic",
      "name": "Accu-Sight Optic",
      "rarity": "Deluxe",
-     "description": "↑ Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread."
+     "description": "{arrow_up} Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-sight-optic-d.DKiLDCpB.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases stability and ready speed."
+     "description": "{arrow_up} Increases stability and ready speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-d.2cCgE8Eo.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Shot in the Dark)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3374,31 +3998,46 @@
      "slot": "Chip",
      "name": "Brain Freeze",
      "rarity": "Superior",
-     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads  Frost to nearby hostiles."
+     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads {status_frost} Frost to nearby hostiles.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Feather Mag",
      "rarity": "Superior",
-     "description": "↑ Greatly increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Greatly increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/feather-mag-s.rofbGFtS.webp"
     },
     {
      "slot": "Optic",
      "name": "Cold Vigilance Scope",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving."
+     "description": "{arrow_up} Greatly increases zoom, ADS speed, ADS accuracy, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/cold-vigilance-scope-s.Dj_83O-9.webp"
     },
     {
      "slot": "Barrel",
      "name": "Steady Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases stability, ready speed, and accuracy while moving."
+     "description": "{arrow_up} Greatly increases stability, ready speed, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/steady-barrel-s.DnnGageb.webp"
     },
     {
      "slot": "Unique",
      "name": "Tilt-Shift LS",
      "rarity": "Standard",
-     "description": "Specialized mod for the Tilt-Shift LS sniper rifle."
+     "description": "Specialized mod for the Tilt-Shift LS sniper rifle.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3460,25 +4099,37 @@
      "slot": "Chip",
      "name": "Mini Jammer",
      "rarity": "Superior",
-     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect."
+     "description": "While aiming down sights for a very short duration, you gain the Signal Jammer effect.",
+     "trait_name": "Testament",
+     "trait_description": "Aiming down sights for a short duration increases this weapon's range and aim assist by a massive amount.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Optic",
      "name": "Accu-Sight Optic",
      "rarity": "Superior",
-     "description": "↑ Increases zoom. Greatly increases range and accuracy while moving. Greatly decreases ADS spread."
+     "description": "{arrow_up} Increases zoom. Greatly increases range and accuracy while moving. Greatly decreases ADS spread.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-sight-optic-s.C1G6F4ea.webp"
     },
     {
      "slot": "Barrel",
      "name": "Tru-Shot Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases aim assist and stability."
+     "description": "{arrow_up} Greatly increases aim assist and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/tru-shot-barrel-s.G2Uc1ix7.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Quicksight)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3533,31 +4184,46 @@
      "slot": "Chip",
      "name": "Ghillie Suit",
      "rarity": "Enhanced",
-     "description": "After crouching for a short duration, this weapon gains a massive increase to stability, range, and accuracy."
+     "description": "After crouching for a short duration, this weapon gains a massive increase to stability, range, and accuracy.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/see-ya.KLA_vxyW.webp"
     },
     {
      "slot": "Magazine",
      "name": "Air-Cooled Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size and stability."
+     "description": "{arrow_up} Increases magazine size and stability.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/air-cooled-chamber-d.kSzWjJkN.webp"
     },
     {
      "slot": "Optic",
      "name": "Accu-Sight Optic",
      "rarity": "Deluxe",
-     "description": "↑ Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread."
+     "description": "{arrow_up} Increases zoom. Slightly increases range and accuracy while moving. Slightly decreases ADS spread.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-sight-optic-d.DKiLDCpB.webp"
     },
     {
      "slot": "Barrel",
      "name": "Rocksteady Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases accuracy while crouched, ADS accuracy, and range."
+     "description": "{arrow_up} Increases accuracy while crouched, ADS accuracy, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/rocksteady-barrel-d.CmegDqAL.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (V99 Deep Cover)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3612,31 +4278,46 @@
      "slot": "Chip",
      "name": "Keyboard Warrior",
      "rarity": "Enhanced",
-     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration."
+     "description": "Eliminations grant stacks of bonus accuracy and range for an extended duration.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/see-ya.KLA_vxyW.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Heat Sink",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-heat-sink-s.B1pI2O6J.webp"
     },
     {
      "slot": "Optic",
      "name": "Charge-Coupled Optic",
      "rarity": "Prestige",
-     "description": "A unique mod for the V99 Channel Rifle. Increases ADS accuracy."
+     "description": "A unique mod for the V99 Channel Rifle. Increases ADS accuracy.",
+     "trait_name": "Photometric Amplifier",
+     "trait_description": "Charge rate is increased while aiming down sights.",
+     "image": "assets/items/charge-coupled-optic-p.32dQBenA.webp"
     },
     {
      "slot": "Barrel",
      "name": "Accu-Point Barrel",
      "rarity": "Superior",
-     "description": "↑ Greatly increases ADS accuracy and aim assist."
+     "description": "{arrow_up} Greatly increases ADS accuracy and aim assist.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-point-barrel-s.bW4x8_H4.webp"
     },
     {
      "slot": "Unique",
      "name": "Pressurized Coolant",
      "rarity": "Prestige",
-     "description": "Special Mod for Unique Weapon"
+     "description": "Special Mod for Unique Weapon",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3677,25 +4358,37 @@
      "slot": "Chip",
      "name": "Brain Freeze",
      "rarity": "Superior",
-     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads  Frost to nearby hostiles."
+     "description": "Precision downs and eliminations with this weapon create a small explosion that spreads {status_frost} Frost to nearby hostiles.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Optic",
      "name": "TwinScope Optic",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases zoom, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Slightly increases zoom, ADS speed, and ADS accuracy.",
+     "trait_name": "Toggle Zoom",
+     "trait_description": "[Key] Press: Toggle zoom level while aimed down sights.",
+     "image": "assets/items/twinscope-optic-e.CnDZ8xUk.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Slightly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-e.DojlRBz6.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (BRRRRRT SMG)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3750,25 +4443,37 @@
      "slot": "Chip",
      "name": "Endless Runner",
      "rarity": "Standard",
-     "description": "While under the effects of Cardio Kick, eliminating hostiles with this weapon extends its duration by a massive amount."
+     "description": "While under the effects of Cardio Kick, eliminating hostiles with this weapon extends its duration by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Optic",
      "name": "Shortwave Scout Optic",
      "rarity": "Superior",
-     "description": "↑ Slightly increases zoom and greatly increases accuracy while moving and range.\n↓ Decreases ADS speed."
+     "description": "{arrow_up} Slightly increases zoom and greatly increases accuracy while moving and range.\n{arrow_down} Decreases ADS speed.",
+     "trait_name": "Thermal Sight",
+     "trait_description": "This sight highlights hostile heat signatures.",
+     "image": "assets/items/shortwave-scout-optic-s.BWNvFD9D.webp"
     },
     {
      "slot": "Barrel",
      "name": "Flechette Split Action",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the BRRT SMG. Increases stability, handling, and accuracy when firing from the hip."
+     "description": "A custom-made mod for the BRRT SMG. Increases stability, handling, and accuracy when firing from the hip.",
+     "trait_name": "Hypertemporal Shot",
+     "trait_description": "Fire all 5 rounds of a burst at once in a tight spread.",
+     "image": "assets/items/flechette-split-action-p.sY79q_Jt.webp"
     },
     {
      "slot": "Unique",
      "name": "Compact Rounds",
      "rarity": "Prestige",
-     "description": "Special Mod for unique Weapon"
+     "description": "Special Mod for unique Weapon",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3823,31 +4528,46 @@
      "slot": "Chip",
      "name": "Ego Challenge",
      "rarity": "Superior",
-     "description": "Improves range, accuracy, and ADS speed as the magazine empties."
+     "description": "Improves range, accuracy, and ADS speed as the magazine empties.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Reloader Mag",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases reload speed and magazine size."
+     "description": "{arrow_up} Slightly increases reload speed and magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/reloader-mag-e.D85l2Rc7.webp"
     },
     {
      "slot": "Optic",
      "name": "Far Reach Optic",
      "rarity": "Enhanced",
-     "description": "↑ Greatly increases zoom and slightly increases range, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom and slightly increases range, ADS speed, and ADS accuracy.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/far-reach-optic-e.DWgSuJSZ.webp"
     },
     {
      "slot": "Barrel",
      "name": "Precision Barrel",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases ADS accuracy and range."
+     "description": "{arrow_up} Slightly increases ADS accuracy and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/precision-barrel-e.DlTBcgLK.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Try Me)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3909,31 +4629,46 @@
      "slot": "Chip",
      "name": "Tactical Scrape",
      "rarity": "Superior",
-     "description": "Eliminating or downing a hostile grants you tactical energy."
+     "description": "Eliminating or downing a hostile grants you tactical energy.",
+     "trait_name": "Common Enemy",
+     "trait_description": "Dealing damage to hostile combatants causes them to take a massive amount of increased damage from allied or opposing Runners for a short duration.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Magazine",
      "name": "Drum Mag",
      "rarity": "Superior",
-     "description": "↑ Massively increases magazine size."
+     "description": "{arrow_up} Massively increases magazine size.",
+     "trait_name": "Vector Rounds",
+     "trait_description": "After aiming down sights for a short duration, this weapon's next shot reveals nearby structures and hostiles.",
+     "image": "assets/items/drum-mag-s.VS-A4zYB.webp"
     },
     {
      "slot": "Optic",
      "name": "Far Reach Optic",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom, range, ADS speed, and ADS accuracy.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/far-reach-optic-s.B1IgHIwc.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Superior",
-     "description": "↑ Greatly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Greatly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-s.BUygLLdn.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (The Boss)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -3995,31 +4730,46 @@
      "slot": "Chip",
      "name": "Tactical Scrape II",
      "rarity": "Prestige",
-     "description": "Eliminating or downing a hostile grants you an increased amount of tactical energy."
+     "description": "Eliminating or downing a hostile grants you an increased amount of tactical energy.",
+     "trait_name": "Custom Chip Mod",
+     "trait_description": "Custom chip mods are modified versions crafted for unique weapons.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Rodeo Mag",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the Bully SMG. Increases rate of fire, stability, and magazine size."
+     "description": "A custom-made mod for the Bully SMG. Increases rate of fire, stability, and magazine size.",
+     "trait_name": "Rodeo Mag",
+     "trait_description": "This weapon's fire rate greatly increases over time.",
+     "image": "assets/items/rodeo-mag-p.Cm9JJagT.webp"
     },
     {
      "slot": "Optic",
      "name": "Far Reach Optic",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, range, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Greatly increases zoom, range, ADS speed, and ADS accuracy.",
+     "trait_name": "Rangefinder",
+     "trait_description": "Uses laser pulses to measure distance to the target.",
+     "image": "assets/items/far-reach-optic-s.B1IgHIwc.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Superior",
-     "description": "↑ Greatly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Greatly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-s.BUygLLdn.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (The Tyrant)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4081,31 +4831,46 @@
      "slot": "Chip",
      "name": "Sucker Punch",
      "rarity": "Deluxe",
-     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon."
+     "description": "Significantly increases the damage of your next melee attack after dealing damage with this weapon.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hollow-Case Rounds",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hollow-case-rounds-d.oNu-qw_n.webp"
     },
     {
      "slot": "Optic",
      "name": "MidSight Optic",
      "rarity": "Deluxe",
-     "description": "↑ Increases zoom, accuracy while moving, ADS accuracy, and ADS speed."
+     "description": "{arrow_up} Increases zoom, accuracy while moving, ADS accuracy, and ADS speed.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/midsight-optic-d.B1npLcGB.webp"
     },
     {
      "slot": "Barrel",
      "name": "Weighted Barrel",
      "rarity": "Deluxe",
-     "description": "↑ Increases aim assist and accuracy while moving."
+     "description": "{arrow_up} Increases aim assist and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/weighted-barrel-d.DCkfAK9h.webp"
     },
     {
      "slot": "Unique",
      "name": "Serpentine!",
      "rarity": "Standard",
-     "description": "Specialized mod for the Sidewinder RF submachine gun."
+     "description": "Specialized mod for the Sidewinder RF submachine gun.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4167,31 +4932,46 @@
      "slot": "Chip",
      "name": "Toxic Replicator",
      "rarity": "Superior",
-     "description": "Eliminating hostiles afflicted by  Toxin creates a burst of  Toxin at their location."
+     "description": "Eliminating hostiles afflicted by {status_toxin} Toxin creates a burst of {status_toxin} Toxin at their location.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Magazine",
      "name": "Drum Mag",
      "rarity": "Enhanced",
-     "description": "↑ Increases magazine size."
+     "description": "{arrow_up} Increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/drum-mag-e.BcwgvTcQ.webp"
     },
     {
      "slot": "Optic",
      "name": "TwinScope Optic",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases zoom, ADS speed, and ADS accuracy."
+     "description": "{arrow_up} Slightly increases zoom, ADS speed, and ADS accuracy.",
+     "trait_name": "Toggle Zoom",
+     "trait_description": "[Key] Press: Toggle zoom level while aimed down sights.",
+     "image": "assets/items/twinscope-optic-e.CnDZ8xUk.webp"
     },
     {
      "slot": "Barrel",
      "name": "Nano-Suppressor",
      "rarity": "Enhanced",
-     "description": "↑ Slightly increases accuracy when firing from the hip."
+     "description": "{arrow_up} Slightly increases accuracy when firing from the hip.",
+     "trait_name": "Suppressor",
+     "trait_description": "Shots fired from this weapon are silenced.",
+     "image": "assets/items/nano-suppressor-e.DojlRBz6.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Snake Bite)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4239,31 +5019,46 @@
      "slot": "Chip",
      "name": "Cloudborn",
      "rarity": "Enhanced",
-     "description": "While in smoke, this weapon has a massive increase to stability, accuracy, handling, and movement speed."
+     "description": "While in smoke, this weapon has a massive increase to stability, accuracy, handling, and movement speed.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/see-ya.KLA_vxyW.webp"
     },
     {
      "slot": "Magazine",
      "name": "Balanced Mag",
      "rarity": "Deluxe",
-     "description": "↑ Increases magazine size, reload speed, and range."
+     "description": "{arrow_up} Increases magazine size, reload speed, and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/balanced-mag-d.CIoGm0Aw.webp"
     },
     {
      "slot": "Optic",
      "name": "Vigilant Lens",
      "rarity": "Deluxe",
-     "description": "↑ Slightly increases zoom and increases ADS speed and accuracy while moving."
+     "description": "{arrow_up} Slightly increases zoom and increases ADS speed and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/vigilant-lens-d.DztRZKct.webp"
     },
     {
      "slot": "Stock",
      "name": "Cantilever Stock",
      "rarity": "Deluxe",
-     "description": "↑ Improves accuracy while moving and provides a folding option."
+     "description": "{arrow_up} Improves accuracy while moving and provides a folding option.",
+     "trait_name": "Folding Stock",
+     "trait_description": "[Key] Press: Toggle stock.\n\nFolded greatly improves hipfire recoil, accuracy, and ready speed.\n\nUnfolded slightly improves ADS speed, recoil, and accuracy.",
+     "image": "assets/items/cantilever-stock-d.Cv-QFX2b.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (Lost Sight)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4325,31 +5120,46 @@
      "slot": "Chip",
      "name": "Swarm Directive",
      "rarity": "Enhanced",
-     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles."
+     "description": "Precision eliminations with this weapon spawn a large amount of flechette seekers that heal you when damaging hostiles.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/alarmist.CMkJfWjX.webp"
     },
     {
      "slot": "Magazine",
      "name": "Flechette Drum",
      "rarity": "Prestige",
-     "description": "A custom-made mod for the KKV-9SD with vastly increased magazine size."
+     "description": "A custom-made mod for the KKV-9SD with vastly increased magazine size.",
+     "trait_name": "Splinter-Link Rounds",
+     "trait_description": "Breaking a hostile's shield generates a strong healing effect. This effect is increased while you have no nearby allies.",
+     "image": "assets/items/flechette-drum-p.BjJL1q8h.webp"
     },
     {
      "slot": "Optic",
      "name": "Oracle Lens",
      "rarity": "Superior",
-     "description": "↑ Greatly increases zoom, ADS accuracy, and accuracy while moving."
+     "description": "{arrow_up} Greatly increases zoom, ADS accuracy, and accuracy while moving.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/oracle-lens-s.B-b1yzfQ.webp"
     },
     {
      "slot": "Stock",
      "name": "Versatile Stock",
      "rarity": "Superior",
-     "description": "↑ Improves recoil and provides a folding option."
+     "description": "{arrow_up} Improves recoil and provides a folding option.",
+     "trait_name": "Folding Stock",
+     "trait_description": "[Key] Press: Toggle stock.\n\nFolded slightly improves hipfire recoil, accuracy, and ready speed.\n\nUnfolded slightly improves ADS speed, recoil, and accuracy.",
+     "image": "assets/items/versatile-stock-s.xqz_T6Sl.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (EMS Operator)",
      "rarity": "Prestige",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4404,25 +5214,37 @@
      "slot": "Chip",
      "name": "Heat Sink",
      "rarity": "Standard",
-     "description": "Dealing sustained damage with this weapon reduces your generated heat by a massive amount."
+     "description": "Dealing sustained damage with this weapon reduces your generated heat by a massive amount.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/heat-sink.B79_C2xt.webp"
     },
     {
      "slot": "Magazine",
      "name": "Hi-Cap Chamber",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-chamber-d.DUfdfi1Y.webp"
     },
     {
      "slot": "Barrel",
      "name": "Accu-Point Dampener",
      "rarity": "Deluxe",
-     "description": "↑ Increases aim assist and range."
+     "description": "{arrow_up} Increases aim assist and range.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/accu-point-dampener-d.onp9v-7S.webp"
     },
     {
      "slot": "Unique",
      "name": "Unique Mod (V22 Cascade)",
      "rarity": "Standard",
-     "description": ""
+     "description": "",
+     "trait_name": "",
+     "trait_description": "",
+     "image": ""
     }
    ],
    "stat_diff": [
@@ -4463,25 +5285,37 @@
      "slot": "Magazine",
      "name": "Hi-Cap Heat Sink",
      "rarity": "Deluxe",
-     "description": "↑ Greatly increases magazine size."
+     "description": "{arrow_up} Greatly increases magazine size.",
+     "trait_name": "",
+     "trait_description": "",
+     "image": "assets/items/hi-cap-heat-sink-d.B7MB0BGZ.webp"
     },
     {
      "slot": "Chip",
      "name": "Insurrection",
      "rarity": "Enhanced",
-     "description": "This weapon deals significantly increased damage against UESC forces."
+     "description": "This weapon deals significantly increased damage against UESC forces.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Chip 2",
      "name": "Punishment",
      "rarity": "Superior",
-     "description": "This weapon deals significantly increased damage against S'pht combatants."
+     "description": "This weapon deals significantly increased damage against S'pht combatants.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     },
     {
      "slot": "Chip 3",
      "name": "Exterminator",
      "rarity": "Enhanced",
-     "description": "This weapon deals massively increased damage against Anomalous forces."
+     "description": "This weapon deals massively increased damage against Anomalous forces.",
+     "trait_name": "Universal Chip Mod",
+     "trait_description": "Chip mods can be installed onto any weapon.",
+     "image": "assets/items/hurricane.B5Vj4x3Q.webp"
     }
    ],
    "stat_diff": []

@@ -19,6 +19,76 @@ impl super::AppView {
         .into_any_element()
     }
 
+    fn inline_marker(&self, marker: &str, size: f32) -> Option<AnyElement> {
+        let asset = match marker {
+            "arrow_up" => "assets/arrows/stat-up.png",
+            "arrow_down" => "assets/arrows/stat-down.png",
+            "status_toxin" => "assets/icons/status_toxin.png",
+            "status_overheat" => "assets/icons/status_overheat.png",
+            "status_frost" => "assets/icons/status_frost.png",
+            _ => return None,
+        };
+        Some(
+            div()
+                .flex_shrink_0()
+                .size(px(size))
+                .child(
+                    img(self.asset_image(asset))
+                        .size_full()
+                        .aspect_ratio(1.)
+                        .object_fit(ObjectFit::Contain),
+                )
+                .into_any_element(),
+        )
+    }
+
+    fn rich_text_block(&self, text: &str, size: f32, line_height: f32, color: Rgba) -> AnyElement {
+        let mut block = div().w_full().flex().flex_col().gap(px(3.));
+        for line in text.split('\n') {
+            if line.trim().is_empty() {
+                block = block.child(div().h(px(line_height * 0.55)));
+                continue;
+            }
+            let mut row = div()
+                .w_full()
+                .flex()
+                .flex_wrap()
+                .items_center()
+                .gap(px(4.))
+                .font_family(FONT_BODY)
+                .text_size(px(size))
+                .line_height(px(line_height))
+                .text_color(color);
+            let mut rest = line;
+            while !rest.is_empty() {
+                let Some(open) = rest.find('{') else {
+                    for word in rest.split_whitespace() {
+                        row = row.child(word.to_string());
+                    }
+                    break;
+                };
+                let Some(close) = rest[open..].find('}').map(|offset| open + offset) else {
+                    for word in rest.split_whitespace() {
+                        row = row.child(word.to_string());
+                    }
+                    break;
+                };
+                for word in rest[..open].split_whitespace() {
+                    row = row.child(word.to_string());
+                }
+                let marker = &rest[open + 1..close];
+                if let Some(icon) = self.inline_marker(marker, size * 1.3) {
+                    row = row.child(icon);
+                } else {
+                    row = row.child(rest[open..=close].to_string());
+                }
+                rest = &rest[close + 1..];
+            }
+            block = block.child(row);
+        }
+        block.into_any_element()
+    }
+
     fn spawns_section(&self, item: &Item) -> AnyElement {
         let spawns: &[Spawn] = self.spawns.get(item.id.as_str()).map(SmallVec::as_slice).unwrap_or(&[]);
         let spawns_heading = if spawns.is_empty() {
@@ -186,6 +256,7 @@ impl super::AppView {
             .justify_center()
             .child(div().absolute().inset_0().bg(tail))
             .child(div().absolute().inset_0().bg(head))
+            .child(unique_watermark(&self.t("unique-watermark"), rgb(C_UNIQUE_WATERMARK).opacity(0.22), 20., 27., 152.))
             .child(
                 div().w(px(220.)).h(px(92.)).child(
                     img(self.asset_image(&item.image))
@@ -291,27 +362,36 @@ impl super::AppView {
                 .flex()
                 .flex_col()
                 .gap(px(8.));
-            for installed in &item.installed_mods {
+            for (mod_index, installed) in item.installed_mods.iter().enumerate() {
                 let mod_color = rarity_color(installed.rarity.as_str());
                 let slot = self.locale.slot(installed.slot.as_str());
-                let mut row = div().w_full().flex().flex_col().gap(px(3.)).child(
-                    div()
-                        .w_full()
-                        .flex()
-                        .items_center()
-                        .justify_between()
-                        .gap(px(8.))
-                        .child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .font_family(FONT_BODY)
-                                .text_size(px(11.))
-                                .line_height(px(15.))
-                                .text_color(rgb(0xc4c7cd))
-                                .child(installed.name.to_string()),
-                        )
-                        .child(
+                let mod_name = self.locale.unique_mod_name(item.id.as_str(), mod_index, installed);
+                let mod_description = self
+                    .locale
+                    .unique_mod_description(item.id.as_str(), mod_index, installed);
+                let trait_name = self
+                    .locale
+                    .unique_mod_trait_name(item.id.as_str(), mod_index, installed);
+                let trait_description =
+                    self.locale
+                        .unique_mod_trait_description(item.id.as_str(), mod_index, installed);
+                let mut content = div()
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .flex_col()
+                    .gap(px(3.))
+                    .child(
+                        div()
+                            .w_full()
+                            .font_family(FONT_BODY)
+                            .text_size(px(11.))
+                            .line_height(px(15.))
+                            .text_color(rgb(0xc4c7cd))
+                            .child(mod_name),
+                    )
+                    .child(
+                        div().w_full().flex().items_center().child(
                             div()
                                 .flex_shrink_0()
                                 .px(px(5.))
@@ -330,17 +410,49 @@ impl super::AppView {
                                     self.locale.rarity(installed.rarity.as_str()).to_uppercase()
                                 )),
                         ),
-                );
-                if !installed.description.trim().is_empty() {
-                    row = row.child(
+                    );
+                if !mod_description.trim().is_empty() {
+                    content = content.child(self.rich_text_block(&mod_description, 10.5, 15., rgb(C_MUTED)));
+                }
+                if !trait_name.trim().is_empty() {
+                    let mut trait_block = div().mt(px(2.)).w_full().flex().flex_col().gap(px(2.)).child(
                         div()
                             .font_family(FONT_BODY)
                             .text_size(px(10.5))
                             .line_height(px(15.))
-                            .text_color(rgb(C_MUTED))
-                            .child(installed.description.to_string()),
+                            .text_color(rgb(0xb286ff))
+                            .child(trait_name),
+                    );
+                    if !trait_description.trim().is_empty() {
+                        trait_block =
+                            trait_block.child(self.rich_text_block(&trait_description, 10.5, 15., rgb(0xc4c7cd)));
+                    }
+                    content = content.child(trait_block);
+                }
+                let mut row = div().w_full().flex().items_start().gap(px(8.));
+                if !installed.image.is_empty() {
+                    row = row.child(
+                        div()
+                            .w(px(38.))
+                            .h(px(38.))
+                            .flex_shrink_0()
+                            .p(px(2.))
+                            .rounded(px(2.))
+                            .border_1()
+                            .border_color(rgb(0x2a2e35))
+                            .bg(rgb(0x0c0e11))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(
+                                img(self.asset_image(installed.image.as_str()))
+                                    .size_full()
+                                    .aspect_ratio(1.)
+                                    .object_fit(ObjectFit::Contain),
+                            ),
                     );
                 }
+                row = row.child(content);
                 panel = panel.child(row);
             }
             view = view.child(panel);

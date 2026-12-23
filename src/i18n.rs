@@ -6,7 +6,7 @@ use fluent_bundle::types::FluentValue;
 use fluent_templates::{LanguageIdentifier, Loader, static_loader};
 use serde::{Deserialize, Serialize};
 
-use crate::model::{Category, Item, salvage_name};
+use crate::model::{Category, Item, UniqueMod, salvage_name};
 
 static_loader! {
     pub static LOCALES = {
@@ -161,6 +161,22 @@ impl Locale {
         }
     }
 
+    pub fn unique_mod_name(self, item_id: &str, index: usize, installed: &UniqueMod) -> String {
+        self.data_label(format!("item-{item_id}-mod-{index}-name"), installed.name.as_str())
+    }
+
+    pub fn unique_mod_description(self, item_id: &str, index: usize, installed: &UniqueMod) -> String {
+        self.data_label(format!("item-{item_id}-mod-{index}-desc"), installed.description.as_str())
+    }
+
+    pub fn unique_mod_trait_name(self, item_id: &str, index: usize, installed: &UniqueMod) -> String {
+        self.data_label(format!("item-{item_id}-mod-{index}-trait-name"), installed.trait_name.as_str())
+    }
+
+    pub fn unique_mod_trait_description(self, item_id: &str, index: usize, installed: &UniqueMod) -> String {
+        self.data_label(format!("item-{item_id}-mod-{index}-trait-desc"), installed.trait_description.as_str())
+    }
+
     pub fn salvage(self, icon: &str) -> String {
         self.data_label(format!("salvage-{icon}"), salvage_name(icon))
     }
@@ -261,6 +277,8 @@ pub fn search_haystack(item: &Item) -> String {
         parts.push(installed.slot.to_string());
         parts.push(installed.name.to_string());
         parts.push(installed.description.to_string());
+        parts.push(installed.trait_name.to_string());
+        parts.push(installed.trait_description.to_string());
     }
     for stat in &item.stat_diff {
         parts.push(stat.name.to_string());

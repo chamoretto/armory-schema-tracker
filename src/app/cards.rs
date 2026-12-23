@@ -114,6 +114,22 @@ impl super::AppView {
             )
             .color_space(ColorSpace::Oklab))
         };
+        if is_unique {
+            let size = if full_weapon {
+                22.0
+            } else if compact_weapon {
+                15.0
+            } else {
+                13.0
+            };
+            card = card.child(unique_watermark(
+                &self.t("unique-watermark"),
+                rgb(C_UNIQUE_WATERMARK).opacity(0.22),
+                size,
+                size * 1.35,
+                h,
+            ));
+        }
         card = card.child(
             div()
                 .absolute()

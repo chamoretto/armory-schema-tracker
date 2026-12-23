@@ -276,9 +276,12 @@ Sorting rules:
   When referencing art in UI code, use `self.asset_image(relative)` /
   `self.pattern_image(name)` rather than `PathBuf` directly so desktop and web
   both work.
-- Adding image/pattern/salvage/arrow files needs no manual list edit: `build.rs`
-  scans `assets/items`, `assets/weapons`, `assets/salvage`, `assets/patterns`,
-  `assets/arrows`. Then rebuild wasm so the embedded table refreshes.
+- Adding image/pattern/salvage/arrow/icon files needs no manual list edit:
+  `build.rs` scans `assets/items`, `assets/weapons`, `assets/salvage`,
+  `assets/patterns`, `assets/arrows`, `assets/icons`. Then rebuild wasm so the
+  embedded table refreshes. Inline status icons (`status_toxin.png`,
+  `status_overheat.png`, `status_frost.png`) and unique-mod card images come
+  from rhea.sarl.
 - App icon: Phosphor Icons `blueprint` (fill) under
   `assets/icons/phosphor-blueprint-fill.svg`; settings gear: Phosphor Icons
   `gear-six` (fill) under `assets/icons/phosphor-gear-six-fill.svg` via

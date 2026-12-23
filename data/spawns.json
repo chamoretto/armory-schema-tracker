@@ -4645,7 +4645,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4659,7 +4659,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4673,7 +4673,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4687,7 +4687,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4701,7 +4701,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4715,7 +4715,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4729,7 +4729,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4743,7 +4743,7 @@
     "note": "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior",
     "note": "Boss loot room."
@@ -4924,7 +4924,7 @@
   ],
   "shield-protector-v2": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe",
     "note": "Almost guaranteed from one of the strongboxes at challenge end."
@@ -4932,14 +4932,14 @@
   ],
   "shield-protector-v3": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    }
   ],
   "shield-reinforced-shields-v2": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Prestige",
     "note": "Boss loot room."
@@ -4947,7 +4947,7 @@
   ],
   "shield-spectre-armor": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Prestige",
     "note": "Boss loot room."
@@ -4960,12 +4960,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -4995,12 +4995,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5030,12 +5030,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5065,12 +5065,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5100,12 +5100,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5135,12 +5135,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5178,12 +5178,12 @@
   ],
   "implant-head-checkmate": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5207,12 +5207,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5268,12 +5268,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5298,12 +5298,12 @@
   ],
   "implant-head-counter-intel": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5322,12 +5322,12 @@
   ],
   "implant-head-efficient-curatives": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5346,12 +5346,12 @@
   ],
   "implant-head-hack-n-slash": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5370,7 +5370,7 @@
   ],
   "implant-head-in-plain-sight": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5383,7 +5383,7 @@
   ],
   "implant-head-no-stone-unturned": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5396,7 +5396,7 @@
   ],
   "implant-head-targeting-brace": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5409,7 +5409,7 @@
   ],
   "implant-head-walk-it-off": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5422,7 +5422,7 @@
   ],
   "implant-head-backdraft": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5435,7 +5435,7 @@
   ],
   "implant-head-dynamo": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5448,7 +5448,7 @@
   ],
   "implant-head-logic-bomb": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5461,7 +5461,7 @@
   ],
   "implant-head-sprint-kit": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5474,7 +5474,7 @@
   ],
   "implant-head-thick-skull": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5492,12 +5492,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5527,12 +5527,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5562,12 +5562,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5597,12 +5597,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5632,12 +5632,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5706,12 +5706,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5741,12 +5741,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5776,12 +5776,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5811,12 +5811,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5867,7 +5867,7 @@
   ],
   "implant-torso-amped-up": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5880,12 +5880,12 @@
   ],
   "implant-torso-impact-ping": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5904,7 +5904,7 @@
   ],
   "implant-torso-snapshot-rifling": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -5917,7 +5917,7 @@
   ],
   "implant-torso-autonomous-emergency-kit": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5930,7 +5930,7 @@
   ],
   "implant-torso-chain-reaction": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5943,7 +5943,7 @@
   ],
   "implant-torso-going-dark": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5956,7 +5956,7 @@
   ],
   "implant-torso-helping-hands": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5969,7 +5969,7 @@
   ],
   "implant-torso-inoculation-kit": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5982,7 +5982,7 @@
   ],
   "implant-torso-nimble-fingers": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -5995,7 +5995,7 @@
   ],
   "implant-torso-spectre-protocol": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6008,7 +6008,7 @@
   ],
   "implant-torso-triage-cloak": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6026,12 +6026,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6061,12 +6061,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6096,12 +6096,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6131,12 +6131,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6166,12 +6166,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6201,12 +6201,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6249,12 +6249,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6303,12 +6303,12 @@
     "note": "Various containers."
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6333,12 +6333,12 @@
   ],
   "implant-leg-frenzy-matrix": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6357,7 +6357,7 @@
   ],
   "implant-leg-heat-siphon": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6370,12 +6370,12 @@
   ],
   "implant-leg-lucky-looter": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6394,12 +6394,12 @@
   ],
   "implant-leg-overdrive": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6418,7 +6418,7 @@
   ],
   "implant-leg-stealth-servos": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6431,12 +6431,12 @@
   ],
   "implant-leg-the-first-law": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6455,12 +6455,12 @@
   ],
   "implant-leg-thermal-sinks": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6479,7 +6479,7 @@
   ],
   "implant-leg-bionic-legs": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6492,7 +6492,7 @@
   ],
   "implant-leg-carnage-cartridge": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6505,7 +6505,7 @@
   ],
   "implant-leg-reactive-holster": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6518,7 +6518,7 @@
   ],
   "implant-leg-solid-stance": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6531,7 +6531,7 @@
   ],
   "implant-leg-trailblazer-kit": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6570,7 +6570,7 @@
   ],
   "core-destroyer-ankle-breaker": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6583,7 +6583,7 @@
   ],
   "core-destroyer-lock-n-load": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6596,7 +6596,7 @@
   ],
   "core-destroyer-myrmidon": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6609,7 +6609,7 @@
   ],
   "core-destroyer-bullrush": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6622,7 +6622,7 @@
   ],
   "core-destroyer-intake-vents": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6661,7 +6661,7 @@
   ],
   "core-recon-hunter-killer": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6674,7 +6674,7 @@
   ],
   "core-recon-on-the-trail": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6687,7 +6687,7 @@
   ],
   "core-recon-predator": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6700,7 +6700,7 @@
   ],
   "core-recon-cluster-payload": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6713,7 +6713,7 @@
   ],
   "core-recon-echo-chamber": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6752,7 +6752,7 @@
   ],
   "core-vandal-blast-off": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6765,7 +6765,7 @@
   ],
   "core-vandal-cut-to-the-chase": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6778,7 +6778,7 @@
   ],
   "core-vandal-mechanized-holsters": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6791,7 +6791,7 @@
   ],
   "core-vandal-adrenal-core": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6804,7 +6804,7 @@
   ],
   "core-vandal-high-octane-propellant": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6843,7 +6843,7 @@
   ],
   "core-triage-electron-recapture-sinks": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6856,7 +6856,7 @@
   ],
   "core-triage-friendly-face": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6869,7 +6869,7 @@
   ],
   "core-triage-hypocritic-oath": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6882,7 +6882,7 @@
   ],
   "core-triage-med-drone-overcharge": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6895,7 +6895,7 @@
   ],
   "core-triage-no-good-deed": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6934,7 +6934,7 @@
   ],
   "core-assassin-flexweave-casing": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6947,7 +6947,7 @@
   ],
   "core-assassin-patience": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6960,7 +6960,7 @@
   ],
   "core-assassin-safe-landings": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -6973,7 +6973,7 @@
   ],
   "core-assassin-ambush": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -6986,7 +6986,7 @@
   ],
   "core-assassin-guerrilla": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7025,7 +7025,7 @@
   ],
   "core-thief-hit-and-run": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7038,7 +7038,7 @@
   ],
   "core-thief-keen-eye": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7051,7 +7051,7 @@
   ],
   "core-thief-premium-package": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7064,7 +7064,7 @@
   ],
   "core-thief-case-the-joint": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7077,7 +7077,7 @@
   ],
   "core-thief-hideout": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7116,7 +7116,7 @@
   ],
   "core-sentinel-active-recon": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7129,7 +7129,7 @@
   ],
   "core-sentinel-safe-space": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7142,7 +7142,7 @@
   ],
   "core-sentinel-wellness-beacon": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7155,7 +7155,7 @@
   ],
   "core-sentinel-bandolier": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7168,7 +7168,7 @@
   ],
   "core-sentinel-explosives-expert": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7194,7 +7194,7 @@
   ],
   "core-bishop-security-exploit": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7207,7 +7207,7 @@
   ],
   "core-bishop-airborne-assault": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7220,7 +7220,7 @@
   ],
   "core-bishop-data-miner": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Deluxe"
    },
@@ -7246,7 +7246,7 @@
   ],
   "core-bishop-complex-geometry": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7259,7 +7259,7 @@
   ],
   "core-bishop-downforce": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Superior"
    },
@@ -7286,28 +7286,28 @@
   ],
   "unique-agony-disciple": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "note": "Boss loot room."
    }
   ],
   "unique-d54-raptor": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "note": "Boss loot room."
    }
   ],
   "unique-misery-surge": [
    {
-    "map": "Night Dire March",
+    "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "note": "Boss loot room."
    }
   ],
   "unique-brass-knuckle": [
    {
-    "map": "Any Map",
+    "map": "Dire Marsh (Night)",
     "event": "Anomalous Rift",
     "note": "Boss drop."
    }

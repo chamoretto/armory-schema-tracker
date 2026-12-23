@@ -10,6 +10,9 @@ pub struct UniqueMod {
     pub name: CompactString,
     pub rarity: IString,
     pub description: CompactString,
+    pub trait_name: CompactString,
+    pub trait_description: CompactString,
+    pub image: IString,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -100,6 +103,9 @@ fn field_unique_mods(object: &IObject, key: &str) -> UniqueModList {
                 name: field_compact(mod_object, "name"),
                 rarity: field_string(mod_object, "rarity"),
                 description: field_compact(mod_object, "description"),
+                trait_name: field_compact(mod_object, "trait_name"),
+                trait_description: field_compact(mod_object, "trait_description"),
+                image: field_string(mod_object, "image"),
             });
         }
     }

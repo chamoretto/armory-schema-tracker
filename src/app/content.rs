@@ -103,6 +103,18 @@ impl super::AppView {
         let click_key = group_key.to_owned();
         let key_key = group_key.to_owned();
         let aria_label = label.to_owned();
+        let label_element = if section == "UNIQUE WEAPONS" {
+            div()
+                .font_family(FONT_LABEL)
+                .text_size(px(13.))
+                .line_height(px(13. * 1.35))
+                .text_color(rgb(C_TEXT_SOFT))
+                .underline()
+                .child(label.to_string())
+                .into_any_element()
+        } else {
+            section_title(label, 13.)
+        };
         div()
             .id(format!("section-toggle-{group_key}"))
             .role(Role::Button)
@@ -140,7 +152,7 @@ impl super::AppView {
                         .size(px(13.))
                         .text_color(rgb(C_DIM)),
                     )
-                    .child(section_title(label, 13.)),
+                    .child(label_element),
             )
             .child(
                 div()
