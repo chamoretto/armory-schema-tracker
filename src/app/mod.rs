@@ -82,6 +82,7 @@ pub struct AppView {
     scrolls: [SmoothScroll; 3],
     strip_shortcut_char: Option<char>,
     hide_missing: bool,
+    collapsed_sections: BTreeSet<String>,
     locale: Locale,
     language_menu_open: bool,
     settings_menu_open: bool,
@@ -173,6 +174,7 @@ impl AppView {
             scrolls: [SmoothScroll::new(), SmoothScroll::new(), SmoothScroll::new()],
             strip_shortcut_char: None,
             hide_missing: false,
+            collapsed_sections: BTreeSet::new(),
             locale,
             language_menu_open: false,
             settings_menu_open: false,
@@ -462,6 +464,15 @@ impl AppView {
         self.hide_missing = !self.hide_missing;
         self.scroll_generation += 1;
         self.reset_scroll(ScrollArea::Content);
+        window.focus(&self.focus_handle, cx);
+        cx.notify();
+    }
+
+    pub(super) fn toggle_section(&mut self, group_key: String, window: &mut Window, cx: &mut Context<Self>) {
+        self.strip_shortcut_char = None;
+        if !self.collapsed_sections.remove(&group_key) {
+            self.collapsed_sections.insert(group_key);
+        }
         window.focus(&self.focus_handle, cx);
         cx.notify();
     }

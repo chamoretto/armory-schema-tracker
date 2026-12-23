@@ -1,6 +1,7 @@
 use std::collections::BTreeSet;
 
 use gpui_kit::component::Icon;
+use gpui_kit::component::IconName;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::*;
 
@@ -73,7 +74,15 @@ struct VisibleGroup {
 }
 
 impl super::AppView {
-    pub(super) fn group_header(&self, section: &str, label: &str, indices: &[usize]) -> AnyElement {
+    pub(super) fn group_header(
+        &self,
+        section: &str,
+        label: &str,
+        indices: &[usize],
+        group_key: &str,
+        collapsed: bool,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
         let stats = stats_for(indices.iter().map(|&i| &self.items[i]), &self.unlocked);
         let count_text = if section == "STANDARD IMPLANTS" && indices.is_empty() {
             self.t("group-in-rotation")
@@ -89,14 +98,48 @@ impl super::AppView {
                 ],
             )
         };
+        let click_key = group_key.to_owned();
+        let key_key = group_key.to_owned();
+        let aria_label = label.to_owned();
         div()
+            .id(format!("section-toggle-{group_key}"))
+            .role(Role::Button)
+            .aria_label(aria_label)
+            .aria_expanded(!collapsed)
+            .tab_index(0)
             .flex()
             .items_end()
             .justify_between()
             .w_full()
             .h(px(GROUP_HEADER_H))
             .mb(px(GROUP_HEADER_GAP))
-            .child(section_title(label, 13.))
+            .cursor_pointer()
+            .hover(|style| style.opacity(0.82))
+            .on_click(cx.listener(move |this, _, window, cx| {
+                this.toggle_section(click_key.clone(), window, cx);
+            }))
+            .on_key_down(cx.listener(move |this, event: &KeyDownEvent, window, cx| {
+                if is_activation_key(event) {
+                    cx.stop_propagation();
+                    this.toggle_section(key_key.clone(), window, cx);
+                }
+            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(7.))
+                    .child(
+                        Icon::new(if collapsed {
+                            IconName::ChevronRight
+                        } else {
+                            IconName::ChevronDown
+                        })
+                        .size(px(13.))
+                        .text_color(rgb(C_DIM)),
+                    )
+                    .child(section_title(label, 13.)),
+            )
             .child(
                 div()
                     .font_family(FONT_BODY)
@@ -253,6 +296,20 @@ impl super::AppView {
                 let label = group_label(group);
                 let indices = &group.indices;
                 let show_header = !(!searching && group_index == 0 && group.section == active_category.label());
+                let group_key = format!("{}::{}", group.category.unwrap_or(active_category).slug(), group.section);
+                let collapsed = show_header && self.collapsed_sections.contains(&group_key);
+                if collapsed {
+                    scroll_body = scroll_body.child(div().w_full().mb(px(GROUP_GAP)).child(self.group_header(
+                        &group.section,
+                        &label,
+                        &group.all_indices,
+                        &group_key,
+                        true,
+                        cx,
+                    )));
+                    cursor += GROUP_HEADER_H + GROUP_HEADER_GAP + GROUP_GAP;
+                    continue;
+                }
                 let weapon_group =
                     !searching && indices.iter().any(|&index| self.items[index].kind.as_str() == "weapon");
                 let sections: Vec<PlannedSection> = if group.section == "STANDARD IMPLANTS" && indices.is_empty() {
@@ -356,7 +413,14 @@ impl super::AppView {
                     .children(section_elements);
                 let mut group_el = div().w_full().mb(px(GROUP_GAP));
                 if show_header {
-                    group_el = group_el.child(self.group_header(&group.section, &label, &group.all_indices));
+                    group_el = group_el.child(self.group_header(
+                        &group.section,
+                        &label,
+                        &group.all_indices,
+                        &group_key,
+                        false,
+                        cx,
+                    ));
                 }
                 scroll_body = scroll_body.child(group_el.child(card_grid));
                 cursor = y + GROUP_GAP;
