@@ -6,6 +6,8 @@ An unofficial Armory schema tracker for **Marathon**, built with Rust,
 checklist into a desktop app (and a WebAssembly build) that follows the
 in-game Armory layout, section grouping, typography and item art.
 
+Online static website is available at https://chamoretto.github.io/armory-schema-tracker/
+
 ![The Armory - Consumables](docs/screenshots/consumables.webp)
 
 ## Features

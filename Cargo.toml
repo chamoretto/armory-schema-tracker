@@ -1,6 +1,6 @@
 [package]
 name = "armory-schema-tracker"
-version = "0.1.3"
+version = "0.1.4"
 edition = "2024"
 description = "Unofficial Armory schema tracker for Marathon"
 license = "MIT"

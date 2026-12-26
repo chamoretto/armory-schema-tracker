@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Make content sections foldable
 - Add unique weapons with spawns and detail data
+- Add new spawn discoveries and website link
 
 ### Fixed
 

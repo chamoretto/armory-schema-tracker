@@ -4942,7 +4942,7 @@
     "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Prestige",
-    "note": "Boss loot room."
+    "note": "Boss loot room (shield and schema)."
    }
   ],
   "shield-spectre-armor": [
@@ -4950,7 +4950,7 @@
     "map": "Dire Marsh (Night)",
     "event": "Upper Complex Challenge",
     "tier": "Prestige",
-    "note": "Boss loot room."
+    "note": "Boss loot room (shield and schema)."
    }
   ],
   "implant-head-energy-reservoir": [
@@ -7343,6 +7343,350 @@
     "map": "Perimeter",
     "event": "Reservoir",
     "note": "Puzzle room."
+   }
+  ],
+  "unique-circuit-overload": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Oval fungus-covered crate in the extract room after the Tick Queen (green-key arsenal room)."
+   }
+  ],
+  "unique-siege-engine-lmg": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Oval fungus-covered crate in the extract room after the Tick Queen (green-key arsenal room)."
+   }
+  ],
+  "unique-two-pair": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Oval fungus-covered crate in the extract room after the Tick Queen (green-key arsenal room)."
+   }
+  ],
+  "unique-conjuration": [
+   {
+    "map": "Dire Marsh (Night)",
+    "event": "Upper Complex Challenge",
+    "note": "Boss loot room."
+   }
+  ],
+  "unique-torment-disciple": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 1"
+   }
+  ],
+  "unique-nemesis-siphon": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 2"
+   }
+  ],
+  "unique-hand-of-fate": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 3",
+    "note": "Unique version builds 3 Prize Fighter stacks instead of 2."
+   }
+  ],
+  "unique-the-tyrant": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 4"
+   }
+  ],
+  "unique-competitive-integrity": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 5"
+   }
+  ],
+  "unique-drrvish": [
+   {
+    "map": "Cryo Archive",
+    "event": "Vault 6"
+   }
+  ],
+  "mod-sniper-optic-mods-charge-coupled-optic": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-optic-mods-lever-overhaul-interface": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-optic-mods-pistol-scope": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-optic-mods-q-tap-regen-optic": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-optic-mods-vital-intel": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-ar-mag-mods-adaptive-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-mag-mods-adrenal-feedback-rounds": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-mag-mods-flechette-drum": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-generator-mag-mods-impact-shockwave": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-lmg-belt-fed-mag-mods-infinity-belt": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-ar-mag-mods-interval-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-mag-mods-kingmaker-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-mag-mods-outlaw-legacy": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-volt-cell-mods-overclocked-delimiter": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-volt-array-mods-ram-page-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-ar-mag-mods-rodeo-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-ar-mag-mods-stopping-mag": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-volt-array-mods-thermal-surge-battery": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-barrel-mods-flechette-split-action": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-barrel-mods-ghost-muzzle": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-shotgun-underbarrel-mods-mips-slug-converter": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-volt-dampener-mods-overcharge-lens": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-ion-dampener-mods-sonar-shot": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-barrel-mods-triple-barrel": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-shotgun-grip-mods-full-auto-selector": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-lmg-shield-mods-circuit-shield": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-cqc-stock-mods-daredevil-stock": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-barrel-mods-lockout-muzzle-brake": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-precision-barrel-mods-outland-suppressor": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-generator-mods-overclocked-generator": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "mod-lmg-shield-mods-overclocked-shield": [
+   {
+    "map": "Outpost",
+    "event": "Pinwheel",
+    "tier": "Prestige",
+    "note": "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+   }
+  ],
+  "backpack-24xs-ammo-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Prestige",
+    "note": "Tick Queen reward room (item and schema); since Dec 22 (season week 3)."
+   }
+  ],
+  "backpack-24xs-med-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Prestige",
+    "note": "Tick Queen reward room (item and schema); since Dec 22 (season week 3)."
+   }
+  ],
+  "backpack-24xs-sneak-pack": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "tier": "Prestige",
+    "note": "Tick Queen reward room (item and schema); since Dec 22 (season week 3)."
+   }
+  ],
+  "unique-exitus": [
+   {
+    "map": "Perimeter",
+    "event": "Tick Queen",
+    "note": "Tick Queen reward room."
    }
   ]
  }

@@ -730,6 +730,15 @@ fn russian_data_overlay_covers_catalogue() {
             }
         }
     }
+    let testament = data
+        .items
+        .iter()
+        .find(|item| item.id.as_str() == "chip-testament")
+        .unwrap();
+    assert_eq!(
+        Locale::Ru.item_description(testament),
+        "После очень короткого прицеливания значительно увеличивает дальность и помощь в прицеливании."
+    );
     for icon in [
         "deimosite-rods",
         "cetinite-rods",
@@ -1084,7 +1093,48 @@ fn spawn_data_is_valid_and_uses_known_items() {
     for id in ["shield-reinforced-shields-v2", "shield-spectre-armor"] {
         assert_eq!(
             loc(id),
-            [("Dire Marsh (Night)", Some("Upper Complex Challenge"), Some("Prestige"), Some("Boss loot room."))]
+            [(
+                "Dire Marsh (Night)",
+                Some("Upper Complex Challenge"),
+                Some("Prestige"),
+                Some("Boss loot room (shield and schema).")
+            )]
+        );
+    }
+    for id in [
+        "backpack-24xs-ammo-pack",
+        "backpack-24xs-med-pack",
+        "backpack-24xs-sneak-pack",
+    ] {
+        assert_eq!(
+            loc(id),
+            [(
+                "Perimeter",
+                Some("Tick Queen"),
+                Some("Prestige"),
+                Some("Tick Queen reward room (item and schema); since Dec 22 (season week 3).")
+            )]
+        );
+    }
+    let gold_mods: Vec<_> = data
+        .items
+        .iter()
+        .filter(|item| item.kind.as_str() == "mod" && item.rarity.as_str() == "Prestige")
+        .collect();
+    assert_eq!(gold_mods.len(), 31);
+    for item in &gold_mods {
+        assert_eq!(
+            loc(item.id.as_str()),
+            [(
+                "Outpost",
+                Some("Pinwheel"),
+                Some("Prestige"),
+                Some(
+                    "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)."
+                )
+            )],
+            "gold mod {} spawn",
+            item.name
         );
     }
     assert_eq!(
@@ -1133,9 +1183,33 @@ fn spawn_data_is_valid_and_uses_known_items() {
     // Unique weapon spawn reports.
     assert_eq!(loc("unique-pestilent"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
     assert_eq!(loc("unique-3d-printer"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen room only."))]);
-    for id in ["unique-agony-disciple", "unique-d54-raptor", "unique-misery-surge"] {
+    assert_eq!(loc("unique-exitus"), [("Perimeter", Some("Tick Queen"), None, Some("Tick Queen reward room."))]);
+    for id in [
+        "unique-agony-disciple",
+        "unique-d54-raptor",
+        "unique-misery-surge",
+        "unique-conjuration",
+    ] {
         assert_eq!(loc(id), [("Dire Marsh (Night)", Some("Upper Complex Challenge"), None, Some("Boss loot room."))]);
     }
+    let oval_crate =
+        Some("Oval fungus-covered crate in the extract room after the Tick Queen (green-key arsenal room).");
+    for id in ["unique-circuit-overload", "unique-siege-engine-lmg", "unique-two-pair"] {
+        assert_eq!(loc(id), [("Perimeter", Some("Tick Queen"), None, oval_crate)]);
+    }
+    for (id, vault) in [
+        ("unique-torment-disciple", "Vault 1"),
+        ("unique-nemesis-siphon", "Vault 2"),
+        ("unique-the-tyrant", "Vault 4"),
+        ("unique-competitive-integrity", "Vault 5"),
+        ("unique-drrvish", "Vault 6"),
+    ] {
+        assert_eq!(loc(id), [("Cryo Archive", Some(vault), None, None)]);
+    }
+    assert_eq!(
+        loc("unique-hand-of-fate"),
+        [("Cryo Archive", Some("Vault 3"), None, Some("Unique version builds 3 Prize Fighter stacks instead of 2."))]
+    );
     assert_eq!(loc("unique-brass-knuckle"), [("Dire Marsh (Night)", Some("Anomalous Rift"), None, Some("Boss drop."))]);
     for id in ["unique-tilt-shift-ls", "unique-quicksight", "unique-the-boss"] {
         assert_eq!(loc(id), [("Perimeter", Some("Red Room"), None, Some("Red room."))]);

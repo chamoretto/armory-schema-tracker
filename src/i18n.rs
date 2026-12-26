@@ -226,6 +226,13 @@ fn spawn_note_key(note: &str) -> Option<&'static str> {
         "Almost guaranteed from one of the strongboxes at challenge end." => Some("spawn-note-almost-guaranteed"),
         "Boss drop." => Some("spawn-note-boss-drop"),
         "Boss loot room." => Some("spawn-note-boss-loot-room"),
+        "Boss loot room (shield and schema)." => Some("spawn-note-boss-loot-room-schema"),
+        "Gold mod: strongboxes behind Command Wing in PvE; strongboxes in Pinwheel in PvP (since Dec 22)." => {
+            Some("spawn-note-gold-mods")
+        },
+        "Oval fungus-covered crate in the extract room after the Tick Queen (green-key arsenal room)." => {
+            Some("spawn-note-oval-fungus-crate")
+        },
         "Puzzle room." => Some("spawn-note-puzzle-room"),
         "Red room." => Some("spawn-note-red-room"),
         "Random Folio near Data Wall." => Some("spawn-note-folio-data-wall"),
@@ -238,8 +245,13 @@ fn spawn_note_key(note: &str) -> Option<&'static str> {
             Some("spawn-note-contract-rank20")
         },
         "Strongboxes only (Red Room / high-end strongboxes at Pinwheel)." => Some("spawn-note-strongboxes-only"),
+        "Tick Queen reward room." => Some("spawn-note-tick-queen-reward-room-only"),
+        "Tick Queen reward room (item and schema); since Dec 22 (season week 3)." => {
+            Some("spawn-note-tick-queen-reward-room")
+        },
         "Tick Queen room only." => Some("spawn-note-tick-queen-room"),
         "Tool cart." => Some("spawn-note-tool-cart"),
+        "Unique version builds 3 Prize Fighter stacks instead of 2." => Some("spawn-note-hand-of-fate-stacks"),
         "Tool carts on all maps (expedition and extraction)." => Some("spawn-note-tool-carts-all-maps"),
         "Various containers." => Some("spawn-note-various-containers"),
         "Various containers; higher chance at weapon lockers and tool cabinets." => {
