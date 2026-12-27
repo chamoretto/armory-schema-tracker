@@ -38,6 +38,7 @@ topbar-update-failed-tooltip = Не удалось проверить обнов
 language-toggle-tooltip = Язык
 
 header-title = АРСЕНАЛ
+header-refresh = ОБНОВЛЕНИЕ: { $time }
 header-meta = ТРЕКЕР СХЕМ  //  ЛИСТ V1.3  //  { $count } { $count ->
     [one] ПРЕДМЕТ
     [few] ПРЕДМЕТА

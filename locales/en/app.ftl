@@ -38,6 +38,7 @@ topbar-update-failed-tooltip = Update check failed: { $reason }; click to retry
 language-toggle-tooltip = Language
 
 header-title = THE ARMORY
+header-refresh = REFRESH: { $time }
 header-meta = { $count ->
     [one] SCHEMA TRACKER  //  SHEET V1.3  //  { $count } ITEM
    *[other] SCHEMA TRACKER  //  SHEET V1.3  //  { $count } ITEMS

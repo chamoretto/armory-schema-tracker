@@ -336,6 +336,9 @@ Sorting rules:
 - Tracked items (`Tracked for Search`) show a lime eye badge at bottom-left of
   their card; the name label shifts to bottom-right. Keep the label from
   overlapping the eye.
+- Header: the large title is followed by a live refresh countdown chip
+  (`src/app/refresh.rs`, `ICON_CLOCK`) targeting 20:00 UTC+3 (17:00 UTC) via the
+  system/browser wall clock, then the item-count meta pill.
 - Topbar left: brand, then the settings gear (`ICON_SETTINGS`) on desktop and
   web, then the GitHub button (`cx.open_url(REPO_URL)`, tooltip localized,
   `ICON_GITHUB`), then on desktop the update button when updates are enabled.

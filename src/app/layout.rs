@@ -6,6 +6,7 @@ use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
+use super::refresh;
 use crate::i18n::Locale;
 use crate::ui::*;
 
@@ -569,6 +570,32 @@ impl super::AppView {
                                     .line_height(px(48.))
                                     .text_color(rgb(C_TEXT))
                                     .child(self.t("header-title")),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .items_center()
+                                    .gap(px(7.))
+                                    .px(px(10.))
+                                    .h(px(26.))
+                                    .rounded(px(13.))
+                                    .border_1()
+                                    .border_color(rgb(0x2a2d33))
+                                    .bg(rgb(0x131519))
+                                    .child(Icon::default().data(ICON_CLOCK).size(px(12.)).text_color(rgb(C_MUTED)))
+                                    .child(
+                                        div()
+                                            .font_family(FONT_BODY)
+                                            .text_size(px(10.5))
+                                            .text_color(rgb(C_TEXT_SOFT))
+                                            .child(self.t_args(
+                                                "header-refresh",
+                                                vec![(
+                                                    "time",
+                                                    refresh::format_countdown(self.refresh_remaining).into(),
+                                                )],
+                                            )),
+                                    ),
                             )
                             .child(
                                 div()

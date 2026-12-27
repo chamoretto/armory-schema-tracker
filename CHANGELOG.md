@@ -11,13 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Make content sections foldable
-- Add unique weapons with spawns and detail data
-- Add new spawn discoveries and website link
+- Add Armory refresh countdown timer
+
+## [0.1.4] - 2026-12-26
+
+### Added
+
+- Make content sections foldable ([bc9712e](https://github.com/chamoretto/armory-schema-tracker/commit/bc9712e54bb7c04a0f83891a441576f5c931b9b5))
+- Add unique weapons with spawns and detail data ([f5c4e8a](https://github.com/chamoretto/armory-schema-tracker/commit/f5c4e8ae72daac75c4134a67230c5d6736a022de))
+- Add new spawn discoveries and website link ([293cc71](https://github.com/chamoretto/armory-schema-tracker/commit/293cc7186388aa18ff1267771e33a986a6c1233b))
 
 ### Fixed
 
-- Use official location names and Russian unique text
+- Use official location names and Russian unique text ([04aef08](https://github.com/chamoretto/armory-schema-tracker/commit/04aef08981717dd8ba918723a8030aaacdf23475))
 
 ## [0.1.0] - 2026-12-22
 
@@ -92,6 +98,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use Phosphor blueprint icon across app/favicon/topbar; adopt rhea.sarl Oklab gradients ([a73eaa2](https://github.com/chamoretto/armory-schema-tracker/commit/a73eaa253e2637818016f939e6b296da9cc2eb75))
 
 
-[Unreleased]: https://github.com/chamoretto/armory-schema-tracker/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/chamoretto/armory-schema-tracker/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/chamoretto/armory-schema-tracker/compare/v0.1.0...v0.1.4
 [0.1.0]: https://github.com/chamoretto/armory-schema-tracker/releases/tag/v0.1.0
 

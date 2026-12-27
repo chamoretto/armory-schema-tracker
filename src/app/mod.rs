@@ -3,6 +3,7 @@ pub mod content;
 pub mod detail;
 pub mod featured;
 pub mod layout;
+mod refresh;
 pub mod sidebar;
 mod state_io;
 #[cfg(not(target_family = "wasm"))]
@@ -84,6 +85,7 @@ pub struct AppView {
     hide_missing: bool,
     collapsed_sections: BTreeSet<String>,
     locale: Locale,
+    refresh_remaining: u64,
     language_menu_open: bool,
     settings_menu_open: bool,
     state_notice: Option<state_io::StateNotice>,
@@ -162,7 +164,7 @@ impl AppView {
 
         let focus_handle = cx.focus_handle();
         window.focus(&focus_handle, cx);
-        #[cfg_attr(target_family = "wasm", allow(unused_mut))]
+        let refresh_remaining = refresh::remaining_secs(refresh::now_unix_millis() / 1000);
         let mut view = Self {
             items: data.items,
             assets: asset_root(),
@@ -183,6 +185,7 @@ impl AppView {
             hide_missing: false,
             collapsed_sections,
             locale,
+            refresh_remaining,
             language_menu_open: false,
             settings_menu_open: false,
             state_notice: None,
@@ -194,9 +197,34 @@ impl AppView {
         window.set_window_title(&view.window_title());
         #[cfg(target_family = "wasm")]
         crate::i18n::sync_web_language(locale);
+        view.start_refresh_timer(cx);
         #[cfg(not(target_family = "wasm"))]
         view.start_update_check(cx);
         view
+    }
+
+    fn start_refresh_timer(&mut self, cx: &mut Context<Self>) {
+        cx.spawn(async move |this, cx| {
+            loop {
+                let now_ms = refresh::now_unix_millis();
+                cx.background_executor()
+                    .timer(std::time::Duration::from_millis(refresh::millis_until_next_second(now_ms)))
+                    .await;
+                if this
+                    .update(cx, |view, cx| {
+                        let remaining = refresh::remaining_secs(refresh::now_unix_millis() / 1000);
+                        if view.refresh_remaining != remaining {
+                            view.refresh_remaining = remaining;
+                            cx.notify();
+                        }
+                    })
+                    .is_err()
+                {
+                    break;
+                }
+            }
+        })
+        .detach();
     }
 
     pub(super) fn t(&self, key: &str) -> String {

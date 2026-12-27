@@ -31,6 +31,9 @@ Online static website is available at https://chamoretto.github.io/armory-schema
   implants show their numeric stat values.
 - **Possible spawns** - community-reported containers, maps, events and notes
   shown on each item detail when data is available.
+- **Refresh timer** - the header shows a live countdown to the daily Armory
+  refresh at 20:00 UTC+3 (17:00 UTC), using the desktop system clock or the
+  browser clock on web.
 - **Search across all categories** - case- and accent-insensitive, grouped by
   category and section. Press `Ctrl+F` or `/` to focus, `Esc` to clear.
 - **Desktop and web** - the same UI runs natively or in the browser via
